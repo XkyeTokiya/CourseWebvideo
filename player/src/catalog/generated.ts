@@ -155,30 +155,30 @@ export const GENERATED_EPISODES = [
     "id": "episode-11",
     "project": {
       "id": "episode-11",
-      "title": "第 11 期（待制作）",
-      "status": "planned",
+      "title": "药品供应链协同：唯一标识让一盒药全程可查可追",
+      "status": "in-progress",
       "theme": "active-identification-note",
       "progress": {
-        "completed": 0,
-        "total": 0,
+        "completed": 17,
+        "total": 17,
         "current": null
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-09-16"
     }
   },
   {
     "id": "episode-12",
     "project": {
       "id": "episode-12",
-      "title": "第 12 期（待制作）",
-      "status": "planned",
+      "title": "汽车零部件精益管理：一物一码如何减少错装与串货",
+      "status": "in-progress",
       "theme": "active-identification-note",
       "progress": {
-        "completed": 0,
-        "total": 0,
-        "current": null
+        "completed": 10,
+        "total": 10,
+        "current": "repair-traceback"
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-09-17"
     }
   },
   {
@@ -200,300 +200,300 @@ export const GENERATED_EPISODES = [
     "id": "episode-14",
     "project": {
       "id": "episode-14",
-      "title": "第 14 期（待制作）",
-      "status": "planned",
-      "theme": "active-identification-note",
+      "title": "第 14 期 · 标识编码体系认知",
+      "status": "in-progress",
+      "theme": "active-identification-signal-grid",
       "progress": {
-        "completed": 0,
-        "total": 0,
-        "current": null
+        "completed": 10,
+        "total": 10,
+        "current": "10-boundary-closing"
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-09-19"
     }
   },
   {
     "id": "episode-15",
     "project": {
       "id": "episode-15",
-      "title": "第 15 期（待制作）",
-      "status": "planned",
-      "theme": "active-identification-note",
+      "title": "第 15 期 · VAA 编码：从发码机构到企业内部编码",
+      "status": "in-progress",
+      "theme": "active-identification-signal-grid",
       "progress": {
-        "completed": 0,
-        "total": 0,
-        "current": null
+        "completed": 11,
+        "total": 11,
+        "current": "11-three-duties-recap"
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-09-19"
     }
   },
   {
     "id": "episode-16",
     "project": {
       "id": "episode-16",
-      "title": "第 16 期（待制作）",
-      "status": "planned",
-      "theme": "active-identification-note",
+      "title": "第 16 期 · Handle 编码：前缀、后缀与分布式解析",
+      "status": "in-progress",
+      "theme": "active-identification-signal-grid",
       "progress": {
-        "completed": 0,
-        "total": 0,
-        "current": null
+        "completed": 13,
+        "total": 13,
+        "current": "13-closing-recap"
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-09-24"
     }
   },
   {
     "id": "episode-17",
     "project": {
       "id": "episode-17",
-      "title": "第 17 期（待制作）",
-      "status": "planned",
-      "theme": "active-identification-note",
+      "title": "第 17 期 · OID 编码：树状命名如何保证唯一性",
+      "status": "in-progress",
+      "theme": "active-identification-precision-ledger",
       "progress": {
-        "completed": 0,
-        "total": 0,
-        "current": null
+        "completed": 12,
+        "total": 12,
+        "current": "12-summary"
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-09-25"
     }
   },
   {
     "id": "episode-18",
     "project": {
       "id": "episode-18",
-      "title": "第 18 期（待制作）",
-      "status": "planned",
+      "title": "第 18 期 · Ecode 编码：版本、体系标识与主码",
+      "status": "in-progress",
       "theme": "active-identification-note",
       "progress": {
-        "completed": 0,
-        "total": 0,
-        "current": null
+        "completed": 11,
+        "total": 11,
+        "current": "11-a011"
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-10-24"
     }
   },
   {
     "id": "episode-19",
     "project": {
       "id": "episode-19",
-      "title": "第 19 期（待制作）",
-      "status": "planned",
-      "theme": "active-identification-note",
+      "title": "GS1 与五类编码体系怎么选",
+      "status": "in-progress",
+      "theme": "active-identification-precision-ledger",
       "progress": {
-        "completed": 0,
-        "total": 0,
-        "current": null
+        "completed": 11,
+        "total": 11,
+        "current": "11-four-step-verdict"
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-10-02"
     }
   },
   {
     "id": "episode-20",
     "project": {
       "id": "episode-20",
-      "title": "第 20 期（待制作）",
-      "status": "planned",
-      "theme": "active-identification-note",
+      "title": "第 20 期 · 从前缀到后缀：设计一套可落地的编码规则",
+      "status": "in-progress",
+      "theme": "active-identification-precision-ledger",
       "progress": {
-        "completed": 0,
-        "total": 0,
-        "current": null
+        "completed": 11,
+        "total": 11,
+        "current": "11-a011"
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-10-02"
     }
   },
   {
     "id": "episode-21",
     "project": {
       "id": "episode-21",
-      "title": "第 21 期（待制作）",
-      "status": "planned",
+      "title": "工业大数据：从哪里来、怎样产生价值",
+      "status": "in-progress",
       "theme": "active-identification-note",
       "progress": {
-        "completed": 0,
-        "total": 0,
-        "current": null
+        "completed": 10,
+        "total": 11,
+        "current": "10-a010"
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-10-30"
     }
   },
   {
     "id": "episode-22",
     "project": {
       "id": "episode-22",
-      "title": "第 22 期（待制作）",
-      "status": "planned",
+      "title": "主数据、业务数据、元数据与数据字典的边界",
+      "status": "in-progress",
       "theme": "active-identification-note",
       "progress": {
-        "completed": 0,
-        "total": 0,
-        "current": null
+        "completed": 3,
+        "total": 13,
+        "current": "03-a003"
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-11-04"
     }
   },
   {
     "id": "episode-23",
     "project": {
       "id": "episode-23",
-      "title": "第 23 期（待制作）",
-      "status": "planned",
+      "title": "工业数据共享如何跨越产线、工厂与产业链",
+      "status": "in-progress",
       "theme": "active-identification-note",
       "progress": {
-        "completed": 0,
-        "total": 0,
-        "current": null
+        "completed": 12,
+        "total": 12,
+        "current": "11-a011"
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-11-05"
     }
   },
   {
     "id": "episode-24",
     "project": {
       "id": "episode-24",
-      "title": "第 24 期（待制作）",
-      "status": "planned",
+      "title": "数据要素与标识体系",
+      "status": "in-progress",
       "theme": "active-identification-note",
       "progress": {
-        "completed": 0,
-        "total": 0,
-        "current": null
+        "completed": 10,
+        "total": 10,
+        "current": "09-a009"
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-11-05"
     }
   },
   {
     "id": "episode-25",
     "project": {
       "id": "episode-25",
-      "title": "第 25 期（待制作）",
-      "status": "planned",
+      "title": "标识数据模型：从数字对象到属性与事件",
+      "status": "in-progress",
       "theme": "active-identification-note",
       "progress": {
-        "completed": 0,
-        "total": 0,
-        "current": null
+        "completed": 13,
+        "total": 13,
+        "current": "12-a012"
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-11-16"
     }
   },
   {
     "id": "episode-26",
     "project": {
       "id": "episode-26",
-      "title": "第 26 期（待制作）",
-      "status": "planned",
+      "title": "二级节点 OpenAPI：一次请求包含什么",
+      "status": "in-progress",
       "theme": "active-identification-note",
       "progress": {
-        "completed": 0,
-        "total": 0,
-        "current": null
+        "completed": 1,
+        "total": 1,
+        "current": "01-a001"
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-11-17"
     }
   },
   {
     "id": "episode-27",
     "project": {
       "id": "episode-27",
-      "title": "第 27 期（待制作）",
-      "status": "planned",
+      "title": "用 Apifox 调试标识数据模板接口",
+      "status": "in-progress",
       "theme": "active-identification-note",
       "progress": {
-        "completed": 0,
-        "total": 0,
-        "current": null
+        "completed": 12,
+        "total": 12,
+        "current": "12-a012"
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-11-17"
     }
   },
   {
     "id": "episode-28",
     "project": {
       "id": "episode-28",
-      "title": "第 28 期（待制作）",
-      "status": "planned",
+      "title": "顶级节点与企业节点",
+      "status": "ready",
       "theme": "active-identification-note",
       "progress": {
-        "completed": 0,
-        "total": 0,
+        "completed": 10,
+        "total": 10,
         "current": null
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-11-18"
     }
   },
   {
     "id": "episode-29",
     "project": {
       "id": "episode-29",
-      "title": "第 29 期（待制作）",
-      "status": "planned",
+      "title": "二级节点：承上启下的公共服务平台",
+      "status": "ready",
       "theme": "active-identification-note",
       "progress": {
-        "completed": 0,
-        "total": 0,
+        "completed": 10,
+        "total": 10,
         "current": null
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-11-18"
     }
   },
   {
     "id": "episode-30",
     "project": {
       "id": "episode-30",
-      "title": "第 30 期（待制作）",
-      "status": "planned",
+      "title": "标识业务管理系统",
+      "status": "in-progress",
       "theme": "active-identification-note",
       "progress": {
-        "completed": 0,
-        "total": 0,
+        "completed": 10,
+        "total": 10,
         "current": null
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-11-18"
     }
   },
   {
     "id": "episode-31",
     "project": {
       "id": "episode-31",
-      "title": "第 31 期（待制作）",
-      "status": "planned",
+      "title": "标识递归解析",
+      "status": "in-progress",
       "theme": "active-identification-note",
       "progress": {
-        "completed": 0,
-        "total": 0,
-        "current": null
+        "completed": 11,
+        "total": 11,
+        "current": "a010"
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-11-20"
     }
   },
   {
     "id": "episode-32",
     "project": {
       "id": "episode-32",
-      "title": "第 32 期（待制作）",
-      "status": "planned",
+      "title": "标识创新应用的端到端业务闭环",
+      "status": "in-progress",
       "theme": "active-identification-note",
       "progress": {
-        "completed": 0,
-        "total": 0,
-        "current": null
+        "completed": 10,
+        "total": 10,
+        "current": "a009"
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-11-23"
     }
   },
   {
     "id": "episode-33",
     "project": {
       "id": "episode-33",
-      "title": "第 33 期（待制作）",
-      "status": "planned",
+      "title": "一维码与二维码：容量、识读和工业场景怎么取舍",
+      "status": "in-progress",
       "theme": "active-identification-note",
       "progress": {
-        "completed": 0,
-        "total": 0,
-        "current": null
+        "completed": 8,
+        "total": 15,
+        "current": "a008"
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-11-23"
     }
   },
   {
@@ -560,7 +560,7 @@ export const GENERATED_EPISODES = [
     "id": "episode-38",
     "project": {
       "id": "episode-38",
-      "title": "第 38 期（待制作）",
+      "title": "通信模组与工业互联网终端怎样承载工业 ID",
       "status": "planned",
       "theme": "active-identification-note",
       "progress": {
@@ -568,202 +568,217 @@ export const GENERATED_EPISODES = [
         "total": 0,
         "current": null
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-11-23"
     }
   },
   {
     "id": "episode-39",
     "project": {
       "id": "episode-39",
-      "title": "第 39 期（待制作）",
-      "status": "planned",
+      "title": "主动标识如何完成注册与数据上报",
+      "status": "in-progress",
       "theme": "active-identification-note",
       "progress": {
-        "completed": 0,
-        "total": 0,
-        "current": null
+        "completed": 9,
+        "total": 9,
+        "current": "a008"
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-11-24"
     }
   },
   {
     "id": "episode-40",
     "project": {
       "id": "episode-40",
-      "title": "第 40 期（待制作）",
-      "status": "planned",
+      "title": "主动标识服务架构：终端、载体与平台如何协作",
+      "status": "in-progress",
       "theme": "active-identification-note",
       "progress": {
-        "completed": 0,
-        "total": 0,
-        "current": null
+        "completed": 15,
+        "total": 15,
+        "current": "15-a015"
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-11-24"
     }
   },
   {
     "id": "episode-41",
     "project": {
       "id": "episode-41",
-      "title": "第 41 期（待制作）",
-      "status": "planned",
+      "title": "SM1 与 SM2 在主动标识安全中的不同角色",
+      "status": "in-progress",
       "theme": "active-identification-note",
       "progress": {
-        "completed": 0,
-        "total": 0,
-        "current": null
+        "completed": 10,
+        "total": 10,
+        "current": "a010"
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-11-25"
     }
   },
   {
     "id": "episode-42",
     "project": {
       "id": "episode-42",
-      "title": "第 42 期（待制作）",
-      "status": "planned",
+      "title": "主动标识行业应用",
+      "status": "in-progress",
       "theme": "active-identification-note",
       "progress": {
-        "completed": 0,
-        "total": 0,
-        "current": null
+        "completed": 8,
+        "total": 16,
+        "current": "09-a009"
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-11-25"
     }
   },
   {
     "id": "episode-43",
     "project": {
       "id": "episode-43",
-      "title": "第 43 期（待制作）",
-      "status": "planned",
+      "title": "二级节点建设：组织与部署",
+      "status": "in-progress",
       "theme": "active-identification-note",
       "progress": {
-        "completed": 0,
-        "total": 0,
-        "current": null
+        "completed": 12,
+        "total": 16,
+        "current": "a011"
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-11-26"
     }
   },
   {
     "id": "episode-44",
     "project": {
       "id": "episode-44",
-      "title": "第 44 期（待制作）",
-      "status": "planned",
+      "title": "二级节点建设：数据、接口与性能",
+      "status": "in-progress",
       "theme": "active-identification-note",
       "progress": {
-        "completed": 0,
-        "total": 0,
-        "current": null
+        "completed": 10,
+        "total": 11,
+        "current": "a009"
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-11-25"
     }
   },
   {
     "id": "episode-45",
     "project": {
       "id": "episode-45",
-      "title": "第 45 期（待制作）",
-      "status": "planned",
+      "title": "二级节点运营：服务、人员与报告",
+      "status": "in-progress",
       "theme": "active-identification-note",
       "progress": {
-        "completed": 0,
-        "total": 0,
-        "current": null
+        "completed": 11,
+        "total": 11,
+        "current": "a010"
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-11-26"
     }
   },
   {
     "id": "episode-46",
     "project": {
       "id": "episode-46",
-      "title": "第 46 期（待制作）",
-      "status": "planned",
+      "title": "二级节点六层安全责任面",
+      "status": "in-progress",
       "theme": "active-identification-note",
       "progress": {
-        "completed": 0,
-        "total": 0,
-        "current": null
+        "completed": 11,
+        "total": 11,
+        "current": "a010"
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-11-25"
     }
   },
   {
     "id": "episode-47",
     "project": {
       "id": "episode-47",
-      "title": "第 47 期（待制作）",
-      "status": "planned",
+      "title": "企业节点的五项核心功能",
+      "status": "in-progress",
       "theme": "active-identification-note",
       "progress": {
-        "completed": 0,
-        "total": 0,
-        "current": null
+        "completed": 8,
+        "total": 12,
+        "current": "a007"
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-11-25"
     }
   },
   {
     "id": "episode-48",
     "project": {
       "id": "episode-48",
-      "title": "第 48 期（待制作）",
-      "status": "planned",
+      "title": "企业节点数据管理",
+      "status": "in-progress",
       "theme": "active-identification-note",
       "progress": {
-        "completed": 0,
-        "total": 0,
-        "current": null
+        "completed": 10,
+        "total": 10,
+        "current": "a009"
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-11-25"
     }
   },
   {
     "id": "episode-49",
     "project": {
       "id": "episode-49",
-      "title": "第 49 期（待制作）",
-      "status": "planned",
+      "title": "IDHub 标准接口与企业节点能力",
+      "status": "in-progress",
       "theme": "active-identification-note",
       "progress": {
-        "completed": 0,
-        "total": 0,
-        "current": null
+        "completed": 9,
+        "total": 9,
+        "current": "a009"
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-11-26"
     }
   },
   {
     "id": "episode-50",
     "project": {
       "id": "episode-50",
-      "title": "第 50 期（待制作）",
-      "status": "planned",
+      "title": "企业节点建设模式",
+      "status": "in-progress",
       "theme": "active-identification-note",
       "progress": {
-        "completed": 0,
-        "total": 0,
+        "completed": 10,
+        "total": 10,
         "current": null
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-11-26"
     }
   },
   {
     "id": "episode-51",
     "project": {
       "id": "episode-51",
-      "title": "第 51 期（待制作）",
-      "status": "planned",
+      "title": "企业前缀申请：从准备信息到完成校验",
+      "status": "in-progress",
       "theme": "active-identification-note",
       "progress": {
-        "completed": 0,
-        "total": 0,
+        "completed": 9,
+        "total": 9,
+        "current": "a009"
+      },
+      "updatedAt": "2026-11-26"
+    }
+  },
+  {
+    "id": "episode-design-reference",
+    "project": {
+      "id": "episode-design-reference",
+      "title": "精品设计参考",
+      "status": "ready",
+      "theme": "active-identification-note",
+      "progress": {
+        "completed": 5,
+        "total": 5,
         "current": null
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-10-28"
     }
   }
 ] as const;
