@@ -1,0 +1,666 @@
+/* 03-a003 · A003 layered-bands-with-side-notes
+   mechanism: layered-progression-with-notes — 身份关联落位后，生命周期动作在第二带展开，
+   兼容边界在第三带收束；右侧注记随带补充
+   prefix: a3- */
+
+.a3-scene {
+  justify-content: flex-start;
+}
+
+/* ── 标题 ──────────────────────────────────────────────── */
+
+.a3-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.a3-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+  animation: a3-rise 480ms var(--ease-soft) backwards;
+}
+
+.a3-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 58px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--theme-structural);
+  animation: a3-rise 560ms var(--ease-expo) 80ms backwards;
+}
+
+.a3-grid {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  margin-top: 22px;
+}
+
+.a3-row {
+  display: grid;
+  grid-template-columns: 1180px minmax(0, 1fr);
+  gap: 40px;
+  transition: opacity 520ms var(--ease-soft);
+}
+
+.a3-row1 { height: 200px; }
+.a3-row2 { height: 260px; }
+.a3-row3 { height: 220px; }
+
+.a3-scene.is-compat .a3-row1,
+.a3-scene.is-compat .a3-row2 {
+  opacity: 0.62;
+}
+
+/* ── 分层带通用 ────────────────────────────────────────── */
+
+.a3-band {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 26px;
+  border: var(--bw-2) solid var(--theme-structural);
+  border-radius: 12px;
+  background: var(--theme-paper);
+  box-shadow: var(--card-shadow);
+  transition: background 480ms var(--ease-soft), border-color 480ms var(--ease-soft),
+    box-shadow 480ms var(--ease-soft);
+}
+
+.a3-band2,
+.a3-band3 {
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--rule);
+  box-shadow: none;
+}
+
+.a3-scene.is-life .a3-band2 {
+  background: var(--theme-paper);
+  border-style: solid;
+  border-color: var(--theme-structural);
+  box-shadow: var(--card-shadow);
+}
+
+.a3-scene.is-compat .a3-band3 {
+  background: var(--theme-warning-surface);
+  border-color: var(--theme-warning);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+}
+
+.a3-band-head {
+  display: flex;
+  align-items: flex-end;
+  gap: 18px;
+}
+
+.a3-band-no {
+  font-size: 36px;
+  line-height: 1;
+  color: var(--theme-process);
+  transition: color 480ms var(--ease-soft);
+}
+
+.a3-band2 .a3-band-no { color: var(--text-faint); }
+.a3-band3 .a3-band-no { color: var(--text-faint); }
+.a3-scene.is-life .a3-band2 .a3-band-no { color: var(--theme-process); }
+.a3-scene.is-compat .a3-band3 .a3-band-no { color: var(--theme-warning); }
+
+.a3-band-name {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  transition: opacity 480ms var(--ease-soft);
+}
+
+.a3-band-label {
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--theme-structural);
+}
+
+.a3-band-tag {
+  padding: 4px 12px;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.1em;
+  color: var(--theme-process);
+  border: 2px solid var(--theme-process);
+}
+
+.a3-band3 .a3-band-tag {
+  color: var(--theme-warning);
+  border-color: var(--theme-warning);
+}
+
+.a3-band-foot {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  color: var(--text-mute);
+  transition: opacity 480ms var(--ease-soft);
+}
+
+.a3-band2 .a3-band-name,
+.a3-band2 .a3-track,
+.a3-band2 .a3-band-foot,
+.a3-band3 .a3-band-name,
+.a3-band3 .a3-compat,
+.a3-band3 .a3-band-foot {
+  opacity: 0;
+}
+
+.a3-scene.is-life .a3-band2 .a3-band-name,
+.a3-scene.is-life .a3-band2 .a3-track,
+.a3-scene.is-life .a3-band2 .a3-band-foot,
+.a3-scene.is-compat .a3-band3 .a3-band-name,
+.a3-scene.is-compat .a3-band3 .a3-compat,
+.a3-scene.is-compat .a3-band3 .a3-band-foot {
+  opacity: 1;
+}
+
+.a3-scene.is-life .a3-band2 .a3-band-name,
+.a3-scene.is-life .a3-band2 .a3-track,
+.a3-scene.is-life .a3-band2 .a3-band-foot {
+  transition-delay: 220ms;
+}
+
+.a3-scene.is-compat .a3-band3 .a3-band-name,
+.a3-scene.is-compat .a3-band3 .a3-compat,
+.a3-scene.is-compat .a3-band3 .a3-band-foot {
+  transition-delay: 180ms;
+}
+
+/* ── 第一带：身份关联 ──────────────────────────────────── */
+
+.a3-flow {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 0;
+}
+
+.a3-object {
+  flex: 0 0 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--theme-surface-3);
+  border: 2px dashed var(--rule);
+  animation: a3-slide-left 560ms var(--ease-expo) 180ms backwards;
+}
+
+.a3-object-tag,
+.a3-code-tag {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+}
+
+.a3-object-chips {
+  display: flex;
+  gap: 10px;
+}
+
+.a3-object-chips span {
+  padding: 5px 14px;
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--theme-structural);
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+}
+
+.a3-object-lines {
+  display: block;
+  height: 14px;
+  border-bottom: 2px dashed var(--rule);
+}
+
+.a3-joint {
+  flex: 0 0 110px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.a3-joint-line {
+  width: 100%;
+  height: 3px;
+  background: var(--theme-process);
+  animation: a3-grow-x 560ms var(--ease-expo) 420ms backwards;
+}
+
+.a3-joint-label {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  color: var(--theme-process);
+}
+
+.a3-code {
+  flex: 0 0 250px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 16px;
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+  box-shadow: 3px 4px 0 var(--theme-offset-shadow);
+  animation: a3-slide-right 560ms var(--ease-expo) 260ms backwards;
+}
+
+.a3-code-field {
+  display: block;
+  height: 30px;
+  border: 2px dashed var(--rule);
+}
+
+.a3-code-foot {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  color: var(--text-mute);
+}
+
+.a3-store {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 8px;
+  animation: a3-slide-right 520ms var(--ease-expo) 520ms backwards;
+}
+
+.a3-store-arrow {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  line-height: 1;
+  color: var(--theme-process);
+}
+
+.a3-store-label {
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--theme-structural);
+}
+
+.a3-store-slot {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  width: 120px;
+  height: 62px;
+  padding: 10px 14px;
+  background: var(--theme-process-surface);
+  border: 2px solid var(--theme-process);
+}
+
+.a3-store-slot i {
+  display: block;
+  height: 3px;
+  background: var(--theme-process);
+  opacity: 0.7;
+}
+
+/* ── 第二带：注册生命周期 ──────────────────────────────── */
+
+.a3-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  height: 118px;
+  padding: 0 6px;
+  transition: opacity 480ms var(--ease-soft);
+}
+
+.a3-rail {
+  position: absolute;
+  left: 44px;
+  right: 44px;
+  top: 50%;
+  height: 4px;
+  background: var(--theme-process);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 780ms var(--ease-expo);
+}
+
+.a3-scene.is-life .a3-rail {
+  transform: scaleX(1);
+  transition-delay: 300ms;
+}
+
+.a3-end {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--theme-structural);
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+}
+
+.a3-end i {
+  display: block;
+  width: 14px;
+  height: 14px;
+  background: var(--theme-process);
+  border-radius: 50%;
+}
+
+.a3-end.is-start { margin-right: auto; }
+.a3-end.is-finish { margin-left: auto; }
+.a3-end.is-finish i {
+  background: var(--theme-warning);
+}
+
+.a3-actions {
+  position: absolute;
+  left: 180px;
+  right: 180px;
+  top: 50%;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  transform: translateY(-50%);
+}
+
+.a3-action {
+  padding: 10px 18px;
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--theme-structural);
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+  box-shadow: 3px 4px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 460ms var(--ease-soft), transform 460ms var(--ease-soft);
+}
+
+.a3-scene.is-life .a3-action {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(520ms + var(--a3-i) * 140ms);
+}
+
+/* ── 第三带：兼容边界 ──────────────────────────────────── */
+
+.a3-compat {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  transition: opacity 480ms var(--ease-soft);
+}
+
+.a3-id {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 12px 18px;
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 460ms var(--ease-soft), transform 460ms var(--ease-soft);
+}
+
+.a3-scene.is-compat .a3-id.is-public {
+  opacity: 1;
+  transform: none;
+  transition-delay: 380ms;
+}
+
+.a3-scene.is-compat .a3-id.is-private {
+  opacity: 1;
+  transform: none;
+  transition-delay: 560ms;
+}
+
+.a3-id-tag {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.12em;
+  color: var(--theme-process);
+}
+
+.a3-id.is-private .a3-id-tag {
+  color: var(--theme-warning);
+}
+
+.a3-id-main {
+  font-family: var(--font-display-cn);
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--theme-structural);
+}
+
+.a3-map-arrow {
+  position: relative;
+  flex: 0 0 280px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.a3-map-arrow-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 56%;
+  height: 3px;
+  background: var(--theme-process);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 700ms var(--ease-expo);
+}
+
+.a3-scene.is-compat .a3-map-arrow-line {
+  transform: scaleX(1);
+  transition-delay: 640ms;
+}
+
+.a3-map-arrow-label {
+  position: absolute;
+  top: 2px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  color: var(--theme-process);
+}
+
+.a3-map-arrow-glyph {
+  position: relative;
+  z-index: 1;
+  padding: 0 10px;
+  font-family: var(--font-mono);
+  font-size: 30px;
+  line-height: 1;
+  color: var(--theme-process);
+  background: var(--theme-warning-surface);
+  opacity: 0;
+  transition: opacity 420ms var(--ease-soft);
+}
+
+.a3-scene.is-compat .a3-map-arrow-glyph {
+  opacity: 1;
+  transition-delay: 900ms;
+}
+
+/* ── 右侧注记 ──────────────────────────────────────────── */
+
+.a3-note {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 20px 22px;
+  border: var(--bw-2) solid var(--theme-structural);
+  border-radius: 12px;
+  background: var(--theme-paper);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+  transition: background 480ms var(--ease-soft), border-color 480ms var(--ease-soft),
+    box-shadow 480ms var(--ease-soft);
+}
+
+.a3-note2,
+.a3-note3 {
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--rule);
+  box-shadow: none;
+}
+
+.a3-note2.is-on,
+.a3-note3.is-on {
+  background: var(--theme-paper);
+  border-style: solid;
+  border-color: var(--theme-structural);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+}
+
+.a3-note-content {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0;
+  transition: opacity 480ms var(--ease-soft);
+}
+
+.a3-note.is-on .a3-note-content {
+  opacity: 1;
+}
+
+.a3-note1 .a3-note-content {
+  animation: a3-rise 560ms var(--ease-soft) 360ms backwards;
+}
+
+.a3-note-kicker {
+  align-self: flex-start;
+  padding: 3px 12px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  color: var(--theme-process);
+  border: 2px solid var(--theme-process);
+}
+
+.a3-note2 .a3-note-kicker,
+.a3-note3 .a3-note-kicker {
+  color: var(--theme-warning);
+  border-color: var(--theme-warning);
+}
+
+.a3-note-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--theme-structural);
+}
+
+.a3-note-text em {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+.a3-note2 .a3-note-text em {
+  color: var(--theme-warning);
+}
+
+.a3-note-foot {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.04em;
+  color: var(--text-mute);
+}
+
+.a3-note-ghost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.16em;
+  color: var(--text-faint);
+  transition: opacity 420ms var(--ease-soft);
+}
+
+.a3-note.is-on .a3-note-ghost {
+  opacity: 0;
+}
+
+/* ── 动效 ──────────────────────────────────────────────── */
+
+@keyframes a3-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a3-slide-left {
+  from {
+    opacity: 0;
+    transform: translateX(-22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a3-slide-right {
+  from {
+    opacity: 0;
+    transform: translateX(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a3-grow-x {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}

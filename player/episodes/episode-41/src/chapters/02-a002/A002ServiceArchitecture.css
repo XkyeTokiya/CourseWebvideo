@@ -1,0 +1,330 @@
+/* A002 · 先放回服务架构 — layered-bands-with-side-notes
+   mechanism: cumulative-assembly — 分层带先立对象关系，侧栏补三类职责，
+   底部边界注收束层级关系；不复刻平台拓扑与接口。
+   prefix: sr- */
+
+.sr-scene {
+  justify-content: flex-start;
+  gap: 26px;
+}
+
+/* ── 顶部 ─────────────────────────────────────────────── */
+
+.sr-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.sr-head-main {
+  min-width: 0;
+}
+
+.sr-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  color: var(--theme-process);
+}
+
+.sr-title {
+  margin: 12px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 68px;
+  font-weight: 900;
+  line-height: 1.12;
+  color: var(--theme-structural);
+  letter-spacing: 0.01em;
+}
+
+.sr-head-side {
+  flex: none;
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: right;
+}
+
+.sr-head-tag {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.06em;
+  color: var(--text-2);
+}
+
+.sr-head-note {
+  margin: 0;
+  font-size: 20px;
+  color: var(--text-mute);
+}
+
+/* ── 主体：分层带 + 侧注 ───────────────────────────────── */
+
+.sr-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1040px 1fr;
+  gap: 50px;
+  align-items: center;
+  transition: opacity var(--dur-slow) var(--ease-soft);
+}
+
+.sr-bands {
+  position: relative;
+  margin: 0;
+  padding-left: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  transition: opacity var(--dur-slow) var(--ease-soft);
+}
+
+.sr-bands::before {
+  content: "";
+  position: absolute;
+  left: 14px;
+  top: 44px;
+  bottom: 24px;
+  width: 0;
+  border-left: 2px dashed var(--theme-dashed-line);
+  transform: scaleY(0);
+  transform-origin: top;
+  animation: sr-spine-grow 900ms var(--ease-expo) 120ms forwards;
+}
+
+.is-duties .sr-bands {
+  opacity: 0.82;
+}
+
+.sr-bands-kicker {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+}
+
+.sr-band {
+  position: relative;
+  padding: 20px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: sr-band-in 520ms var(--ease-overshoot) backwards;
+  animation-delay: calc(140ms + var(--sr-i) * 150ms);
+}
+
+.sr-band::before {
+  content: "";
+  position: absolute;
+  left: -33px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 3px solid var(--theme-structural);
+  background: var(--surface-2);
+}
+
+.sr-band:first-of-type::before {
+  border-color: var(--theme-process);
+  background: var(--theme-process-surface);
+}
+
+.sr-band-head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.sr-band-idx {
+  font-size: 28px;
+  color: var(--theme-process);
+}
+
+.sr-band-name {
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.sr-band-note {
+  margin: 0;
+  font-size: 20px;
+  color: var(--text-2);
+}
+
+.sr-band--platform {
+  background: var(--theme-paper);
+}
+
+.sr-platforms {
+  display: flex;
+  gap: 16px;
+  margin: 2px 0 4px;
+}
+
+.sr-platform {
+  padding: 10px 22px;
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--theme-structural);
+  background: var(--theme-process-surface);
+  border: 2px solid var(--theme-structural);
+  border-radius: 8px;
+}
+
+/* ── 侧注：三类职责 ───────────────────────────────────── */
+
+.sr-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity var(--dur-slow) var(--ease-soft),
+    transform var(--dur-slow) var(--ease-soft);
+}
+
+.sr-notes.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.sr-notes-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.12em;
+  color: var(--theme-process);
+}
+
+.sr-notes-exact {
+  margin: 0;
+  font-size: 25px;
+  text-wrap: balance;
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--theme-structural);
+}
+
+.sr-notes-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.sr-duty {
+  padding: 13px 20px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  opacity: 0;
+  transform: translateX(14px);
+  transition: opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.sr-notes.is-on .sr-duty {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(180ms + var(--sr-i) * 110ms);
+}
+
+.sr-duty-idx {
+  flex: none;
+  width: 46px;
+  font-size: 22px;
+  color: var(--theme-process);
+}
+
+.sr-duty-copy {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  min-width: 0;
+}
+
+.sr-duty-name {
+  font-size: 27px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.sr-duty-note {
+  font-size: 19px;
+  color: var(--text-mute);
+}
+
+.sr-notes-hint {
+  margin: 2px 0 0;
+  font-size: 18px;
+  color: var(--text-mute);
+}
+
+/* ── 底部边界注 ───────────────────────────────────────── */
+
+.sr-boundary {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding-top: 16px;
+  border-top: 2px dashed var(--rule);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.sr-boundary.is-on {
+  opacity: 1;
+  transform: none;
+  transition-delay: 240ms;
+}
+
+.sr-boundary-label {
+  flex: none;
+  padding: 3px 12px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: var(--theme-process);
+  border: 2px solid var(--theme-process);
+}
+
+.sr-boundary p {
+  margin: 0;
+  font-size: 22px;
+  color: var(--text-2);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes sr-band-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sr-spine-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}

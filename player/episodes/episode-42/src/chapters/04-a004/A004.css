@@ -1,0 +1,314 @@
+/* a004 · 维度二与维度三：连接需求、数据用途
+   mechanism: compare-and-reweight — 左栏连接需求稳定，右栏数据用途在第二拍展开，两栏等权并列
+   prefix: cd- */
+
+.cd-scene {
+  gap: 34px;
+}
+
+/* ── 标题区 ───────────────────────────────────────────── */
+
+.cd-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cd-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  animation: cd-fade 520ms var(--ease-soft) backwards;
+}
+
+.cd-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  animation: cd-fade 620ms var(--ease-soft) 80ms backwards;
+}
+
+.cd-head-rule {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cd-head-rule span {
+  width: 96px;
+  height: 4px;
+  background: var(--accent);
+}
+
+.cd-head-rule::after {
+  content: "";
+  flex: 1;
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+}
+
+/* ── 双栏：左栏先立，右栏第二拍展开 ───────────────────── */
+
+.cd-split {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: stretch;
+}
+
+.cd-panel {
+  box-sizing: border-box;
+  min-width: 0;
+}
+
+.cd-left {
+  width: 1700px;
+  padding-right: 40px;
+  overflow: hidden;
+  transition: width 760ms var(--ease-soft);
+}
+
+.cd-right {
+  width: 0;
+  overflow: hidden;
+  background: var(--surface-2);
+  transition: width 760ms var(--ease-soft);
+}
+
+.cd-split.is-open .cd-left {
+  width: 850px;
+}
+
+.cd-split.is-open .cd-right {
+  width: 850px;
+}
+
+/* 左栏内容 */
+.cd-inner {
+  max-width: 720px;
+  height: 100%;
+  margin: 0 auto;
+  padding-top: 84px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+.cd-inner-right {
+  width: 810px;
+  margin-left: 40px;
+  height: 100%;
+  padding-top: 84px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 16px;
+  opacity: 0;
+  transform: translateX(22px);
+  transition: opacity 560ms var(--ease-soft), transform 560ms var(--ease-soft);
+}
+
+.cd-split.is-open .cd-inner-right {
+  opacity: 1;
+  transform: none;
+  transition-delay: 300ms;
+}
+
+.cd-panel-head {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  animation: cd-fade 560ms var(--ease-soft) 240ms backwards;
+}
+
+.cd-panel-idx {
+  font-size: 44px;
+  line-height: 1;
+  color: var(--accent);
+}
+
+.cd-panel-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 44px;
+  font-weight: 900;
+  color: var(--text);
+}
+
+.cd-question {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text-2);
+  animation: cd-fade 560ms var(--ease-soft) 360ms backwards;
+}
+
+/* 左栏：设备 → 主动发起连接 → 数据持续带回 */
+.cd-chain {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: cd-fade 620ms var(--ease-soft) 520ms backwards;
+}
+
+.cd-chain-node {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.cd-device {
+  display: block;
+  width: 190px;
+  height: 140px;
+  overflow: visible;
+}
+
+.cd-chain-name {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+}
+
+.cd-chain-step {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-left: 20px;
+}
+
+.cd-chain-arrow {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  color: var(--accent);
+}
+
+.cd-chain-text {
+  font-family: var(--font-display-cn);
+  font-size: 44px;
+  font-weight: 900;
+  color: var(--text);
+}
+
+/* 图面线条 */
+.cd-struct {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cd-soft {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.cd-soft-fill {
+  fill: var(--surface-3);
+  stroke: var(--rule);
+  stroke-width: 2;
+}
+
+.cd-accent-stroke {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cd-accent-fill {
+  fill: var(--accent);
+}
+
+/* 右栏：五类用途 */
+.cd-uses {
+  margin: 4px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.cd-use {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 12px 4px;
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+  opacity: 0;
+  transform: translateX(16px);
+  transition: opacity 460ms var(--ease-soft), transform 460ms var(--ease-soft);
+}
+
+.cd-use:last-child {
+  border-bottom: var(--rule-w) var(--rule-style) var(--rule);
+}
+
+.cd-use-svg {
+  display: block;
+  width: 58px;
+  height: 58px;
+  flex: none;
+  overflow: visible;
+}
+
+.cd-use-name {
+  font-family: var(--font-display-cn);
+  font-size: 38px;
+  font-weight: 900;
+  color: var(--text);
+}
+
+.cd-split.is-open .cd-use {
+  opacity: 1;
+  transform: none;
+}
+
+.cd-split.is-open .cd-use:nth-child(1) {
+  transition-delay: 420ms;
+}
+
+.cd-split.is-open .cd-use:nth-child(2) {
+  transition-delay: 480ms;
+}
+
+.cd-split.is-open .cd-use:nth-child(3) {
+  transition-delay: 540ms;
+}
+
+.cd-split.is-open .cd-use:nth-child(4) {
+  transition-delay: 600ms;
+}
+
+.cd-split.is-open .cd-use:nth-child(5) {
+  transition-delay: 660ms;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes cd-fade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

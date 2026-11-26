@@ -1,0 +1,417 @@
+/* a008 · 六层并列覆盖同一节点
+   mechanism: common-anchor-radial — 中央节点锚点常驻，六层分工区左右围合，底部证据条统合
+   base-scene: shared-anchor | association-groups | evidence-note
+   prefix: ov- */
+
+.ov-scene {
+  justify-content: flex-start;
+}
+
+/* ── 顶部层级标记 ─────────────────────────────────────── */
+
+.ov-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  animation: ov-head-in 560ms var(--ease-soft) 60ms backwards;
+}
+
+.ov-layer {
+  flex: none;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--theme-structural);
+}
+
+.ov-num {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: var(--theme-warning);
+  color: var(--theme-paper);
+  font-size: 24px;
+  line-height: 1;
+}
+
+.ov-title {
+  margin: 0;
+  flex: none;
+  font-family: var(--font-display-cn);
+  font-size: 46px;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  color: var(--theme-structural);
+}
+
+.ov-head-rule {
+  flex: 1;
+  height: 0;
+  border-top: 2px dashed var(--rule);
+}
+
+.ov-head-note {
+  flex: none;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+}
+
+/* ── 主体：左三卡 · 锚点 · 右三卡 ─────────────────────── */
+
+.ov-body {
+  flex: 1;
+  min-height: 0;
+  margin-top: 22px;
+  display: flex;
+  gap: 26px;
+}
+
+.ov-col {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ov-card {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 24px;
+  border: 2px dashed var(--rule);
+  background: transparent;
+  transition:
+    border-color 300ms var(--ease-soft),
+    background 300ms var(--ease-soft);
+}
+
+.ov-card::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 26px;
+  height: 0;
+  border-top: 2px dashed var(--rule);
+}
+
+.ov-col.is-left .ov-card::after {
+  right: -26px;
+}
+
+.ov-col.is-right .ov-card::after {
+  left: -26px;
+}
+
+.ov-scene.is-roles .ov-card {
+  border-style: solid;
+  border-color: var(--theme-structural);
+  background: var(--surface-2);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+}
+
+.ov-card-body {
+  flex: 1;
+  min-width: 0;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.ov-col.is-right .ov-card-body {
+  flex-direction: row-reverse;
+}
+
+.ov-card-idx {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--rule);
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+  transition:
+    border-color 280ms var(--ease-soft),
+    background 280ms var(--ease-soft),
+    color 280ms var(--ease-soft);
+}
+
+.ov-scene.is-roles .ov-card-idx {
+  border-style: solid;
+  border-color: var(--theme-structural);
+  background: var(--theme-structural);
+  color: var(--theme-paper);
+}
+
+.ov-card-role {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--theme-structural);
+  white-space: nowrap;
+}
+
+.ov-col.is-right .ov-card-role {
+  text-align: right;
+}
+
+.ov-card-layer {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+  white-space: nowrap;
+}
+
+.ov-col.is-right .ov-card-layer {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.ov-card-role,
+.ov-card-layer {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.ov-scene.is-roles .ov-card-role,
+.ov-scene.is-roles .ov-card-layer {
+  visibility: visible;
+  opacity: 1;
+  animation: ov-card-text-in 460ms var(--ease-soft) backwards;
+}
+
+.ov-scene.is-roles .ov-card-role {
+  animation-delay: calc(140ms + var(--ov-i) * 90ms);
+}
+
+.ov-scene.is-roles .ov-col.is-right .ov-card-role {
+  animation-delay: calc(210ms + var(--ov-i) * 90ms);
+}
+
+.ov-scene.is-roles .ov-card-layer {
+  animation-delay: calc(200ms + var(--ov-i) * 90ms);
+}
+
+/* ── 中央锚点 ─────────────────────────────────────────── */
+
+.ov-anchor {
+  flex: none;
+  width: 306px;
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--theme-structural);
+  border: 3px solid var(--theme-structural);
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+  animation: ov-anchor-in 640ms var(--ease-soft) 100ms backwards;
+}
+
+.ov-anchor-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  color: var(--surface-3);
+}
+
+.ov-anchor-hero {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-display-cn);
+  font-size: 50px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  color: var(--theme-paper);
+}
+
+.ov-ring {
+  width: 220px;
+  height: 200px;
+  margin: 6px 0 2px;
+}
+
+.ov-ring-link {
+  stroke: var(--surface-3);
+  stroke-width: 2;
+  stroke-dasharray: 5 6;
+  opacity: 0.4;
+}
+
+.ov-ring-core {
+  fill: var(--theme-process);
+  stroke: var(--theme-paper);
+  stroke-width: 2;
+}
+
+.ov-ring-node {
+  fill: var(--surface-2);
+  stroke: var(--theme-paper);
+  stroke-width: 2;
+}
+
+.ov-scene.is-roles .ov-ring-node {
+  fill: var(--theme-process);
+  animation: ov-node-lit 420ms var(--ease-soft) both;
+  animation-delay: calc(220ms + var(--ov-i) * 80ms);
+}
+
+.ov-anchor-fact {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--theme-process-surface);
+}
+
+.ov-anchor-anti {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--theme-warning);
+}
+
+/* ── 底部证据要求条（step 3） ─────────────────────────── */
+
+.ov-evidence {
+  flex: none;
+  margin-top: 20px;
+  min-height: 98px;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  border-left: 7px solid var(--theme-process);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.ov-scene.is-evidence .ov-evidence {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  animation: ov-evidence-in 560ms var(--ease-overshoot) 80ms backwards;
+}
+
+.ov-evidence-label {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.ov-evidence-main {
+  margin: 0;
+  flex: 1;
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--theme-structural);
+}
+
+.ov-evidence-sep {
+  flex: none;
+  width: 0;
+  height: 42px;
+  border-left: 2px dashed var(--rule);
+}
+
+.ov-evidence-strong {
+  margin: 0;
+  flex: 1;
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--text-2);
+}
+
+.ov-evidence-strong b {
+  color: var(--theme-warning);
+  font-weight: 900;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes ov-head-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ov-card-text-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ov-anchor-in {
+  from {
+    opacity: 0;
+    transform: scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ov-node-lit {
+  from {
+    fill: var(--surface-2);
+  }
+  to {
+    fill: var(--theme-process);
+  }
+}
+
+@keyframes ov-evidence-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

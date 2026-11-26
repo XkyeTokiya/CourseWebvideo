@@ -1,0 +1,308 @@
+/* a004 · 业务记录的示例边界
+   A004 / S-A004 · 要求条 → 四张并列示例卡 → 边界与过渡判断条
+   mechanism: scope-and-boundary — 要求条先行，示例卡等权展开，
+   第二拍用边界框与底部判断条收束，并承接下一层
+   prefix: bd- */
+
+.bd-scene {
+  justify-content: flex-start;
+  gap: 22px;
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+/* ── 标题区 ──────────────────────────────────────────── */
+
+.bd-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: bd-fade-in 520ms var(--ease-soft) 40ms backwards;
+}
+
+.bd-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.bd-head h1 {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 62px;
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--theme-structural);
+}
+
+/* ── 要求条 ──────────────────────────────────────────── */
+
+.bd-req {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 13px 4px;
+  border-top: 2px dashed var(--rule);
+  border-bottom: 2px dashed var(--rule);
+  animation: bd-fade-in 520ms var(--ease-soft) 160ms backwards;
+}
+
+.bd-req-label {
+  flex: none;
+  width: 132px;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.bd-req-items {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.bd-req-items li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--theme-structural);
+  white-space: nowrap;
+}
+
+.bd-req-items i {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  background: var(--theme-process);
+}
+
+/* ── 四张并列示例卡 ──────────────────────────────────── */
+
+.bd-cards {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.bd-boundary {
+  position: absolute;
+  inset: -12px;
+  border: 2px dashed var(--theme-warning);
+  border-radius: 14px;
+  opacity: 0;
+  transform: scale(0.985);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+  pointer-events: none;
+}
+
+.bd-boundary::before {
+  content: "示例范围";
+  position: absolute;
+  top: -15px;
+  left: 20px;
+  padding: 1px 10px;
+  border: 2px solid var(--theme-warning);
+  background: var(--theme-warning-surface);
+  color: var(--theme-warning);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.1em;
+}
+
+[data-state="boundary-closed"] .bd-boundary {
+  opacity: 1;
+  transform: none;
+}
+
+.bd-card {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 26px 30px;
+  border: 2px solid var(--theme-structural);
+  border-radius: 10px;
+  background: var(--surface-2);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+  animation: bd-card-in 560ms var(--ease-overshoot) calc(180ms + var(--bd-i) * 120ms) backwards;
+}
+
+.bd-card-idx {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+}
+
+.bd-card-icon {
+  margin-top: auto;
+  display: block;
+  width: 64px;
+  height: 64px;
+  color: var(--theme-process);
+}
+
+.bd-icon {
+  width: 64px;
+  height: 64px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.bd-card-name {
+  margin-top: 20px;
+  font-family: var(--font-display-cn);
+  font-size: 37px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+}
+
+.bd-card-fields {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.bd-card-fields i {
+  display: block;
+  height: 0;
+  border-top: 2px dashed var(--rule);
+}
+
+.bd-card-fields i:nth-child(1) {
+  width: 58%;
+}
+
+.bd-card-fields i:nth-child(2) {
+  width: 40%;
+}
+
+.bd-card-fields i:nth-child(3) {
+  width: 74%;
+}
+
+/* ── 底部边界与过渡判断条 ────────────────────────────── */
+
+.bd-takeaway {
+  position: relative;
+  min-height: 136px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+  padding: 20px 30px;
+  border: 2px solid var(--theme-structural);
+  border-left: 8px solid var(--theme-warning);
+  background: var(--surface-2);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 460ms var(--ease-soft), transform 460ms var(--ease-soft);
+}
+
+[data-state="boundary-closed"] .bd-takeaway {
+  opacity: 1;
+  transform: none;
+  transition-delay: 180ms;
+}
+
+.bd-takeaway-main {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 12px 18px;
+}
+
+.bd-takeaway-mark {
+  align-self: center;
+  padding: 2px 10px;
+  border: 2px solid var(--theme-warning);
+  color: var(--theme-warning);
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.12em;
+}
+
+.bd-takeaway-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+}
+
+.bd-takeaway-sub {
+  font-size: 22px;
+  color: var(--text-2);
+}
+
+.bd-next {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.05em;
+  color: var(--theme-process);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(12px);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+}
+
+[data-state="boundary-closed"] .bd-next {
+  opacity: 1;
+  transform: none;
+  transition-delay: 760ms;
+}
+
+.bd-next i {
+  font-style: normal;
+  font-size: 26px;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes bd-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bd-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

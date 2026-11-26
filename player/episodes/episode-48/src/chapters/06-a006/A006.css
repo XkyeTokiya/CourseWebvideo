@@ -1,0 +1,476 @@
+/* a006 · 六类同步总则
+   A006 / S-A006 · 共同锚点条 → 六类对象带 → 协议与责任边界条
+   mechanism: anchor-and-association — 可用性锚点持续，
+   第一拍用断裂连接说明必要性，第二拍六类对象等权展开
+   prefix: xn- */
+
+.xn-scene {
+  justify-content: flex-start;
+  gap: 20px;
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+/* ── 标题区 ──────────────────────────────────────────── */
+
+.xn-head {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  animation: xn-fade-in 520ms var(--ease-soft) 40ms backwards;
+}
+
+.xn-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.xn-head h1 {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 58px;
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--theme-structural);
+}
+
+/* ── 共同锚点条（持续元素） ──────────────────────────── */
+
+.xn-anchor {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 26px;
+  border: 2px solid var(--theme-structural);
+  background: var(--surface-2);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+  animation: xn-anchor-in 560ms var(--ease-overshoot) 160ms backwards;
+}
+
+.xn-anchor-label {
+  flex: none;
+  width: 132px;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.xn-anchor-text {
+  flex: 1;
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 29px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+}
+
+.xn-anchor-badge {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 4px 14px;
+  border: 2px solid var(--theme-process);
+  background: var(--theme-process-surface);
+  color: var(--theme-process);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+}
+
+.xn-anchor-badge i {
+  display: block;
+  width: 12px;
+  height: 12px;
+  background: var(--theme-process);
+}
+
+/* ── 中部：必要性图示 / 六类对象带 ──────────────────── */
+
+.xn-mid {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.xn-diagram {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  padding: 10px 14px;
+  transition: opacity 460ms var(--ease-soft), transform 460ms var(--ease-soft);
+}
+
+[data-state="six-classes-routed"] .xn-diagram {
+  opacity: 0;
+  transform: scale(0.985);
+}
+
+.xn-diagram-kicker {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.xn-flow {
+  display: grid;
+  grid-template-columns: 360px minmax(0, 1fr) 360px;
+  align-items: center;
+  gap: 24px;
+}
+
+.xn-side {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.xn-node {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 20px 24px;
+  border: 2px solid var(--theme-structural);
+  background: var(--surface-2);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+  animation: xn-node-in 520ms var(--ease-soft) 240ms backwards;
+}
+
+.xn-node.is-remote {
+  animation-delay: 420ms;
+}
+
+.xn-node b {
+  font-family: var(--font-display-cn);
+  font-size: 31px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+}
+
+.xn-node span {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  color: var(--text-2);
+}
+
+.xn-loop {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.08em;
+  color: var(--theme-warning);
+}
+
+.xn-loop-icon {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: xn-spin 4.2s linear infinite;
+}
+
+.xn-broken {
+  display: flex;
+  align-items: center;
+  gap: 0;
+  min-width: 0;
+}
+
+.xn-seg {
+  flex: 1;
+  height: 0;
+  border-top: 2px dashed var(--rule);
+  transform: scaleX(0);
+  animation: xn-seg-in 420ms var(--ease-soft) 620ms forwards;
+}
+
+.xn-seg:last-child {
+  transform-origin: right;
+}
+
+.xn-break-mark {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  margin: 0 12px;
+  border: 2px solid var(--theme-warning);
+  background: var(--theme-warning-surface);
+  color: var(--theme-warning);
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  font-weight: 900;
+  transform: rotate(-6deg);
+  box-shadow: 3px 4px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  animation: xn-break-in 460ms var(--ease-overshoot) 1100ms forwards;
+}
+
+.xn-diagram-caption {
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-display-cn);
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--theme-warning);
+  animation: xn-fade-in 520ms var(--ease-soft) 1320ms backwards;
+}
+
+/* 六类对象带 */
+
+.xn-classes {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  align-content: center;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 460ms var(--ease-soft), transform 460ms var(--ease-soft);
+}
+
+[data-state="six-classes-routed"] .xn-classes {
+  opacity: 1;
+  transform: none;
+}
+
+.xn-class {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 18px 24px;
+  border: 2px solid var(--theme-structural);
+  background: var(--surface-2);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+  opacity: 0;
+}
+
+[data-state="six-classes-routed"] .xn-class {
+  animation: xn-class-in 460ms var(--ease-overshoot) calc(140ms + var(--xn-i) * 100ms) both;
+}
+
+.xn-class-idx {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+}
+
+.xn-class-name {
+  font-family: var(--font-display-cn);
+  font-size: 31px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+}
+
+.xn-class-arrow {
+  margin-top: auto;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  color: var(--theme-process);
+}
+
+/* ── 底部边界条 ──────────────────────────────────────── */
+
+.xn-boundary {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 138px;
+  padding: 18px 26px;
+  border: 2px dashed var(--rule);
+  background: transparent;
+  transition: border-color 420ms var(--ease-soft), background 420ms var(--ease-soft),
+    box-shadow 420ms var(--ease-soft);
+}
+
+[data-state="six-classes-routed"] .xn-boundary {
+  border: 2px solid var(--theme-structural);
+  border-left: 8px solid var(--theme-warning);
+  background: var(--surface-2);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+}
+
+.xn-boundary-ghost {
+  position: absolute;
+  top: 18px;
+  left: 26px;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.14em;
+  color: var(--text-mute);
+  transition: opacity 300ms var(--ease-soft);
+}
+
+[data-state="six-classes-routed"] .xn-boundary-ghost {
+  opacity: 0;
+}
+
+.xn-boundary-content {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 440ms var(--ease-soft), transform 440ms var(--ease-soft);
+}
+
+[data-state="six-classes-routed"] .xn-boundary-content {
+  opacity: 1;
+  transform: none;
+  transition-delay: 700ms;
+}
+
+.xn-boundary-label {
+  flex: none;
+  padding: 2px 10px;
+  border: 2px solid var(--theme-warning);
+  color: var(--theme-warning);
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.12em;
+}
+
+.xn-boundary-items {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.xn-boundary-items li {
+  position: relative;
+  padding-left: 18px;
+  font-size: 19px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+.xn-boundary-items li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  width: 8px;
+  height: 8px;
+  background: var(--theme-warning);
+}
+
+.xn-next {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.04em;
+  color: var(--theme-process);
+  white-space: nowrap;
+}
+
+.xn-next i {
+  font-style: normal;
+  font-size: 24px;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes xn-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes xn-anchor-in {
+  from {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes xn-node-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes xn-seg-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes xn-break-in {
+  0% {
+    opacity: 0;
+    transform: rotate(-16deg) scale(1.6);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-6deg) scale(1);
+  }
+}
+
+@keyframes xn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes xn-class-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

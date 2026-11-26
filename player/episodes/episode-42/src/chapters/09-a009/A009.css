@@ -1,0 +1,374 @@
+/* a009 · 装备制造：从抄表到状态查询
+   mechanism: persistent-media-reading — 现场图持续，右侧时间轴自上而下推进对象—载体、动作、重点转移
+   prefix: as- */
+
+.as-scene {
+  gap: 26px;
+}
+
+/* ── 标题区 ───────────────────────────────────────────── */
+
+.as-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.as-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  animation: as-fade 600ms var(--ease-soft) backwards;
+}
+
+.as-head-rule {
+  flex: none;
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+}
+
+/* ── 主区：现场图 + 时间轴 ────────────────────────────── */
+
+.as-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 880px minmax(0, 1fr);
+  gap: 56px;
+}
+
+.as-media {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  min-width: 0;
+  animation: as-fade 640ms var(--ease-soft) 100ms backwards;
+}
+
+.as-media-frame {
+  position: relative;
+  border: 2px solid var(--text);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.as-media-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.as-media-tag {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  padding: 6px 14px;
+  background: var(--surface-2);
+  border: 2px solid var(--text);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.08em;
+  color: var(--text-2);
+}
+
+.as-media-cap {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  color: var(--text-mute);
+}
+
+/* ── 时间轴 ───────────────────────────────────────────── */
+
+.as-rail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  min-width: 0;
+  padding-left: 44px;
+}
+
+.as-rail > * {
+  position: relative;
+}
+
+/* 竖向缝合线：连接三个节点 */
+.as-rail > *::before {
+  content: "";
+  position: absolute;
+  left: -34px;
+  top: 0;
+  bottom: -30px;
+  width: 2px;
+  background: var(--rule);
+  transform-origin: top center;
+}
+
+.as-rail > *:last-child::before {
+  bottom: 0;
+}
+
+/* 节点方块 */
+.as-rail > *::after {
+  content: "";
+  position: absolute;
+  left: -41px;
+  top: 4px;
+  width: 14px;
+  height: 14px;
+  background: var(--accent);
+  opacity: 0;
+  transition: opacity 320ms var(--ease-soft);
+}
+
+.as-rail > *.is-on::after {
+  opacity: 1;
+}
+
+/* 节点一：对象与载体 */
+
+.as-node-object::before {
+  animation: as-grow 720ms var(--ease-soft) 260ms backwards;
+}
+
+.as-node-object::after {
+  animation: as-dot 320ms var(--ease-soft) 720ms backwards;
+}
+
+.as-kicker {
+  display: block;
+  margin-bottom: 14px;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.as-object {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.as-carrier {
+  margin-top: 14px;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.as-carrier-note {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+}
+
+.as-carrier-name {
+  padding-bottom: 2px;
+  border-bottom: 3px solid var(--accent);
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+/* 节点二：动作 */
+
+.as-node-actions {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.as-node-actions::before {
+  transform: scaleY(0);
+  transition: transform 640ms var(--ease-soft);
+}
+
+.as-node-actions.is-on::before {
+  transform: scaleY(1);
+}
+
+.as-actions {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+
+.as-actions li {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 12px 0;
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+}
+
+.as-actions li:first-child {
+  border-top: 0;
+}
+
+.as-actions li:last-child {
+  border-bottom: var(--rule-w) var(--rule-style) var(--rule);
+}
+
+.as-dot {
+  flex: none;
+  width: 10px;
+  height: 10px;
+  background: var(--accent);
+}
+
+.as-action-name {
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--text);
+}
+
+.as-action-note {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  color: var(--text-mute);
+}
+
+/* 动作内容：首拍只留三条未填的槽，第二拍逐条落位 */
+.as-dot,
+.as-action-name,
+.as-action-note {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+}
+
+.as-node-actions.is-on .as-dot,
+.as-node-actions.is-on .as-action-name,
+.as-node-actions.is-on .as-action-note {
+  opacity: 1;
+  transform: none;
+}
+
+.as-node-actions.is-on .as-actions li:nth-child(1) .as-action-name {
+  transition-delay: 60ms;
+}
+
+.as-node-actions.is-on .as-actions li:nth-child(2) .as-action-name {
+  transition-delay: 200ms;
+}
+
+.as-node-actions.is-on .as-actions li:nth-child(3) .as-action-name {
+  transition-delay: 340ms;
+}
+
+.as-node-actions.is-on .as-actions li:nth-child(3) .as-action-note {
+  transition-delay: 420ms;
+}
+
+/* 节点三：重点转移 */
+
+.as-shift {
+  height: 0;
+  padding: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  border-top: 0 solid transparent;
+  opacity: 0;
+  transition: height 560ms var(--ease-soft), padding 560ms var(--ease-soft),
+    opacity 420ms var(--ease-soft), border-top-width 560ms var(--ease-soft);
+}
+
+.as-shift.is-on {
+  height: 124px;
+  padding: 14px 0 6px;
+  border-top: 3px solid var(--accent);
+  opacity: 1;
+}
+
+.as-shift-line {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+}
+
+.as-shift-from {
+  position: relative;
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--text-faint);
+}
+
+.as-shift-from::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  top: 54%;
+  height: 3px;
+  background: var(--text-faint);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 420ms var(--ease-soft) 260ms;
+}
+
+.as-shift.is-on .as-shift-from::after {
+  transform: scaleX(1);
+}
+
+.as-shift-arrow {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  color: var(--text-mute);
+}
+
+.as-shift-to {
+  font-family: var(--font-display-cn);
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--accent);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes as-fade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes as-grow {
+  from {
+    transform: scaleY(0);
+  }
+}
+
+@keyframes as-dot {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+}

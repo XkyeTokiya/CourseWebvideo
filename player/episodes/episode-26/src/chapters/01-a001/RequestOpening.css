@@ -1,0 +1,502 @@
+/* request-opening · A001 · time-anchor-opening
+   mechanism: premise-to-question — 场景带与空白请求单持续在场，
+   四字段在第二拍逐个落位、接收方随之点亮，末拍把焦点交给问题行。
+   prefix: ro- */
+
+.ro-scene {
+  gap: 24px;
+}
+
+/* ── 标题 ────────────────────────────────────────────── */
+
+.ro-head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ro-title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.ro-title-main {
+  font-family: var(--font-display-cn);
+  font-size: 62px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  animation: ro-rise 640ms var(--ease-soft) 40ms backwards;
+}
+
+.ro-title-sub {
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: var(--text-2);
+  animation: ro-rise 560ms var(--ease-soft) 170ms backwards;
+}
+
+.ro-head-rule {
+  transform-origin: left center;
+  animation: ro-grow 720ms var(--ease-soft) 320ms backwards;
+}
+
+/* ── 场景带：实景图 + 调用场景与问句 ──────────────────── */
+
+.ro-main {
+  display: grid;
+  grid-template-columns: 680px 1fr;
+  gap: 56px;
+  align-items: center;
+  transition: opacity 520ms var(--ease-soft), transform 520ms var(--ease-soft);
+}
+
+.ro-photo {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  border: 3px solid var(--text);
+  border-radius: 12px;
+  overflow: hidden;
+  background: var(--surface-2);
+  box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+  animation: ro-photo-in 720ms var(--ease-soft) 240ms backwards;
+}
+
+.ro-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.ro-photo-cap {
+  padding: 9px 18px 10px;
+  background: var(--text);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: var(--surface-2);
+  animation: ro-fade 480ms var(--ease-soft) 760ms backwards;
+}
+
+.ro-side {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ro-scenario {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--text);
+  animation: ro-rise 560ms var(--ease-soft) 380ms backwards;
+}
+
+.ro-scenario em {
+  font-style: normal;
+  font-weight: 900;
+  color: var(--accent);
+}
+
+.ro-ask {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--text);
+  animation: ro-rise 560ms var(--ease-soft) 540ms backwards;
+}
+
+.ro-ask span {
+  background: linear-gradient(transparent 64%, var(--accent-soft) 64%);
+}
+
+/* ── 请求单：空白 → 四字段落位 → 接收方点亮 ───────────── */
+
+.ro-request {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: opacity 520ms var(--ease-soft), transform 520ms var(--ease-soft);
+  animation: ro-rise 620ms var(--ease-soft) 720ms backwards;
+}
+
+.ro-request-tag {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.2em;
+  color: var(--text-mute);
+}
+
+.ro-request-row {
+  display: flex;
+  align-items: stretch;
+  gap: 16px;
+}
+
+.ro-fields {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  min-height: 116px;
+  background: var(--surface-2);
+  border: 3px solid var(--text);
+  border-radius: 12px;
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  overflow: hidden;
+}
+
+.ro-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  padding: 0 34px;
+  border-right: 2px dashed var(--rule);
+}
+
+.ro-field:last-child {
+  border-right: 0;
+}
+
+.ro-field::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 5px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 380ms var(--ease-soft);
+}
+
+.ro-scene[data-state="requirements-chained"] .ro-field::before,
+.ro-scene[data-state="question-dominant"] .ro-field::before {
+  transform: scaleX(1);
+  transition-delay: calc(60ms + var(--ro-i) * 150ms);
+}
+
+.ro-field-text {
+  font-family: var(--font-display-cn);
+  font-size: 31px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 320ms var(--ease-soft), transform 320ms var(--ease-soft);
+}
+
+.ro-scene[data-state="requirements-chained"] .ro-field-text,
+.ro-scene[data-state="question-dominant"] .ro-field-text {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(120ms + var(--ro-i) * 150ms);
+}
+
+.ro-flow {
+  position: relative;
+  width: 72px;
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+
+.ro-flow svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.ro-flow-line {
+  stroke: var(--rule);
+  stroke-width: 2.5;
+  stroke-dasharray: 7 7;
+  transition: stroke 320ms var(--ease-soft);
+}
+
+.ro-flow-head {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: stroke 320ms var(--ease-soft);
+}
+
+.ro-scene[data-state="requirements-chained"] .ro-flow-line,
+.ro-scene[data-state="question-dominant"] .ro-flow-line,
+.ro-scene[data-state="requirements-chained"] .ro-flow-head,
+.ro-scene[data-state="question-dominant"] .ro-flow-head {
+  stroke: var(--accent);
+}
+
+.ro-scene[data-state="requirements-chained"] .ro-flow-line {
+  animation: ro-flow 900ms linear 1100ms 1;
+}
+
+.ro-flow-dot {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  border-radius: 50%;
+  background: var(--accent);
+  opacity: 0;
+}
+
+.ro-scene[data-state="requirements-chained"] .ro-flow-dot {
+  animation: ro-send 720ms var(--ease-soft) 1080ms both;
+}
+
+.ro-node {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 18px;
+  border: 2px solid var(--rule);
+  border-radius: 10px;
+  background: var(--surface-2);
+  opacity: 0.5;
+  transition: opacity 420ms var(--ease-soft), border-color 320ms var(--ease-soft);
+}
+
+.ro-node-dot {
+  width: 12px;
+  height: 12px;
+  background: var(--text);
+  transform: rotate(45deg);
+  transition: background 320ms var(--ease-soft);
+}
+
+.ro-node-text {
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.ro-node::after {
+  content: "";
+  position: absolute;
+  inset: -5px;
+  border: 2px solid var(--accent);
+  border-radius: 13px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ro-scene[data-state="requirements-chained"] .ro-node,
+.ro-scene[data-state="question-dominant"] .ro-node {
+  opacity: 1;
+  border-color: var(--text);
+  transition-delay: 1300ms;
+}
+
+.ro-scene[data-state="requirements-chained"] .ro-node-dot,
+.ro-scene[data-state="question-dominant"] .ro-node-dot {
+  background: var(--accent);
+  transition-delay: 1300ms;
+}
+
+.ro-scene[data-state="requirements-chained"] .ro-node::after {
+  animation: ro-ping 900ms var(--ease-soft) 1700ms both;
+}
+
+.ro-return {
+  margin: 0;
+  align-self: flex-end;
+  font-family: var(--font-mono);
+  font-size: 23px;
+  letter-spacing: 0.04em;
+  color: var(--text-2);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 380ms var(--ease-soft), transform 380ms var(--ease-soft);
+}
+
+.ro-return::before {
+  content: "↩";
+  margin-right: 8px;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.ro-scene[data-state="requirements-chained"] .ro-return,
+.ro-scene[data-state="question-dominant"] .ro-return {
+  opacity: 1;
+  transform: none;
+  transition-delay: 1900ms;
+}
+
+/* ── 收束：前提退后，问题行接管舞台 ───────────────────── */
+
+.ro-scene[data-state="question-dominant"] .ro-main,
+.ro-scene[data-state="question-dominant"] .ro-request {
+  opacity: 0.52;
+  transform: translateY(-4px);
+}
+
+.ro-question {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ro-question-rule {
+  height: 0;
+  border-top: 2px dashed var(--rule);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 640ms var(--ease-soft);
+}
+
+.ro-question-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 560ms var(--ease-soft), transform 560ms var(--ease-soft);
+}
+
+.ro-em {
+  position: relative;
+  font-style: normal;
+  color: var(--accent);
+}
+
+.ro-em::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 0;
+  border-top: 3px dashed var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 520ms var(--ease-soft);
+}
+
+.ro-scene[data-state="question-dominant"] .ro-question-rule {
+  transform: scaleX(1);
+  transition-delay: 80ms;
+}
+
+.ro-scene[data-state="question-dominant"] .ro-question-text {
+  opacity: 1;
+  transform: none;
+  transition-delay: 240ms;
+}
+
+.ro-scene[data-state="question-dominant"] .ro-em::after {
+  transform: scaleX(1);
+  transition-delay: 780ms;
+}
+
+/* ── keyframes ───────────────────────────────────────── */
+
+@keyframes ro-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ro-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ro-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes ro-photo-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ro-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+@keyframes ro-send {
+  0% {
+    opacity: 0;
+    transform: translateX(0) scale(0.7);
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(70px) scale(1);
+  }
+}
+
+@keyframes ro-ping {
+  0% {
+    opacity: 0.75;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.1);
+  }
+}

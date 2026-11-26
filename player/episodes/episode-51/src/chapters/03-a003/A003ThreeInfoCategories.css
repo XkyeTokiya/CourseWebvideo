@@ -1,0 +1,285 @@
+/* A003 · 信息分三类整理 — parallel-cards-self-contained
+   mechanism: equal-weight-accumulation — 三张等权自足卡片先只命名类别，
+   第二拍在原卡位补齐各自回答的问题与类别图形，全程不产生选中项。prefix: tr- */
+
+.tr-scene {
+  justify-content: flex-start;
+  gap: 18px;
+}
+
+/* ── 顶部标题 ───────────────────────────────────────────── */
+
+.tr-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.tr-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+  animation: tr-rise 620ms var(--ease-soft) backwards;
+}
+
+.tr-title {
+  margin: 10px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 76px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: var(--theme-structural);
+  animation: tr-rise 700ms var(--ease-expo) 70ms backwards;
+}
+
+.tr-title em {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+.tr-head-note {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.08em;
+  color: var(--text-mute);
+  white-space: nowrap;
+  animation: tr-rise 620ms var(--ease-soft) 140ms backwards;
+}
+
+.tr-head-rule {
+  flex: none;
+}
+
+/* ── 三张等权卡片 ───────────────────────────────────────── */
+
+.tr-cards {
+  flex: 1;
+  min-height: 0;
+  max-height: 610px;
+  width: 100%;
+  margin: auto 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 36px;
+  align-items: stretch;
+}
+
+.tr-card {
+  position: relative;
+  overflow: hidden;
+  padding: 32px 34px 30px;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  border-radius: var(--r-card);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  animation: tr-card-in 640ms var(--ease-overshoot) backwards;
+  animation-delay: calc(140ms + var(--tr-i) * 140ms);
+}
+
+.tr-card > * {
+  position: relative;
+  z-index: 1;
+}
+
+.tr-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tr-card-id {
+  font-size: 34px;
+  color: var(--theme-process);
+}
+
+.tr-card-tag {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  color: var(--text-mute);
+}
+
+.tr-card-name {
+  margin: 18px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--theme-structural);
+}
+
+.tr-card-spacer {
+  flex: 1;
+}
+
+.tr-card-rule {
+  margin: 0 0 18px;
+}
+
+.tr-card-answer {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 18px;
+  min-height: 104px;
+}
+
+.tr-card-q {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.tr-q-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.tr-q-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--theme-structural);
+}
+
+/* ── 第二拍才出现的回答内容 ─────────────────────────────── */
+
+.tr-q-kicker,
+.tr-q-text,
+.tr-glyph {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.tr-cards.is-filled .tr-q-kicker,
+.tr-cards.is-filled .tr-q-text {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(80ms + var(--tr-i) * 140ms);
+}
+
+.tr-glyph {
+  width: 96px;
+  height: 96px;
+  flex: none;
+  transition: opacity var(--dur-slow) var(--ease-soft),
+    transform var(--dur-slow) var(--ease-soft);
+}
+
+.tr-cards.is-filled .tr-glyph {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(160ms + var(--tr-i) * 140ms);
+}
+
+.tr-gs {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.tr-cards.is-filled .tr-gs {
+  animation: tr-draw 900ms var(--ease-expo) calc(220ms + var(--tr-i) * 140ms)
+    forwards;
+}
+
+.tr-gf {
+  fill: var(--theme-process);
+  opacity: 0;
+  transition: opacity 500ms var(--ease-soft);
+}
+
+.tr-cards.is-filled .tr-gf {
+  opacity: 0.85;
+  transition-delay: calc(260ms + var(--tr-i) * 140ms);
+}
+
+/* 大号类别图形水印：静态展示，不参与第二拍的逐笔绘制 */
+.tr-card-wm {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 146px;
+  display: flex;
+  justify-content: center;
+  opacity: 0.16;
+  pointer-events: none;
+  z-index: 0;
+  transition: opacity 600ms var(--ease-soft);
+}
+
+.tr-cards.is-filled .tr-card-wm {
+  opacity: 0.21;
+}
+
+.tr-card-wm .tr-glyph {
+  width: 300px;
+  height: 300px;
+  opacity: 1;
+  transform: none;
+  transition: none;
+}
+
+.tr-cards .tr-card-wm .tr-gs {
+  animation: none;
+  stroke-dasharray: none;
+  stroke-dashoffset: 0;
+  stroke-width: 2.4;
+}
+
+.tr-cards .tr-card-wm .tr-gf {
+  opacity: 1;
+  transition: none;
+}
+
+/* ── keyframes ──────────────────────────────────────────── */
+
+@keyframes tr-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes tr-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes tr-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}

@@ -1,0 +1,289 @@
+/* a002 · 四块管理内容
+   A002 / S-A002 · 四层管理带自上而下堆叠，右侧窄栏承载先后说明
+   mechanism: equal-weight-accumulation — 四条管理带等权建立，
+   右侧先后说明在第二拍补充，不产生当前选中项
+   prefix: mb- */
+
+.mb-scene {
+  justify-content: flex-start;
+  gap: 26px;
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+/* ── 标题区 ──────────────────────────────────────────── */
+
+.mb-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.mb-kicker {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.mb-head h1 {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--theme-structural);
+}
+
+.mb-count {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  padding-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  color: var(--text-mute);
+}
+
+.mb-count b {
+  font-size: 62px;
+  color: var(--theme-process);
+}
+
+/* ── 主体：四条管理带 + 右侧先后栏 ───────────────────── */
+
+.mb-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 48px;
+  align-items: start;
+  --mb-band-h: 172px;
+  --mb-gap: 16px;
+}
+
+.mb-bands {
+  display: grid;
+  grid-template-rows: repeat(4, var(--mb-band-h));
+  gap: var(--mb-gap);
+  min-width: 0;
+  transition: opacity 460ms var(--ease-soft);
+}
+
+[data-state="order-notes-attached"] .mb-bands {
+  opacity: 0.8;
+}
+
+.mb-band {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  padding: 0 40px;
+  border: 2px solid var(--theme-structural);
+  border-radius: 8px;
+  background: var(--surface-2);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+  animation: mb-band-in 520ms var(--ease-overshoot) calc(80ms + var(--mb-i) * 130ms) backwards;
+}
+
+.mb-band::before {
+  content: "";
+  position: absolute;
+  left: -2px;
+  top: 16px;
+  bottom: 16px;
+  width: 6px;
+  background: var(--theme-process);
+  transform: scaleY(0);
+  transform-origin: center;
+  transition: transform 460ms var(--ease-soft);
+}
+
+.mb-band--last::before {
+  background: var(--theme-warning);
+}
+
+[data-state="order-notes-attached"] .mb-band--first::before,
+[data-state="order-notes-attached"] .mb-band--last::before {
+  transform: scaleY(1);
+  transition-delay: 300ms;
+}
+
+.mb-idx {
+  flex: none;
+  width: 76px;
+  font-size: 48px;
+  color: var(--theme-process);
+}
+
+.mb-name {
+  font-family: var(--font-display-cn);
+  font-size: 44px;
+  font-weight: 900;
+  letter-spacing: -0.025em;
+  color: var(--theme-structural);
+}
+
+.mb-mark {
+  position: absolute;
+  right: 34px;
+  width: 24px;
+  height: 24px;
+  border: 3px solid var(--theme-process);
+  opacity: 0;
+  transform: scale(0.55);
+  transition: opacity 360ms var(--ease-soft), transform 360ms var(--ease-overshoot);
+}
+
+.mb-band--last .mb-mark {
+  border-color: var(--theme-warning);
+}
+
+[data-state="order-notes-attached"] .mb-band--first .mb-mark,
+[data-state="order-notes-attached"] .mb-band--last .mb-mark {
+  opacity: 1;
+  transform: none;
+  transition-delay: 420ms;
+}
+
+/* 先后栏 */
+
+.mb-rail {
+  position: relative;
+  display: grid;
+  grid-template-rows: repeat(4, var(--mb-band-h));
+  gap: var(--mb-gap);
+  min-width: 0;
+}
+
+.mb-rail-axis {
+  position: absolute;
+  left: 12px;
+  top: 6px;
+  bottom: 6px;
+  border-left: 2px dashed var(--rule);
+}
+
+.mb-rail-axis::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 0;
+  bottom: 0;
+  border-left: 2px solid var(--theme-process);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 620ms var(--ease-soft);
+}
+
+.mb-rail-axis::after {
+  content: "";
+  position: absolute;
+  left: -7px;
+  bottom: -7px;
+  width: 12px;
+  height: 12px;
+  border-right: 2px solid var(--theme-process);
+  border-bottom: 2px solid var(--theme-process);
+  transform: rotate(45deg);
+  opacity: 0;
+  transition: opacity 300ms var(--ease-soft) 520ms;
+}
+
+[data-state="order-notes-attached"] .mb-rail-axis::before {
+  transform: scaleY(1);
+  transition-delay: 120ms;
+}
+
+[data-state="order-notes-attached"] .mb-rail-axis::after {
+  opacity: 1;
+}
+
+.mb-note {
+  position: relative;
+  margin-left: 44px;
+  align-self: center;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  padding: 16px 20px 16px 18px;
+  border: 2px solid var(--theme-structural);
+  border-left: 6px solid var(--theme-process);
+  background: var(--surface-2);
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateX(18px);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+}
+
+.mb-note::before {
+  content: "";
+  position: absolute;
+  left: -34px;
+  top: 32px;
+  width: 26px;
+  border-top: 2px solid var(--theme-process);
+}
+
+.mb-note--first {
+  grid-row: 1 / span 2;
+}
+
+.mb-note--last {
+  grid-row: 4;
+  border-left-color: var(--theme-warning);
+}
+
+.mb-note--last::before {
+  border-top-color: var(--theme-warning);
+}
+
+[data-state="order-notes-attached"] .mb-note {
+  opacity: 1;
+  transform: none;
+}
+
+[data-state="order-notes-attached"] .mb-note--first {
+  transition-delay: 260ms;
+}
+
+[data-state="order-notes-attached"] .mb-note--last {
+  transition-delay: 440ms;
+}
+
+.mb-note-k {
+  flex: none;
+  font-size: 40px;
+  color: var(--theme-process);
+}
+
+.mb-note--last .mb-note-k {
+  color: var(--theme-warning);
+}
+
+.mb-note-t {
+  font-family: var(--font-display-cn);
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--theme-structural);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes mb-band-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,434 @@
+/* a003 · A003 parallel-cards-with-takeaway
+   mechanism: layer → device groups → duties — 层定位在左，四类设备等权成组，三项职责在右同步对应
+   prefix: a3- */
+
+.a3-scene {
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+/* ── 标题区 ─────────────────────────────────────────── */
+
+.a3-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.a3-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--theme-warning);
+  animation: a3-fade-in 460ms var(--ease-soft) backwards;
+}
+
+.a3-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 58px;
+  font-weight: 900;
+  line-height: 1.08;
+  color: var(--theme-structural);
+  animation: a3-title-in 540ms var(--ease-soft) 90ms backwards;
+}
+
+.a3-title em {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+/* ── 主区：层定位 | 连接 | 四类设备 | 连接 | 三项职责 ── */
+
+.a3-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 300px 48px minmax(0, 1fr) 48px 384px;
+  align-items: stretch;
+}
+
+.a3-locator {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 26px 24px 26px 26px;
+  background: var(--theme-process-surface);
+  border: 2px solid var(--theme-structural);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  animation: a3-fade-in 560ms var(--ease-soft) 140ms backwards;
+}
+
+.a3-loc-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.a3-loc-index {
+  font-size: 92px;
+  line-height: 0.9;
+  color: var(--theme-structural);
+}
+
+.a3-loc-title {
+  margin: 4px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--theme-structural);
+}
+
+.a3-loc-note {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+.a3-loc-line {
+  position: absolute;
+  left: 26px;
+  bottom: 58px;
+  top: 62%;
+  border-left: 2px dashed var(--theme-process);
+  transform-origin: top;
+  animation: a3-line-grow 620ms var(--ease-soft) 380ms backwards;
+}
+
+.a3-loc-caption {
+  position: absolute;
+  left: 18px;
+  bottom: 22px;
+  padding: 2px 12px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.1em;
+  color: var(--theme-process);
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-process);
+}
+
+/* ── 连接线（R005 / R006） ───────────────────────────── */
+
+.a3-link {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+  justify-content: stretch;
+  opacity: 0;
+  transition: opacity 320ms var(--ease-soft);
+}
+
+.a3-link.is-on {
+  opacity: 1;
+}
+
+.a3-link svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.a3-link path {
+  fill: none;
+  stroke: var(--theme-warning);
+  stroke-width: 3;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.a3-link.is-on path {
+  animation: a3-draw 620ms var(--ease-soft) 120ms forwards;
+}
+
+.a3-link-act.is-on path:nth-child(2) {
+  animation-delay: 280ms;
+}
+
+.a3-link-act.is-on path:nth-child(3) {
+  animation-delay: 440ms;
+}
+
+.a3-link-act.is-on path:nth-child(4) {
+  animation-delay: 520ms;
+}
+
+.a3-link-act.is-on path:nth-child(5) {
+  animation-delay: 600ms;
+}
+
+/* ── 四类设备卡：等权并列 ─────────────────────────────── */
+
+.a3-devices {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  min-width: 0;
+}
+
+.a3-device {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  padding: 18px;
+  animation: a3-card-in 560ms var(--ease-overshoot) backwards;
+}
+
+.a3-device:nth-child(1) {
+  animation-delay: 220ms;
+}
+
+.a3-device:nth-child(2) {
+  animation-delay: 320ms;
+}
+
+.a3-device:nth-child(3) {
+  animation-delay: 420ms;
+}
+
+.a3-device:nth-child(4) {
+  animation-delay: 520ms;
+}
+
+.a3-device-glyph {
+  display: block;
+  color: var(--theme-structural);
+}
+
+.a3-glyph {
+  display: block;
+  width: 156px;
+  height: 118px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.a3-device-name {
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--theme-structural);
+  animation: a3-name-in 440ms var(--ease-soft) backwards;
+}
+
+.a3-device-blank {
+  width: 168px;
+  height: 0;
+  border-top: 3px dashed var(--rule);
+}
+
+/* ── 三项职责带 ──────────────────────────────────────── */
+
+.a3-actions {
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  min-width: 0;
+}
+
+.a3-action {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  margin: 7px 0;
+  padding: 0 26px;
+  border: 2px dashed var(--rule);
+  transition:
+    background 360ms var(--ease-soft),
+    border-color 360ms var(--ease-soft);
+}
+
+.a3-actions.is-on .a3-action {
+  background: var(--theme-paper);
+  border-style: solid;
+  border-color: var(--theme-structural);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+  animation: a3-action-in 500ms var(--ease-overshoot) backwards;
+  animation-delay: calc(80ms + var(--a3-i) * 150ms);
+}
+
+.a3-action-kicker {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.14em;
+  color: var(--theme-warning);
+}
+
+.a3-action-name {
+  font-family: var(--font-display-cn);
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--theme-structural);
+}
+
+.a3-action-dir {
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--theme-process);
+}
+
+.a3-dir {
+  display: block;
+  width: 64px;
+  height: 64px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.a3-dir-line.is-dashed {
+  stroke-dasharray: 6 8;
+}
+
+.a3-pulse {
+  stroke: none;
+  fill: var(--theme-warning);
+}
+
+.a3-pulse.is-up {
+  animation: a3-pulse-up 1800ms var(--ease-soft) infinite;
+}
+
+.a3-pulse.is-down {
+  animation: a3-pulse-down 1800ms var(--ease-soft) infinite;
+}
+
+.a3-actions.is-on .a3-pulse.is-up,
+.a3-actions.is-on .a3-pulse.is-down {
+  animation-duration: 1500ms;
+}
+
+.a3-action-blank {
+  width: 70%;
+  height: 0;
+  border-top: 3px dashed var(--rule);
+}
+
+/* ── keyframes ───────────────────────────────────────── */
+
+@keyframes a3-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a3-title-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a3-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a3-name-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a3-line-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes a3-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes a3-action-in {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a3-pulse-up {
+  0% {
+    transform: translateY(28px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-28px);
+    opacity: 0;
+  }
+}
+
+@keyframes a3-pulse-down {
+  0% {
+    transform: translateY(-28px);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(28px);
+    opacity: 0;
+  }
+}

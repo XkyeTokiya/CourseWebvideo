@@ -1,0 +1,289 @@
+/* a009 · 责任变化的出口与边界
+   base-scene: 标题 / 左侧两种责任变化状态 / 汇聚桥线 / 右侧同一制度出口
+   mechanism: two-changes-one-exit — 两项变化并列，第二拍由桥线汇入同一制度出口
+   prefix: a9- */
+
+.a9-scene {
+  justify-content: flex-start;
+}
+
+.a9-head {
+  animation: a9-rise var(--dur-slow) var(--ease-soft) 40ms backwards;
+}
+
+.a9-kicker {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.18em;
+  color: var(--theme-warning);
+}
+
+.a9-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  line-height: 1.08;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+}
+
+.a9-main {
+  flex: 1;
+  min-height: 0;
+  margin-top: 30px;
+  display: grid;
+  grid-template-columns: 660px 120px minmax(0, 1fr);
+}
+
+/* ── 左侧两种变化 ─────────────────────────────────────── */
+
+.a9-changes {
+  display: flex;
+  flex-direction: column;
+  gap: 38px;
+}
+
+.a9-change {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 34px 38px;
+  display: flex;
+  flex-direction: column;
+  border: 2px solid var(--theme-structural);
+  border-radius: var(--r-card);
+  background: var(--surface-2);
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+  animation: a9-card-in var(--dur-base) var(--ease-soft)
+    calc(140ms + var(--a9-i) * 120ms) backwards;
+}
+
+.a9-change-kicker {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.a9-change-name {
+  margin: 12px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 46px;
+  line-height: 1.15;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.a9-change-sub {
+  margin: 8px 0 0;
+  font-size: 23px;
+  color: var(--text-2);
+}
+
+.a9-change-glyph {
+  margin-top: auto;
+  display: flex;
+  justify-content: flex-end;
+  padding-top: 10px;
+}
+
+.a9-glyph {
+  width: 200px;
+  height: 110px;
+}
+
+.a9-glyph-line {
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.a9-glyph-accent {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── 汇聚桥线 ─────────────────────────────────────────── */
+
+.a9-bridges {
+  position: relative;
+  display: flex;
+  align-items: stretch;
+}
+
+.a9-bridges svg {
+  display: block;
+  width: 120px;
+  height: 100%;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 560ms var(--ease-soft) 160ms;
+}
+
+.a9-state-institutional-exit .a9-bridges svg {
+  clip-path: inset(0 0 0 0);
+}
+
+.a9-bridge {
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 2;
+  stroke-dasharray: 6 7;
+  opacity: 0.6;
+}
+
+.a9-bridge-head {
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 2;
+  opacity: 0.7;
+}
+
+/* ── 右侧制度出口 ─────────────────────────────────────── */
+
+.a9-exit {
+  position: relative;
+  align-self: center;
+  width: 100%;
+  height: 600px;
+  border: 2px dashed var(--rule);
+  border-radius: var(--r-card);
+  transition:
+    border-color var(--dur-base) var(--ease-soft),
+    background-color var(--dur-base) var(--ease-soft),
+    box-shadow var(--dur-base) var(--ease-soft);
+}
+
+.a9-state-institutional-exit .a9-exit {
+  border-style: solid;
+  border-color: var(--theme-structural);
+  background: var(--theme-structural);
+  box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+}
+
+.a9-exit-ghost {
+  position: absolute;
+  inset: 0;
+  padding: 46px 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: opacity 360ms var(--ease-soft);
+}
+
+.a9-exit-ghost-label {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.18em;
+  color: var(--text-mute);
+}
+
+.a9-exit-ghost-line {
+  border-top: 2px dashed var(--rule);
+}
+
+.a9-exit-ghost-line:nth-child(2) {
+  width: 100%;
+}
+
+.a9-exit-ghost-line:nth-child(3) {
+  width: 74%;
+}
+
+.a9-exit-ghost-line:nth-child(4) {
+  width: 52%;
+}
+
+.a9-state-institutional-exit .a9-exit-ghost {
+  opacity: 0;
+}
+
+.a9-exit-filled {
+  position: absolute;
+  inset: 0;
+  padding: 44px 48px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 380ms var(--ease-soft),
+    transform 380ms var(--ease-soft);
+}
+
+.a9-state-institutional-exit .a9-exit-filled {
+  opacity: 1;
+  transform: none;
+  transition-delay: 160ms;
+}
+
+.a9-exit-kicker {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.2em;
+  color: var(--surface);
+  opacity: 0.68;
+}
+
+.a9-exit-name {
+  margin: 44px 0 0;
+  display: flex;
+  flex-direction: column;
+  font-family: var(--font-display-cn);
+  font-size: 54px;
+  line-height: 1.32;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  color: var(--surface);
+}
+
+.a9-exit-rule {
+  width: 100%;
+  margin-top: auto;
+  border-top: 2px dashed var(--theme-dashed-line);
+  opacity: 0.55;
+}
+
+.a9-exit-note {
+  margin: 26px 0 0;
+  font-size: 26px;
+  color: var(--surface);
+}
+
+.a9-exit-sub {
+  margin: 10px 0 0;
+  font-size: 21px;
+  color: var(--surface);
+  opacity: 0.62;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a9-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a9-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

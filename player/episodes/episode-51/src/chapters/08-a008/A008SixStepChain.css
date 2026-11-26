@@ -1,0 +1,391 @@
+/* A008 · 一条可复述的申请链 — linear-steps-to-result
+   mechanism: ordered-progression — 六段链按真实先后沿一条工程基线一次就位；
+   末端结果带只承载“卡在信息 / 已递出去”两种位置判断，不新增步骤。
+   prefix: fl- */
+
+.fl-scene {
+  justify-content: flex-start;
+  gap: 18px;
+}
+
+/* ── 顶部标题 ───────────────────────────────────────────── */
+
+.fl-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.fl-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+  animation: fl-rise 620ms var(--ease-soft) backwards;
+}
+
+.fl-title {
+  margin: 10px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 76px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: var(--theme-structural);
+  animation: fl-rise 700ms var(--ease-expo) 70ms backwards;
+}
+
+.fl-title em {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+.fl-head-note {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.08em;
+  color: var(--text-mute);
+  white-space: nowrap;
+  animation: fl-rise 620ms var(--ease-soft) 140ms backwards;
+}
+
+.fl-head-rule {
+  flex: none;
+}
+
+/* ── 主区：六段链 + 末端结果带 ─────────────────────────── */
+
+.fl-main {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.fl-stage {
+  transition: transform 760ms var(--ease-expo);
+}
+
+/* 首拍只有链条，整条链在画面中垂直居中；第二拍整体上移，让出结果带 */
+.fl-phase-0 .fl-stage {
+  transform: translateY(18px);
+}
+
+/* ── 六段申请链 ─────────────────────────────────────────── */
+
+.fl-chain {
+  position: relative;
+  width: 1560px;
+  padding-bottom: 96px;
+}
+
+.fl-line,
+.fl-line-fill {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  top: 46px;
+  height: 4px;
+}
+
+.fl-line {
+  background: var(--rule);
+}
+
+.fl-line-fill {
+  background: var(--theme-process);
+  transform-origin: left center;
+  animation: fl-draw 920ms var(--ease-expo) 140ms backwards;
+}
+
+.fl-scale {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(6, 240px);
+  column-gap: 24px;
+}
+
+.fl-station {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: fl-pop 520ms var(--ease-overshoot) backwards;
+  animation-delay: calc(200ms + var(--fl-i) * 120ms);
+}
+
+.fl-num {
+  font-size: 28px;
+  line-height: 1;
+  color: var(--text-mute);
+}
+
+.fl-tick {
+  width: 2px;
+  height: 16px;
+  margin-top: 10px;
+  background: var(--rule);
+}
+
+.fl-plate {
+  position: relative;
+  margin-top: 8px;
+  width: 240px;
+  height: 220px;
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+  border: 2px solid var(--rule);
+  border-radius: 4px;
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+}
+
+.fl-plate::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  height: 6px;
+  background: var(--fl-tone);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform var(--dur-base) var(--ease-expo);
+}
+
+.fl-station--info {
+  --fl-tone: var(--theme-warning);
+}
+
+.fl-station--wait {
+  --fl-tone: var(--theme-process);
+}
+
+.fl-phase-1 .fl-station--info .fl-plate::after,
+.fl-phase-1 .fl-station--wait .fl-plate::after {
+  transform: none;
+  transition-delay: 120ms;
+}
+
+.fl-label {
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--theme-structural);
+}
+
+/* 链尾终点：把“审核通过”标成链条收束点 */
+.fl-station--end .fl-plate {
+  border-color: var(--theme-process);
+  background: var(--theme-process-surface);
+}
+
+.fl-station--end .fl-num {
+  color: var(--theme-process);
+}
+
+/* 段间方向箭头 */
+.fl-station:not(:first-child)::before {
+  content: "";
+  position: absolute;
+  left: -20px;
+  top: 42px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid var(--theme-process);
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+}
+
+/* ── 位置括注 ──────────────────────────────────────────── */
+
+.fl-brackets {
+  position: absolute;
+  left: 0;
+  top: 300px;
+  width: 1560px;
+  height: 96px;
+}
+
+.fl-bracket {
+  position: absolute;
+  top: 18px;
+  height: 22px;
+  border-top: 3px solid var(--fl-tone);
+  opacity: 0;
+  transform: scaleX(0.55);
+  transform-origin: left center;
+  transition: opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-expo);
+}
+
+.fl-bracket--a {
+  left: 264px;
+  width: 504px;
+  --fl-tone: var(--theme-warning);
+}
+
+.fl-bracket--b {
+  left: 792px;
+  width: 504px;
+  --fl-tone: var(--theme-process);
+}
+
+.fl-bracket i {
+  position: absolute;
+  top: 0;
+  width: 3px;
+  height: 22px;
+  background: var(--fl-tone);
+}
+
+.fl-bracket i:first-child {
+  left: 0;
+}
+
+.fl-bracket i:last-child {
+  right: 0;
+}
+
+.fl-phase-1 .fl-bracket {
+  opacity: 1;
+  transform: none;
+}
+
+.fl-phase-1 .fl-bracket--b {
+  transition-delay: 140ms;
+}
+
+/* ── 末端结果带 ─────────────────────────────────────────── */
+
+.fl-band {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 1560px;
+  height: 180px;
+  display: grid;
+  grid-template-columns: 264px 504px 24px 504px 264px;
+  align-items: center;
+  opacity: 0;
+  transform: translate(-50%, 18px);
+  transition: opacity var(--dur-slow) var(--ease-soft),
+    transform var(--dur-slow) var(--ease-expo);
+}
+
+.fl-phase-1 .fl-band {
+  opacity: 1;
+  transform: translate(-50%, 0);
+  transition-delay: 180ms;
+}
+
+.fl-band-label {
+  grid-column: 1;
+  justify-self: center;
+  margin: 0;
+  writing-mode: vertical-rl;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.3em;
+  color: var(--text-mute);
+}
+
+.fl-cell {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  height: 118px;
+  padding: 0 24px;
+  background: var(--surface);
+  border: 2px solid var(--rule);
+  border-radius: 4px;
+}
+
+.fl-cell--info {
+  grid-column: 2;
+  --fl-tone: var(--theme-warning);
+}
+
+.fl-cell--wait {
+  grid-column: 4;
+  --fl-tone: var(--theme-process);
+}
+
+.fl-cell-bar {
+  flex: none;
+  width: 6px;
+  height: 78px;
+  background: var(--fl-tone);
+}
+
+.fl-cell-body {
+  min-width: 0;
+}
+
+.fl-cell-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--theme-structural);
+}
+
+.fl-cell-note {
+  margin: 8px 0 0;
+  font-family: var(--font-body);
+  font-size: 24px;
+  line-height: 1.35;
+  color: var(--text-2);
+}
+
+.fl-band-note {
+  grid-column: 5;
+  justify-self: center;
+  width: 232px;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 21px;
+  line-height: 1.7;
+  color: var(--text-mute);
+}
+
+/* ── keyframes ──────────────────────────────────────────── */
+
+@keyframes fl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fl-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes fl-pop {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

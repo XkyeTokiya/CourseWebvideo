@@ -1,0 +1,416 @@
+/* a003 · split-compare-with-thesis
+   mechanism: compare-and-reweight — 左栏职责持续，右栏以“不回答”的边界补齐对照，
+   底部第一条决策轴线收束；右栏在第二拍才落位。
+   prefix: a3- */
+
+.a3-scene {
+  justify-content: flex-start;
+  gap: 22px;
+}
+
+/* ── 页头 ─────────────────────────────────────────────── */
+
+.a3-anchor {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  animation: a3-rise 520ms var(--ease-soft) backwards;
+}
+
+.a3-anchor-mark {
+  width: 10px;
+  height: 10px;
+  flex: none;
+}
+
+.a3-anchor-title {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  color: var(--text);
+}
+
+.a3-anchor-rule {
+  flex: 1;
+  height: 0;
+  border-top: 2px dashed var(--theme-dashed-line);
+}
+
+.a3-anchor-meta {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+}
+
+.a3-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.a3-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.a3-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 82px;
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.a3-sub {
+  margin: 0;
+  font-size: 30px;
+  color: var(--text-2);
+}
+
+/* ── 左回答 / 右边界 ───────────────────────────────────── */
+
+.a3-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: 40px;
+  align-items: stretch;
+}
+
+.a3-answer {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px 36px;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  border-radius: var(--r-card);
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+}
+
+.a3-answer-head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.a3-answer-tag {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.a3-answer-names {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 14px;
+  font-family: var(--font-display-cn);
+  font-size: 44px;
+  font-weight: 900;
+  color: var(--text);
+}
+
+.a3-equals {
+  font-family: var(--font-display-en);
+  font-size: 38px;
+  font-weight: 400;
+  color: var(--text-mute);
+}
+
+.a3-duties {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.a3-duty {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 26px;
+  background: var(--surface-3);
+  border: 1px solid var(--rule);
+}
+
+.a3-duty-no {
+  font-family: var(--font-mono);
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--theme-process);
+}
+
+.a3-duty-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 38px;
+  font-weight: 900;
+  color: var(--text);
+}
+
+.a3-answer-foot {
+  margin: auto 0 0;
+  padding-top: 18px;
+  border-top: 1px dashed var(--theme-dashed-line);
+  font-size: 26px;
+  color: var(--text-2);
+}
+
+/* 右栏：从“待标边界”到“设备位置被否定” */
+
+.a3-boundary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--surface-3);
+  border: 2px dashed var(--theme-dashed-line);
+  border-radius: var(--r-card);
+}
+
+.a3-void-q {
+  font-family: var(--font-display-en);
+  font-size: 220px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--text-faint);
+  opacity: 0.18;
+  transition: opacity 300ms var(--ease-soft);
+}
+
+.a3-scene[data-state="scope-bounded"] .a3-void-q {
+  opacity: 0;
+}
+
+.a3-void-content {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  padding: 24px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 380ms var(--ease-soft), transform 380ms var(--ease-soft);
+}
+
+.a3-void-content.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.a3-void-tag {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  letter-spacing: 0.14em;
+  color: var(--theme-warning);
+  align-self: flex-start;
+}
+
+.a3-void-frame {
+  position: relative;
+  width: 340px;
+  height: 260px;
+  display: grid;
+  place-items: center;
+  background: var(--theme-paper);
+  border: 2px dashed var(--rule);
+}
+
+.a3-device {
+  width: 240px;
+  height: 200px;
+  overflow: visible;
+}
+
+.a3-device-body {
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 3;
+}
+
+.a3-device-body rect:not(:first-child) {
+  fill: var(--theme-structural);
+  stroke: none;
+}
+
+.a3-device-body circle {
+  fill: var(--theme-structural);
+  stroke: none;
+}
+
+.a3-pin {
+  fill: none;
+  stroke: var(--theme-warning);
+  stroke-width: 3;
+}
+
+.a3-pin circle {
+  fill: var(--theme-warning);
+  stroke: none;
+}
+
+.a3-strike {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.a3-strike line {
+  stroke: var(--theme-warning);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 460;
+  stroke-dashoffset: 460;
+}
+
+.a3-void-content.is-on .a3-strike line {
+  animation: a3-strike-draw 460ms var(--ease-soft) 260ms both;
+}
+
+.a3-void-label {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--text);
+}
+
+/* ── 底部：第一条决策轴线 ──────────────────────────────── */
+
+.a3-axis {
+  flex: none;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  opacity: 0;
+  transition: opacity 400ms var(--ease-soft);
+}
+
+.a3-axis.is-on {
+  opacity: 1;
+}
+
+.a3-axis-no {
+  font-family: var(--font-mono);
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--theme-process);
+}
+
+.a3-axis-line {
+  flex: 1;
+  height: 40px;
+  overflow: visible;
+}
+
+.a3-axis-main,
+.a3-axis-head {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1100;
+  stroke-dashoffset: 0;
+}
+
+.a3-axis-tick {
+  fill: none;
+  stroke: var(--theme-dashed-line);
+  stroke-width: 2;
+  stroke-dasharray: 5 6;
+}
+
+.a3-axis-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.a3-scene[data-state="scope-bounded"] .a3-axis-main,
+.a3-scene[data-state="scope-bounded"] .a3-axis-head {
+  animation: a3-axis-draw 520ms var(--ease-soft) 240ms both;
+}
+
+/* ── 进入顺序 ─────────────────────────────────────────── */
+
+.a3-scene[data-state="axis-defined"] .a3-head,
+.a3-scene[data-state="axis-defined"] .a3-answer {
+  animation: a3-rise 540ms var(--ease-soft) 80ms backwards;
+}
+
+.a3-scene[data-state="axis-defined"] .a3-duty:nth-child(1) {
+  animation: a3-duty-in 480ms var(--ease-overshoot) 260ms backwards;
+}
+
+.a3-scene[data-state="axis-defined"] .a3-duty:nth-child(2) {
+  animation: a3-duty-in 480ms var(--ease-overshoot) 400ms backwards;
+}
+
+.a3-scene[data-state="scope-bounded"] .a3-void-content {
+  animation: a3-rise 420ms var(--ease-soft) 100ms backwards;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a3-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a3-duty-in {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a3-strike-draw {
+  from {
+    stroke-dashoffset: 460;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes a3-axis-draw {
+  from {
+    stroke-dashoffset: 1100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

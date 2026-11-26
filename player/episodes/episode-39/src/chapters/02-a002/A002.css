@@ -1,0 +1,448 @@
+/* a002 · 预置材料是什么
+   mechanism: stacked-evidence — 图像与三样材料在上，身份证明条在中，主动发起条在下
+   prefix: a2- */
+
+.a2-scene {
+  gap: 20px;
+}
+
+/* ── 标题与方案限定 ───────────────────────────────────── */
+
+.a2-head {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 44px;
+}
+
+.a2-title-block {
+  min-width: 0;
+}
+
+.a2-kicker {
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+  animation: a2-rise 560ms var(--ease-soft) 60ms both;
+}
+
+.a2-kicker-mark {
+  width: 54px;
+  height: 3px;
+  background: var(--theme-process);
+}
+
+.a2-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 60px;
+  line-height: 1.12;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+  animation: a2-rise 680ms var(--ease-soft) 140ms both;
+}
+
+.a2-scheme {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 12px 20px;
+  border: 2px solid var(--theme-structural);
+  background: var(--surface-2);
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+  animation: a2-rise 520ms var(--ease-overshoot) 300ms both;
+}
+
+.a2-scheme-kicker {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.a2-scheme-text {
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--theme-structural);
+}
+
+/* ── 主区：材料在上，身份证明、主动发起向下承接 ──────── */
+
+.a2-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.a2-top {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 520px minmax(0, 1fr);
+  gap: 56px;
+  align-items: stretch;
+}
+
+.a2-media {
+  margin: 0;
+  min-height: 0;
+}
+
+.a2-media-card {
+  height: 100%;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: a2-rise 700ms var(--ease-soft) 200ms both;
+}
+
+.a2-media-frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border: 2px dashed var(--rule);
+  background: var(--surface-3);
+}
+
+.a2-media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.a2-media-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 5px 10px;
+  background: var(--theme-warning-surface);
+  border: 2px solid var(--theme-warning);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: var(--theme-warning);
+}
+
+.a2-media-caption {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  padding-top: 12px;
+  border-top: 2px dashed var(--rule);
+}
+
+.a2-media-caption strong {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--theme-structural);
+}
+
+.a2-media-caption span {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  color: var(--theme-warning);
+}
+
+/* ── 三样材料卡 ───────────────────────────────────────── */
+
+.a2-materials {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.a2-materials-lead {
+  margin: 0;
+  font-size: 32px;
+  line-height: 1.35;
+  font-weight: 800;
+  color: var(--text-2);
+  animation: a2-rise 600ms var(--ease-soft) 260ms both;
+}
+
+.a2-materials-lead em {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+.a2-material-list {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.a2-material {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 14px 22px;
+  animation: a2-card-in 540ms var(--ease-overshoot) both;
+  animation-delay: calc(440ms + var(--a2-i) * 150ms);
+}
+
+.a2-material-idx {
+  flex: none;
+  font-size: 32px;
+  color: var(--theme-process);
+}
+
+.a2-material-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.a2-material-copy strong {
+  font-size: 30px;
+  line-height: 1.15;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.a2-material-copy span {
+  font-size: 19px;
+  color: var(--text-mute);
+}
+
+.a2-glyph {
+  flex: none;
+  width: 104px;
+  height: 58px;
+  overflow: visible;
+}
+
+.a2-glyph-frame {
+  fill: var(--theme-process-surface);
+  stroke: var(--theme-process);
+  stroke-width: 3;
+}
+
+.a2-glyph-ink {
+  fill: var(--theme-structural);
+}
+
+.a2-glyph-dash {
+  stroke: var(--rule);
+  stroke-width: 3;
+  stroke-dasharray: 5 4;
+}
+
+.a2-glyph-check {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.a2-glyph-label {
+  fill: var(--theme-process);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* ── 身份证明条 ───────────────────────────────────────── */
+
+.a2-identity {
+  flex: none;
+  min-height: 106px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 26px;
+  background: var(--theme-process-surface);
+  border: 2px solid var(--theme-process);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 480ms var(--ease-soft), transform 480ms var(--ease-soft);
+}
+
+.a2-scene.is-identity .a2-identity {
+  opacity: 1;
+  transform: none;
+  transition-delay: 80ms;
+}
+
+.a2-identity-label {
+  flex: none;
+  padding: 9px 16px;
+  background: var(--theme-process);
+  color: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.a2-identity-line {
+  margin: 0;
+  min-width: 0;
+  font-size: 32px;
+  line-height: 1.3;
+  font-weight: 800;
+  color: var(--theme-structural);
+}
+
+.a2-identity-line span {
+  color: var(--theme-process);
+}
+
+.a2-identity-note {
+  flex: none;
+  margin-left: auto;
+  padding: 7px 12px;
+  border: 2px dashed var(--theme-warning);
+  background: var(--theme-warning-surface);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  color: var(--theme-warning);
+}
+
+/* ── 主动发起条 ───────────────────────────────────────── */
+
+.a2-active {
+  flex: none;
+  min-height: 96px;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 14px 26px;
+  background: var(--theme-structural);
+  color: var(--surface-2);
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 520ms var(--ease-soft), transform 520ms var(--ease-soft);
+}
+
+.a2-scene.is-active .a2-active {
+  opacity: 1;
+  transform: none;
+  transition-delay: 100ms;
+}
+
+.a2-active-signal {
+  flex: none;
+  width: 268px;
+  height: 64px;
+  overflow: visible;
+}
+
+.a2-sig-chip,
+.a2-sig-node {
+  fill: var(--theme-process-surface);
+  stroke: var(--theme-process);
+  stroke-width: 3;
+}
+
+.a2-sig-label {
+  fill: var(--theme-structural);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.a2-sig-wave {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset 800ms var(--ease-soft);
+}
+
+.a2-scene.is-active .a2-sig-wave-1 {
+  stroke-dashoffset: 0;
+  transition-delay: 300ms;
+}
+
+.a2-scene.is-active .a2-sig-wave-2 {
+  stroke-dashoffset: 0;
+  transition-delay: 430ms;
+}
+
+.a2-scene.is-active .a2-sig-wave-3 {
+  stroke-dashoffset: 0;
+  transition-delay: 560ms;
+}
+
+.a2-active-line {
+  margin: 0;
+  min-width: 0;
+  font-size: 32px;
+  line-height: 1.25;
+  font-weight: 900;
+  color: var(--surface-2);
+}
+
+.a2-active-line span {
+  color: var(--theme-process-surface);
+  background: var(--theme-process);
+  padding: 0 10px;
+}
+
+.a2-active-note {
+  flex: none;
+  margin-left: auto;
+  padding: 8px 14px;
+  border: 2px dashed var(--theme-warning);
+  color: var(--theme-warning);
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.06em;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a2-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a2-card-in {
+  0% {
+    opacity: 0;
+    transform: translateX(22px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}

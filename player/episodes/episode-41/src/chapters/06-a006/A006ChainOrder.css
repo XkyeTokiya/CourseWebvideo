@@ -1,0 +1,230 @@
+/* A006 · 先后不是时序 — image-with-insight-rail
+   mechanism: persistent-media-reading — 现场图持续，右侧两级阅读项依次出现：
+   第一级写先后分工，第二级写配合关系；不画接口箭头。
+   prefix: cn- */
+
+.cn-scene {
+  justify-content: flex-start;
+  gap: 26px;
+}
+
+/* ── 顶部 ─────────────────────────────────────────────── */
+
+.cn-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.cn-head-main {
+  min-width: 0;
+}
+
+.cn-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  color: var(--theme-process);
+}
+
+.cn-title {
+  margin: 12px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 66px;
+  font-weight: 900;
+  line-height: 1.12;
+  color: var(--theme-structural);
+}
+
+.cn-head-side {
+  flex: none;
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: right;
+}
+
+.cn-head-tag {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.06em;
+  color: var(--text-2);
+}
+
+.cn-head-note {
+  margin: 0;
+  font-size: 20px;
+  color: var(--text-mute);
+}
+
+/* ── 主体：现场图 + 两级阅读栏 ────────────────────────── */
+
+.cn-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 820px 1fr;
+  gap: 52px;
+  align-items: center;
+}
+
+.cn-media {
+  margin: 0;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cn-media-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.cn-media-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cn-media-badge {
+  flex: none;
+  padding: 4px 12px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  color: var(--theme-warning);
+  background: var(--theme-warning-surface);
+  border: 2px solid var(--theme-warning);
+}
+
+.cn-media-note {
+  font-size: 19px;
+  color: var(--text-mute);
+}
+
+.cn-rail {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cn-rail-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.cn-rail-kicker {
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.12em;
+  color: var(--theme-process);
+}
+
+.cn-rail-note {
+  font-size: 19px;
+  color: var(--text-mute);
+}
+
+.cn-item {
+  padding: 20px 24px;
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  gap: 8px 16px;
+}
+
+.cn-item-idx {
+  grid-row: 1 / span 2;
+  font-size: 40px;
+  color: var(--theme-process);
+}
+
+.cn-item-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.cn-item-tag {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.cn-item-title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--theme-structural);
+}
+
+.cn-item-note {
+  margin: 0;
+  font-size: 21px;
+  color: var(--text-2);
+}
+
+.cn-order {
+  grid-column: 2;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.cn-order-chip {
+  padding: 4px 14px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  color: var(--theme-structural);
+  background: var(--theme-process-surface);
+  border: 2px solid var(--theme-structural);
+}
+
+.cn-order-link {
+  width: 46px;
+  border-top: 2px dashed var(--theme-dashed-line);
+}
+
+.cn-item--coop {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity var(--dur-slow) var(--ease-soft),
+    transform var(--dur-slow) var(--ease-soft);
+}
+
+.is-coop .cn-item--coop {
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
+}
+
+.cn-boundary {
+  margin: 2px 0 0;
+  padding: 8px 16px;
+  font-size: 20px;
+  color: var(--text-2);
+  border: 2px dashed var(--rule);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.is-coop .cn-boundary {
+  opacity: 1;
+  transform: none;
+  transition-delay: 240ms;
+}

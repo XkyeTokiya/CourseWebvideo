@@ -1,0 +1,191 @@
+/* a008 · A-page A008 — image-with-insight-rail
+   mechanism: multi-entry-funnel — 现场图片固定为语境底，右栏先并列给出三种入口，
+   末段收束到同一条主线带；入口条目等权，不复刻任何软件界面
+   prefix: ax- */
+
+.ax-scene {
+  justify-content: flex-start;
+}
+
+.ax-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1060px 1fr;
+  grid-template-rows: 1fr;
+  gap: 60px;
+  align-items: center;
+  margin-top: 26px;
+}
+
+.ax-left {
+  position: relative;
+  min-width: 0;
+}
+
+/* ── 现场图（持续媒体） ───────────────────────────────── */
+
+.ax-media {
+  position: relative;
+  margin: 0;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: visible;
+}
+
+.ax-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border: 3px solid var(--theme-structural);
+  border-radius: var(--r-card);
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+  animation: ax-media-in 720ms var(--ease-quart) 120ms backwards;
+}
+
+/* 标题压在图片上沿 */
+.ax-title-plate {
+  position: absolute;
+  left: -18px;
+  top: -40px;
+  padding: 14px 26px;
+  font-family: var(--font-display-cn);
+  font-size: 44px;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  color: var(--theme-structural);
+  background: var(--surface-2);
+  border: 3px solid var(--theme-structural);
+  border-radius: 10px;
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  animation: ax-rise 620ms var(--ease-quart) 240ms backwards;
+}
+
+/* ── 右栏：三入口 → 一条主线 ───────────────────────────── */
+
+.ax-right {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ax-sentence {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 26px;
+  line-height: 1.9;
+  color: var(--theme-structural);
+  animation: ax-rise 520ms var(--ease-quart) 300ms backwards;
+}
+
+.ax-name {
+  display: inline-block;
+  margin: 0 4px;
+  padding: 2px 12px;
+  font-weight: 900;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  border-radius: 6px;
+  box-shadow: 3px 4px 0 var(--theme-offset-shadow);
+  white-space: nowrap;
+  animation: ax-rise 480ms var(--ease-quart) backwards;
+}
+
+.ax-name:nth-of-type(1) {
+  animation-delay: 380ms;
+}
+
+.ax-name:nth-of-type(2) {
+  animation-delay: 470ms;
+}
+
+.ax-name:nth-of-type(3) {
+  animation-delay: 560ms;
+}
+
+.ax-drop {
+  align-self: center;
+  width: 0;
+  height: 46px;
+  border-left: 2px dashed var(--theme-dashed-line);
+  opacity: 0;
+  transform: scaleY(0.2);
+  transition: opacity 320ms linear, transform 420ms var(--ease-quart);
+}
+
+.ax-right.is-on .ax-drop {
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
+}
+
+.ax-mainline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 26px 28px;
+  background: var(--theme-process-surface);
+  border: 2px solid var(--theme-process);
+  border-radius: 10px;
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 420ms var(--ease-soft), transform 440ms var(--ease-quart);
+}
+
+.ax-mainline::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  top: 40px;
+  width: 22px;
+  border-top: 2px dashed var(--theme-process);
+}
+
+.ax-right.is-on .ax-mainline {
+  opacity: 1;
+  transform: none;
+  transition-delay: 420ms;
+}
+
+.ax-mainline-kicker {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.ax-mainline-text {
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--theme-structural);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes ax-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ax-media-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.994);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

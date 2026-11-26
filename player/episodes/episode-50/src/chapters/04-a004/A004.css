@@ -1,0 +1,474 @@
+/* A004 · 自建的资源账
+   prefix: rsc- (resource account)
+   mechanism: equal-weight-accumulation — 三张等权账页依次补入资源、方向与责任，
+   卡与卡并列，不产生选中项。 */
+
+.rsc-scene {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  row-gap: 22px;
+  overflow: hidden;
+}
+
+/* ── 标题 ─────────────────────────────────────────────── */
+
+.rsc-kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+  animation: rsc-rise 600ms var(--ease-soft) 80ms backwards;
+}
+
+.rsc-kicker-mark {
+  width: 14px;
+  height: 14px;
+  background: var(--theme-process);
+  box-shadow: 4px 4px 0 var(--theme-offset-shadow);
+}
+
+.rsc-title {
+  margin: 14px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 76px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+  animation: rsc-rise 680ms var(--ease-soft) 140ms backwards;
+}
+
+.rsc-title em {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+/* ── 三张账页 ─────────────────────────────────────────── */
+
+.rsc-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  min-height: 0;
+}
+
+.rsc-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 28px 30px;
+  overflow: hidden;
+  transition:
+    background-color 520ms var(--ease-soft),
+    border-color 520ms var(--ease-soft),
+    box-shadow 520ms var(--ease-soft);
+}
+
+.rsc-card.is-ghost {
+  background: var(--surface-3);
+  border: 2px dashed var(--theme-dashed-line);
+  box-shadow: none;
+}
+
+.rsc-ghosttag {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+  transition: opacity 320ms var(--ease-soft);
+}
+
+.rsc-card:not(.is-ghost) .rsc-ghosttag {
+  opacity: 0;
+}
+
+.rsc-card-inner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 0;
+  opacity: 0;
+  transition: opacity 480ms var(--ease-soft);
+}
+
+.rsc-card:not(.is-ghost) .rsc-card-inner {
+  opacity: 1;
+}
+
+.rsc-scene.is-card2 .rsc-card[data-card="direction"] .rsc-card-inner {
+  transition-delay: 120ms;
+}
+
+.rsc-scene.is-card3 .rsc-card[data-card="responsibility"] .rsc-card-inner {
+  transition-delay: 120ms;
+}
+
+.rsc-card-top {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.rsc-num {
+  font-size: 40px;
+  line-height: 1;
+  color: var(--theme-process);
+}
+
+.rsc-tag {
+  font-family: var(--font-mono);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.rsc-card-title {
+  margin: 12px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--theme-structural);
+}
+
+/* ── 卡 1：资源 + 要求 ───────────────────────────────── */
+
+.rsc-rack {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.rsc-row {
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 13px 16px;
+  background: var(--surface-3);
+  border: 1px solid var(--rule);
+  border-radius: 10px;
+  animation: rsc-row-in 520ms var(--ease-overshoot) backwards;
+}
+
+.rsc-row:nth-child(1) {
+  animation-delay: 380ms;
+}
+
+.rsc-row:nth-child(2) {
+  animation-delay: 480ms;
+}
+
+.rsc-row:nth-child(3) {
+  animation-delay: 580ms;
+}
+
+.rsc-glyph {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+}
+
+.rsc-glyph svg {
+  width: 36px;
+  height: 36px;
+}
+
+.rsc-glyph-fill {
+  fill: var(--theme-structural);
+}
+
+.rsc-glyph-fill.is-soft {
+  opacity: 0.48;
+}
+
+.rsc-glyph-stroke {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rsc-glyph-stroke.is-soft {
+  opacity: 0.5;
+}
+
+.rsc-row-label {
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.rsc-row-mark {
+  width: 12px;
+  height: 12px;
+  background: var(--theme-process);
+}
+
+.rsc-req {
+  max-height: 0;
+  margin-top: 0;
+  padding-top: 0;
+  border-top: 2px dashed transparent;
+  overflow: hidden;
+  opacity: 0;
+  transition:
+    max-height 560ms var(--ease-soft),
+    margin-top 560ms var(--ease-soft),
+    padding-top 560ms var(--ease-soft),
+    opacity 480ms var(--ease-soft),
+    border-color 480ms var(--ease-soft);
+}
+
+.rsc-scene.is-requirements .rsc-req {
+  max-height: 280px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top-color: var(--rule);
+  opacity: 1;
+}
+
+.rsc-req-kicker {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--theme-warning);
+}
+
+.rsc-req-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rsc-req-list li {
+  position: relative;
+  padding-left: 22px;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.38;
+  color: var(--theme-structural);
+}
+
+.rsc-req-list li::before {
+  content: "";
+  position: absolute;
+  top: 0.58em;
+  left: 0;
+  width: 9px;
+  height: 9px;
+  background: var(--theme-process);
+}
+
+/* ── 卡 2：方向与增长问题 ─────────────────────────────── */
+
+.rsc-direction {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0 0;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-mute);
+}
+
+.rsc-cross {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--theme-warning);
+  border: 2px solid var(--theme-warning);
+  background: var(--theme-warning-surface);
+}
+
+.rsc-growth {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 14px;
+  margin-top: 22px;
+  padding-left: 30px;
+}
+
+.rsc-growth-axis {
+  position: absolute;
+  top: 8px;
+  bottom: 8px;
+  left: 9px;
+  border-left: 2px dashed var(--rule);
+}
+
+.rsc-growth-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  font-family: var(--font-display-cn);
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--theme-structural);
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 420ms var(--ease-soft),
+    transform 420ms var(--ease-soft);
+}
+
+.rsc-scene.is-card2 .rsc-growth-row {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(160ms + var(--rsc-i) * 130ms);
+}
+
+.rsc-growth-dot {
+  position: absolute;
+  left: -27px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--theme-process);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+}
+
+.rsc-growth-caption {
+  margin: 16px 0 0;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-mute);
+}
+
+/* ── 卡 3：持续责任 ───────────────────────────────────── */
+
+.rsc-stamp {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 250px;
+  height: 168px;
+  margin: 30px auto 18px;
+  background: var(--theme-paper);
+  border: 3px solid var(--theme-structural);
+  box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+  transform: rotate(-3deg);
+}
+
+.rsc-stamp::before {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  border: 2px dashed var(--theme-structural);
+  opacity: 0.36;
+}
+
+.rsc-stamp-word {
+  font-family: var(--font-display-cn);
+  font-size: 43px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--theme-structural);
+}
+
+.rsc-stamp-sub {
+  font-family: var(--font-display-cn);
+  font-size: 31px;
+  font-weight: 900;
+  color: var(--theme-process);
+}
+
+.rsc-scene.is-card3 .rsc-stamp {
+  animation: rsc-stamp-in 520ms var(--ease-overshoot) 260ms both;
+}
+
+.rsc-not {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-mute);
+}
+
+.rsc-closing {
+  margin: auto 0 0;
+  padding-top: 18px;
+  border-top: 2px dashed var(--rule);
+  font-family: var(--font-display-cn);
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--theme-structural);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes rsc-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rsc-row-in {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rsc-stamp-in {
+  from {
+    opacity: 0;
+    transform: rotate(-7deg) scale(1.16);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-3deg) scale(1);
+  }
+}

@@ -1,0 +1,423 @@
+/* a008 · image-with-reading-notes
+   mechanism: persistent-media-reading — 无品牌基础设施情境持续在左，右侧按
+   “定义 → 澄清误会 → 判断点”的阅读顺序逐条补注，最后由判断条收束。
+   prefix: a8- */
+
+.a8-scene {
+  gap: 24px;
+}
+
+/* ── 页头 ─────────────────────────────────────────────── */
+
+.a8-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.a8-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.a8-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+/* ── 情境图 + 阅读注记 ───────────────────────────────── */
+
+.a8-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 800px 1fr;
+  gap: 52px;
+  align-items: start;
+}
+
+.a8-media {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.a8-photo-frame {
+  position: relative;
+  width: 100%;
+  height: 560px;
+  overflow: hidden;
+  background: var(--theme-paper);
+  border: 3px solid var(--theme-structural);
+  box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+}
+
+.a8-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.a8-photo-flag {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  padding: 5px 14px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.1em;
+  color: var(--theme-warning);
+  background: var(--theme-warning-surface);
+  border: 2px solid var(--theme-warning);
+}
+
+.a8-media-cap {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.02em;
+  color: var(--text-mute);
+}
+
+/* 阅读注记：编号脊柱 + 三条注记 */
+
+.a8-notes {
+  position: relative;
+  min-width: 0;
+  padding-left: 76px;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.a8-note {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* 编号之间的连接段：只有下一个注记出现时才落位 */
+
+.a8-note::before {
+  content: "";
+  position: absolute;
+  left: -53px;
+  top: 46px;
+  bottom: -30px;
+  width: 0;
+  border-left: 2px dashed var(--theme-dashed-line);
+  opacity: 0;
+  transition: opacity 300ms var(--ease-soft);
+}
+
+.a8-note-point::before {
+  content: none;
+}
+
+.a8-notes.is-two .a8-note-def::before,
+.a8-notes.is-three .a8-note-def::before {
+  opacity: 1;
+  transition-delay: 180ms;
+}
+
+.a8-notes.is-three .a8-note-fix::before {
+  opacity: 1;
+  transition-delay: 180ms;
+}
+
+.a8-node {
+  position: absolute;
+  left: -76px;
+  top: 0;
+  width: 46px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--theme-structural);
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+}
+
+.a8-node-warn {
+  color: var(--theme-warning);
+  border-color: var(--theme-warning);
+}
+
+.a8-node-accent {
+  color: var(--theme-process);
+  border-color: var(--theme-process);
+}
+
+.a8-note-tag {
+  margin: 0;
+  padding-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.a8-note-tag-warn {
+  color: var(--theme-warning);
+}
+
+.a8-note-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 700;
+  line-height: 1.34;
+  color: var(--text);
+}
+
+.a8-note-text em {
+  font-style: normal;
+  font-weight: 900;
+  color: var(--theme-process);
+}
+
+/* 误会与澄清 */
+
+.a8-note-fix {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+}
+
+.a8-note-fix.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.a8-misread {
+  position: relative;
+  margin: 0;
+  font-size: 29px;
+  line-height: 1.4;
+  color: var(--text-mute);
+}
+
+.a8-strike {
+  position: relative;
+  display: inline-block;
+}
+
+.a8-strike::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 100%;
+  top: 52%;
+  height: 3px;
+  background: var(--theme-warning);
+  transition: right 420ms var(--ease-soft);
+}
+
+.a8-note-fix.is-on .a8-strike::after {
+  right: 0;
+  transition-delay: 260ms;
+}
+
+.a8-fix {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.34;
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 400ms var(--ease-soft), transform 400ms var(--ease-soft);
+}
+
+.a8-note-fix.is-on .a8-fix {
+  opacity: 1;
+  transform: none;
+  transition-delay: 520ms;
+}
+
+.a8-fix em {
+  font-style: normal;
+  font-weight: 900;
+  color: var(--theme-process);
+}
+
+/* 判断点 */
+
+.a8-note-point {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 400ms var(--ease-soft), transform 400ms var(--ease-soft);
+}
+
+.a8-note-point.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.a8-points {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 2px;
+}
+
+.a8-point {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--text);
+  opacity: 0;
+}
+
+.a8-note-point.is-on .a8-point {
+  animation: a8-rise 380ms var(--ease-soft) both;
+  animation-delay: calc(180ms + var(--a8-i) * 120ms);
+}
+
+.a8-point-mark {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  background: var(--theme-process);
+}
+
+/* ── 判断条 ───────────────────────────────────────────── */
+
+.a8-take {
+  flex: none;
+  height: 108px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 30px;
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+  border-left: 8px solid var(--theme-process);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+}
+
+.a8-take.is-on {
+  opacity: 1;
+  transform: none;
+  transition-delay: 160ms;
+}
+
+.a8-take-mark {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  background: var(--theme-process);
+}
+
+.a8-take-not {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 31px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.a8-take-not em {
+  font-style: normal;
+  font-weight: 900;
+  color: var(--theme-warning);
+}
+
+.a8-take-arrow {
+  font-family: var(--font-display-en);
+  font-size: 30px;
+  color: var(--theme-process);
+}
+
+.a8-take-yes {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 33px;
+  font-weight: 900;
+  color: var(--theme-process);
+}
+
+/* ── 第一拍进入顺序 ───────────────────────────────────── */
+
+.a8-scene[data-state="self-build-defined"] .a8-kicker {
+  animation: a8-rise 480ms var(--ease-soft) 40ms backwards;
+}
+
+.a8-scene[data-state="self-build-defined"] .a8-title {
+  animation: a8-rise 560ms var(--ease-soft) backwards;
+}
+
+.a8-scene[data-state="self-build-defined"] .a8-media {
+  animation: a8-media-in 620ms var(--ease-soft) 140ms backwards;
+}
+
+.a8-scene[data-state="self-build-defined"] .a8-note-def {
+  animation: a8-rise 520ms var(--ease-soft) 260ms backwards;
+}
+
+.a8-note-fix.is-on .a8-node-warn {
+  animation: a8-pop 380ms var(--ease-overshoot) both;
+}
+
+.a8-note-point.is-on .a8-node-accent {
+  animation: a8-pop 380ms var(--ease-overshoot) 80ms both;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a8-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a8-media-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a8-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.76);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,663 @@
+/* a001 · 开场与治理问题
+   A001 / S-A001 · 商品记录时间锚点 → 治理问题 → 三条追问
+   mechanism: premise-to-question — 记录单与右侧现场图持续在场，
+   问题组与追问依次叠加，焦点从“登记完成”转移到“能不能治理”
+   prefix: aq- */
+
+.aq-scene {
+  justify-content: flex-start;
+  gap: 20px;
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+/* ── 时间锚（持续元素） ───────────────────────────────── */
+
+.aq-top {
+  min-height: 60px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 32px;
+}
+
+.aq-anchor {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.aq-t0 {
+  font-size: 54px;
+  color: var(--theme-process);
+}
+
+.aq-anchor-label {
+  font-family: var(--font-display-cn);
+  font-size: 44px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+  animation: aq-fade-in 520ms var(--ease-soft) 40ms backwards;
+}
+
+.aq-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 9px 20px;
+  border: 2px solid var(--theme-process);
+  background: var(--theme-process-surface);
+  color: var(--theme-process);
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.08em;
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+}
+
+[data-state="record-anchored"] .aq-status {
+  animation: aq-status-in 520ms var(--ease-overshoot) 980ms both;
+}
+
+.aq-status-mark {
+  display: block;
+  width: 14px;
+  height: 14px;
+  background: var(--theme-process);
+}
+
+/* ── 页面判断（第二拍才出现，槽位预留） ───────────────── */
+
+.aq-headline {
+  min-height: 104px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 520ms var(--ease-soft), transform 520ms var(--ease-soft);
+}
+
+[data-state="gap-exposed"] .aq-headline,
+[data-state="question-forward"] .aq-headline {
+  opacity: 1;
+  transform: none;
+  transition-delay: 80ms;
+}
+
+.aq-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.aq-headline h1 {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 82px;
+  font-weight: 900;
+  line-height: 1.02;
+  letter-spacing: -0.03em;
+  color: var(--theme-structural);
+}
+
+.aq-headline h1 em {
+  font-style: normal;
+  color: var(--theme-warning);
+}
+
+/* ── 主区：记录单 / 追问卡 + 现场图 ───────────────────── */
+
+.aq-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 596px;
+  gap: 52px;
+  align-items: stretch;
+}
+
+.aq-left {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* 记录单 —— 持续主体 */
+
+.aq-dossier {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 18px 30px 14px;
+  animation: aq-card-in 620ms var(--ease-soft) 80ms backwards;
+}
+
+.aq-dossier-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.aq-dossier-title {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.aq-dossier-tag {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.aq-route {
+  margin-top: 6px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.aq-route-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.aq-route-node i {
+  display: block;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--theme-structural);
+  background: var(--surface-2);
+}
+
+.aq-route-track {
+  position: relative;
+  flex: 1;
+  height: 30px;
+  display: flex;
+  align-items: center;
+}
+
+.aq-route-track::before {
+  content: "";
+  flex: 1;
+  border-top: 2px dashed var(--rule);
+}
+
+.aq-route-chip {
+  position: absolute;
+  top: 50%;
+  left: calc(100% - 58px);
+  transform: translateY(-50%);
+  padding: 2px 9px;
+  border: 2px solid var(--theme-process);
+  background: var(--theme-process-surface);
+  color: var(--theme-process);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-style: normal;
+  letter-spacing: 0.08em;
+}
+
+[data-state="record-anchored"] .aq-route-chip {
+  animation: aq-travel 1.5s var(--ease-soft) 520ms both;
+}
+
+.aq-fields {
+  margin: 6px 0 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.aq-fields > div {
+  display: flex;
+  align-items: baseline;
+  gap: 22px;
+  padding: 6px 2px;
+  border-top: 2px dashed var(--rule);
+}
+
+.aq-fields dt {
+  width: 68px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.aq-fields dd {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 31px;
+  font-weight: 800;
+  color: var(--theme-structural);
+}
+
+.aq-stamp {
+  position: absolute;
+  top: 104px;
+  right: 40px;
+  padding: 7px 18px;
+  border: 3px solid var(--theme-process);
+  background: var(--theme-process-surface);
+  color: var(--theme-process);
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  transform: rotate(-7deg);
+  box-shadow: 3px 4px 0 var(--theme-offset-shadow);
+  transform-origin: center;
+}
+
+[data-state="record-anchored"] .aq-stamp {
+  animation: aq-stamp 520ms var(--ease-overshoot) 1180ms both;
+}
+
+/* 数据审查 —— 第二拍填充，第三拍弱化 */
+
+.aq-inspect {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: 2px solid var(--theme-process);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: opacity 460ms var(--ease-soft), filter 620ms var(--ease-soft);
+}
+
+.aq-inspect-ghost {
+  position: absolute;
+  top: 40px;
+  left: 0;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  opacity: 1;
+  transition: opacity 320ms var(--ease-soft);
+  pointer-events: none;
+}
+
+.aq-inspect-ghost i {
+  display: block;
+  height: 0;
+  border-top: 2px dashed var(--rule);
+}
+
+.aq-inspect-ghost i:nth-child(1) {
+  width: 42%;
+}
+
+.aq-inspect-ghost i:nth-child(2) {
+  width: 58%;
+}
+
+.aq-inspect-ghost i:nth-child(3) {
+  width: 34%;
+}
+
+[data-state="gap-exposed"] .aq-inspect-ghost,
+[data-state="question-forward"] .aq-inspect-ghost {
+  opacity: 0;
+  transition-delay: 320ms;
+}
+
+[data-state="question-forward"] .aq-inspect {
+  opacity: 0.32;
+  filter: grayscale(0.65);
+}
+
+.aq-inspect-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 360ms var(--ease-soft);
+}
+
+[data-state="gap-exposed"] .aq-inspect-body,
+[data-state="question-forward"] .aq-inspect-body {
+  opacity: 1;
+}
+
+.aq-inspect-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.aq-records {
+  display: flex;
+  gap: 12px;
+}
+
+.aq-record {
+  padding: 2px 14px;
+  border: 2px solid var(--theme-structural);
+  background: var(--surface-2);
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--theme-structural);
+}
+
+[data-state="gap-exposed"] .aq-record {
+  animation: aq-rise-in 420ms var(--ease-overshoot) calc(240ms + var(--aq-i) * 130ms) both;
+}
+
+.aq-requirements {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  gap: 10px;
+}
+
+.aq-requirement {
+  padding: 2px 12px;
+  background: var(--theme-process-surface);
+  color: var(--theme-process);
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.06em;
+}
+
+[data-state="gap-exposed"] .aq-requirement {
+  animation: aq-rise-in 420ms var(--ease-overshoot) calc(500ms + var(--aq-i) * 120ms) both;
+}
+
+.aq-consequence {
+  margin: 2px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--theme-warning);
+}
+
+[data-state="gap-exposed"] .aq-consequence {
+  animation: aq-rise-in 460ms var(--ease-soft) 900ms both;
+}
+
+/* 追问卡 —— 第三拍成为焦点 */
+
+.aq-question-deck {
+  flex: none;
+  padding: 16px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 520ms var(--ease-soft), transform 520ms var(--ease-soft);
+}
+
+[data-state="question-forward"] .aq-question-deck {
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
+}
+
+.aq-question-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.08em;
+  color: var(--theme-process);
+}
+
+.aq-question-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.aq-question {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border: 2px solid var(--theme-structural);
+  border-radius: var(--r-card);
+  background: var(--surface-2);
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+}
+
+[data-state="question-forward"] .aq-question {
+  animation: aq-question-in 460ms var(--ease-overshoot) calc(280ms + var(--aq-i) * 140ms) both;
+}
+
+.aq-question-num {
+  font-size: 20px;
+  color: var(--theme-process);
+}
+
+.aq-q-icon {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.aq-question-label {
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+}
+
+.aq-division {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  transition: opacity 460ms var(--ease-soft);
+}
+
+[data-state="question-forward"] .aq-division {
+  opacity: 1;
+  transition-delay: 640ms;
+}
+
+.aq-role {
+  padding: 4px 14px;
+  border: 2px dashed var(--theme-dashed-line);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: var(--text-2);
+}
+
+.aq-connector {
+  flex: 1;
+  border-top: 2px dashed var(--rule);
+  transform: scaleX(0.12);
+  transition: transform 560ms var(--ease-soft);
+}
+
+.aq-connector.is-left {
+  transform-origin: left;
+}
+
+.aq-connector.is-right {
+  transform-origin: right;
+}
+
+[data-state="question-forward"] .aq-connector {
+  transform: scaleX(1);
+}
+
+[data-state="question-forward"] .aq-connector.is-left {
+  transition-delay: 760ms;
+}
+
+[data-state="question-forward"] .aq-connector.is-right {
+  transition-delay: 820ms;
+}
+
+.aq-division-q {
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--theme-warning);
+  white-space: nowrap;
+}
+
+/* ── 右侧现场图（持续元素） ───────────────────────────── */
+
+.aq-media {
+  margin: 0;
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding-bottom: 24px;
+}
+
+.aq-media-frame {
+  overflow: hidden;
+  padding: 0;
+  animation: aq-media-in 720ms var(--ease-soft) 180ms backwards;
+}
+
+.aq-media-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.aq-media-note {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.08em;
+  color: var(--text-mute);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes aq-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes aq-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes aq-media-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes aq-status-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes aq-travel {
+  0% {
+    left: 2px;
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 58px);
+    opacity: 1;
+  }
+}
+
+@keyframes aq-stamp {
+  0% {
+    opacity: 0;
+    transform: rotate(-16deg) scale(1.7);
+  }
+  62% {
+    opacity: 1;
+    transform: rotate(-7deg) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-7deg) scale(1);
+  }
+}
+
+@keyframes aq-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes aq-question-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

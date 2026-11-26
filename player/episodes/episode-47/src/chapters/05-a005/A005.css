@@ -1,0 +1,435 @@
+/* 05-a005 · A005 split-compare-with-pivot
+   mechanism: compare-to-pivot — 左右两条承接路径等权并列，底部枢纽把两者收束为连接边界
+   prefix: a5- */
+
+.a5-scene {
+  justify-content: flex-start;
+}
+
+.a5-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.a5-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+  animation: a5-rise 480ms var(--ease-soft) backwards;
+}
+
+.a5-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 60px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--theme-structural);
+  animation: a5-rise 560ms var(--ease-expo) 80ms backwards;
+}
+
+.a5-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin-top: 24px;
+}
+
+/* ── 左右两条路径 ──────────────────────────────────────── */
+
+.a5-paths {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 130px 1fr;
+}
+
+.a5-path {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px 28px;
+  border: var(--bw-2) solid var(--theme-structural);
+  border-radius: 12px;
+  background: var(--theme-paper);
+  box-shadow: var(--card-shadow);
+  animation: a5-rise 600ms var(--ease-expo) backwards;
+}
+
+.a5-path-left {
+  animation-delay: 120ms;
+}
+
+.a5-path-right {
+  animation-delay: 200ms;
+}
+
+.a5-path-tag {
+  align-self: flex-start;
+  padding: 3px 12px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  color: var(--theme-process);
+  border: 2px solid var(--theme-process);
+}
+
+.a5-path-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--theme-structural);
+}
+
+.a5-path-note {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+/* 左：模块化扩展 */
+
+.a5-modules {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-template-rows: repeat(2, 160px);
+  align-content: center;
+  gap: 14px;
+  margin-top: 14px;
+}
+
+.a5-mod {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-height: 0;
+  padding: 16px 16px 14px;
+  background: var(--theme-surface-2);
+  border: 2px solid var(--theme-rule);
+  animation: a5-mod-in 480ms var(--ease-overshoot) backwards;
+  animation-delay: calc(420ms + var(--a5-i) * 110ms);
+}
+
+.a5-mod-tag {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.12em;
+  color: var(--theme-process);
+}
+
+.a5-mod-name {
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--theme-structural);
+}
+
+.a5-mod-line {
+  display: block;
+  height: 4px;
+  background: var(--rule);
+}
+
+.a5-mod-line.is-short {
+  width: 62%;
+}
+
+.a5-mod.is-add {
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--theme-process-surface);
+  border: 2px dashed var(--theme-process);
+  animation-delay: 980ms;
+}
+
+.a5-mod-plus {
+  font-family: var(--font-mono);
+  font-size: 34px;
+  line-height: 1;
+  color: var(--theme-process);
+}
+
+.a5-mod-add-note {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  color: var(--theme-process);
+}
+
+/* 右：中间件接入 */
+
+.a5-bridge {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: auto;
+}
+
+.a5-bridge-box {
+  flex: 0 0 200px;
+  padding: 16px 10px;
+  font-family: var(--font-display-cn);
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.25;
+  text-align: center;
+  color: var(--theme-structural);
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+}
+
+.a5-bridge-box.is-system {
+  flex-basis: 220px;
+}
+
+.a5-bridge-box.is-middleware {
+  position: relative;
+  flex-basis: 190px;
+  color: var(--theme-process);
+  background: var(--theme-process-surface);
+  border-color: var(--theme-process);
+  animation: a5-mw-focus 900ms var(--ease-soft) 2400ms backwards;
+}
+
+.a5-bridge-box.is-ident {
+  flex-basis: 190px;
+  color: var(--theme-paper);
+  background: var(--theme-structural);
+}
+
+.a5-mw-tag {
+  position: absolute;
+  top: -15px;
+  left: 50%;
+  padding: 2px 9px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-style: normal;
+  letter-spacing: 0.08em;
+  color: var(--theme-process);
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-process);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.a5-bridge-wire {
+  flex: 1;
+  height: 3px;
+  background: var(--theme-process);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: a5-grow-x 620ms var(--ease-expo) both;
+}
+
+.a5-bridge-wire.is-first {
+  animation-delay: 520ms;
+}
+
+.a5-bridge-wire.is-second {
+  animation-delay: 760ms;
+}
+
+.a5-bridge-note {
+  margin: 18px 0 auto;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.03em;
+  color: var(--text-mute);
+}
+
+/* ── 中间“或” ──────────────────────────────────────────── */
+
+.a5-or {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 0;
+  animation: a5-rise 520ms var(--ease-soft) 640ms backwards;
+}
+
+.a5-or-line {
+  flex: 1;
+  width: 0;
+  border-left: var(--rule-w) var(--rule-style) var(--rule);
+}
+
+.a5-or-badge {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--theme-warning);
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-warning);
+  box-shadow: 3px 4px 0 var(--theme-offset-shadow);
+}
+
+/* ── 底部枢纽：连接边界 ────────────────────────────────── */
+
+.a5-pivot {
+  position: relative;
+  height: 150px;
+  margin-top: 20px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 460ms var(--ease-soft), transform 460ms var(--ease-soft);
+}
+
+.a5-pivot.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.a5-pivot-line {
+  position: absolute;
+  left: 90px;
+  right: 90px;
+  top: 62px;
+  height: 3px;
+  background: var(--theme-structural);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 760ms var(--ease-expo);
+}
+
+.a5-pivot.is-on .a5-pivot-line {
+  transform: scaleX(1);
+  transition-delay: 260ms;
+}
+
+.a5-pivot-tag {
+  position: absolute;
+  top: 40px;
+  padding: 8px 18px;
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--theme-structural);
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+  box-shadow: 3px 4px 0 var(--theme-offset-shadow);
+}
+
+.a5-pivot-tag.is-left {
+  left: 0;
+}
+
+.a5-pivot-tag.is-right {
+  right: 0;
+}
+
+.a5-pivot-plate {
+  position: absolute;
+  left: 50%;
+  top: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 16px 34px;
+  color: var(--theme-paper);
+  background: var(--theme-structural);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  transform: translateX(-50%) scale(0.96);
+  opacity: 0;
+  transition: opacity 460ms var(--ease-soft), transform 460ms var(--ease-overshoot);
+}
+
+.a5-pivot.is-on .a5-pivot-plate {
+  opacity: 1;
+  transform: translateX(-50%) scale(1);
+  transition-delay: 760ms;
+}
+
+.a5-pivot-kicker {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process-surface);
+}
+
+.a5-pivot-name {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.a5-pivot-note {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.04em;
+  color: var(--text-mute);
+}
+
+/* ── 动效 ──────────────────────────────────────────────── */
+
+@keyframes a5-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a5-mod-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a5-grow-x {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}
+
+@keyframes a5-mw-focus {
+  0% {
+    box-shadow: 0 0 0 0 var(--accent-glow);
+  }
+  60% {
+    box-shadow: 0 0 0 8px var(--accent-soft);
+  }
+  100% {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}

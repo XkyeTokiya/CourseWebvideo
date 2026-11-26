@@ -1,0 +1,338 @@
+/* A004 · 位置可变，职责不变 — condition-key-goal
+   mechanism: condition-to-boundary — 条件区并列给出两种落点，关键区固定
+   “只认保护内容”的职责边界，目标区收束；不落到产品实例或接口配置。
+   prefix: dp- */
+
+.dp-scene {
+  justify-content: flex-start;
+  gap: 24px;
+}
+
+/* ── 顶部 ─────────────────────────────────────────────── */
+
+.dp-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.dp-head-main {
+  min-width: 0;
+}
+
+.dp-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  color: var(--theme-process);
+}
+
+.dp-title {
+  margin: 12px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 68px;
+  font-weight: 900;
+  line-height: 1.12;
+  color: var(--theme-structural);
+}
+
+.dp-head-side {
+  flex: none;
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: right;
+}
+
+.dp-head-tag {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.06em;
+  color: var(--text-2);
+}
+
+.dp-head-note {
+  margin: 0;
+  font-size: 20px;
+  color: var(--text-mute);
+}
+
+/* ── 条件区：两种落点 + 同一个职责 ────────────────────── */
+
+.dp-condition {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 180px 1fr;
+  gap: 28px;
+  align-items: center;
+  transition: opacity var(--dur-slow) var(--ease-soft);
+}
+
+.is-fixed .dp-condition {
+  opacity: 0.78;
+}
+
+.dp-pos {
+  padding: 26px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 320px;
+  animation: dp-card-in 560ms var(--ease-overshoot) backwards;
+}
+
+.dp-pos:last-of-type {
+  animation-delay: 160ms;
+}
+
+.dp-pos-tag {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.12em;
+  color: var(--theme-process);
+}
+
+.dp-pos-name {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--theme-structural);
+}
+
+.dp-pos-note {
+  margin: auto 0 0;
+  font-size: 20px;
+  color: var(--text-mute);
+}
+
+.dp-glyph {
+  width: 100%;
+  max-width: 380px;
+  height: auto;
+}
+
+.dp-chip-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 4px 0;
+}
+
+.dp-chip-wrap .dp-glyph {
+  max-width: 210px;
+}
+
+.dp-glyph-line {
+  stroke: var(--theme-dashed-line);
+  stroke-width: 2;
+  stroke-dasharray: 8 6;
+}
+
+.dp-glyph-node {
+  fill: var(--theme-cool-surface);
+  stroke: var(--theme-structural);
+  stroke-width: 2;
+}
+
+.dp-glyph-node.is-active {
+  fill: var(--theme-process-surface);
+  stroke: var(--theme-process);
+  stroke-width: 3;
+}
+
+.dp-glyph-dot {
+  fill: var(--theme-process);
+}
+
+.dp-chip-body {
+  fill: var(--theme-paper);
+  stroke: var(--theme-structural);
+  stroke-width: 3;
+}
+
+.dp-chip-core {
+  fill: var(--theme-process-surface);
+  stroke: var(--theme-process);
+  stroke-width: 2;
+}
+
+.dp-chip-pin {
+  stroke: var(--theme-structural);
+  stroke-width: 2;
+}
+
+.dp-chip-dot {
+  fill: var(--theme-process);
+}
+
+/* 中心的职责令牌：两边都可落 */
+
+.dp-token {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  animation: dp-token-in 620ms var(--ease-overshoot) 220ms backwards;
+}
+
+.dp-token::before,
+.dp-token::after {
+  content: "";
+  position: absolute;
+  top: 36px;
+  width: 28px;
+  border-top: 2px dashed var(--theme-dashed-line);
+}
+
+.dp-token::before {
+  right: 100%;
+}
+
+.dp-token::after {
+  left: 100%;
+}
+
+.dp-token-id {
+  display: inline-block;
+  padding: 8px 18px;
+  font-size: 48px;
+  color: var(--theme-process);
+  background: var(--theme-process-surface);
+  border: 3px solid var(--theme-process);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+}
+
+.dp-token-note {
+  width: 170px;
+  text-align: center;
+  font-size: 18px;
+  line-height: 1.4;
+  color: var(--text-mute);
+}
+
+/* ── 关键区：职责边界 ─────────────────────────────────── */
+
+.dp-key {
+  padding: 22px 32px;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  background: var(--theme-paper);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--dur-slow) var(--ease-soft),
+    transform var(--dur-slow) var(--ease-soft);
+}
+
+.is-fixed .dp-key {
+  opacity: 1;
+  transform: none;
+  transition-delay: 140ms;
+}
+
+.dp-key-label {
+  flex: none;
+  padding: 4px 12px;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.08em;
+  color: var(--theme-process);
+  border: 2px solid var(--theme-process);
+}
+
+.dp-key-text {
+  margin: 0;
+  font-size: 38px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.dp-excluded {
+  margin-left: auto;
+  display: flex;
+  gap: 14px;
+}
+
+.dp-excluded-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  font-size: 20px;
+  color: var(--text-mute);
+  border: 2px dashed var(--rule);
+  text-decoration: line-through;
+  text-decoration-color: var(--theme-danger);
+}
+
+.dp-excluded-item b {
+  font-size: 24px;
+  line-height: 1;
+  color: var(--theme-danger);
+  text-decoration: none;
+}
+
+/* ── 目标区：结论 ─────────────────────────────────────── */
+
+.dp-goal {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding-top: 14px;
+  border-top: 2px dashed var(--rule);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.is-fixed .dp-goal {
+  opacity: 1;
+  transform: none;
+  transition-delay: 260ms;
+}
+
+.dp-goal-label {
+  padding: 3px 12px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: var(--theme-process);
+  border: 2px solid var(--theme-process);
+}
+
+.dp-goal p {
+  margin: 0;
+  font-size: 23px;
+  color: var(--text-2);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes dp-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dp-token-in {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

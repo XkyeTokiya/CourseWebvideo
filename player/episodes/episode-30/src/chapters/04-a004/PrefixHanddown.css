@@ -1,0 +1,349 @@
+/* a004 · prefix-handdown
+   recipe: linear-steps-to-result — 企业侧申请轨道收束到前缀与层级归属
+   mechanism: ordered-progression — 申请成立后展开前缀范围与逐层责任
+   prefix: dn- */
+
+.dn-scene {
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+.dn-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dn-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 60px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--theme-structural);
+  animation: dn-rise 560ms var(--ease-soft) backwards;
+}
+
+.dn-lead {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-2);
+  animation: dn-rise 560ms var(--ease-soft) 80ms backwards;
+}
+
+.dn-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 620px 1020px;
+  gap: 60px;
+}
+
+/* ── 左：企业侧申请链 ─────────────────────────────────── */
+
+.dn-link {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 30px;
+  transition: opacity 620ms var(--ease-soft);
+}
+
+.dn-scene.is-prefix .dn-link {
+  opacity: 0.58;
+}
+
+.dn-node {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 20px 24px;
+  background: var(--surface);
+  border: 2px solid var(--rule);
+}
+
+.dn-node-kicker {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.18em;
+  color: var(--text-faint);
+}
+
+.dn-node-name {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.dn-node-sub {
+  font-size: 20px;
+  color: var(--text-mute);
+}
+
+.dn-node.is-enterprise {
+  border-color: var(--theme-process);
+  background: var(--theme-process-surface);
+}
+
+.dn-lanes {
+  position: relative;
+  flex: 1;
+  min-height: 150px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  padding-left: 46px;
+}
+
+.dn-lanes::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 6px;
+  bottom: 6px;
+  border-left: 2px dashed var(--theme-dashed-line);
+}
+
+.dn-lane {
+  font-size: 26px;
+  font-weight: 800;
+  animation: dn-lane-in 520ms var(--ease-soft) backwards;
+}
+
+.dn-lane.is-up {
+  color: var(--theme-process);
+  animation-delay: 220ms;
+}
+
+.dn-lane.is-down {
+  color: var(--theme-structural);
+  animation-delay: 360ms;
+}
+
+.dn-oppose {
+  margin-top: auto;
+  padding-top: 18px;
+  border-top: 2px dashed var(--theme-dashed-line);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 520ms var(--ease-soft), transform 520ms var(--ease-soft);
+}
+
+.dn-scene.is-distinguished .dn-oppose {
+  opacity: 1;
+  transform: none;
+}
+
+.dn-oppose-lead {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--theme-structural);
+}
+
+.dn-oppose-chip {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 4px 12px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  color: var(--text-faint);
+  border: 1px dashed var(--theme-dashed-line);
+}
+
+/* ── 右：前缀范围与逐层归属 ───────────────────────────── */
+
+.dn-scope {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 30px;
+  opacity: 0.45;
+  transition: opacity 620ms var(--ease-soft);
+}
+
+.dn-scene.is-prefix .dn-scope {
+  opacity: 1;
+}
+
+.dn-prefix {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 520ms var(--ease-soft), transform 520ms var(--ease-soft);
+  padding-bottom: 18px;
+  border-bottom: var(--rule-w) var(--rule-style) var(--rule);
+}
+
+.dn-scene.is-prefix .dn-prefix {
+  opacity: 1;
+  transform: none;
+}
+
+.dn-prefix-top {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.dn-prefix-label {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.2em;
+  color: var(--theme-process);
+}
+
+.dn-prefix-token {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  letter-spacing: 0.3em;
+  color: var(--theme-structural);
+}
+
+.dn-prefix-def {
+  margin: 14px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 31px;
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--theme-structural);
+}
+
+.dn-rows {
+  display: flex;
+  flex-direction: column;
+}
+
+.dn-row {
+  width: 100%;
+  height: 125px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 0 24px;
+  background: var(--surface-2);
+  border: 2px solid var(--rule);
+  transition: width 700ms var(--ease-soft);
+}
+
+.dn-scene.is-ranged .dn-row:nth-of-type(1) {
+  width: 100%;
+}
+
+.dn-scene.is-ranged .dn-row:nth-of-type(2) {
+  width: 78%;
+}
+
+.dn-scene.is-ranged .dn-row:nth-of-type(3) {
+  width: 58%;
+}
+
+.dn-abbr {
+  flex: none;
+  font-size: 34px;
+  color: var(--theme-structural);
+}
+
+.dn-row-name {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.dn-row-side {
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.dn-scope-label {
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--theme-process);
+  opacity: 0;
+  transition: opacity 480ms var(--ease-soft) 240ms;
+}
+
+.dn-scene.is-ranged .dn-scope-label {
+  opacity: 1;
+}
+
+.dn-tag {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.12em;
+  color: var(--text-faint);
+  opacity: 0;
+  transition: opacity 480ms var(--ease-soft) 220ms;
+}
+
+.dn-scene.is-settled .dn-tag {
+  opacity: 1;
+}
+
+.dn-hand {
+  height: 30px;
+  display: flex;
+  align-items: center;
+  padding-left: 20px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.14em;
+  color: var(--text-faint);
+  opacity: 0;
+  transition: opacity 420ms var(--ease-soft);
+}
+
+.dn-scene.is-ranged .dn-hand {
+  opacity: 1;
+}
+
+.dn-summary {
+  margin: auto 0 0;
+  padding-top: 16px;
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--text-2);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 520ms var(--ease-soft), transform 520ms var(--ease-soft);
+}
+
+.dn-scene.is-settled .dn-summary {
+  opacity: 1;
+  transform: none;
+  transition-delay: 200ms;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes dn-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dn-lane-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

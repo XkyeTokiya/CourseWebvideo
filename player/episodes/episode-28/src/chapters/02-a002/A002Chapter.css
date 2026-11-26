@@ -1,0 +1,302 @@
+/* A002 · layered-bands-with-side-notes
+   mechanism: collaboration-to-scope — 分层协作的层带持续，范围卡收窄到两端
+   prefix: a2- */
+
+.a2-scene {
+  justify-content: flex-start;
+  gap: 32px;
+}
+
+.a2-head {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.a2-title {
+  margin: 0;
+  flex: 0 0 auto;
+  font-family: var(--font-display-cn);
+  font-size: 60px;
+  font-weight: 900;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+  animation: a2-rise 620ms var(--ease-overshoot) backwards;
+}
+
+.a2-head-rule {
+  flex: 1 1 auto;
+  width: auto;
+}
+
+/* ── 主区 ─────────────────────────────────────────────── */
+
+.a2-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 400px;
+  gap: 64px;
+  align-items: center;
+  padding-bottom: 20px;
+}
+
+.a2-diagram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  transition: transform 820ms var(--ease-soft);
+}
+
+.a2-scene[data-state="layers-visible"] .a2-diagram {
+  transform: translateX(230px);
+}
+
+/* 注册 / 查询 两条链路的出口 */
+
+.a2-outcomes {
+  position: relative;
+  width: 100%;
+  height: 62px;
+}
+
+.a2-outcome {
+  position: absolute;
+  top: 0;
+  transform: translateX(-50%);
+  padding: 8px 22px;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--theme-process);
+  background: var(--theme-process-surface);
+  border: 2px solid var(--theme-process);
+  animation: a2-outcome-in 480ms var(--ease-overshoot) 480ms backwards;
+}
+
+.a2-outcome:nth-child(1) {
+  left: 46%;
+}
+
+.a2-outcome:nth-child(2) {
+  left: 58%;
+}
+
+/* 层带 */
+
+.a2-stack {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.a2-band {
+  position: relative;
+  height: 112px;
+  background: var(--surface-2);
+  border: 2px solid var(--rule);
+  border-left: 10px solid var(--rule);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+  display: flex;
+  align-items: center;
+  padding-left: 34px;
+  transition: opacity 460ms var(--ease-soft),
+    border-color 460ms var(--ease-soft);
+  animation: a2-band-in 560ms var(--ease-soft) backwards;
+}
+
+.a2-band-first {
+  animation-delay: 180ms;
+}
+
+.a2-band-first::before,
+.a2-band-last::before {
+  content: "";
+  position: absolute;
+  left: 34px;
+  right: 34px;
+  top: 50%;
+  border-top: 2px dashed var(--rule);
+  opacity: 0.75;
+  transition: opacity 420ms var(--ease-soft);
+}
+
+.a2-scene.is-scope .a2-band-first::before,
+.a2-scene.is-scope .a2-band-last::before {
+  opacity: 0;
+}
+
+.a2-band-middle {
+  animation-delay: 320ms;
+}
+
+.a2-band-last {
+  animation-delay: 460ms;
+}
+
+.a2-band-caption {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text-2);
+  transition: opacity 460ms var(--ease-soft);
+}
+
+.a2-band-name {
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--theme-process);
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: opacity 420ms var(--ease-soft),
+    transform 460ms var(--ease-soft);
+}
+
+.a2-scene.is-scope .a2-band-first,
+.a2-scene.is-scope .a2-band-last {
+  border-left-color: var(--theme-process);
+}
+
+.a2-scene.is-scope .a2-band-name {
+  opacity: 1;
+  transform: none;
+  transition-delay: 220ms;
+}
+
+.a2-scene.is-scope .a2-band-middle {
+  opacity: 0.55;
+}
+
+/* 注册与查询链路 */
+
+.a2-thread {
+  position: absolute;
+  top: -20px;
+  bottom: -20px;
+  width: 0;
+  border-left: 3px dashed var(--theme-process);
+  transform-origin: bottom;
+  animation: a2-thread-draw 720ms var(--ease-soft) 620ms backwards;
+}
+
+.a2-thread-one {
+  left: 46%;
+}
+
+.a2-thread-two {
+  left: 58%;
+}
+
+/* 工业对象 */
+
+.a2-object {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding: 16px 30px;
+  background: var(--theme-cool-surface);
+  border: 2px dashed var(--theme-dashed-line);
+  animation: a2-rise 520ms var(--ease-overshoot) 780ms backwards;
+}
+
+.a2-object-label {
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.a2-object-items {
+  font-size: 24px;
+  color: var(--text-2);
+}
+
+/* 范围卡 */
+
+.a2-scope {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 42px 38px;
+  opacity: 0;
+  transform: translateX(48px);
+  transition: opacity 520ms var(--ease-soft), transform 680ms var(--ease-soft);
+}
+
+.a2-scene.is-scope .a2-scope {
+  opacity: 1;
+  transform: none;
+  transition: opacity 520ms var(--ease-soft) 160ms,
+    transform 680ms var(--ease-soft) 160ms;
+}
+
+.a2-scope-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.a2-scope-hero {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1.12;
+  color: var(--theme-structural);
+}
+
+.a2-scope-note {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a2-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a2-outcome-in {
+  from {
+    opacity: 0;
+    transform: translate(-50%, 16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes a2-band-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scaleX(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a2-thread-draw {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}

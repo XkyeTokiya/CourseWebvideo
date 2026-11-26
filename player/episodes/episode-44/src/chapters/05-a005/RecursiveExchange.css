@@ -1,0 +1,472 @@
+/* 05-a005 · condition-key-goal
+   mechanism: request-response-progression — 条件区先立递归请求与及时响应，
+   关键区接住返回解析信息的方向，目标区再把 2021 年导则的协议要求收束到通信能力。
+   prefix: a5- */
+
+.a5-scene {
+  gap: 18px;
+}
+
+/* ── 标题区 ───────────────────────────────────────────── */
+
+.a5-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.a5-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+  animation: a5-fade-in 520ms var(--ease-soft) backwards;
+}
+
+.a5-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: 0.01em;
+  color: var(--theme-structural);
+  animation: a5-fade-in 560ms var(--ease-soft) 80ms backwards;
+}
+
+.a5-sub {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 28px;
+  letter-spacing: 0.03em;
+  color: var(--text-2);
+  animation: a5-fade-in 560ms var(--ease-soft) 160ms backwards;
+}
+
+/* ── 主区：交互方向 + 协议要求 ────────────────────────── */
+
+.a5-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* 交互区 */
+
+.a5-flow {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 28px;
+  border: 3px solid var(--theme-structural);
+  border-radius: var(--r-card);
+  background: var(--surface-2);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  animation: a5-fade-in 560ms var(--ease-soft) 220ms backwards;
+}
+
+.a5-flow-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.a5-flow-kicker {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+}
+
+.a5-flow-tag {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.08em;
+  color: var(--theme-process);
+}
+
+.a5-flow-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr) 300px;
+  gap: 30px;
+  align-items: center;
+}
+
+.a5-node {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 240px;
+  padding: 20px;
+  border: 3px solid var(--theme-structural);
+  border-radius: var(--r-card);
+  background: var(--surface-2);
+  animation: a5-node-in 520ms var(--ease-overshoot) both;
+}
+
+.a5-node.is-responder {
+  border-color: var(--theme-process);
+  background: var(--theme-process-surface);
+  animation-delay: 120ms;
+}
+
+.a5-node-kicker {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+}
+
+.a5-node-name {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 38px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.a5-node.is-responder .a5-node-name {
+  color: var(--theme-process);
+}
+
+.a5-node-role {
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 700;
+  text-align: center;
+  color: var(--text-2);
+}
+
+/* 两条方向箭头 */
+
+.a5-arrows {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 46px;
+}
+
+.a5-arrow {
+  position: relative;
+  min-width: 0;
+  height: 74px;
+}
+
+.a5-arrow-label {
+  position: absolute;
+  top: -26px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.04em;
+  color: var(--theme-process);
+}
+
+.a5-arrow.is-response .a5-arrow-label {
+  color: var(--theme-structural);
+}
+
+.a5-arrow svg {
+  display: block;
+  width: 100%;
+  height: 74px;
+  overflow: visible;
+}
+
+.a5-arrow-line {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: a5-draw 700ms var(--ease-soft) 340ms forwards;
+}
+
+.a5-arrow-line.is-response-line {
+  stroke: var(--theme-structural);
+  animation-delay: 520ms;
+}
+
+.a5-arrow-head {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.a5-arrow.is-response .a5-arrow-head {
+  stroke: var(--theme-structural);
+}
+
+.a5-packet {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border-radius: 50%;
+  animation: a5-packet-right 3s linear infinite;
+}
+
+.a5-packet.is-request {
+  background: var(--theme-process);
+  box-shadow: 0 0 0 4px var(--theme-process-surface);
+}
+
+.a5-packet.is-response {
+  background: var(--theme-structural);
+  box-shadow: 0 0 0 4px var(--theme-cool-surface);
+  animation-name: a5-packet-left;
+  animation-delay: 0.8s;
+}
+
+.a5-flow-note {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.05em;
+  color: var(--text-mute);
+  text-align: center;
+}
+
+/* 目标区：协议要求 */
+
+.a5-protocol {
+  flex: 0 0 272px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 28px;
+  border: 3px dashed var(--rule);
+  border-radius: var(--r-card);
+  overflow: hidden;
+  transition: border-color 420ms var(--ease-soft), background 420ms var(--ease-soft);
+}
+
+.a5-protocol.is-on {
+  border-style: solid;
+  border-color: var(--theme-structural);
+  background: var(--theme-process-surface);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  animation: a5-rail-in 480ms var(--ease-soft) backwards;
+}
+
+.a5-protocol-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.a5-protocol-kicker {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+}
+
+.a5-protocol-tag {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.08em;
+  color: var(--text-faint);
+}
+
+.a5-protocol.is-on .a5-protocol-tag {
+  color: var(--theme-process);
+}
+
+.a5-pending {
+  margin: auto 0;
+  text-align: center;
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text-faint);
+}
+
+.a5-protocol-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.a5-exact {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 29px;
+  font-weight: 900;
+  line-height: 1.42;
+  color: var(--theme-structural);
+  animation: a5-copy-in 480ms var(--ease-soft) 80ms backwards;
+}
+
+.a5-protocol-row {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  min-width: 0;
+}
+
+.a5-protocols {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.a5-protocol-chip {
+  padding: 6px 18px;
+  border: 2.5px solid var(--theme-structural);
+  border-radius: 3px;
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--theme-structural);
+  animation: a5-chip-in 420ms var(--ease-overshoot) both;
+  animation-delay: calc(160ms + var(--a5-i) * 90ms);
+}
+
+.a5-floor {
+  flex: none;
+  margin-left: auto;
+  padding: 6px 18px;
+  border: 3.5px solid var(--theme-warning);
+  font-family: var(--font-display-cn);
+  font-size: 25px;
+  font-weight: 900;
+  color: var(--theme-warning);
+  transform: rotate(-3deg);
+  animation: a5-stamp-in 440ms var(--ease-overshoot) 640ms both;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a5-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a5-node-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a5-rail-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a5-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a5-chip-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a5-stamp-in {
+  from {
+    opacity: 0;
+    transform: rotate(-9deg) scale(1);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-3deg) scale(1);
+  }
+}
+
+@keyframes a5-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes a5-packet-right {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 12px);
+    opacity: 0;
+  }
+}
+
+@keyframes a5-packet-left {
+  0% {
+    left: calc(100% - 12px);
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    left: 0;
+    opacity: 0;
+  }
+}

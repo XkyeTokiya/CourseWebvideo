@@ -1,0 +1,159 @@
+/* A008 · layered-bands-with-side-notes
+   mechanism: elimination-to-definition — 三条否定带落位后，侧栏给出正面定性
+   prefix: a8- */
+
+.a8-scene {
+  justify-content: flex-start;
+  gap: 30px;
+}
+
+.a8-head {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.a8-title {
+  margin: 0;
+  flex: 0 0 auto;
+  font-family: var(--font-display-cn);
+  font-size: 60px;
+  font-weight: 900;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+  animation: a8-rise 620ms var(--ease-overshoot) backwards;
+}
+
+.a8-head-rule {
+  flex: 1 1 auto;
+  width: auto;
+}
+
+/* ── 主区：三条否定带 + 侧栏定性 ─────────────────────── */
+
+.a8-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 470px;
+  gap: 56px;
+  align-items: center;
+}
+
+.a8-bands {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: opacity 620ms var(--ease-soft),
+    filter 620ms var(--ease-soft), transform 760ms var(--ease-soft);
+}
+
+.a8-scene[data-step="0"] .a8-bands {
+  transform: translateX(240px);
+}
+
+.a8-band {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 30px 34px;
+  min-height: 128px;
+  background: var(--surface-2);
+  border: 2px solid var(--rule);
+  border-left: 10px solid var(--theme-warning);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+  animation: a8-band-in 560ms var(--ease-soft) backwards;
+  animation-delay: calc(140ms + var(--a8-i) * 160ms);
+}
+
+.a8-key {
+  flex: 0 0 auto;
+  min-width: 132px;
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--theme-warning);
+}
+
+.a8-text {
+  font-size: 33px;
+  font-weight: 800;
+  line-height: 1.38;
+  color: var(--theme-structural);
+}
+
+/* ── 侧栏定性卡 ───────────────────────────────────────── */
+
+.a8-side {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 40px 38px;
+  opacity: 0;
+  transform: translateX(44px);
+  transition: opacity 460ms var(--ease-soft),
+    transform 620ms var(--ease-soft), box-shadow 620ms var(--ease-soft);
+}
+
+.a8-scene.is-defined .a8-side {
+  opacity: 1;
+  transform: none;
+  transition: opacity 540ms var(--ease-soft) 140ms,
+    transform 680ms var(--ease-soft) 140ms,
+    box-shadow 620ms var(--ease-soft) 140ms;
+}
+
+.a8-scene.is-defined .a8-side {
+  box-shadow: 0 0 0 3px var(--theme-structural),
+    7px 8px 0 var(--theme-offset-shadow), 0 0 0 12px var(--accent-soft);
+}
+
+.a8-side-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.a8-side-hero {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1.42;
+  color: var(--theme-structural);
+}
+
+/* 收束：否定带退让，定性卡成为焦点 */
+
+.a8-scene.is-defined .a8-bands {
+  opacity: 0.42;
+  filter: grayscale(0.45);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a8-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a8-band-in {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,211 @@
+/* a004 · 服务能力的方向与边界
+   base-scene: 标题 / 三条能力带 / 右侧落点说明 / 底部边界
+   mechanism: bands-to-landings-to-boundary — 三条带保持层序，落点逐条对应，末拍边界压住
+   prefix: a4- */
+
+.a4-scene {
+  justify-content: flex-start;
+}
+
+/* ── 标题 ─────────────────────────────────────────────── */
+
+.a4-head {
+  animation: a4-rise var(--dur-slow) var(--ease-soft) 40ms backwards;
+}
+
+.a4-kicker {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.18em;
+  color: var(--theme-warning);
+}
+
+.a4-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  line-height: 1.08;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+}
+
+.a4-lede {
+  margin: 10px 0 0;
+  font-size: 27px;
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+/* ── 三条能力带 ───────────────────────────────────────── */
+
+.a4-bands {
+  flex: 1;
+  min-height: 0;
+  margin-top: 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.a4-band {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 86px 640px minmax(0, 1fr);
+  align-items: center;
+  padding: 0 30px;
+  background: var(--surface-2);
+  border-top: 2px solid var(--theme-structural);
+  border-bottom: 2px dashed var(--rule);
+  transition: opacity var(--dur-slow) var(--ease-soft);
+  animation: a4-rise var(--dur-slow) var(--ease-soft) calc(120ms + var(--a4-i) * 120ms) backwards;
+}
+
+.a4-state-boundary-held .a4-band {
+  opacity: 0.84;
+}
+
+.a4-band-no {
+  font-size: 32px;
+  color: var(--theme-process);
+}
+
+.a4-band-name-wrap {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.a4-band-name {
+  font-family: var(--font-display-cn);
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.a4-band-alt {
+  padding: 4px 10px;
+  border: 1px dashed var(--theme-warning);
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  color: var(--theme-warning);
+}
+
+.a4-note {
+  min-width: 0;
+  padding-left: 30px;
+  border-left: 2px dashed var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.a4-note-kicker {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.a4-note-text {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.35;
+  font-weight: 700;
+  color: var(--text-2);
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.a4-state-landings-mapped .a4-note-text,
+.a4-state-boundary-held .a4-note-text {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(160ms + var(--a4-i) * 150ms);
+}
+
+/* ── 底部边界 ─────────────────────────────────────────── */
+
+.a4-boundary {
+  height: 112px;
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1.3fr);
+  align-items: center;
+  gap: 30px;
+  padding: 0 30px;
+  border-top: 2px solid var(--theme-structural);
+  border-bottom: 2px solid var(--theme-structural);
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.a4-state-boundary-held .a4-boundary {
+  opacity: 1;
+  transform: none;
+  transition-delay: 140ms;
+}
+
+.a4-boundary-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.a4-boundary-kicker {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.a4-boundary-claim {
+  font-family: var(--font-display-cn);
+  font-size: 38px;
+  line-height: 1.1;
+  font-weight: 900;
+}
+
+.a4-boundary-claim--direction {
+  color: var(--theme-process);
+}
+
+.a4-boundary-claim--result {
+  color: var(--theme-warning);
+}
+
+.a4-boundary-note {
+  font-size: 20px;
+  color: var(--text-mute);
+}
+
+.a4-boundary-neq {
+  font-family: var(--font-display-cn);
+  font-size: 64px;
+  line-height: 1;
+  font-weight: 900;
+  color: var(--theme-warning);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a4-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

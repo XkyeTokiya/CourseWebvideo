@@ -1,0 +1,303 @@
+/* a007 · 燃气场景：安全芯片与监管链路
+   mechanism: persistent-media-reading — 现场语境图持续，左侧对象、载体、动作卡片依次落位，差异说明压在动作卡之后
+   prefix: gx- */
+
+.gx-scene {
+  gap: 26px;
+}
+
+/* ── 标题区 ───────────────────────────────────────────── */
+
+.gx-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.gx-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  animation: gx-fade 600ms var(--ease-soft) backwards;
+}
+
+.gx-head-rule {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.gx-head-rule span {
+  width: 96px;
+  height: 4px;
+  background: var(--accent);
+}
+
+.gx-head-rule::after {
+  content: "";
+  flex: 1;
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+}
+
+/* ── 主区：卡片区 + 现场图 ────────────────────────────── */
+
+.gx-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 940px minmax(0, 1fr);
+  gap: 60px;
+}
+
+.gx-left {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+/* 对象卡与载体卡 */
+.gx-pair {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.gx-card {
+  min-height: 0;
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  background: var(--surface-2);
+  border: 2px solid var(--text);
+  animation: gx-rise 620ms var(--ease-soft) backwards;
+}
+
+.gx-carrier {
+  animation-delay: 140ms;
+}
+
+.gx-kicker {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+.gx-name {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.gx-glyph {
+  display: block;
+  width: 150px;
+  height: 120px;
+  margin-top: auto;
+  align-self: flex-end;
+  overflow: visible;
+}
+
+/* 动作卡 */
+.gx-action {
+  padding: 22px 26px 24px;
+  background: var(--surface-3);
+  border: 2px dashed var(--rule);
+  transition: border-color 520ms var(--ease-soft);
+}
+
+.gx-action.is-on {
+  border-style: solid;
+}
+
+.gx-actions {
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 34px;
+}
+
+.gx-actions li {
+  padding: 9px 0;
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+  font-family: var(--font-display-cn);
+  font-size: 31px;
+  font-weight: 900;
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+}
+
+.gx-action.is-on .gx-actions li {
+  opacity: 1;
+  transform: none;
+}
+
+.gx-action.is-on .gx-actions li:nth-child(1) {
+  transition-delay: 60ms;
+}
+
+.gx-action.is-on .gx-actions li:nth-child(2) {
+  transition-delay: 140ms;
+}
+
+.gx-action.is-on .gx-actions li:nth-child(3) {
+  transition-delay: 220ms;
+}
+
+.gx-action.is-on .gx-actions li:nth-child(4) {
+  transition-delay: 300ms;
+}
+
+/* 与热力的差异 */
+.gx-diff {
+  height: 0;
+  padding: 0 26px;
+  display: flex;
+  align-items: baseline;
+  gap: 26px;
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 0 solid transparent;
+  opacity: 0;
+  transition: height 560ms var(--ease-soft), padding 560ms var(--ease-soft),
+    opacity 420ms var(--ease-soft), border-width 560ms var(--ease-soft);
+}
+
+.gx-diff.is-on {
+  height: 91px;
+  padding: 20px 26px;
+  border-top: 3px solid var(--accent);
+  border-bottom-width: var(--rule-w);
+  border-bottom-style: dashed;
+  border-bottom-color: var(--rule);
+  opacity: 1;
+  transition-delay: 120ms;
+}
+
+.gx-diff-label {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+}
+
+.gx-diff-item {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--text);
+}
+
+.gx-diff-item:last-child {
+  color: var(--accent);
+}
+
+/* 现场图 */
+.gx-media {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+  animation: gx-fade 640ms var(--ease-soft) 120ms backwards;
+}
+
+.gx-media-frame {
+  position: relative;
+  border: 2px solid var(--text);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.gx-media-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.gx-media-tag {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  padding: 6px 14px;
+  background: var(--surface-2);
+  border: 2px solid var(--text);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.08em;
+  color: var(--text-2);
+}
+
+.gx-media-cap {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  color: var(--text-mute);
+}
+
+/* 图面线条 */
+.gx-struct {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.gx-soft {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.gx-accent-stroke {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes gx-fade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes gx-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

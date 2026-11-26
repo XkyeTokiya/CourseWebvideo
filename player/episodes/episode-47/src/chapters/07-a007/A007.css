@@ -1,0 +1,485 @@
+/* 07-a007 · A007 image-with-summary-rail
+   mechanism: persistent-media-reading — 现场图与状态波形持续在左，右侧轨道按观察、
+   上报、反馈的真实顺序向下推进，维护反馈段落位后收束到深色判断块
+   prefix: a7- */
+
+.a7-scene {
+  justify-content: flex-start;
+}
+
+.a7-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.a7-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+  animation: a7-rise 480ms var(--ease-soft) backwards;
+}
+
+.a7-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--theme-structural);
+  animation: a7-rise 560ms var(--ease-expo) 80ms backwards;
+}
+
+.a7-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 860px minmax(0, 1fr);
+  gap: 56px;
+  margin-top: 26px;
+}
+
+/* ── 现场图与状态波形 ───────────────────────────────────── */
+
+.a7-media {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  align-self: start;
+}
+
+.a7-screen {
+  position: relative;
+  height: 548px;
+  overflow: hidden;
+  background: var(--theme-paper);
+  border: var(--bw-2) solid var(--theme-structural);
+  box-shadow: var(--card-shadow);
+  animation: a7-rise 620ms var(--ease-expo) 140ms backwards;
+}
+
+.a7-screen img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.a7-screen-tag {
+  position: absolute;
+  left: 22px;
+  top: 22px;
+  padding: 6px 14px;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.14em;
+  color: var(--theme-paper);
+  background: var(--theme-structural);
+}
+
+.a7-scan {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.a7-scan::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--theme-process);
+  opacity: 0;
+  animation: a7-sweep 2400ms var(--ease-soft) 600ms 1 both;
+}
+
+.a7-trace {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 22px 12px;
+  background: var(--theme-structural);
+  border: var(--bw-2) solid var(--theme-structural);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+  animation: a7-rise 560ms var(--ease-expo) 260ms backwards;
+}
+
+.a7-trace-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.a7-trace-label {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.16em;
+  color: var(--theme-paper);
+}
+
+.a7-trace-note {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  color: var(--theme-paper);
+  opacity: 0.62;
+}
+
+.a7-trace-wave {
+  display: block;
+  width: 100%;
+  height: 86px;
+}
+
+.a7-trace-wave path {
+  fill: none;
+  stroke: var(--theme-process-surface);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: a7-draw 1600ms var(--ease-soft) 700ms both;
+}
+
+.a7-cap {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  color: var(--text-mute);
+}
+
+.a7-cap span:last-child {
+  color: var(--text-faint);
+}
+
+/* ── 右侧状态轨道 ───────────────────────────────────────── */
+
+.a7-rail {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.a7-steps {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-left: 68px;
+}
+
+.a7-spine {
+  position: absolute;
+  left: 21px;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  background: repeating-linear-gradient(
+    180deg,
+    var(--theme-dashed-line) 0 10px,
+    transparent 10px 20px
+  );
+  transform-origin: top center;
+  transform: scaleY(0.5);
+  transition: transform 760ms var(--ease-expo);
+}
+
+.a7-scene.is-report .a7-spine {
+  transform: scaleY(0.78);
+}
+
+.a7-scene.is-feedback .a7-spine {
+  transform: scaleY(1);
+}
+
+.a7-seg {
+  position: relative;
+}
+
+.a7-node {
+  position: absolute;
+  left: -68px;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  font-size: 21px;
+  color: var(--theme-paper);
+  background: var(--theme-structural);
+}
+
+.a7-seg-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.a7-seg-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.a7-seg-tag {
+  padding: 3px 10px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+  border: 2px solid var(--theme-process);
+}
+
+.a7-seg-tag.is-report {
+  color: var(--theme-structural);
+  border-color: var(--theme-structural);
+}
+
+.a7-seg-tag.is-feedback {
+  color: var(--theme-warning);
+  border-color: var(--theme-warning);
+}
+
+.a7-seg-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--theme-structural);
+}
+
+.a7-question {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--theme-process);
+}
+
+.a7-seg-text {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 21px;
+  line-height: 1.6;
+  color: var(--text-2);
+}
+
+.a7-seg2,
+.a7-seg3 {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 460ms var(--ease-soft), transform 460ms var(--ease-soft);
+}
+
+.a7-seg2.is-on,
+.a7-seg3.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.a7-seg2.is-on {
+  transition-delay: 120ms;
+}
+
+.a7-seg3.is-on {
+  transition-delay: 160ms;
+}
+
+/* 观察 — 上报 — 维护 */
+
+.a7-monitors {
+  display: flex;
+  align-items: flex-start;
+  gap: 28px;
+}
+
+.a7-monitor-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.a7-monitor {
+  padding: 9px 16px;
+  font-family: var(--font-display-cn);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--theme-structural);
+  background: var(--theme-cool-surface);
+  border: 2px dashed var(--theme-structural);
+}
+
+.a7-up {
+  position: relative;
+  width: 2px;
+  height: 36px;
+  background: repeating-linear-gradient(
+    180deg,
+    var(--theme-process) 0 6px,
+    transparent 6px 12px
+  );
+  transform: scaleY(0);
+  transform-origin: bottom center;
+  transition: transform 420ms var(--ease-expo);
+}
+
+.a7-up::after {
+  content: "";
+  position: absolute;
+  top: -3px;
+  left: -5px;
+  width: 12px;
+  height: 12px;
+  border-top: 2px solid var(--theme-process);
+  border-left: 2px solid var(--theme-process);
+  transform: rotate(45deg);
+}
+
+.a7-seg2.is-on .a7-up {
+  transform: scaleY(1);
+  transition-delay: 260ms;
+}
+
+.a7-reports {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 28px;
+}
+
+.a7-report {
+  position: relative;
+  padding-left: 22px;
+  font-family: var(--font-display-cn);
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--theme-structural);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 380ms var(--ease-soft), transform 380ms var(--ease-soft);
+}
+
+.a7-report::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 8px;
+  width: 9px;
+  height: 9px;
+  background: var(--theme-process);
+}
+
+.a7-seg2.is-on .a7-report {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(320ms + var(--a7-i) * 90ms);
+}
+
+/* ── 底部判断块 ─────────────────────────────────────────── */
+
+.a7-final {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 26px 32px;
+  background: var(--theme-structural);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 480ms var(--ease-soft), transform 480ms var(--ease-soft);
+}
+
+.a7-final.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.a7-loop {
+  flex: 0 0 auto;
+  width: 54px;
+  height: 54px;
+  fill: none;
+  stroke: var(--theme-process-surface);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.a7-final-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.a7-final-kicker {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.14em;
+  color: var(--theme-paper);
+  opacity: 0.68;
+}
+
+.a7-final-words {
+  display: flex;
+  align-items: baseline;
+  gap: 34px;
+}
+
+.a7-final-words span {
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: var(--theme-paper);
+}
+
+/* ── 动效 ───────────────────────────────────────────────── */
+
+@keyframes a7-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a7-sweep {
+  0% {
+    top: 6%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  86% {
+    opacity: 0.9;
+  }
+  100% {
+    top: 94%;
+    opacity: 0;
+  }
+}
+
+@keyframes a7-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

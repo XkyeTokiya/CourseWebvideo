@@ -18,7 +18,7 @@
 .a2-title {
   margin: 0;
   font-family: var(--font-display-cn);
-  font-size: 46px;
+  font-size: 54px;
   font-weight: 900;
   color: var(--text);
   animation: a2-rise 500ms var(--ease-soft) 40ms backwards;
@@ -40,9 +40,9 @@
   flex: 1;
   min-height: 0;
   display: grid;
-  grid-template-columns: 740px minmax(0, 1fr);
-  gap: 54px;
-  align-items: stretch;
+  grid-template-columns: 820px minmax(0, 1fr);
+  gap: 56px;
+  align-items: center;
 }
 
 .a2-media-col {
@@ -83,13 +83,13 @@
   background: var(--text);
   color: var(--surface-2);
   font-family: var(--font-mono);
-  font-size: 18px;
+  font-size: 21px;
   letter-spacing: 0.08em;
 }
 
 .a2-media-cap {
   margin: 0;
-  font-size: 24px;
+  font-size: 28px;
   color: var(--text-2);
   animation: a2-rise 440ms var(--ease-soft) 420ms backwards;
 }
@@ -186,7 +186,7 @@
 }
 
 .a2-plate-name {
-  font-size: 25px;
+  font-size: 29px;
   font-weight: 800;
   line-height: 1.25;
   color: var(--text);
@@ -260,7 +260,8 @@
   padding-left: 40px;
   display: flex;
   flex-direction: column;
-  gap: 16px;
+  justify-content: center;
+  gap: 24px;
 }
 
 .a2-rails::before {
@@ -275,7 +276,7 @@
 }
 
 .a2-step {
-  flex: 1;
+  flex: none;
   min-height: 0;
   display: flex;
   align-items: center;
@@ -284,11 +285,11 @@
 .a2-rail {
   position: relative;
   width: 100%;
-  padding: 20px 30px;
+  padding: 32px 34px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 12px;
+  gap: 16px;
 }
 
 .a2-step::before {
@@ -338,7 +339,7 @@
 .a2-tag {
   margin: 0;
   font-family: var(--font-mono);
-  font-size: 20px;
+  font-size: 23px;
   letter-spacing: 0.14em;
   color: var(--text-mute);
 }
@@ -349,8 +350,8 @@
 
 .a2-main-line {
   margin: 0;
-  font-size: 33px;
-  line-height: 1.45;
+  font-size: 38px;
+  line-height: 1.42;
   color: var(--text);
 }
 
@@ -379,8 +380,8 @@
 
 .a2-judge-line {
   margin: 0;
-  font-size: 30px;
-  line-height: 1.45;
+  font-size: 35px;
+  line-height: 1.42;
   color: var(--text);
   opacity: 0;
   transform: translateY(10px);
@@ -407,8 +408,8 @@
   margin: 0;
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-size: 26px;
+  gap: 14px;
+  font-size: 31px;
   font-weight: 700;
   color: var(--text-2);
   opacity: 0;
@@ -437,7 +438,7 @@
 
 .a2-boundary-line {
   margin: 0;
-  font-size: 30px;
+  font-size: 35px;
   font-weight: 800;
   color: var(--text);
 }
@@ -450,12 +451,12 @@
 
 .a2-cover-code {
   flex: none;
-  padding: 8px 20px;
+  padding: 9px 22px;
   border: 2px solid var(--text);
   border-radius: 8px;
   background: var(--surface-2);
   font-family: var(--font-mono);
-  font-size: 24px;
+  font-size: 27px;
   font-weight: 800;
   color: var(--text);
 }

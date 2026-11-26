@@ -1,0 +1,263 @@
+/* A010 · 两类能力落位 — image-with-summary-rail
+   mechanism: convergent-summary — 现场图持续在场，三条总结带依次接住两件事、
+   两类能力、共同规律；末步切到低成本全屏强调页，只承载收尾问句。
+   prefix: tc- */
+
+.tc-scene {
+  justify-content: flex-start;
+  gap: 24px;
+}
+
+/* ── 顶部 ─────────────────────────────────────────────── */
+
+.tc-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.tc-head-main {
+  min-width: 0;
+}
+
+.tc-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  color: var(--theme-process);
+}
+
+.tc-title {
+  margin: 12px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 68px;
+  font-weight: 900;
+  line-height: 1.12;
+  color: var(--theme-structural);
+}
+
+.tc-head-side {
+  flex: none;
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: right;
+}
+
+.tc-head-tag {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.06em;
+  color: var(--text-2);
+}
+
+.tc-head-note {
+  margin: 0;
+  font-size: 20px;
+  color: var(--text-mute);
+}
+
+/* ── 主体：回扣现场图 + 三条总结带 ────────────────────── */
+
+.tc-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 620px 1fr;
+  gap: 50px;
+  align-items: center;
+}
+
+.tc-media {
+  margin: 0;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tc-media-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.tc-media-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tc-media-badge {
+  flex: none;
+  padding: 4px 12px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  color: var(--theme-warning);
+  background: var(--theme-warning-surface);
+  border: 2px solid var(--theme-warning);
+}
+
+.tc-media-note {
+  font-size: 19px;
+  color: var(--text-mute);
+}
+
+.tc-rail {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.tc-rail-item {
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.tc-rail-head {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.tc-rail-idx {
+  font-size: 20px;
+  color: var(--theme-process);
+}
+
+.tc-rail-label {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.tc-pairs {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.tc-pairs span {
+  padding: 5px 14px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  color: var(--theme-structural);
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+}
+
+.tc-role-row {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.tc-role-id {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--theme-process);
+}
+
+.tc-role-text {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--theme-structural);
+}
+
+.tc-rail-note {
+  margin: 2px 0 0;
+  font-size: 19px;
+  color: var(--text-mute);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.tc-phase-2 .tc-rail-note,
+.tc-phase-3 .tc-rail-note {
+  opacity: 1;
+  transform: none;
+}
+
+.tc-law {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 900;
+  line-height: 1.5;
+  color: var(--theme-structural);
+}
+
+.tc-rail-item--roles,
+.tc-rail-item--law {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--dur-slow) var(--ease-soft),
+    transform var(--dur-slow) var(--ease-soft);
+}
+
+.tc-phase-1 .tc-rail-item--roles,
+.tc-phase-2 .tc-rail-item--roles,
+.tc-phase-3 .tc-rail-item--roles,
+.tc-phase-3 .tc-rail-item--law {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── accent：收尾问句 ─────────────────────────────────── */
+
+.tc-accent {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 30px;
+  padding: 0 150px;
+}
+
+.tc-accent-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 27px;
+  letter-spacing: 0.08em;
+  color: var(--theme-process);
+}
+
+.tc-accent-question {
+  margin: 0;
+  max-width: 1560px;
+  font-family: var(--font-display-cn);
+  font-size: 92px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--theme-structural);
+}
+
+.tc-accent-id {
+  color: var(--theme-process);
+}
+
+.tc-accent-content {
+  color: var(--theme-warning);
+}
+
+.tc-accent-rule {
+  width: 170px;
+  height: 8px;
+  background: var(--theme-process);
+}

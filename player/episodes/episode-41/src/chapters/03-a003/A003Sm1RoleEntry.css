@@ -1,0 +1,453 @@
+/* A003 · SM1 的角色入口 — split-compare-with-thesis
+   mechanism: compare-and-reweight — 左右两栏并置，左栏立角色定位，右栏展开
+   数据本身的观察入口与机密性作用，底部论点条收束；不以箭头表示算法流程。
+   prefix: ro- */
+
+.ro-scene {
+  justify-content: flex-start;
+  gap: 24px;
+}
+
+/* ── 顶部 ─────────────────────────────────────────────── */
+
+.ro-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.ro-head-main {
+  min-width: 0;
+}
+
+.ro-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  color: var(--theme-process);
+}
+
+.ro-title {
+  margin: 12px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 66px;
+  font-weight: 900;
+  line-height: 1.12;
+  color: var(--theme-structural);
+}
+
+.ro-names {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 8px;
+}
+
+.ro-name {
+  padding: 8px 18px;
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  border: 3px solid var(--theme-structural);
+  background: var(--surface-2);
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+}
+
+.ro-name--sm1 {
+  color: var(--theme-process);
+  border-color: var(--theme-process);
+  background: var(--theme-process-surface);
+}
+
+.ro-name--sm2 {
+  color: var(--text-mute);
+  border-color: var(--rule);
+  box-shadow: none;
+  transition: opacity var(--dur-slow) var(--ease-soft);
+}
+
+.ro-names.is-focused .ro-name--sm2 {
+  opacity: 0.42;
+}
+
+.ro-names-note {
+  width: 250px;
+  margin: 0 0 0 8px;
+  font-size: 19px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+/* ── 主体：左右两栏 ───────────────────────────────────── */
+
+.ro-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 560px 1fr;
+  gap: 60px;
+}
+
+.ro-col {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ro-col-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding-bottom: 12px;
+  border-bottom: 2px dashed var(--rule);
+}
+
+.ro-col-idx {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.1em;
+  color: var(--theme-process);
+}
+
+.ro-col-name {
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.ro-col-sub {
+  margin-left: auto;
+  font-size: 19px;
+  color: var(--text-mute);
+}
+
+/* ── 左栏：角色定位 ───────────────────────────────────── */
+
+.ro-left-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+
+.ro-plate {
+  padding: 18px 26px;
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  opacity: 0.55;
+  transition: opacity var(--dur-slow) var(--ease-soft);
+}
+
+.ro-plate.is-defined {
+  opacity: 1;
+}
+
+.ro-plate-id {
+  font-size: 70px;
+  color: var(--theme-process);
+}
+
+.ro-plate-kind {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+}
+
+.ro-def-block {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity var(--dur-slow) var(--ease-soft),
+    transform var(--dur-slow) var(--ease-soft);
+}
+
+.ro-phase-1 .ro-def-block,
+.ro-phase-2 .ro-def-block {
+  opacity: 1;
+  transform: none;
+}
+
+.ro-def {
+  margin: 0;
+  text-wrap: balance;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--theme-structural);
+}
+
+.ro-role-tag {
+  align-self: flex-start;
+  padding: 8px 18px;
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--theme-process);
+  background: var(--theme-process-surface);
+  border: 2px solid var(--theme-process);
+}
+
+/* ── 右栏：观察入口 ───────────────────────────────────── */
+
+.ro-look {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.ro-cue {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 33px;
+  font-weight: 900;
+  color: var(--theme-structural);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.ro-phase-2 .ro-cue {
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
+}
+
+.ro-cue::before {
+  content: "";
+  width: 28px;
+  height: 6px;
+  background: var(--theme-process);
+}
+
+.ro-look-row {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 44px;
+}
+
+.ro-observe-left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ro-data-wrap {
+  position: relative;
+  width: 520px;
+  flex: none;
+  opacity: 0.55;
+  transition: opacity var(--dur-slow) var(--ease-soft);
+}
+
+.ro-data-wrap.is-lit {
+  opacity: 1;
+}
+
+.ro-data {
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--theme-paper);
+}
+
+.ro-data-label {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.12em;
+  color: var(--theme-process);
+}
+
+.ro-data-title {
+  margin: 0 0 4px;
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--theme-structural);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-soft);
+}
+
+.ro-phase-2 .ro-data-title {
+  opacity: 1;
+  transition-delay: 200ms;
+}
+
+.ro-data-line {
+  display: block;
+  height: 10px;
+  background: var(--theme-cool-surface);
+  border: 1px solid var(--rule);
+}
+
+.ro-ring {
+  position: absolute;
+  inset: -16px;
+  border: 3px dashed var(--theme-process);
+  border-radius: 18px;
+  opacity: 0;
+  transform: scale(0.97);
+  transition: opacity var(--dur-slow) var(--ease-soft),
+    transform var(--dur-slow) var(--ease-soft);
+  pointer-events: none;
+}
+
+.ro-ring.is-on {
+  opacity: 1;
+  transform: none;
+  transition-delay: 220ms;
+}
+
+.ro-ring-tag {
+  position: absolute;
+  top: -30px;
+  right: 16px;
+  z-index: 2;
+  padding: 2px 12px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  color: var(--theme-process);
+  background: var(--theme-process-surface);
+  border: 2px solid var(--theme-process);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-soft);
+}
+
+.ro-ring-tag.is-on {
+  opacity: 1;
+  transition-delay: 320ms;
+}
+
+.ro-risk {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  transform: translateX(14px);
+  transition: opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.ro-phase-2 .ro-risk {
+  opacity: 1;
+  transform: none;
+  transition-delay: 420ms;
+}
+
+.ro-risk-main {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.ro-risk-tag {
+  padding: 3px 12px;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.06em;
+  color: var(--theme-warning);
+  background: var(--theme-warning-surface);
+  border: 2px solid var(--theme-warning);
+}
+
+.ro-risk-line {
+  width: 46px;
+  border-top: 2px dashed var(--theme-warning);
+}
+
+.ro-risk-cross {
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--theme-danger);
+}
+
+.ro-risk-note {
+  font-size: 18px;
+  color: var(--text-mute);
+}
+
+.ro-envs {
+  display: flex;
+  gap: 14px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.ro-phase-2 .ro-envs {
+  opacity: 1;
+  transform: none;
+  transition-delay: 300ms;
+}
+
+.ro-env {
+  padding: 8px 20px;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--theme-structural);
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+}
+
+/* ── 底部论点条 ───────────────────────────────────────── */
+
+.ro-thesis {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding-top: 16px;
+  border-top: 2px dashed var(--rule);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--dur-slow) var(--ease-soft),
+    transform var(--dur-slow) var(--ease-soft);
+}
+
+.ro-phase-2 .ro-thesis {
+  opacity: 1;
+  transform: none;
+  transition-delay: 260ms;
+}
+
+.ro-thesis-tag {
+  padding: 4px 12px;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  color: var(--theme-process);
+  border: 2px solid var(--theme-process);
+}
+
+.ro-thesis-text {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.ro-thesis-sub {
+  font-size: 21px;
+  color: var(--text-2);
+}

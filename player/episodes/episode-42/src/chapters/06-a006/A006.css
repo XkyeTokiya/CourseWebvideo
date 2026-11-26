@@ -1,0 +1,280 @@
+/* a006 · 热力场景：UICC 承载表计与执行部件
+   mechanism: persistent-media-reading — 现场语境图持续，右侧摘要轨自上而下补齐路线、对象—载体、动作与判断
+   prefix: th- */
+
+.th-scene {
+  gap: 26px;
+}
+
+/* ── 标题区 ───────────────────────────────────────────── */
+
+.th-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.th-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  animation: th-fade 600ms var(--ease-soft) backwards;
+}
+
+.th-head-rule {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.th-head-rule span {
+  width: 96px;
+  height: 4px;
+  background: var(--accent);
+}
+
+.th-head-rule::after {
+  content: "";
+  flex: 1;
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+}
+
+/* ── 主区：现场图 + 摘要轨 ────────────────────────────── */
+
+.th-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 600px;
+  gap: 60px;
+}
+
+.th-media {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  min-width: 0;
+  animation: th-fade 640ms var(--ease-soft) 120ms backwards;
+}
+
+.th-media-frame {
+  position: relative;
+  border: 2px solid var(--text);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.th-media-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.th-media-tag {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  padding: 6px 14px;
+  background: var(--surface-2);
+  border: 2px solid var(--text);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.08em;
+  color: var(--text-2);
+}
+
+.th-media-cap {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  color: var(--text-mute);
+}
+
+/* ── 摘要轨 ───────────────────────────────────────────── */
+
+.th-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.th-rail-label {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+/* 路线 */
+.th-route {
+  padding-top: 14px;
+  border-top: 3px solid var(--text);
+  animation: th-fade 560ms var(--ease-soft) 320ms backwards;
+}
+
+.th-route-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+}
+
+.th-route-list li {
+  padding-bottom: 3px;
+  font-size: 26px;
+  color: var(--text-faint);
+  border-bottom: 3px solid transparent;
+}
+
+.th-route-list li.is-current {
+  font-weight: 900;
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+/* 对象 · 载体 */
+.th-block {
+  padding-top: 16px;
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 520ms var(--ease-soft), transform 520ms var(--ease-soft);
+}
+
+.th-block.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.th-objects {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.th-objects li {
+  padding: 8px 18px;
+  border: 2px solid var(--rule);
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--text);
+}
+
+.th-carrier {
+  margin-top: 16px;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.th-carrier-name {
+  font-family: var(--font-display-cn);
+  font-size: 38px;
+  font-weight: 900;
+  color: var(--text);
+  border-bottom: 3px solid var(--accent);
+}
+
+.th-carrier-sub {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  color: var(--text-mute);
+}
+
+/* 动作 */
+.th-action-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.th-action-list li {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 9px 0;
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+}
+
+.th-action-list li:first-child {
+  border-top: 0;
+}
+
+.th-verb {
+  flex: none;
+  min-width: 84px;
+  padding: 3px 10px;
+  border: 2px solid var(--accent);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  text-align: center;
+}
+
+.th-action-text {
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--text);
+}
+
+/* 判断 */
+.th-judgment {
+  margin-top: auto;
+  padding: 22px 26px;
+  background: var(--surface-2);
+  border-top: 3px solid var(--accent);
+  border-bottom: var(--rule-w) var(--rule-style) var(--rule);
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.4;
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 520ms var(--ease-soft), transform 520ms var(--ease-soft);
+}
+
+.th-judgment.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.th-judgment em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes th-fade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

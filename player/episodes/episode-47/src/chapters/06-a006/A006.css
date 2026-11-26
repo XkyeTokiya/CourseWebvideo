@@ -1,0 +1,702 @@
+/* 06-a006 · A006 parallel-cards-with-takeaway
+   mechanism: equal-weight-accumulation — 三张记录卡等权累积，记录堆成乱势；
+   治理能力在同一骨架内补充，底部判断条最后成形
+   prefix: a6- */
+
+.a6-scene {
+  justify-content: flex-start;
+}
+
+.a6-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.a6-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+  animation: a6-rise 480ms var(--ease-soft) backwards;
+}
+
+.a6-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--theme-structural);
+  animation: a6-rise 560ms var(--ease-expo) 80ms backwards;
+}
+
+.a6-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin-top: 24px;
+}
+
+/* ── 带标题 ─────────────────────────────────────────────── */
+
+.a6-band-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.a6-band-tag {
+  padding: 4px 12px;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--theme-paper);
+  background: var(--theme-structural);
+  animation: a6-rise 420ms var(--ease-expo) 160ms backwards;
+}
+
+.a6-band-tag.is-govern {
+  background: var(--theme-process);
+}
+
+.a6-band-note {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.04em;
+  color: var(--text-mute);
+}
+
+/* ── 记录卡 ─────────────────────────────────────────────── */
+
+.a6-records {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.a6-record-row {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.a6-record {
+  height: 230px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 18px 24px;
+  background: var(--theme-paper);
+  border: var(--bw-2) solid var(--theme-structural);
+  border-radius: 10px;
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+  transform: rotate(var(--a6-rot, 0deg));
+  transition: transform 520ms var(--ease-soft), opacity 420ms var(--ease-soft);
+  animation: a6-card-in 520ms var(--ease-expo) backwards;
+}
+
+.a6-record:nth-child(1) {
+  --a6-rot: -1.1deg;
+  animation-delay: 200ms;
+}
+
+.a6-record:nth-child(2) {
+  --a6-rot: 0.9deg;
+  animation-delay: 320ms;
+}
+
+.a6-record:nth-child(3) {
+  --a6-rot: -0.7deg;
+  animation-delay: 440ms;
+}
+
+.a6-scene.is-caps .a6-record {
+  transform: rotate(0deg);
+}
+
+.a6-scene.is-done .a6-record {
+  opacity: 0.34;
+}
+
+.a6-record-name {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--theme-structural);
+}
+
+.a6-glyph {
+  display: flex;
+  align-items: center;
+  height: 128px;
+}
+
+.a6-g {
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+
+/* 注册信息：信息牌 — 关联线 — 标识标签 */
+
+.a6-g-info {
+  gap: 16px;
+}
+
+.a6-g-plate {
+  flex: 0 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 9px;
+  width: 152px;
+  height: 78px;
+  padding: 0 18px;
+  background: var(--theme-process-surface);
+  border: var(--bw-2) solid var(--theme-structural);
+}
+
+.a6-g-plate i {
+  display: block;
+  height: 5px;
+  background: var(--theme-structural);
+  opacity: 0.5;
+}
+
+.a6-g-plate i:nth-child(1) {
+  width: 72%;
+}
+
+.a6-g-plate i:nth-child(2) {
+  width: 92%;
+}
+
+.a6-g-plate i:nth-child(3) {
+  width: 56%;
+}
+
+.a6-g-wire {
+  flex: 1;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--theme-process) 0 10px,
+    transparent 10px 20px
+  );
+  transform-origin: left center;
+  animation: a6-grow-x 520ms var(--ease-expo) 620ms both;
+}
+
+.a6-g-tag {
+  position: relative;
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  border: 2px dashed var(--theme-process);
+}
+
+.a6-g-tag::after {
+  content: "";
+  position: absolute;
+  inset: 9px;
+  background: var(--theme-process);
+  opacity: 0.7;
+}
+
+/* 解析日志：持续写入的行 */
+
+.a6-g-log {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+}
+
+.a6-g-log i {
+  display: block;
+  height: 10px;
+  background: var(--theme-structural);
+  opacity: 0.45;
+  transform-origin: left center;
+  animation: a6-grow-x 480ms var(--ease-expo) both;
+}
+
+.a6-g-log i:nth-child(1) {
+  width: 86%;
+  animation-delay: 420ms;
+}
+
+.a6-g-log i:nth-child(2) {
+  width: 68%;
+  animation-delay: 540ms;
+}
+
+.a6-g-log i:nth-child(3) {
+  width: 92%;
+  animation-delay: 660ms;
+}
+
+.a6-g-log i:nth-child(4) {
+  width: 54%;
+  animation-delay: 780ms;
+}
+
+.a6-g-log i:nth-child(5) {
+  width: 74%;
+  animation-delay: 900ms;
+}
+
+/* 解析统计量：逐根生长的统计条 */
+
+.a6-g-stat {
+  align-items: flex-end;
+  gap: 18px;
+  height: 128px;
+}
+
+.a6-g-stat i {
+  flex: 1;
+  background: var(--theme-process);
+  transform-origin: bottom center;
+  animation: a6-grow-y 560ms var(--ease-expo) both;
+}
+
+.a6-g-stat i:nth-child(1) {
+  height: 42%;
+  animation-delay: 460ms;
+}
+
+.a6-g-stat i:nth-child(2) {
+  height: 66%;
+  animation-delay: 560ms;
+}
+
+.a6-g-stat i:nth-child(3) {
+  height: 50%;
+  animation-delay: 660ms;
+}
+
+.a6-g-stat i:nth-child(4) {
+  height: 88%;
+  animation-delay: 760ms;
+}
+
+.a6-g-stat i:nth-child(5) {
+  height: 60%;
+  animation-delay: 860ms;
+}
+
+/* ── 记录堆积 → 治理能力 ────────────────────────────────── */
+
+.a6-govern {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.a6-pile {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+  align-items: center;
+  transition: opacity 380ms var(--ease-soft), transform 380ms var(--ease-soft);
+}
+
+.a6-scene.is-caps .a6-pile {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.a6-stack {
+  position: relative;
+  height: 320px;
+}
+
+.a6-slip {
+  position: absolute;
+  left: 50%;
+  bottom: calc(var(--n) * 26px);
+  width: 140px;
+  height: 90px;
+  margin-left: -70px;
+  background: var(--theme-paper);
+  border: var(--bw-2) solid var(--theme-structural);
+  border-radius: 6px;
+  box-shadow: 3px 4px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  animation: a6-slip-in 480ms var(--ease-overshoot) both;
+  animation-delay: var(--delay);
+}
+
+.a6-slip::before,
+.a6-slip::after {
+  content: "";
+  position: absolute;
+  left: 18px;
+  height: 5px;
+  background: var(--theme-dashed-line);
+}
+
+.a6-slip::before {
+  top: 22px;
+  width: 70px;
+}
+
+.a6-slip::after {
+  top: 39px;
+  width: 42px;
+}
+
+.a6-loose {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 320px;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+
+.a6-slip.is-loose {
+  left: calc(var(--x) * 1%);
+  bottom: calc(var(--y) * 1px);
+  width: 96px;
+  height: 64px;
+  margin-left: 0;
+}
+
+.a6-slip.is-loose::before {
+  top: 16px;
+  width: 48px;
+}
+
+.a6-slip.is-loose::after {
+  top: 30px;
+  width: 28px;
+}
+
+/* 治理能力：一整块治理板，三栏并列 */
+
+.a6-caps {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 460ms var(--ease-soft), transform 460ms var(--ease-soft);
+}
+
+.a6-scene.is-caps .a6-caps {
+  opacity: 1;
+  transform: none;
+}
+
+.a6-scene.is-done .a6-caps {
+  opacity: 0.34;
+}
+
+.a6-caps-plate {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding-bottom: 124px;
+  background: var(--theme-paper);
+  border: var(--bw-2) solid var(--theme-structural);
+  border-radius: 12px;
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+}
+
+/* 判断条落位后覆盖此空槽，虚线只作收束区标记 */
+.a6-caps-plate::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 123px;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--theme-dashed-line) 0 12px,
+    transparent 12px 24px
+  );
+  transition: opacity 360ms var(--ease-soft);
+}
+
+.a6-scene.is-done .a6-caps-plate::after {
+  opacity: 0;
+}
+
+.a6-caps-cols {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.a6-cap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 20px;
+  padding: 24px 38px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+}
+
+.a6-cap + .a6-cap {
+  border-left: 2px dashed var(--theme-dashed-line);
+}
+
+.a6-scene.is-caps .a6-cap {
+  opacity: 1;
+  transform: none;
+}
+
+.a6-scene.is-caps .a6-cap:nth-child(2) {
+  transition-delay: 150ms;
+}
+
+.a6-scene.is-caps .a6-cap:nth-child(3) {
+  transition-delay: 300ms;
+}
+
+.a6-cap-glyph {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 92px;
+}
+
+.a6-cap-glyph.is-meta i:nth-child(1) {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 80px;
+  height: 80px;
+  border: var(--bw-2) solid var(--theme-process);
+}
+
+.a6-cap-glyph.is-meta i:nth-child(2) {
+  position: absolute;
+  left: 19px;
+  top: 19px;
+  width: 42px;
+  height: 42px;
+  border: 2px dashed var(--theme-process);
+}
+
+.a6-cap-glyph.is-master i {
+  position: absolute;
+  left: 0;
+  height: 14px;
+  background: var(--theme-structural);
+  opacity: 0.55;
+}
+
+.a6-cap-glyph.is-master i:nth-child(1) {
+  top: 4px;
+  width: 54px;
+}
+
+.a6-cap-glyph.is-master i:nth-child(2) {
+  top: 30px;
+  width: 78px;
+}
+
+.a6-cap-glyph.is-master i:nth-child(3) {
+  top: 56px;
+  width: 102px;
+}
+
+.a6-cap-glyph.is-bigdata::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 45px;
+  width: 152px;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--theme-dashed-line) 0 8px,
+    transparent 8px 16px
+  );
+}
+
+.a6-cap-glyph.is-bigdata i {
+  position: absolute;
+  top: 33px;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: var(--theme-process);
+}
+
+.a6-cap-glyph.is-bigdata i:nth-child(1) {
+  left: 4px;
+}
+
+.a6-cap-glyph.is-bigdata i:nth-child(2) {
+  left: 78px;
+}
+
+.a6-cap-glyph.is-bigdata i:nth-child(3) {
+  left: 152px;
+}
+
+.a6-cap-name {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--theme-structural);
+}
+
+.a6-cap-term {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 21px;
+  line-height: 1.65;
+  color: var(--text-2);
+}
+
+.a6-cap-term span {
+  font-weight: 800;
+  color: var(--theme-process);
+}
+
+.a6-cap-words {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--theme-structural);
+}
+
+/* ── 底部判断条（覆盖治理板下缘，形成收束） ─────────────── */
+
+.a6-takeaway {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 124px;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 0 38px;
+  background: var(--theme-paper);
+  border: var(--bw-2) solid var(--theme-structural);
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 480ms var(--ease-soft), transform 480ms var(--ease-soft);
+}
+
+.a6-takeaway.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.a6-takeaway-label {
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+}
+
+.a6-verdict {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+}
+
+.a6-verdict-word {
+  position: relative;
+  font-family: var(--font-display-cn);
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--theme-process);
+}
+
+.a6-verdict-word + .a6-verdict-word::before {
+  content: "";
+  position: absolute;
+  left: -24px;
+  top: 10px;
+  width: 2px;
+  height: 32px;
+  background: var(--theme-dashed-line);
+}
+
+/* ── 动效 ───────────────────────────────────────────────── */
+
+@keyframes a6-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a6-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes a6-slip-in {
+  from {
+    opacity: 0;
+    transform: translateY(-46px) rotate(0deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--rot));
+  }
+}
+
+@keyframes a6-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes a6-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}

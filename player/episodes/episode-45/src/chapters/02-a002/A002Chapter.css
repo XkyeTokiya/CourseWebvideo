@@ -1,0 +1,363 @@
+/* a002 · 责任方式与三类责任落点
+   base-scene: 标题 / 两种方式并列卡 / 责任台账三行 / 右侧边界列
+   mechanism: modes-to-responsibility-rows — 两种方式汇入台账，三类落点逐行补齐
+   prefix: a2- */
+
+.a2-scene {
+  justify-content: flex-start;
+}
+
+/* ── 标题 ─────────────────────────────────────────────── */
+
+.a2-head {
+  animation: a2-rise var(--dur-slow) var(--ease-soft) 40ms backwards;
+}
+
+.a2-kicker {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.18em;
+  color: var(--theme-warning);
+}
+
+.a2-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 76px;
+  line-height: 1.06;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+}
+
+/* ── 主区 ─────────────────────────────────────────────── */
+
+.a2-main {
+  flex: 1;
+  min-height: 0;
+  margin-top: 26px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 456px;
+  gap: 44px;
+}
+
+.a2-left {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) 96px;
+  gap: 22px;
+}
+
+/* ── 两种运营方式 ─────────────────────────────────────── */
+
+.a2-modes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.a2-modes-label {
+  display: grid;
+  height: 22px;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.a2-modes-label-a,
+.a2-modes-label-b {
+  grid-area: 1 / 1;
+  transition: opacity var(--dur-base) var(--ease-soft);
+}
+
+.a2-modes-label-b {
+  opacity: 0;
+}
+
+.a2-state-responsibility-framed .a2-modes-label-a,
+.a2-state-three-rows-filled .a2-modes-label-a,
+.a2-state-delegation-qualified .a2-modes-label-a {
+  opacity: 0;
+}
+
+.a2-state-responsibility-framed .a2-modes-label-b,
+.a2-state-three-rows-filled .a2-modes-label-b,
+.a2-state-delegation-qualified .a2-modes-label-b {
+  opacity: 1;
+}
+
+.a2-mode-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.a2-mode-card {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 26px 30px;
+  transition: opacity var(--dur-slow) var(--ease-soft);
+  animation: a2-rise var(--dur-slow) var(--ease-soft) calc(120ms + var(--a2-i) * 140ms) backwards;
+}
+
+.a2-state-responsibility-framed .a2-mode-card,
+.a2-state-three-rows-filled .a2-mode-card,
+.a2-state-delegation-qualified .a2-mode-card {
+  opacity: 0.72;
+}
+
+.a2-state-delegation-qualified .a2-mode-card.is-delegated {
+  opacity: 1;
+  outline: 3px solid var(--theme-process);
+  outline-offset: -3px;
+}
+
+.a2-mode-no {
+  font-size: 40px;
+  color: var(--theme-process);
+}
+
+.a2-mode-name {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.a2-mode-desc {
+  margin: 8px 0 0;
+  font-size: 26px;
+  color: var(--text-2);
+}
+
+/* ── 责任台账 ─────────────────────────────────────────── */
+
+.a2-ledger {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  border-radius: var(--r-card);
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+  overflow: hidden;
+  animation: a2-rise var(--dur-slow) var(--ease-soft) 260ms backwards;
+}
+
+.a2-ledger-head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 240px;
+  padding: 15px 30px;
+  border-bottom: 2px dashed var(--rule);
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.a2-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.a2-row {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) 240px;
+  align-items: center;
+  padding: 0 30px;
+}
+
+.a2-row + .a2-row {
+  border-top: 2px dashed var(--rule);
+}
+
+.a2-row-no {
+  font-size: 28px;
+  color: var(--theme-process);
+}
+
+.a2-row-name {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--theme-structural);
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.a2-row-q {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  letter-spacing: 0.04em;
+  color: var(--text-2);
+  text-align: right;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.a2-state-three-rows-filled .a2-row-name,
+.a2-state-three-rows-filled .a2-row-q,
+.a2-state-delegation-qualified .a2-row-name,
+.a2-state-delegation-qualified .a2-row-q {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(140ms + var(--a2-i) * 170ms);
+}
+
+/* ── 前置条件条 ───────────────────────────────────────── */
+
+.a2-qualify {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 26px;
+  border: 2px dashed var(--theme-process);
+  border-radius: var(--r-card);
+  background: var(--theme-process-surface);
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.a2-state-delegation-qualified .a2-qualify {
+  opacity: 1;
+  transform: none;
+  transition-delay: 180ms;
+}
+
+.a2-qualify-kicker {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.a2-qualify-main {
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.a2-qualify-arrow {
+  font-size: 30px;
+  color: var(--theme-process);
+}
+
+.a2-qualify-tail {
+  font-size: 26px;
+  color: var(--text-2);
+}
+
+/* ── 右侧边界列 ───────────────────────────────────────── */
+
+.a2-boundary {
+  margin: 0;
+  padding: 30px 32px;
+  display: flex;
+  flex-direction: column;
+  background: var(--theme-structural);
+  color: var(--theme-paper);
+  border-radius: var(--r-card);
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+  overflow: hidden;
+  animation: a2-rise var(--dur-slow) var(--ease-soft) 200ms backwards;
+}
+
+.a2-boundary-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.2em;
+  color: var(--theme-paper);
+  opacity: 0.6;
+}
+
+.a2-boundary-list {
+  margin: auto 0;
+  padding: 26px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 38px;
+}
+
+.a2-boundary-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  opacity: 0;
+  transform: translateX(16px);
+  transition:
+    opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.a2-state-responsibility-framed .a2-boundary-item,
+.a2-state-three-rows-filled .a2-boundary-item,
+.a2-state-delegation-qualified .a2-boundary-item {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(160ms + var(--a2-i) * 160ms);
+}
+
+.a2-boundary-no {
+  font-size: 24px;
+  color: var(--theme-warning);
+}
+
+.a2-boundary-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  line-height: 1.42;
+  font-weight: 900;
+  color: var(--theme-paper);
+}
+
+.a2-boundary-foot {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.14em;
+  color: var(--theme-paper);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-soft);
+}
+
+.a2-state-responsibility-framed .a2-boundary-foot,
+.a2-state-three-rows-filled .a2-boundary-foot,
+.a2-state-delegation-qualified .a2-boundary-foot {
+  opacity: 0.55;
+  transition-delay: 500ms;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a2-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

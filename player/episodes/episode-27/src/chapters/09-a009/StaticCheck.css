@@ -1,0 +1,279 @@
+/* static-check · A009 · parallel-cards-with-takeaway
+   mechanism: gate-checklist — 四道检查闸逐一点亮，发送键始终关闭。
+   prefix: gt- */
+
+.gt-scene { gap: 24px; }
+
+.gt-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.gt-head-left {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.gt-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1.16;
+  color: var(--text);
+  animation: gt-rise 520ms var(--ease-soft) backwards;
+}
+
+.gt-title em { font-style: normal; color: var(--accent); }
+
+.gt-rule { transform-origin: left center; animation: gt-grow 560ms var(--ease-soft) 140ms backwards; }
+
+/* ── 灰置发送键：始终不放行 ─────────────────────────── */
+
+.gt-send {
+  position: relative;
+  flex: none;
+  width: 172px;
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--surface-3);
+  border: 2px solid var(--rule);
+  border-radius: 10px;
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+  color: var(--text-mute);
+  animation: gt-fade 500ms var(--ease-soft) 220ms backwards;
+}
+
+.gt-send-label {
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  font-weight: 800;
+}
+
+.gt-lock {
+  position: relative;
+  width: 18px;
+  height: 16px;
+  margin-top: 8px;
+  border: 2px solid var(--text-mute);
+  border-radius: 2px;
+}
+
+.gt-lock i {
+  position: absolute;
+  left: 3px;
+  right: 3px;
+  top: -10px;
+  height: 9px;
+  border: 2px solid var(--text-mute);
+  border-bottom: 0;
+  border-radius: 8px 8px 0 0;
+}
+
+.gt-send-note {
+  position: absolute;
+  left: 50%;
+  bottom: -13px;
+  transform: translateX(-50%);
+  padding: 1px 8px;
+  background: var(--theme-warning-surface);
+  border: 1px solid var(--theme-warning);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 13px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: var(--theme-warning);
+}
+
+/* ── 四道闸 ─────────────────────────────────────────── */
+
+.gt-gates {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: 1fr;
+  gap: 20px;
+  align-content: stretch;
+}
+
+.gt-gate {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 26px 22px;
+  border-style: dashed;
+  transition: border-color 320ms var(--ease-soft);
+}
+
+.gt-gate:first-child,
+.gt-scene[data-state="four-gates-checked"] .gt-gate,
+.gt-scene[data-state="send-withheld"] .gt-gate {
+  border-style: solid;
+  border-color: var(--text);
+}
+
+.gt-gate-index {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.14em;
+  color: var(--text-mute);
+}
+
+.gt-box {
+  margin-top: auto;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  background: var(--surface-3);
+  border: 2px dashed var(--rule);
+  border-radius: 6px;
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--surface-2);
+  transition: background 320ms var(--ease-soft), border-color 320ms var(--ease-soft);
+}
+
+.gt-gate:first-child .gt-box,
+.gt-scene[data-state="four-gates-checked"] .gt-box,
+.gt-scene[data-state="send-withheld"] .gt-box {
+  background: var(--accent);
+  border-style: solid;
+  border-color: var(--accent);
+}
+
+.gt-gate-name {
+  margin-top: 8px;
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.gt-gate-rule {
+  font-family: var(--font-display-cn);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.gt-gate-state {
+  margin-top: auto;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  opacity: 0;
+  transition: opacity 280ms var(--ease-soft);
+}
+
+.gt-gate:first-child .gt-gate-state,
+.gt-scene[data-state="four-gates-checked"] .gt-gate-state,
+.gt-scene[data-state="send-withheld"] .gt-gate-state {
+  opacity: 1;
+}
+
+.gt-scene[data-state="four-gates-checked"] .gt-gate:nth-child(2) .gt-box,
+.gt-scene[data-state="four-gates-checked"] .gt-gate:nth-child(2) .gt-gate-state {
+  transition-delay: 60ms;
+}
+
+.gt-scene[data-state="four-gates-checked"] .gt-gate:nth-child(3) .gt-box,
+.gt-scene[data-state="four-gates-checked"] .gt-gate:nth-child(3) .gt-gate-state {
+  transition-delay: 160ms;
+}
+
+.gt-scene[data-state="four-gates-checked"] .gt-gate:nth-child(4) .gt-box,
+.gt-scene[data-state="four-gates-checked"] .gt-gate:nth-child(4) .gt-gate-state {
+  transition-delay: 260ms;
+}
+
+/* ── 停发提示 + 判断条 ───────────────────────────────── */
+
+.gt-hold {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 18px;
+  border: 2px dashed var(--theme-warning);
+  border-radius: 8px;
+  background: var(--theme-warning-surface);
+  font-family: var(--font-display-cn);
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 320ms var(--ease-soft), transform 320ms var(--ease-soft);
+}
+
+.gt-hold-mark {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--theme-warning);
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--surface-2);
+}
+
+.gt-scene[data-state="send-withheld"] .gt-hold {
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
+}
+
+.gt-take {
+  flex: none;
+  padding: 18px 34px;
+  background: var(--text);
+  border-radius: 10px;
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--surface-2);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 380ms var(--ease-soft), transform 380ms var(--ease-soft);
+}
+
+.gt-scene[data-state="send-withheld"] .gt-take {
+  opacity: 1;
+  transform: none;
+  transition-delay: 340ms;
+}
+
+@keyframes gt-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes gt-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes gt-grow {
+  from { transform: scaleX(0); }
+  to { transform: none; }
+}

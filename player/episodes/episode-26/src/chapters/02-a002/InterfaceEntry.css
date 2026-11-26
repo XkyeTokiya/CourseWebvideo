@@ -1,0 +1,410 @@
+/* interface-entry · A002 · layered-bands-with-side-notes
+   mechanism: definition-to-role — 左侧定义带固定接口全名，右侧注记在第二拍
+   补入“共同入口”判断与使用方，三条来路汇聚到一个入口再落到服务。
+   prefix: api- */
+
+.api-scene {
+  gap: 18px;
+}
+
+/* ── 标题 ────────────────────────────────────────────── */
+
+.api-head {
+  display: flex;
+  align-items: baseline;
+}
+
+.api-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  animation: api-rise 560ms var(--ease-soft) 60ms backwards;
+}
+
+/* ── 主区：定义带 + 侧注 ─────────────────────────────── */
+
+.api-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 880px 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+.api-def {
+  display: flex;
+  flex-direction: column;
+  border: 3px solid var(--text);
+  border-radius: 16px;
+  background: var(--surface-2);
+  box-shadow: 9px 10px 0 var(--theme-offset-shadow);
+  overflow: hidden;
+  animation: api-rise 620ms var(--ease-soft) 120ms backwards;
+  transition: opacity 520ms var(--ease-soft);
+}
+
+.api-term {
+  margin: 0;
+  padding: 44px 48px 38px;
+  border-bottom: 2px dashed var(--rule);
+  font-family: var(--font-display-cn);
+  font-size: 50px;
+  font-weight: 800;
+  line-height: 1.32;
+  letter-spacing: 0.01em;
+  color: var(--text);
+  animation: api-rise 560ms var(--ease-soft) 2000ms backwards;
+}
+
+.api-term-api {
+  font-family: var(--font-mono);
+  font-size: 54px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+}
+
+.api-term-en {
+  display: block;
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.55;
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+  animation: api-rise 480ms var(--ease-soft) 5400ms backwards;
+}
+
+.api-abbr {
+  margin-top: 96px;
+  padding: 28px 48px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  background: var(--text);
+}
+
+.api-abbr-label {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.34em;
+  color: var(--rule);
+  text-align: right;
+}
+
+.api-abbr-word {
+  display: flex;
+  font-family: var(--font-mono);
+  font-size: 320px;
+  font-weight: 700;
+  line-height: 0.82;
+  letter-spacing: -0.01em;
+  color: var(--surface);
+}
+
+.api-abbr-char {
+  display: inline-block;
+  animation: api-stamp 520ms cubic-bezier(0.2, 0.9, 0.25, 1)
+    calc(10800ms + var(--api-i) * 90ms) backwards;
+}
+
+/* ── 侧注：判断 + 入口机制 ───────────────────────────── */
+
+.api-side {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 34px;
+}
+
+.api-claim {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  font-weight: 700;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  color: var(--text-2);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+}
+
+.api-claim-core {
+  font-weight: 900;
+  color: var(--text);
+}
+
+.api-claim-neg {
+  position: relative;
+  white-space: nowrap;
+  color: var(--text-mute);
+}
+
+.api-claim-neg::after {
+  content: "";
+  position: absolute;
+  left: -3px;
+  right: -3px;
+  top: 54%;
+  height: 0;
+  border-top: 3px solid var(--accent);
+  opacity: 0.85;
+  transform: rotate(-1.2deg) scaleX(0);
+  transform-origin: left center;
+  transition: transform 460ms var(--ease-soft);
+}
+
+.api-flow {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.api-callers {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+}
+
+.api-caller {
+  height: 88px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 2px dashed var(--rule);
+  border-radius: 10px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 380ms var(--ease-soft), transform 380ms var(--ease-soft);
+}
+
+.api-caller-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
+.api-caller-text {
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.api-wires {
+  display: block;
+  width: 100%;
+  height: 132px;
+  margin-top: -2px;
+}
+
+.api-wire {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0.9;
+  transition: stroke-dashoffset 520ms var(--ease-soft);
+}
+
+.api-gate {
+  width: 520px;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--text);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(12px) scale(0.97);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+}
+
+.api-gate-text {
+  font-family: var(--font-display-cn);
+  font-size: 44px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-indent: 0.14em;
+  color: var(--surface);
+}
+
+.api-out {
+  position: relative;
+  width: 26px;
+  height: 64px;
+}
+
+.api-out svg {
+  display: block;
+  width: 26px;
+  height: 64px;
+  overflow: visible;
+}
+
+.api-out-line {
+  stroke: var(--rule);
+  stroke-width: 2.5;
+  transform-box: fill-box;
+  transform-origin: center top;
+  transform: scaleY(0);
+  transition: transform 380ms var(--ease-soft);
+}
+
+.api-out-head {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transition: opacity 300ms var(--ease-soft);
+}
+
+.api-out-dot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  opacity: 0;
+}
+
+.api-service {
+  width: 660px;
+  height: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px solid var(--text);
+  border-radius: 10px;
+  background: var(--surface-2);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+}
+
+.api-service-text {
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--text);
+}
+
+/* ── state 2：角色与使用方落位，权重交给入口机制 ──────── */
+
+.api-scene[data-state="entry-roles-settled"] .api-def {
+  opacity: 0.8;
+}
+
+.api-scene[data-state="entry-roles-settled"] .api-claim {
+  opacity: 1;
+  transform: none;
+  transition-delay: 180ms;
+}
+
+.api-scene[data-state="entry-roles-settled"] .api-claim-neg::after {
+  transform: rotate(-1.2deg) scaleX(1);
+  transition-delay: 5400ms;
+}
+
+.api-scene[data-state="entry-roles-settled"] .api-caller {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(7200ms + var(--api-i) * 260ms);
+}
+
+.api-scene[data-state="entry-roles-settled"] .api-wire {
+  stroke-dashoffset: 0;
+  transition-delay: calc(8600ms + var(--api-i) * 200ms);
+}
+
+.api-scene[data-state="entry-roles-settled"] .api-gate {
+  opacity: 1;
+  transform: none;
+  transition-delay: 10200ms;
+}
+
+.api-scene[data-state="entry-roles-settled"] .api-out-line {
+  transform: scaleY(1);
+  transition-delay: 11200ms;
+}
+
+.api-scene[data-state="entry-roles-settled"] .api-out-head {
+  opacity: 1;
+  transition-delay: 11400ms;
+}
+
+.api-scene[data-state="entry-roles-settled"] .api-service {
+  opacity: 1;
+  transform: none;
+  transition-delay: 12600ms;
+}
+
+.api-scene[data-state="entry-roles-settled"] .api-out-dot {
+  animation: api-travel 760ms var(--ease-soft) 13200ms both;
+}
+
+/* ── keyframes ───────────────────────────────────────── */
+
+@keyframes api-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes api-stamp {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(1.14);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes api-travel {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.6);
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(52px) scale(1);
+  }
+}

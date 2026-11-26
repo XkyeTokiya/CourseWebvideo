@@ -1,0 +1,217 @@
+/* 06-a006 · A006 layered-bands-with-side-notes
+   mechanism: list-to-groups — 七条功能带按原文顺序排开，随后原位收拢成四组，
+   右侧组名标出归纳结果
+   prefix: a6- */
+
+.a6-scene {
+  gap: 20px;
+}
+
+.a6-head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.a6-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--theme-structural);
+  animation: a6-rise 540ms var(--ease-soft) backwards;
+}
+
+.a6-head-rule {
+  animation: a6-fade 520ms var(--ease-soft) 140ms backwards;
+}
+
+.a6-exact {
+  margin: 2px 0 0;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  line-height: 1.6;
+  letter-spacing: 0.01em;
+  color: var(--text-2);
+  animation: a6-fade 520ms var(--ease-soft) 200ms backwards;
+}
+
+/* ── 七条功能带 + 右侧组名 ────────────────────────────── */
+
+.a6-stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  grid-template-rows: repeat(7, minmax(0, 1fr));
+  gap: 8px 0;
+}
+
+.a6-band {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 0 26px;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+  transition: background-color var(--dur-base) var(--ease-soft),
+    border-color var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+  animation: a6-band-in 520ms var(--ease-soft) backwards;
+}
+
+.a6-band:nth-child(1) {
+  animation-delay: 80ms;
+}
+
+.a6-band:nth-child(2) {
+  animation-delay: 140ms;
+}
+
+.a6-band:nth-child(3) {
+  animation-delay: 200ms;
+}
+
+.a6-band:nth-child(4) {
+  animation-delay: 260ms;
+}
+
+.a6-band:nth-child(5) {
+  animation-delay: 320ms;
+}
+
+.a6-band:nth-child(6) {
+  animation-delay: 380ms;
+}
+
+.a6-band:nth-child(7) {
+  animation-delay: 440ms;
+}
+
+.a6-band-idx {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.08em;
+  color: var(--text-mute);
+}
+
+.a6-band-name {
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--theme-structural);
+}
+
+/* 归纳后：组内带轻微着色并让出右侧 */
+
+.a6-stage.is-grouped .a6-band[data-group="1"],
+.a6-stage.is-grouped .a6-band[data-group="2"],
+.a6-stage.is-grouped .a6-band[data-group="3"],
+.a6-stage.is-grouped .a6-band[data-group="4"] {
+  border-color: var(--theme-dashed-line);
+  box-shadow: 4px 5px 0 rgba(22, 56, 109, 0.08);
+}
+
+.a6-group {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-left: 30px;
+  margin-left: 26px;
+  border-left: 3px solid var(--theme-process);
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: opacity 460ms var(--ease-soft), transform 460ms var(--ease-soft);
+}
+
+.a6-stage.is-grouped .a6-group {
+  opacity: 1;
+  transform: none;
+}
+
+.a6-stage.is-grouped .a6-group:nth-child(8) {
+  transition-delay: 120ms;
+}
+
+.a6-stage.is-grouped .a6-group:nth-child(9) {
+  transition-delay: 220ms;
+}
+
+.a6-stage.is-grouped .a6-group:nth-child(10) {
+  transition-delay: 320ms;
+}
+
+.a6-stage.is-grouped .a6-group:nth-child(11) {
+  transition-delay: 420ms;
+}
+
+.a6-group-idx {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  color: var(--theme-process);
+}
+
+.a6-group-label {
+  font-family: var(--font-display-cn);
+  font-size: 27px;
+  font-weight: 900;
+  color: var(--theme-process);
+  white-space: nowrap;
+}
+
+/* ── 收束句 ───────────────────────────────────────────── */
+
+.a6-caption {
+  margin: 0;
+  padding-top: 14px;
+  border-top: 2px dashed var(--theme-dashed-line);
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.4;
+  color: var(--theme-structural);
+  opacity: 0;
+  transition: opacity 560ms var(--ease-soft) 260ms;
+}
+
+.a6-caption[aria-hidden="false"] {
+  opacity: 1;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a6-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a6-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes a6-band-in {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

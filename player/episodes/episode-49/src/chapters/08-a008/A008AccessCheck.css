@@ -1,0 +1,281 @@
+/* chapter 08-a008 · access-check
+   recipe: split-compare-with-thesis — 左右对照栏保持空间，底部判断层收束为先后核对
+   mechanism: compare-and-reweight — 能力需求与版本核对并列，底栏给出核对顺序
+   prefix: ac- */
+
+.ac-scene {
+  justify-content: flex-start;
+}
+
+/* ── 标题 ───────────────────────────────────────────── */
+
+.ac-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 30px;
+  animation: ac-rise 620ms var(--ease-soft) 60ms backwards;
+}
+
+.ac-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.ac-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--theme-structural);
+}
+
+/* ── 左右对照栏 ─────────────────────────────────────── */
+
+.ac-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 780px 140px 780px;
+  align-items: center;
+}
+
+.ac-col {
+  position: relative;
+  overflow: hidden;
+  min-height: 430px;
+  padding: 34px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: 16px;
+  animation: ac-rise 640ms var(--ease-soft) backwards;
+  animation-delay: calc(180ms + var(--ac-i) * 420ms);
+}
+
+.ac-watermark {
+  position: absolute;
+  right: -22px;
+  bottom: -18px;
+  width: 240px;
+  height: 240px;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.ac-watermark .ac-glyph {
+  width: 100%;
+  height: 100%;
+  stroke-width: 1.6;
+}
+
+.ac-col-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ac-idx {
+  font-size: 58px;
+  line-height: 1;
+  color: var(--theme-process);
+}
+
+.ac-order {
+  padding: 4px 14px;
+  border: 2px solid var(--theme-process);
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.ac-name-row {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.ac-mark {
+  flex: none;
+  display: flex;
+  align-items: center;
+}
+
+.ac-name {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--theme-structural);
+}
+
+.ac-body {
+  margin: 0;
+  max-width: 660px;
+  font-size: 28px;
+  line-height: 1.55;
+  white-space: pre-line;
+  color: var(--text-2);
+}
+
+.ac-glyph {
+  width: 58px;
+  height: 58px;
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ac-glyph-mark {
+  stroke: var(--theme-process);
+}
+
+.ac-glyph-ghost {
+  stroke: var(--theme-dashed-line);
+}
+
+/* ── 两栏之间的先后连接 ─────────────────────────────── */
+
+.ac-link {
+  height: 430px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  animation: ac-fade 420ms var(--ease-soft) 700ms backwards;
+}
+
+.ac-link-label {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.2em;
+  color: var(--text-mute);
+}
+
+.ac-link-track {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  width: 140px;
+}
+
+.ac-link-line {
+  flex: 1;
+  height: 3px;
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--theme-dashed-line) 0 8px,
+    transparent 8px 16px
+  );
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: ac-grow 520ms var(--ease-soft) 760ms forwards;
+}
+
+.ac-link-arrow {
+  font-family: var(--font-mono);
+  font-size: 32px;
+  line-height: 1;
+  color: var(--theme-process);
+}
+
+/* ── 底部判断层：核对顺序 ───────────────────────────── */
+
+.ac-band {
+  margin-top: 30px;
+  min-height: 128px;
+  display: flex;
+  align-items: stretch;
+  border: 3px solid var(--theme-structural);
+  background: var(--surface-2);
+  box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+  animation: ac-rise 620ms var(--ease-soft) 1180ms backwards;
+}
+
+.ac-band-label {
+  flex: none;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  padding: 0 30px;
+  background: var(--theme-structural);
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--surface);
+}
+
+.ac-band-text {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  padding: 0 36px;
+  font-family: var(--font-display-cn);
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--theme-structural);
+}
+
+.ac-seq {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.ac-seq-idx {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--theme-process);
+}
+
+.ac-join {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  color: var(--theme-process);
+}
+
+/* ── keyframes ───────────────────────────────────────── */
+
+@keyframes ac-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ac-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes ac-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

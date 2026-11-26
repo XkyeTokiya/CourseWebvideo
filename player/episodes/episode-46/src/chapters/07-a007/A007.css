@@ -1,0 +1,442 @@
+/* a007 · 物理与环境：自建与委托的现场条件
+   mechanism: conditional-branch-rail — 现场图常驻，条件带分两支，防护项与现场管理依次落位
+   base-scene: image | condition-band | protections | site-ops
+   prefix: pe- */
+
+.pe-scene {
+  justify-content: flex-start;
+}
+
+/* ── 顶部层级标记 ─────────────────────────────────────── */
+
+.pe-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  animation: pe-head-in 560ms var(--ease-soft) 60ms backwards;
+}
+
+.pe-layer {
+  flex: none;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--theme-structural);
+}
+
+.pe-num {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: var(--theme-warning);
+  color: var(--theme-paper);
+  font-size: 24px;
+  line-height: 1;
+}
+
+.pe-title {
+  margin: 0;
+  flex: none;
+  font-family: var(--font-display-cn);
+  font-size: 46px;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  color: var(--theme-structural);
+}
+
+.pe-head-rule {
+  flex: 1;
+  height: 0;
+  border-top: 2px dashed var(--rule);
+}
+
+.pe-head-note {
+  flex: none;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+}
+
+/* ── 顶部现场图带 ─────────────────────────────────────── */
+
+.pe-media {
+  flex: none;
+  height: 260px;
+  margin: 16px 0 0;
+  display: flex;
+}
+
+.pe-frame {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  border: 3px solid var(--theme-structural);
+  background: var(--theme-cool-surface);
+  box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+  animation: pe-media-in 640ms var(--ease-soft) 120ms backwards;
+}
+
+.pe-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 45%, var(--theme-offset-shadow));
+}
+
+.pe-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 36%;
+  filter: grayscale(0.82) contrast(1.05) brightness(0.95);
+}
+
+.pe-frame-tag,
+.pe-frame-flag {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  padding: 6px 12px;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.06em;
+}
+
+.pe-frame-tag {
+  left: 16px;
+  background: var(--theme-warning-surface);
+  border: 2px solid var(--theme-warning);
+  color: var(--theme-warning);
+}
+
+.pe-frame-flag {
+  right: 16px;
+  background: var(--theme-structural);
+  border: 2px solid var(--theme-structural);
+  color: var(--theme-paper);
+}
+
+.pe-frame-cap {
+  position: absolute;
+  z-index: 1;
+  left: 18px;
+  bottom: 14px;
+  padding: 5px 12px;
+  background: var(--theme-structural);
+  border: 2px solid var(--theme-structural);
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  color: var(--theme-paper);
+}
+
+/* ── 条件分支 ─────────────────────────────────────────── */
+
+.pe-branches {
+  flex: 1;
+  min-height: 0;
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 22px;
+}
+
+.pe-branch {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+  animation: pe-branch-in 620ms var(--ease-soft) 220ms backwards;
+}
+
+.pe-branch.is-self {
+  border-left: 6px solid var(--theme-process);
+}
+
+.pe-branch.is-entrusted {
+  border-left: 6px solid var(--theme-warning);
+}
+
+.pe-branch.is-empty::after {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border: 2px dashed var(--rule);
+}
+
+.pe-branch.is-empty .pe-branch-body {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.pe-branch-body {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.pe-scene.is-entrusted .pe-branch.is-entrusted .pe-branch-body {
+  animation: pe-body-in 520ms var(--ease-soft) 80ms backwards;
+}
+
+.pe-branch-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.pe-branch-idx {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--theme-structural);
+  color: var(--theme-paper);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.pe-branch-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 27px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.pe-branch-text {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+/* ── 自建支防护项（step 3） ───────────────────────────── */
+
+.pe-protections {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 10px;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.pe-scene.is-protections .pe-protections {
+  visibility: visible;
+  opacity: 1;
+}
+
+.pe-protection {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 12px;
+  background: var(--theme-process-surface);
+  border: 2px solid var(--theme-process);
+}
+
+.pe-scene.is-protections .pe-protection {
+  animation: pe-item-in 460ms var(--ease-overshoot) backwards;
+  animation-delay: calc(120ms + var(--pe-i) * 90ms);
+}
+
+.pe-protection-idx {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--theme-process);
+}
+
+.pe-protection-name {
+  font-family: var(--font-display-cn);
+  font-size: 21px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+/* ── 委托支的执行/责任边界 ────────────────────────────── */
+
+.pe-boundary {
+  margin-top: 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.pe-boundary-link {
+  width: 0;
+  height: 34px;
+  border-left: 2px dashed var(--theme-warning);
+}
+
+.pe-boundary-chip {
+  padding: 8px 18px;
+  background: var(--theme-warning-surface);
+  border: 2px solid var(--theme-warning);
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--theme-structural);
+}
+
+.pe-boundary-chip.is-accent {
+  color: var(--theme-warning);
+}
+
+/* ── 现场管理条（step 4） ─────────────────────────────── */
+
+.pe-site {
+  flex: none;
+  margin-top: 18px;
+  min-height: 104px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  border-left: 6px solid var(--theme-process);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.pe-scene.is-site .pe-site {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  animation: pe-site-in 560ms var(--ease-overshoot) 80ms backwards;
+}
+
+.pe-site-label {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--theme-process);
+}
+
+.pe-site-items {
+  flex: 1;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 10px;
+}
+
+.pe-site-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--theme-cool-surface);
+  border: 2px solid var(--rule);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--theme-structural);
+}
+
+.pe-site-item i {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  background: var(--theme-process);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes pe-head-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pe-media-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pe-branch-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pe-body-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pe-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pe-site-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,206 @@
+/* A008 · 不能排座次 — parallel-cards-self-contained
+   mechanism: equal-weight-accumulation — 三张等权卡逐张补齐“不能排座次”的
+   理由，完成后不留下选中项；卡片之间不设箭头或等级刻度。
+   prefix: rk- */
+
+.rk-scene {
+  justify-content: flex-start;
+  gap: 24px;
+}
+
+/* ── 顶部 ─────────────────────────────────────────────── */
+
+.rk-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.rk-head-main {
+  min-width: 0;
+}
+
+.rk-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  color: var(--theme-process);
+}
+
+.rk-title {
+  margin: 12px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 66px;
+  font-weight: 900;
+  line-height: 1.12;
+  color: var(--theme-structural);
+}
+
+.rk-head-side {
+  flex: none;
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: right;
+}
+
+.rk-head-tag {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.06em;
+  color: var(--text-2);
+}
+
+.rk-head-note {
+  margin: 0;
+  font-size: 20px;
+  color: var(--text-mute);
+}
+
+/* ── 被排除的比较方式 ─────────────────────────────────── */
+
+.rk-rule {
+  margin-top: 4px;
+  padding: 16px 28px;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  background: var(--theme-paper);
+}
+
+.rk-rule-glyph {
+  flex: none;
+  width: 170px;
+  height: 100px;
+}
+
+.rk-glyph {
+  width: 100%;
+  height: 100%;
+}
+
+.rk-glyph-baseline {
+  stroke: var(--rule);
+  stroke-width: 2;
+}
+
+.rk-glyph-bar {
+  fill: var(--theme-cool-surface);
+  stroke: var(--theme-structural);
+  stroke-width: 2;
+}
+
+.rk-glyph-slash {
+  stroke: var(--theme-danger);
+  stroke-width: 4;
+}
+
+.rk-rule-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rk-rule-label {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  color: var(--theme-warning);
+}
+
+.rk-rule-text {
+  margin: 0;
+  font-size: 38px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.rk-rule-note {
+  margin: 0 0 0 auto;
+  width: 360px;
+  text-align: right;
+  font-size: 20px;
+  color: var(--text-mute);
+}
+
+/* ── 三张等权卡 ───────────────────────────────────────── */
+
+.rk-cards {
+  flex: 1;
+  min-height: 0;
+  max-height: 540px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.rk-card {
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rk-card-idx {
+  font-size: 34px;
+  color: var(--theme-process);
+}
+
+.rk-card-glyph {
+  width: 160px;
+  height: 90px;
+}
+
+.rk-glyph-path {
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 2;
+  stroke-dasharray: 7 5;
+}
+
+.rk-glyph-tick {
+  stroke: var(--theme-structural);
+  stroke-width: 2;
+}
+
+.rk-glyph-neq {
+  stroke: var(--theme-structural);
+  stroke-width: 3;
+}
+
+.rk-card-title {
+  margin: 0;
+  font-size: 29px;
+  font-weight: 900;
+  line-height: 1.35;
+  color: var(--theme-structural);
+}
+
+.rk-card-title--strong {
+  font-size: 42px;
+}
+
+.rk-card-note {
+  margin: auto 0 0;
+  font-size: 20px;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+.rk-card--substitution {
+  background: var(--theme-process-surface);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity var(--dur-slow) var(--ease-soft),
+    transform var(--dur-slow) var(--ease-soft);
+}
+
+.is-substitution .rk-card--substitution {
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
+}

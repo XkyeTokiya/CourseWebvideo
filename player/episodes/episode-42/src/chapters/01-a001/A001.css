@@ -1,0 +1,517 @@
+/* a001 · 载体的能力与适用边界
+   mechanism: premise-to-question — 载体能力图与能力注记先立住，三问以工程便签收拢到舞台中心
+   prefix: cb- */
+
+.cb-scene {
+  gap: 34px;
+}
+
+/* ── 标题区 ───────────────────────────────────────────── */
+
+.cb-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.cb-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  animation: cb-fade 620ms var(--ease-soft) backwards;
+}
+
+.cb-head-rule {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cb-head-rule span {
+  width: 96px;
+  height: 4px;
+  background: var(--accent);
+}
+
+.cb-head-rule::after {
+  content: "";
+  flex: 1;
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+}
+
+/* ── 主区：载体剖面图 + 能力注记 ─────────────────────── */
+
+.cb-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 500px;
+  gap: 56px;
+}
+
+.cb-sheet {
+  position: relative;
+  margin: 0;
+  padding: 26px 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  overflow: hidden;
+  transition: opacity 720ms var(--ease-soft), filter 720ms var(--ease-soft),
+    transform 720ms var(--ease-soft);
+}
+
+.cb-sheet.is-dim {
+  opacity: 0.2;
+  filter: grayscale(0.7);
+  transform: scale(0.985);
+}
+
+.cb-drawing {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* ── 图面线条与标注 ───────────────────────────────────── */
+
+.cb-drawing text {
+  dominant-baseline: auto;
+}
+
+.cb-tick {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 2;
+}
+
+.cb-housing {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 3;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: cb-draw 900ms var(--ease-soft) 120ms forwards;
+}
+
+.cb-panel {
+  opacity: 0;
+  animation: cb-fade 520ms var(--ease-soft) 300ms forwards;
+}
+
+.cb-panel rect {
+  fill: var(--surface-3);
+  stroke: var(--rule);
+  stroke-width: 2;
+}
+
+.cb-panel line,
+.cb-panel circle {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 2;
+}
+
+.cb-caption {
+  fill: var(--text-mute);
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.1em;
+}
+
+.cb-label {
+  fill: var(--text);
+  font-family: var(--font-body);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.cb-mono {
+  fill: var(--text-mute);
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.06em;
+}
+
+/* 载体模组 */
+.cb-module {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cb-pop 540ms var(--ease-overshoot) 500ms backwards;
+}
+
+.cb-carrier {
+  fill: var(--surface-2);
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.cb-chip {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.cb-chip-pin {
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+/* 标识与安全材料 */
+.cb-tokens {
+  opacity: 0;
+  animation: cb-fade 520ms var(--ease-soft) 760ms forwards;
+}
+
+.cb-soft-line {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+}
+
+.cb-token {
+  fill: var(--surface-2);
+  stroke: var(--text);
+  stroke-width: 2;
+}
+
+.cb-token-text {
+  fill: var(--text);
+  font-family: var(--font-body);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+/* 主动连接路径 */
+.cb-signal {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: cb-draw 780ms var(--ease-soft) 900ms forwards;
+}
+
+.cb-signal-pulse {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 18 900;
+  opacity: 0;
+  animation: cb-flow 2.8s linear 1.7s infinite;
+}
+
+.cb-grommet {
+  fill: var(--surface-2);
+  stroke: var(--text);
+  stroke-width: 2.5;
+}
+
+.cb-arcs {
+  opacity: 0;
+  animation: cb-fade 480ms var(--ease-soft) 1080ms forwards;
+}
+
+.cb-arcs path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.cb-accent-label {
+  fill: var(--accent);
+  font-family: var(--font-body);
+  font-size: 26px;
+  font-weight: 700;
+}
+
+/* 所在终端 */
+.cb-terminal-group {
+  opacity: 0;
+  animation: cb-fade 520ms var(--ease-soft) 640ms forwards;
+}
+
+.cb-terminal {
+  fill: var(--surface-2);
+  stroke: var(--text);
+  stroke-width: 3;
+}
+
+/* 编号引脚 */
+.cb-pin {
+  opacity: 0;
+  animation: cb-pop 460ms var(--ease-overshoot) forwards;
+}
+
+.cb-pin-1 {
+  animation-delay: 820ms;
+}
+
+.cb-pin-2 {
+  animation-delay: 920ms;
+}
+
+.cb-pin-3 {
+  animation-delay: 1020ms;
+}
+
+.cb-pin circle {
+  fill: var(--surface-2);
+  stroke: var(--text);
+  stroke-width: 2.5;
+}
+
+.cb-pin text {
+  fill: var(--text);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.cb-pin-line {
+  stroke: var(--text);
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+
+/* ── 能力注记栏 ───────────────────────────────────────── */
+
+.cb-notes {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  min-width: 0;
+  transition: opacity 720ms var(--ease-soft), filter 720ms var(--ease-soft);
+}
+
+.cb-notes.is-weak {
+  opacity: 0.32;
+  filter: grayscale(0.4);
+}
+
+.cb-notes-head {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+
+.cb-note {
+  display: flex;
+  gap: 22px;
+  padding: 24px 0;
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+  animation: cb-rise 620ms var(--ease-soft) backwards;
+}
+
+.cb-note:last-child {
+  border-bottom: var(--rule-w) var(--rule-style) var(--rule);
+}
+
+.cb-note:nth-of-type(1) {
+  animation-delay: 860ms;
+}
+
+.cb-note:nth-of-type(2) {
+  animation-delay: 960ms;
+}
+
+.cb-note:nth-of-type(3) {
+  animation-delay: 1060ms;
+}
+
+.cb-note-idx {
+  flex: none;
+  font-size: 38px;
+  line-height: 1.1;
+  color: var(--accent);
+}
+
+.cb-note-body {
+  min-width: 0;
+}
+
+.cb-note-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.cb-note-detail {
+  margin: 8px 0 0;
+  font-size: 26px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+/* ── 三问：工程便签收拢到舞台中心 ─────────────────────── */
+
+.cb-questions {
+  position: absolute;
+  left: 110px;
+  top: 318px;
+  z-index: 3;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 18px;
+  pointer-events: none;
+}
+
+.cb-q {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  margin: 0;
+  padding: 16px 28px;
+  background: var(--surface-2);
+  border: 2px solid var(--text);
+  box-shadow: 6px 7px 0 var(--accent-glow);
+  font-family: var(--font-display-cn);
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1.35;
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 560ms var(--ease-soft), transform 560ms var(--ease-soft);
+}
+
+.cb-q::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: var(--accent);
+}
+
+.cb-q-main {
+  width: 780px;
+  padding: 24px 32px;
+  font-size: 84px;
+  line-height: 1.15;
+}
+
+.cb-q:nth-of-type(2) {
+  width: 620px;
+}
+
+.cb-q:nth-of-type(3) {
+  width: 830px;
+}
+
+.cb-q-close {
+  margin: 10px 0 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 32px;
+  line-height: 1.4;
+  color: var(--text-mute);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 560ms var(--ease-soft), transform 560ms var(--ease-soft);
+}
+
+.cb-q-close::before {
+  content: "";
+  flex: none;
+  width: 52px;
+  height: 3px;
+  background: var(--accent);
+}
+
+.cb-questions.is-on .cb-q {
+  opacity: 1;
+  transform: none;
+}
+
+.cb-questions.is-on .cb-q:nth-of-type(1) {
+  transition-delay: 260ms;
+}
+
+.cb-questions.is-on .cb-q:nth-of-type(2) {
+  transition-delay: 400ms;
+}
+
+.cb-questions.is-on .cb-q:nth-of-type(3) {
+  transition-delay: 540ms;
+}
+
+.cb-questions.is-on .cb-q-close {
+  opacity: 1;
+  transform: none;
+  transition-delay: 700ms;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes cb-fade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cb-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cb-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cb-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes cb-flow {
+  0% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  82% {
+    opacity: 1;
+  }
+  100% {
+    stroke-dashoffset: -760;
+    opacity: 0;
+  }
+}

@@ -1,0 +1,375 @@
+/* A002 · 渠道方向与账号前置 — common-anchor-association-groups
+   mechanism: anchor-and-prerequisite — 两条渠道汇入“申请企业前缀”锚点，
+   责任注挂在渠道之下，账号注册作为底部前置基座在第二拍落位。base-scene: S-A002。prefix: ch- */
+
+.ch-scene {
+  justify-content: flex-start;
+  gap: 18px;
+}
+
+/* ── 顶部标题 ───────────────────────────────────────────── */
+
+.ch-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.ch-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+  animation: ch-rise 620ms var(--ease-soft) backwards;
+}
+
+.ch-title {
+  margin: 10px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 76px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: var(--theme-structural);
+  animation: ch-rise 700ms var(--ease-expo) 70ms backwards;
+}
+
+.ch-title em {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+.ch-head-note {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.08em;
+  color: var(--text-mute);
+  white-space: nowrap;
+  animation: ch-rise 620ms var(--ease-soft) 140ms backwards;
+}
+
+.ch-head-rule {
+  flex: none;
+}
+
+/* ── 申请锚点 ───────────────────────────────────────────── */
+
+.ch-board {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-top: 22px;
+}
+
+.ch-anchor {
+  flex: none;
+  width: 1000px;
+  height: 118px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  background: var(--theme-structural);
+  border-radius: var(--r-card);
+  box-shadow: var(--card-shadow);
+  animation: ch-anchor-in 720ms var(--ease-expo) 120ms backwards;
+}
+
+.ch-anchor-kicker {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.2em;
+  color: var(--surface);
+  opacity: 0.68;
+}
+
+.ch-anchor-name {
+  font-family: var(--font-display-cn);
+  font-size: 46px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  line-height: 1.1;
+  color: var(--surface-2);
+}
+
+/* ── 两条进入渠道 ───────────────────────────────────────── */
+
+.ch-ports {
+  width: 100%;
+  margin: 64px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 44px;
+}
+
+.ch-port {
+  position: relative;
+  min-height: 200px;
+  padding: 26px 32px 28px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  border-radius: var(--r-card);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  animation: ch-card-in 640ms var(--ease-overshoot) backwards;
+  animation-delay: calc(180ms + var(--ch-i) * 150ms);
+}
+
+/* 从渠道向上汇入申请锚点的路线 */
+.ch-port-route {
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 0;
+  height: 64px;
+  border-left: 2px dashed var(--theme-process);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  animation: ch-route-draw 620ms var(--ease-expo) 520ms forwards;
+}
+
+.ch-port-route::before {
+  content: "";
+  position: absolute;
+  left: -6px;
+  top: -6px;
+  width: 10px;
+  height: 10px;
+  background: var(--theme-process);
+  transform: rotate(45deg);
+  animation: ch-fade 360ms var(--ease-soft) 1040ms backwards;
+}
+
+.ch-port-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ch-port-id {
+  font-size: 34px;
+  color: var(--theme-process);
+}
+
+.ch-port-tag {
+  padding: 3px 10px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  color: var(--theme-process);
+  border: 2px dashed var(--theme-process);
+}
+
+.ch-port-name {
+  margin: 2px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--theme-structural);
+}
+
+.ch-port-action {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+/* ── 渠道共同留意点 ─────────────────────────────────────── */
+
+.ch-assoc {
+  width: 100%;
+  margin-top: 20px;
+  padding: 20px 30px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  background: var(--theme-process-surface);
+  border-left: 8px solid var(--theme-process);
+  animation: ch-rise 620ms var(--ease-soft) 820ms backwards;
+}
+
+.ch-assoc-kicker {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.ch-assoc-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--theme-structural);
+}
+
+/* ── 底部前置基座 ───────────────────────────────────────── */
+
+.ch-base {
+  width: 100%;
+  margin-top: auto;
+  min-height: 176px;
+  padding: 24px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  border: 2px dashed var(--theme-dashed-line);
+  border-radius: var(--r-card);
+  opacity: 0.62;
+  transition: opacity 700ms var(--ease-soft),
+    background 700ms var(--ease-soft),
+    border-color 700ms var(--ease-soft),
+    box-shadow 700ms var(--ease-soft);
+}
+
+.ch-base.is-on {
+  opacity: 1;
+  border-style: solid;
+  border-color: var(--theme-structural);
+  background: var(--theme-cool-surface);
+  box-shadow: var(--card-shadow);
+}
+
+.ch-base-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.ch-base-tag {
+  padding: 4px 12px;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.16em;
+  color: var(--theme-warning);
+  background: var(--theme-warning-surface);
+  border: 2px solid var(--theme-warning);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-soft);
+}
+
+.ch-base.is-on .ch-base-tag {
+  opacity: 1;
+  transition-delay: 80ms;
+}
+
+.ch-base-stamp {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  color: var(--theme-warning);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.ch-base.is-on .ch-base-stamp {
+  opacity: 0.9;
+  transform: none;
+  transition-delay: 260ms;
+}
+
+.ch-base-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--theme-structural);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--dur-slow) var(--ease-soft),
+    transform var(--dur-slow) var(--ease-soft);
+}
+
+.ch-base-sub {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.4;
+  color: var(--text-2);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity var(--dur-slow) var(--ease-soft),
+    transform var(--dur-slow) var(--ease-soft);
+}
+
+.ch-base.is-on .ch-base-title {
+  opacity: 1;
+  transform: none;
+  transition-delay: 160ms;
+}
+
+.ch-base.is-on .ch-base-sub {
+  opacity: 1;
+  transform: none;
+  transition-delay: 240ms;
+}
+
+/* ── keyframes ──────────────────────────────────────────── */
+
+@keyframes ch-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ch-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ch-anchor-in {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ch-route-draw {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes ch-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

@@ -1,0 +1,279 @@
+/* episode-recap · A012 · image-with-summary-rail
+   mechanism: chain-then-division — 检查链先收束，角色分工再对应，最终判断条接管底部。
+   prefix: sm- */
+
+.sm-scene { gap: 24px; }
+
+.sm-head { display: flex; flex-direction: column; gap: 12px; }
+
+.sm-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 50px;
+  font-weight: 900;
+  line-height: 1.16;
+  color: var(--text);
+  animation: sm-rise 520ms var(--ease-soft) backwards;
+}
+
+.sm-title em { font-style: normal; color: var(--accent); }
+
+.sm-rule { transform-origin: left center; animation: sm-grow 560ms var(--ease-soft) 140ms backwards; }
+
+.sm-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 600px;
+  gap: 52px;
+  transition: opacity 480ms var(--ease-soft);
+}
+
+.sm-scene[data-state="judgment-final"] .sm-main { opacity: 0.55; }
+
+.sm-left {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── 七步检查链 ─────────────────────────────────────── */
+
+.sm-chain {
+  position: relative;
+  flex: none;
+  padding: 22px 30px 26px;
+  animation: sm-rise 580ms var(--ease-soft) 120ms backwards;
+}
+
+.sm-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.14em;
+  color: var(--text-mute);
+}
+
+.sm-chain-row {
+  position: relative;
+  margin-top: 14px;
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.sm-chain-rail {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 110px;
+  border-top: 2px dashed var(--rule);
+  transform-origin: left center;
+  animation: sm-grow 620ms var(--ease-soft) 320ms backwards;
+}
+
+.sm-chain-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-top: 22px;
+  opacity: 0;
+  animation: sm-fade 360ms var(--ease-soft) both;
+  animation-delay: calc(420ms + var(--sm-i) * 70ms);
+}
+
+.sm-chain-index {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+}
+
+.sm-chain-dot {
+  position: relative;
+  z-index: 1;
+  width: 14px;
+  height: 14px;
+  background: var(--surface-2);
+  border: 2px solid var(--text);
+  transform: rotate(45deg);
+}
+
+.sm-chain-step:last-child .sm-chain-dot {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.sm-chain-label {
+  font-family: var(--font-display-cn);
+  font-size: 18px;
+  font-weight: 700;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+/* ── 角色分工 ───────────────────────────────────────── */
+
+.sm-roles {
+  flex: 1;
+  min-height: 0;
+  padding: 18px 24px 20px;
+  border: 2px dashed var(--rule);
+  border-radius: var(--r-card);
+  background: var(--surface-2);
+}
+
+.sm-roles-title {
+  margin: 0 0 12px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  color: var(--text-mute);
+  opacity: 0;
+  transition: opacity 300ms var(--ease-soft);
+}
+
+.sm-scene[data-state="roles-recap"] .sm-roles-title,
+.sm-scene[data-state="judgment-final"] .sm-roles-title {
+  opacity: 1;
+}
+
+.sm-role-grid {
+  height: calc(100% - 30px);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.sm-role {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 14px;
+  background: var(--surface-3);
+  border: 2px solid var(--rule);
+  border-radius: 6px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 300ms var(--ease-soft), transform 300ms var(--ease-soft);
+}
+
+.sm-scene[data-state="roles-recap"] .sm-role,
+.sm-scene[data-state="judgment-final"] .sm-role {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(100ms + var(--sm-i) * 50ms);
+}
+
+.sm-role-object {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  color: var(--text-mute);
+}
+
+.sm-role-arrow {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--rule);
+}
+
+.sm-role-duty {
+  font-family: var(--font-display-cn);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+/* ── 场景图 ─────────────────────────────────────────── */
+
+.sm-photo {
+  margin: 0;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 3px solid var(--text);
+  border-radius: 12px;
+  box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+  animation: sm-rise 620ms var(--ease-soft) 160ms backwards;
+}
+
+.sm-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.sm-photo-cap {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 16px 10px;
+  border-top: 2px dashed var(--rule);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  color: var(--text-2);
+}
+
+/* ── 最终判断条 ─────────────────────────────────────── */
+
+.sm-judgment {
+  flex: none;
+  min-height: 120px;
+  padding: 16px 34px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  background: var(--text);
+  border-radius: 10px;
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 400ms var(--ease-soft), transform 400ms var(--ease-soft);
+}
+
+.sm-scene[data-state="judgment-final"] .sm-judgment {
+  opacity: 1;
+  transform: none;
+  transition-delay: 140ms;
+}
+
+.sm-judgment-sub {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--surface-3);
+}
+
+.sm-judgment-main {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.4;
+  color: var(--surface-2);
+}
+
+@keyframes sm-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes sm-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes sm-grow {
+  from { transform: scaleX(0); }
+  to { transform: none; }
+}

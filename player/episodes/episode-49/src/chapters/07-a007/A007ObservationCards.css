@@ -1,0 +1,276 @@
+/* chapter 07-a007 · observation-cards
+   recipe: parallel-cards-self-contained — 三张等权自洽卡片并列，末步收束为观察点判断
+   mechanism: equal-weight-accumulation — 三卡依次补齐后保持等权，不使用轮播选中
+   prefix: ob- */
+
+.ob-scene {
+  justify-content: center;
+  gap: 24px;
+}
+
+/* ── 标题与判断 ─────────────────────────────────────── */
+
+.ob-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 112px;
+}
+
+.ob-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.ob-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--theme-structural);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 460ms var(--ease-soft), transform 460ms var(--ease-soft);
+}
+
+.ob-scene.is-observing .ob-title {
+  opacity: 1;
+  transform: none;
+  transition-delay: 60ms;
+}
+
+/* ── 三张等权自洽卡片 ───────────────────────────────── */
+
+.ob-main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 38px;
+}
+
+.ob-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 500px);
+  gap: 60px;
+}
+
+.ob-card {
+  position: relative;
+  height: 470px;
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: ob-rise 620ms var(--ease-soft) backwards;
+  animation-delay: calc(160ms + var(--ob-i) * 140ms);
+}
+
+.ob-idx {
+  font-size: 34px;
+  line-height: 1;
+  color: var(--theme-process);
+}
+
+.ob-name {
+  margin: 8px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--theme-structural);
+}
+
+.ob-role {
+  margin: 0;
+  font-size: 25px;
+  line-height: 1.35;
+  color: var(--text-2);
+}
+
+.ob-visual {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(10px);
+  animation: ob-visual-in 520ms var(--ease-soft) both;
+  animation-delay: calc(520ms + var(--ob-i) * 140ms);
+}
+
+.ob-visual-svg {
+  width: 100%;
+  max-height: 240px;
+}
+
+/* ── 图形语言 ───────────────────────────────────────── */
+
+.ob-ring {
+  fill: none;
+  stroke: var(--theme-dashed-line);
+  stroke-width: 3;
+  stroke-dasharray: 8 7;
+}
+
+.ob-figure {
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.ob-check-disc {
+  fill: var(--theme-process);
+}
+
+.ob-check {
+  fill: none;
+  stroke: var(--surface-2);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ob-sheet {
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 3;
+}
+
+.ob-sheet-line {
+  stroke: var(--theme-structural);
+  stroke-width: 9;
+  stroke-linecap: round;
+}
+
+.ob-sheet-dash {
+  stroke: var(--theme-dashed-line);
+  stroke-width: 3;
+  stroke-dasharray: 8 7;
+  stroke-linecap: round;
+}
+
+.ob-tag {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.ob-tag-hole {
+  fill: var(--theme-process);
+}
+
+.ob-lock-body,
+.ob-lock-shackle,
+.ob-file,
+.ob-file-fold {
+  fill: none;
+  stroke: var(--theme-structural);
+}
+
+.ob-lock-body {
+  stroke-width: 3;
+}
+
+.ob-lock-shackle {
+  stroke-width: 6;
+  stroke-linecap: round;
+}
+
+.ob-lock-dot {
+  fill: var(--theme-process);
+}
+
+.ob-file {
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.ob-file-fold {
+  stroke-width: 3;
+  stroke-linejoin: round;
+}
+
+.ob-file-line {
+  stroke: var(--text-mute);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+/* ── 收束位：观察点判断 ─────────────────────────────── */
+
+.ob-summary {
+  position: relative;
+  width: 1620px;
+  height: 84px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 420ms var(--ease-soft);
+}
+
+.ob-summary-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 3px;
+  background: var(--theme-structural);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 700ms var(--ease-soft);
+}
+
+.ob-summary-text {
+  margin: 0;
+  padding: 6px 22px 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+  background: var(--surface);
+}
+
+.ob-scene.is-observing .ob-summary {
+  opacity: 1;
+  transition-delay: 120ms;
+}
+
+.ob-scene.is-observing .ob-summary-line {
+  transform: scaleX(1);
+  transition-delay: 160ms;
+}
+
+/* ── keyframes ───────────────────────────────────────── */
+
+@keyframes ob-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ob-visual-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

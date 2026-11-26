@@ -1,0 +1,220 @@
+/* a006 · fork-paths
+   recipe: split-compare-with-pivot — 共同起点分叉为两条路径，终点落到责任判据
+   mechanism: compare-and-reweight — 两条路径等权并列，比较轴由中部判据给出
+   prefix: fk- */
+
+.fk-scene {
+  justify-content: flex-start;
+  gap: 18px;
+}
+
+.fk-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.fk-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 60px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--theme-structural);
+  animation: fk-rise 560ms var(--ease-soft) backwards;
+}
+
+.fk-lead {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-2);
+  animation: fk-rise 560ms var(--ease-soft) 80ms backwards;
+}
+
+.fk-flow {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.fk-start {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 44px;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  animation: fk-rise 560ms var(--ease-overshoot) 120ms backwards;
+}
+
+.fk-start-label {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.2em;
+  color: var(--theme-process);
+}
+
+.fk-start-text {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.fk-fork {
+  width: 1240px;
+  height: 58px;
+}
+
+.fk-fork path {
+  fill: none;
+  stroke: var(--theme-dashed-line);
+  stroke-width: 2;
+  stroke-dasharray: 7 7;
+  vector-effect: non-scaling-stroke;
+}
+
+.fk-routes {
+  display: grid;
+  grid-template-columns: 560px 560px;
+  gap: 120px;
+}
+
+.fk-route {
+  min-height: 248px;
+  padding: 30px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  transition: opacity 520ms var(--ease-soft);
+}
+
+.fk-scene.is-bounded .fk-route {
+  opacity: 0.72;
+}
+
+.fk-route-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.2em;
+  color: var(--theme-process);
+}
+
+.fk-route-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 46px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.fk-route-desc {
+  margin: 0;
+  font-size: 27px;
+  color: var(--text-2);
+}
+
+.fk-route-chain {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+  padding-top: 16px;
+  border-top: 2px dashed var(--theme-dashed-line);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  color: var(--text-faint);
+}
+
+.fk-route-chain i {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+.fk-pivot {
+  margin-top: 24px;
+  width: 900px;
+  padding-top: 20px;
+  border-top: 3px solid var(--theme-process);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 520ms var(--ease-soft), transform 520ms var(--ease-soft);
+}
+
+.fk-scene.is-pivoted .fk-pivot {
+  opacity: 1;
+  transform: none;
+}
+
+.fk-pivot-label {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.24em;
+  color: var(--theme-process);
+}
+
+.fk-pivot-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.fk-boundary {
+  margin-top: 20px;
+  width: 1240px;
+  padding: 18px 26px;
+  background: var(--theme-warning-surface);
+  border: 2px dashed var(--theme-warning);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 520ms var(--ease-soft), transform 520ms var(--ease-soft);
+}
+
+.fk-boundary p {
+  margin: 0;
+}
+
+.fk-scene.is-bounded .fk-boundary {
+  opacity: 1;
+  transform: none;
+}
+
+.fk-boundary-lead {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.16em;
+  color: var(--theme-warning);
+}
+
+.fk-boundary-main {
+  margin-top: 8px !important;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+@keyframes fk-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

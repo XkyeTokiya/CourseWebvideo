@@ -1,0 +1,401 @@
+/* chapter 03-a003 · call-gate
+   recipe: condition-key-goal — 条件门与携带令牌的调用路径在同一构图中先后成立
+   mechanism: condition-to-key — 门内取得令牌后，令牌沿路径进入标识接口，目标区再连接两端
+   prefix: cg- */
+
+.cg-scene {
+  justify-content: center;
+  gap: 26px;
+}
+
+/* ── 标题 ───────────────────────────────────────────── */
+
+.cg-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  animation: cg-rise 620ms var(--ease-soft) 60ms backwards;
+}
+
+.cg-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.cg-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 68px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--theme-structural);
+}
+
+/* ── 主流程：调用方 → 身份门 → 标识接口 ─────────────── */
+
+.cg-flow {
+  position: relative;
+  height: 410px;
+  display: grid;
+  grid-template-columns: 380px 1fr 380px;
+  gap: 60px;
+  align-items: center;
+}
+
+.cg-node {
+  position: relative;
+  height: 220px;
+  padding: 26px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.cg-app {
+  animation: cg-rise 620ms var(--ease-soft) 140ms backwards;
+}
+
+.cg-node-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.18em;
+  color: var(--text-faint);
+}
+
+.cg-node-name {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--theme-structural);
+}
+
+.cg-node-sub {
+  margin: 4px 0 0;
+  font-size: 25px;
+  line-height: 1.35;
+  color: var(--text-2);
+}
+
+/* ── 身份门：认证与令牌发放 ─────────────────────────── */
+
+.cg-gate {
+  justify-self: center;
+  width: 480px;
+  height: 350px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  animation: cg-rise 640ms var(--ease-soft) 220ms backwards;
+}
+
+.cg-gate-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.cg-gate-kicker {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.18em;
+  color: var(--text-faint);
+}
+
+.cg-gate-title {
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.cg-gate-body {
+  position: relative;
+  width: 100%;
+  height: 200px;
+  border: 2px dashed var(--theme-dashed-line);
+  overflow: hidden;
+}
+
+.cg-gate-body::before,
+.cg-gate-body::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 7px;
+  background: var(--theme-structural);
+  z-index: 3;
+}
+
+.cg-gate-body::before {
+  left: 0;
+}
+
+.cg-gate-body::after {
+  right: 0;
+}
+
+.cg-gate-core {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: var(--accent-soft);
+}
+
+.cg-gate-label {
+  font-family: var(--font-display-cn);
+  font-size: 31px;
+  font-weight: 900;
+  color: var(--theme-process);
+}
+
+.cg-door {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  background: var(--surface-2);
+  border: 3px solid var(--theme-structural);
+  z-index: 1;
+}
+
+.cg-door-l {
+  left: 0;
+  border-right-width: 1px;
+  transform-origin: left center;
+  animation: cg-door-open-l 680ms var(--ease-soft) 620ms both;
+}
+
+.cg-door-r {
+  right: 0;
+  border-left-width: 1px;
+  transform-origin: right center;
+  animation: cg-door-open-r 680ms var(--ease-soft) 620ms both;
+}
+
+.cg-gate-foot {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-mute);
+}
+
+/* ── 调用路径与令牌 ─────────────────────────────────── */
+
+.cg-path {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.cg-path-base {
+  fill: none;
+  stroke: var(--theme-dashed-line);
+  stroke-width: 2;
+  stroke-dasharray: 7 7;
+}
+
+.cg-path-live {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 3;
+  stroke-linecap: square;
+  stroke-dasharray: 520;
+  stroke-dashoffset: 520;
+  animation: cg-path-draw 520ms var(--ease-soft) 1500ms forwards;
+}
+
+.cg-token-fly {
+  position: absolute;
+  left: 810px;
+  top: 183px;
+  z-index: 3;
+  width: 80px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--surface-2);
+  background: var(--theme-process);
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  animation: cg-token-run 1000ms var(--ease-soft) 1150ms forwards;
+}
+
+/* ── 目标区：身份环节 ───────────────────────────────── */
+
+.cg-goal {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: var(--stage-pad-y);
+  width: 1500px;
+  margin: 0 auto;
+  padding: 18px 40px 16px;
+  background: var(--surface-3);
+  border-bottom: 1px solid var(--rule);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 520ms var(--ease-soft), transform 520ms var(--ease-soft);
+}
+
+.cg-goal-rail {
+  position: absolute;
+  top: 0;
+  left: 90px;
+  right: 90px;
+  height: 4px;
+  background: var(--theme-structural);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 700ms var(--ease-soft);
+}
+
+.cg-goal-stub {
+  position: absolute;
+  top: -26px;
+  width: 4px;
+  height: 26px;
+  background: var(--theme-structural);
+  transform: scaleY(0);
+  transform-origin: bottom center;
+  transition: transform 460ms var(--ease-soft);
+}
+
+.cg-goal-stub-l {
+  left: 90px;
+}
+
+.cg-goal-stub-r {
+  right: 90px;
+}
+
+.cg-goal-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  text-align: center;
+}
+
+.cg-goal-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.2em;
+  color: var(--theme-process);
+}
+
+.cg-goal-hero {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--theme-structural);
+}
+
+.cg-goal-sub {
+  margin: 0;
+  font-size: 28px;
+  color: var(--text-2);
+}
+
+.cg-scene.is-linked .cg-goal {
+  opacity: 1;
+  transform: none;
+  transition-delay: 100ms;
+}
+
+.cg-scene.is-linked .cg-goal-rail {
+  transform: scaleX(1);
+  transition-delay: 220ms;
+}
+
+.cg-scene.is-linked .cg-goal-stub {
+  transform: scaleY(1);
+  transition-delay: 560ms;
+}
+
+/* ── keyframes ───────────────────────────────────────── */
+
+@keyframes cg-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cg-door-open-l {
+  from {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  to {
+    transform: scaleX(0.06);
+    opacity: 0.2;
+  }
+}
+
+@keyframes cg-door-open-r {
+  from {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  to {
+    transform: scaleX(0.06);
+    opacity: 0.2;
+  }
+}
+
+@keyframes cg-token-run {
+  0% {
+    opacity: 0;
+    transform: translateX(0) scale(0.9);
+  }
+  14% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(430px) scale(1);
+  }
+}
+
+@keyframes cg-path-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes cg-ops-active {
+  to {
+    background: var(--theme-process-surface);
+    border-color: var(--theme-process);
+  }
+}
+
+.cg-ops {
+  animation:
+    cg-rise 620ms var(--ease-soft) 160ms backwards,
+    cg-ops-active 520ms var(--ease-soft) 1980ms forwards;
+}

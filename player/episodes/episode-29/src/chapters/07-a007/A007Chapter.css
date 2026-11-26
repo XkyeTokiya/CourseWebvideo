@@ -1,0 +1,339 @@
+/* 07-a007 · A007 parallel-cards-with-takeaway
+   mechanism: pair-then-flow-then-bound — 两套系统先并列立住分工，流转条按顺序推进，
+   最后由边界条把镜头停在能力层
+   prefix: a7- */
+
+.a7-scene {
+  gap: 22px;
+}
+
+.a7-head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.a7-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--theme-structural);
+  animation: a7-rise 540ms var(--ease-soft) backwards;
+}
+
+.a7-head-rule {
+  animation: a7-fade 520ms var(--ease-soft) 140ms backwards;
+}
+
+.a7-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+
+/* ── 提问行 ───────────────────────────────────────────── */
+
+.a7-lead {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--text-2);
+  animation: a7-fade 520ms var(--ease-soft) 120ms backwards;
+}
+
+.a7-lead-mark {
+  color: var(--theme-structural);
+  font-weight: 900;
+}
+
+/* ── 两套系统卡 ───────────────────────────────────────── */
+
+.a7-cards {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: stretch;
+  gap: 56px;
+  transition: filter var(--dur-base) var(--ease-soft),
+    opacity var(--dur-base) var(--ease-soft);
+}
+
+.a7-cards.is-dim {
+  filter: saturate(0.5);
+  opacity: 0.55;
+}
+
+.a7-card {
+  min-height: 208px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: 26px 32px 30px;
+  background: var(--surface-2);
+  border: 3px solid var(--theme-structural);
+  box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+}
+
+.a7-card[data-card="idis"] {
+  background: var(--theme-process-surface);
+}
+
+.a7-cards:not(.is-on) .a7-card {
+  border-style: dashed;
+  background: transparent;
+  box-shadow: none;
+}
+
+.a7-cards:not(.is-on) .a7-card-line,
+.a7-cards:not(.is-on) .a7-card-idx {
+  opacity: 0;
+}
+
+.a7-card-line,
+.a7-card-idx {
+  transition: opacity 480ms var(--ease-soft);
+}
+
+.a7-card-idx {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.a7-card-line {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 27px;
+  font-weight: 900;
+  line-height: 1.5;
+  color: var(--theme-structural);
+}
+
+.a7-acronym {
+  font-family: var(--font-mono);
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  color: var(--theme-structural);
+}
+
+.a7-card[data-card="idis"] .a7-acronym {
+  color: var(--theme-process);
+}
+
+.a7-card-name {
+  font-weight: 900;
+}
+
+.a7-card-sep {
+  color: var(--theme-process);
+}
+
+.a7-card-role {
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+/* ── 数据流转条 ───────────────────────────────────────── */
+
+.a7-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.a7-flow-track {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 0;
+  border-top: 2px dashed var(--theme-dashed-line);
+  border-bottom: 2px dashed var(--theme-dashed-line);
+  transition: border-color var(--dur-base) var(--ease-soft);
+}
+
+.a7-flow.is-on .a7-flow-track {
+  border-color: var(--theme-structural);
+}
+
+.a7-flow-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 14px 18px 16px;
+  border-left: 2px dashed var(--theme-dashed-line);
+}
+
+.a7-flow-step:first-child {
+  border-left: 0;
+}
+
+.a7-flow-label,
+.a7-flow-note {
+  opacity: 0;
+  transition: opacity 440ms var(--ease-soft);
+}
+
+.a7-flow.is-on .a7-flow-label,
+.a7-flow.is-on .a7-flow-note {
+  opacity: 1;
+}
+
+.a7-flow.is-on .a7-flow-step:nth-child(1) .a7-flow-label {
+  transition-delay: 80ms;
+}
+
+.a7-flow.is-on .a7-flow-step:nth-child(2) .a7-flow-label {
+  transition-delay: 180ms;
+}
+
+.a7-flow.is-on .a7-flow-step:nth-child(3) .a7-flow-label {
+  transition-delay: 280ms;
+}
+
+.a7-flow.is-on .a7-flow-step:nth-child(4) .a7-flow-label {
+  transition-delay: 380ms;
+}
+
+.a7-flow.is-on .a7-flow-step:nth-child(5) .a7-flow-label {
+  transition-delay: 480ms;
+}
+
+.a7-flow-step::after {
+  content: "";
+  position: absolute;
+  right: -6px;
+  top: 50%;
+  width: 0;
+  height: 0;
+  border-top: 6px solid transparent;
+  border-bottom: 6px solid transparent;
+  border-left: 8px solid var(--theme-process);
+  transform: translateY(-50%);
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 420ms var(--ease-soft);
+}
+
+.a7-flow.is-on .a7-flow-step::after {
+  opacity: 1;
+}
+
+.a7-flow-step:last-child::after {
+  display: none;
+}
+
+.a7-flow.is-on .a7-flow-step[data-terminal="true"] {
+  background: var(--theme-cool-surface);
+}
+
+.a7-flow-label {
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.a7-flow-note {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  color: var(--text-mute);
+}
+
+.a7-flow-exact {
+  margin: 0;
+  padding-left: 14px;
+  border-left: 3px solid var(--theme-process);
+  font-size: 20px;
+  line-height: 1.6;
+  color: var(--text-2);
+  opacity: 0;
+  transition: opacity 520ms var(--ease-soft) 240ms;
+}
+
+.a7-flow.is-on .a7-flow-exact {
+  opacity: 1;
+}
+
+/* ── 层次边界条 ───────────────────────────────────────── */
+
+.a7-takeaway {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  height: 86px;
+  padding-top: 8px;
+  border-top: 2px solid var(--theme-structural);
+  opacity: 0;
+  transition: opacity 560ms var(--ease-soft) 120ms;
+}
+
+.a7-takeaway.is-on {
+  opacity: 1;
+}
+
+.a7-takeaway-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.a7-takeaway-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a7-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a7-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes a7-step-in {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,359 @@
+/* 03-a003 · parallel-cards-with-takeaway
+   mechanism: cumulative-assembly — 三张卡在同一水平带上依次累积：先划责任边界，
+   再让数据流动与同步，最后把核心数据的托管上传作为灾备要求落在带尾。
+   prefix: a3- */
+
+.a3-scene {
+  gap: 18px;
+}
+
+/* ── 标题区 ───────────────────────────────────────────── */
+
+.a3-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.a3-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--theme-warning);
+  animation: a3-fade-in 520ms var(--ease-soft) backwards;
+}
+
+.a3-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 74px;
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: 0.01em;
+  color: var(--theme-structural);
+  animation: a3-fade-in 560ms var(--ease-soft) 80ms backwards;
+}
+
+.a3-sub {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 28px;
+  letter-spacing: 0.03em;
+  color: var(--text-2);
+  animation: a3-fade-in 560ms var(--ease-soft) 160ms backwards;
+}
+
+/* ── 三张责任卡：同一水平带依次累积 ────────────────────── */
+
+.a3-main {
+  flex: 1;
+  min-height: 0;
+}
+
+.a3-grid {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.a3-card {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 24px;
+  border: 3px dashed var(--rule);
+  border-radius: var(--r-card);
+  background: transparent;
+}
+
+.a3-card.is-filled {
+  border-style: solid;
+  border-color: var(--theme-structural);
+  background: var(--surface-2);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  animation: a3-card-in 500ms var(--ease-overshoot) both;
+  animation-delay: calc(var(--a3-i) * 80ms);
+}
+
+.a3-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.a3-card-idx {
+  font-size: 42px;
+  color: var(--text-faint);
+  transition: color 300ms var(--ease-soft);
+}
+
+.a3-card.is-filled .a3-card-idx {
+  color: var(--theme-structural);
+}
+
+.a3-card-kicker {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+}
+
+.a3-card.is-filled .a3-card-kicker {
+  color: var(--theme-process);
+}
+
+.a3-card-title {
+  margin: 0;
+  min-height: 84px;
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.18;
+  color: var(--theme-structural);
+  animation: a3-copy-in 460ms var(--ease-soft) 80ms backwards;
+}
+
+.a3-card-demo {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.a3-card-demo svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 300px;
+  overflow: visible;
+}
+
+.a3-card-text {
+  margin: 0;
+  padding-top: 12px;
+  border-top: 2px dashed var(--rule);
+  font-family: var(--font-display-cn);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--text-2);
+  animation: a3-copy-in 460ms var(--ease-soft) 260ms backwards;
+}
+
+.a3-card-wait {
+  margin: auto;
+  text-align: center;
+  font-family: var(--font-display-cn);
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text-faint);
+}
+
+/* ── SVG 图形：责任边界 / 同步 / 托管上传 ─────────────── */
+
+.a3-node-box {
+  fill: var(--surface-2);
+  stroke: var(--theme-structural);
+  stroke-width: 2.8;
+}
+
+.a3-node-box.is-current {
+  fill: var(--theme-process-surface);
+  stroke: var(--theme-process);
+}
+
+.a3-chip-box {
+  fill: var(--theme-process-surface);
+  stroke: var(--theme-process);
+  stroke-width: 2;
+}
+
+.a3-boundary-path {
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 3.2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: a3-draw 900ms var(--ease-soft) 200ms forwards;
+}
+
+.a3-ghost-box {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 2.4;
+  stroke-dasharray: 8 7;
+}
+
+.a3-ghost-cross {
+  fill: none;
+  stroke: var(--theme-danger);
+  stroke-width: 3.4;
+  stroke-linecap: round;
+  animation: a3-cross-in 420ms var(--ease-soft) 700ms both;
+}
+
+.a3-svg-label {
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 800;
+  fill: var(--theme-structural);
+}
+
+.a3-svg-label.is-node {
+  font-size: 24px;
+  font-weight: 900;
+  fill: var(--theme-process);
+}
+
+.a3-svg-chip {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.02em;
+  fill: var(--theme-process);
+}
+
+.a3-svg-caption {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.04em;
+  fill: var(--text-mute);
+}
+
+.a3-svg-badge {
+  font-family: var(--font-display-cn);
+  font-size: 21px;
+  font-weight: 900;
+  fill: var(--theme-warning);
+}
+
+.a3-flow-line {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 2.6;
+  stroke-dasharray: 7 7;
+  animation: a3-flow 1.4s linear infinite;
+}
+
+.a3-flow-head {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.a3-packet {
+  fill: var(--theme-process);
+  animation: a3-packet-down 2.4s linear infinite;
+}
+
+.a3-packet + .a3-packet {
+  animation-delay: 1.2s;
+}
+
+.a3-upload-arc {
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 3;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: a3-draw 900ms var(--ease-soft) 300ms forwards;
+}
+
+.a3-upload-head {
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 2.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: a3-fade-in 360ms var(--ease-soft) 1000ms both;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a3-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a3-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a3-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a3-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes a3-cross-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes a3-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -28;
+  }
+}
+
+@keyframes a3-packet-down {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(164px);
+    opacity: 0;
+  }
+}

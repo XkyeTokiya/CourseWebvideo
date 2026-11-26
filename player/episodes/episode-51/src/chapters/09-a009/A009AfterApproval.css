@@ -1,0 +1,370 @@
+/* A009 · 审核之后做什么 — image-with-reading-notes
+   mechanism: persistent-media-reading — 运营语境图从首拍持续，读图提示贴着图像
+   说明下一步去向；三件回扣事并列落位，责任分工以两栏括注收束，底部深色判断条
+   封住整片。prefix: nt- */
+
+.nt-scene {
+  justify-content: flex-start;
+  gap: 16px;
+}
+
+/* ── 顶部标题 ───────────────────────────────────────────── */
+
+.nt-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.nt-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+  animation: nt-rise 620ms var(--ease-soft) backwards;
+}
+
+.nt-title {
+  margin: 10px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: var(--theme-structural);
+  animation: nt-rise 700ms var(--ease-expo) 70ms backwards;
+}
+
+.nt-title em {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+.nt-head-note {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.08em;
+  color: var(--text-mute);
+  white-space: nowrap;
+  animation: nt-rise 620ms var(--ease-soft) 140ms backwards;
+}
+
+.nt-head-rule {
+  flex: none;
+}
+
+/* ── 主区：图像 + 右侧笔记 ─────────────────────────────── */
+
+.nt-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 960px 1fr;
+  column-gap: 48px;
+  align-items: start;
+}
+
+/* ── 语境图 ─────────────────────────────────────────────── */
+
+.nt-media {
+  margin: 0;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: nt-rise 700ms var(--ease-soft) 120ms backwards;
+}
+
+.nt-media-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.nt-media-caption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.nt-media-badge {
+  flex: none;
+  padding: 4px 12px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  color: var(--theme-warning);
+  background: var(--theme-warning-surface);
+  border: 2px solid var(--theme-warning);
+}
+
+.nt-media-note {
+  font-size: 20px;
+  color: var(--text-mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── 右栏 ───────────────────────────────────────────────── */
+
+.nt-right {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 读图提示：从图像右缘引出的注释 */
+.nt-read {
+  position: relative;
+}
+
+.nt-read-rule {
+  position: absolute;
+  left: -52px;
+  top: 13px;
+  width: 52px;
+  border-top: 2px dashed var(--theme-dashed-line);
+  transform-origin: left center;
+  animation: nt-draw 620ms var(--ease-expo) 260ms backwards;
+}
+
+.nt-read-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.22em;
+  color: var(--text-mute);
+  animation: nt-rise 560ms var(--ease-soft) 220ms backwards;
+}
+
+.nt-read-text {
+  margin: 16px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--theme-structural);
+  animation: nt-rise 680ms var(--ease-expo) 300ms backwards;
+}
+
+.nt-read-line1,
+.nt-read-line2 {
+  display: block;
+}
+
+.nt-read-text em {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+/* ── 三件回扣事 ─────────────────────────────────────────── */
+
+.nt-points {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.nt-point {
+  height: 104px;
+  display: grid;
+  grid-template-columns: 64px 1fr;
+  align-items: center;
+  padding: 0 28px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 560ms var(--ease-soft),
+    transform 560ms var(--ease-expo);
+}
+
+.nt-scene:not(.nt-phase-0) .nt-point {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(var(--nt-i) * 130ms);
+}
+
+.nt-point-num {
+  font-size: 32px;
+  color: var(--theme-process);
+}
+
+.nt-point-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--theme-structural);
+}
+
+/* ── 责任分栏 ───────────────────────────────────────────── */
+
+.nt-split {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 56px;
+}
+
+.nt-split::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: 8px;
+  bottom: 4px;
+  border-left: 2px dashed var(--theme-dashed-line);
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform 620ms var(--ease-expo);
+}
+
+.nt-scene:not(.nt-phase-0):not(.nt-phase-1) .nt-split::after {
+  transform: none;
+  transition-delay: 120ms;
+}
+
+.nt-split-cell {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  padding-top: 20px;
+  border-top: 3px solid var(--nt-tone);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 480ms var(--ease-soft), transform 480ms var(--ease-soft);
+}
+
+.nt-split-cell--structural {
+  --nt-tone: var(--theme-structural);
+}
+
+.nt-split-cell--process {
+  --nt-tone: var(--theme-process);
+}
+
+.nt-scene:not(.nt-phase-0):not(.nt-phase-1) .nt-split-cell {
+  opacity: 1;
+  transform: none;
+  transition-delay: 180ms;
+}
+
+.nt-scene:not(.nt-phase-0):not(.nt-phase-1) .nt-split-cell--process {
+  transition-delay: 320ms;
+}
+
+.nt-split-title {
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--nt-tone);
+}
+
+.nt-split-role {
+  font-family: var(--font-body);
+  font-size: 24px;
+  color: var(--text-2);
+}
+
+/* ── 底部完成判断条 ─────────────────────────────────────── */
+
+.nt-band {
+  position: relative;
+  flex: none;
+  height: 130px;
+  display: grid;
+  grid-template-columns: 200px 1fr;
+  align-items: center;
+  padding: 0 40px;
+  background-color: transparent;
+  transition: background-color 620ms var(--ease-soft);
+  overflow: hidden;
+}
+
+.nt-phase-3 .nt-band {
+  background-color: var(--theme-structural);
+}
+
+.nt-band-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 8px;
+  background: var(--theme-process);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 720ms var(--ease-expo);
+}
+
+.nt-phase-3 .nt-band-fill {
+  transform: none;
+  transition-delay: 220ms;
+}
+
+.nt-band-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.24em;
+  color: var(--theme-cool-surface);
+  opacity: 0;
+  transition: opacity 520ms var(--ease-soft);
+}
+
+.nt-band-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 50px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  color: var(--surface-2);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 560ms var(--ease-soft), transform 560ms var(--ease-expo);
+}
+
+.nt-band-text em {
+  font-style: normal;
+  border-bottom: 6px solid var(--theme-process);
+}
+
+.nt-phase-3 .nt-band-label {
+  opacity: 1;
+  transition-delay: 300ms;
+}
+
+.nt-phase-3 .nt-band-text {
+  opacity: 1;
+  transform: none;
+  transition-delay: 360ms;
+}
+
+/* ── keyframes ──────────────────────────────────────────── */
+
+@keyframes nt-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes nt-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}

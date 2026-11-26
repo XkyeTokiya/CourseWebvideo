@@ -1,0 +1,395 @@
+/* a010 · 闭环收束与四问
+   base-scene: 标题 / 开场问题 / 五环节闭环 / 两条回流关系 / 四问卡
+   accent frame: K-A010-01 全屏观察面（责任、规则、使用、反馈）
+   mechanism: loop-to-questions-to-observation — 五环先成环，回流补两点，
+   再压缩为四问卡，末拍切到低成本全屏观察面
+   prefix: a10- */
+
+.a10-scene {
+  justify-content: flex-start;
+}
+
+/* ── 标题 ─────────────────────────────────────────────── */
+
+.a10-head {
+  animation: a10-rise var(--dur-slow) var(--ease-soft) 40ms backwards;
+}
+
+.a10-kicker {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.18em;
+  color: var(--theme-warning);
+}
+
+.a10-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 68px;
+  line-height: 1.08;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+}
+
+.a10-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-top: 20px;
+}
+
+/* ── 开场问题（第 1 步） ──────────────────────────────── */
+
+.a10-question {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 22px;
+  text-align: center;
+  opacity: 0;
+  transition: opacity 460ms var(--ease-soft);
+}
+
+.a10-state-question-returned .a10-question {
+  opacity: 1;
+}
+
+.a10-question-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.22em;
+  color: var(--theme-warning);
+}
+
+.a10-question-text {
+  margin: 0;
+  max-width: 1280px;
+  font-family: var(--font-display-cn);
+  font-size: 52px;
+  line-height: 1.45;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  color: var(--theme-structural);
+}
+
+.a10-question::after {
+  content: "";
+  width: 150px;
+  margin-top: 10px;
+  border-top: 2px dashed var(--theme-structural);
+  opacity: 0.45;
+}
+
+/* ── 五环节闭环 ───────────────────────────────────────── */
+
+.a10-loop {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: scale(0.94);
+  transition:
+    opacity 520ms var(--ease-soft),
+    transform 600ms var(--ease-soft);
+}
+
+.a10-state-loop-assembled .a10-loop,
+.a10-state-loop-circulating .a10-loop {
+  opacity: 1;
+  transform: none;
+}
+
+.a10-state-four-questions-set .a10-loop {
+  opacity: 0;
+  transform: scale(0.68);
+  transition-duration: 440ms;
+}
+
+.a10-ring,
+.a10-chords {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.a10-ring-line {
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 2.5;
+  stroke-dasharray: 7 9;
+  opacity: 0;
+  transition: opacity 600ms var(--ease-soft) 100ms;
+}
+
+.a10-state-loop-assembled .a10-ring-line,
+.a10-state-loop-circulating .a10-ring-line {
+  opacity: 0.62;
+}
+
+.a10-ring-arrow path {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0;
+  transition: opacity 340ms var(--ease-soft);
+}
+
+.a10-state-loop-assembled .a10-ring-arrow path,
+.a10-state-loop-circulating .a10-ring-arrow path {
+  opacity: 0.9;
+  transition-delay: calc(440ms + var(--a10-i) * 120ms);
+}
+
+.a10-node {
+  position: absolute;
+  width: 320px;
+  padding: 18px 20px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  border-radius: var(--r-card);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translate(-50%, calc(-50% + 16px));
+  transition:
+    opacity 400ms var(--ease-soft),
+    transform 400ms var(--ease-soft);
+}
+
+.a10-state-loop-assembled .a10-node,
+.a10-state-loop-circulating .a10-node {
+  opacity: 1;
+  transform: translate(-50%, -50%);
+  transition-delay: calc(90ms + var(--a10-i) * 130ms);
+}
+
+.a10-node-no {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.a10-node-name {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  line-height: 1.1;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.a10-node-sub {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.35;
+  color: var(--text-2);
+}
+
+/* ── 两条回流关系（第 3 步） ───────────────────────────── */
+
+.a10-chords {
+  opacity: 0;
+  transition: opacity 460ms var(--ease-soft);
+}
+
+.a10-state-loop-circulating .a10-chords {
+  opacity: 1;
+}
+
+.a10-chord {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 2;
+  stroke-dasharray: 6 7;
+  opacity: 0.85;
+}
+
+.a10-chord-head {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.a10-chord-labels {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 460ms var(--ease-soft) 140ms;
+}
+
+.a10-state-loop-circulating .a10-chord-labels {
+  opacity: 1;
+}
+
+.a10-chord-label {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.a10-chord-label--top {
+  top: 40%;
+}
+
+.a10-chord-label--bottom {
+  top: 89%;
+}
+
+/* ── 四问卡（第 4 步） ─────────────────────────────────── */
+
+.a10-questions {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 26px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.a10-state-four-questions-set .a10-questions {
+  opacity: 1;
+}
+
+.a10-question-card {
+  position: relative;
+  padding: 34px 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  border-radius: var(--r-card);
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(22px) scale(0.98);
+  transition:
+    opacity 440ms var(--ease-soft),
+    transform 440ms var(--ease-soft);
+}
+
+.a10-state-four-questions-set .a10-question-card {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(180ms + var(--a10-i) * 110ms);
+}
+
+.a10-question-no {
+  position: absolute;
+  right: 26px;
+  bottom: 12px;
+  font-size: 110px;
+  color: var(--theme-structural);
+  opacity: 0.08;
+}
+
+.a10-question-tag {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.a10-question-ask {
+  position: relative;
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  line-height: 1.35;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+/* ── 强调页 K-A010-01 ─────────────────────────────────── */
+
+.a10-statement {
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.a10-statement-inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 22px;
+  animation: a10-rise 800ms var(--ease-soft) 40ms backwards;
+}
+
+.a10-statement-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.24em;
+  color: var(--theme-process);
+}
+
+.a10-statement-line {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 34px;
+  font-family: var(--font-display-cn);
+  font-size: 132px;
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  color: var(--theme-structural);
+}
+
+.a10-statement-line span {
+  display: block;
+}
+
+.a10-statement-line i {
+  font-style: normal;
+  font-size: 64px;
+  line-height: 1;
+  color: var(--theme-warning);
+  transform: translateY(-14px);
+}
+
+.a10-statement-rule {
+  width: 180px;
+  border-top: 2px dashed var(--theme-structural);
+  opacity: 0.5;
+}
+
+.a10-statement-note {
+  margin: 0;
+  font-size: 28px;
+  color: var(--text-2);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a10-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

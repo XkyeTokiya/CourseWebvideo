@@ -1,0 +1,546 @@
+/* a007 · 注册与统计两类上行
+   A007 / S-A007 · 左侧注册轨道 + 右侧统计轨道 + 底部统计对象边界
+   mechanism: parallel-pair-with-boundary — 两条上行轨道并列，
+   第二拍统计对象收边界，注册轨道退居背景
+   prefix: rc- */
+
+.rc-scene {
+  justify-content: flex-start;
+  gap: 20px;
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+/* ── 标题区 ──────────────────────────────────────────── */
+
+.rc-head {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  animation: rc-fade-in 520ms var(--ease-soft) 40ms backwards;
+}
+
+.rc-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.rc-head h1 {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--theme-structural);
+}
+
+/* ── 双轨主体 ────────────────────────────────────────── */
+
+.rc-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px;
+}
+
+.rc-track {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 26px;
+  transition: opacity 460ms var(--ease-soft);
+}
+
+.rc-track--reg {
+  animation: rc-card-in 560ms var(--ease-soft) 140ms backwards;
+}
+
+[data-state="statistics-bounded"] .rc-track--reg {
+  opacity: 0.74;
+}
+
+.rc-track-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.rc-track-name {
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+}
+
+.rc-track-tag {
+  padding: 2px 10px;
+  border: 2px solid var(--theme-process);
+  background: var(--theme-process-surface);
+  color: var(--theme-process);
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.08em;
+}
+
+.rc-track-tag.is-warm {
+  border-color: var(--theme-warning);
+  background: var(--theme-warning-surface);
+  color: var(--theme-warning);
+}
+
+/* 左侧：注册轨道 */
+
+.rc-lanes {
+  flex: 1;
+  min-height: 0;
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+.rc-lane {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 16px;
+  border: 2px solid var(--theme-structural);
+  background: var(--surface-2);
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+  animation: rc-lane-in 480ms var(--ease-overshoot) calc(300ms + var(--rc-lane, 0) * 140ms) backwards;
+}
+
+.rc-lane:nth-child(2) {
+  animation-delay: 440ms;
+}
+
+.rc-lane-icon {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border: 2px solid var(--theme-process);
+  background: var(--theme-process-surface);
+}
+
+.rc-icon {
+  width: 38px;
+  height: 38px;
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rc-lane-body {
+  min-width: 0;
+}
+
+.rc-lane-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+}
+
+.rc-lane-sub {
+  margin: 2px 0 0;
+  font-size: 19px;
+  color: var(--text-2);
+}
+
+.rc-route {
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 2px dashed var(--rule);
+}
+
+.rc-route-label {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.12em;
+  color: var(--theme-process);
+}
+
+.rc-route-track {
+  display: grid;
+  grid-template-columns: 1fr 34px 1.25fr 34px 1.25fr;
+  align-items: center;
+  gap: 2px;
+}
+
+.rc-node {
+  padding: 8px 12px;
+  border: 2px solid var(--theme-structural);
+  background: var(--surface-2);
+  font-family: var(--font-display-cn);
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--theme-structural);
+  text-align: center;
+  white-space: nowrap;
+}
+
+.rc-arrow {
+  position: relative;
+  height: 2px;
+}
+
+.rc-arrow::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 4px;
+  top: 0;
+  border-top: 2px dashed var(--rule);
+  transform: scaleX(0.12);
+  transform-origin: left;
+  animation: rc-arrow-in 420ms var(--ease-soft) 760ms forwards;
+}
+
+.rc-arrow::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid var(--theme-process);
+  border-right: 2px solid var(--theme-process);
+  transform: rotate(45deg);
+  opacity: 0;
+  animation: rc-arrow-head 240ms var(--ease-soft) 1020ms forwards;
+}
+
+/* 右侧：统计轨道 */
+
+.rc-track--stat {
+  animation: rc-card-in 560ms var(--ease-soft) 240ms backwards;
+}
+
+.rc-ghost {
+  position: absolute;
+  inset: 12px;
+  display: flex;
+  align-items: flex-start;
+  padding: 12px 16px;
+  border: 2px dashed var(--rule);
+  border-radius: var(--r-card);
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.14em;
+  color: var(--text-mute);
+  opacity: 1;
+  transition: opacity 320ms var(--ease-soft);
+  pointer-events: none;
+}
+
+[data-state="statistics-bounded"] .rc-ghost {
+  opacity: 0;
+}
+
+.rc-stat {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 460ms var(--ease-soft), transform 460ms var(--ease-soft);
+}
+
+[data-state="statistics-bounded"] .rc-stat {
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
+}
+
+.rc-stat-intro {
+  margin: 16px 0 0;
+  font-size: 21px;
+  color: var(--text-2);
+}
+
+.rc-objects {
+  flex: 1;
+  min-height: 0;
+  margin: 14px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.rc-objects li {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 2px;
+  border-top: 2px dashed var(--rule);
+  font-family: var(--font-display-cn);
+  font-size: 27px;
+  font-weight: 800;
+  color: var(--theme-structural);
+}
+
+.rc-objects li:last-child {
+  border-bottom: 2px dashed var(--rule);
+}
+
+.rc-objects li i {
+  flex: none;
+  width: 12px;
+  height: 56px;
+  background: var(--theme-process-surface);
+  border-left: 5px solid var(--theme-process);
+}
+
+[data-state="statistics-bounded"] .rc-objects li {
+  animation: rc-object-in 440ms var(--ease-overshoot) calc(280ms + var(--rc-obj, 0) * 140ms) backwards;
+}
+
+.rc-objects li:nth-child(2) {
+  animation-delay: 420ms;
+}
+
+.rc-objects li:nth-child(3) {
+  animation-delay: 560ms;
+}
+
+.rc-report {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-top: 14px;
+  border-top: 2px dashed var(--rule);
+}
+
+.rc-report-label {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.12em;
+  color: var(--theme-warning);
+}
+
+.rc-report-arrow {
+  flex: 1;
+  position: relative;
+  height: 2px;
+}
+
+.rc-report-arrow::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 4px;
+  top: 0;
+  border-top: 2px dashed var(--theme-warning);
+  transform: scaleX(0.1);
+  transform-origin: left;
+  transition: transform 460ms var(--ease-soft) 620ms;
+}
+
+[data-state="statistics-bounded"] .rc-report-arrow::before {
+  transform: scaleX(1);
+}
+
+.rc-report-arrow::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid var(--theme-warning);
+  border-right: 2px solid var(--theme-warning);
+  transform: rotate(45deg);
+  opacity: 0;
+  transition: opacity 240ms var(--ease-soft) 980ms;
+}
+
+[data-state="statistics-bounded"] .rc-report-arrow::after {
+  opacity: 1;
+}
+
+.rc-report-target {
+  padding: 5px 12px;
+  border: 2px solid var(--theme-structural);
+  background: var(--surface-2);
+  font-family: var(--font-display-cn);
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--theme-structural);
+}
+
+/* ── 底部统计对象边界 ────────────────────────────────── */
+
+.rc-boundary {
+  position: relative;
+  min-height: 158px;
+  padding: 18px 26px;
+  border: 2px dashed var(--rule);
+  background: var(--surface-2);
+  transition: border-color 420ms var(--ease-soft), box-shadow 420ms var(--ease-soft);
+}
+
+[data-state="statistics-bounded"] .rc-boundary {
+  border: 2px solid var(--theme-structural);
+  border-left: 8px solid var(--theme-warning);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+}
+
+.rc-boundary-ghost {
+  position: absolute;
+  top: 18px;
+  left: 26px;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.14em;
+  color: var(--text-mute);
+  transition: opacity 300ms var(--ease-soft);
+}
+
+[data-state="statistics-bounded"] .rc-boundary-ghost {
+  opacity: 0;
+}
+
+.rc-boundary-content {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 440ms var(--ease-soft), transform 440ms var(--ease-soft);
+}
+
+[data-state="statistics-bounded"] .rc-boundary-content {
+  opacity: 1;
+  transform: none;
+  transition-delay: 220ms;
+}
+
+.rc-boundary-label {
+  padding: 2px 10px;
+  border: 2px solid var(--theme-warning);
+  color: var(--theme-warning);
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.12em;
+}
+
+.rc-boundary-eq {
+  margin: 0;
+  font-size: 25px;
+  color: var(--text-2);
+}
+
+.rc-boundary-eq b {
+  font-family: var(--font-display-cn);
+  font-size: 27px;
+  color: var(--theme-structural);
+}
+
+.rc-neq {
+  font-family: var(--font-display-cn);
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--theme-warning);
+}
+
+.rc-boundary-neq {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 27px;
+  font-weight: 900;
+  color: var(--theme-warning);
+}
+
+.rc-boundary-sub {
+  flex-basis: 100%;
+  padding-left: 76px;
+  font-size: 19px;
+  color: var(--text-2);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes rc-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rc-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rc-lane-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rc-arrow-in {
+  from {
+    transform: scaleX(0.12);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes rc-arrow-head {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes rc-object-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

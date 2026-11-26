@@ -1,0 +1,284 @@
+/* 08-a008 · A008 parallel-cards-self-contained
+   mechanism: support-path-sort-position — 支撑先铺底，路径往上接，分类把应用类型分开，
+   最后把三条判断收到二级节点的位置上
+   prefix: a8- */
+
+.a8-scene {
+  gap: 20px;
+}
+
+.a8-head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.a8-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--theme-structural);
+  animation: a8-rise 540ms var(--ease-soft) backwards;
+}
+
+.a8-head-rule {
+  animation: a8-fade 520ms var(--ease-soft) 140ms backwards;
+}
+
+.a8-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+}
+
+.a8-zone {
+  transition: opacity 420ms var(--ease-soft), filter 420ms var(--ease-soft);
+}
+
+.a8-zone.is-past {
+  opacity: 0.42;
+  filter: grayscale(0.3);
+}
+
+.a8-path:not(.is-on) .a8-kicker,
+.a8-class:not(.is-on) .a8-kicker {
+  opacity: 0;
+}
+
+.a8-kicker {
+  margin: 0 0 10px;
+  transition: opacity 420ms var(--ease-soft);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+/* ── 支撑 ─────────────────────────────────────────────── */
+
+.a8-support-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.a8-support-list li {
+  min-height: 168px;
+  display: grid;
+  place-items: center;
+  padding: 20px 24px;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--theme-structural);
+  animation: a8-in 520ms var(--ease-soft) backwards;
+}
+
+.a8-support-list li:nth-child(2) {
+  animation-delay: 90ms;
+}
+
+.a8-support-list li:nth-child(3) {
+  animation-delay: 180ms;
+}
+
+/* ── 推进路径 ─────────────────────────────────────────── */
+
+.a8-path-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+.a8-path-step {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 24px;
+  background: var(--theme-cool-surface);
+  border-left: 4px solid var(--theme-process);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 480ms var(--ease-soft), transform 480ms var(--ease-soft);
+}
+
+.a8-path.is-on .a8-path-step {
+  opacity: 1;
+  transform: none;
+}
+
+.a8-path.is-on .a8-path-step:nth-child(1) {
+  transition-delay: 80ms;
+}
+
+.a8-path.is-on .a8-path-step:nth-child(2) {
+  transition-delay: 220ms;
+}
+
+.a8-path.is-on .a8-path-step:nth-child(3) {
+  transition-delay: 360ms;
+}
+
+.a8-path-idx {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.1em;
+  color: var(--theme-process);
+}
+
+.a8-path-text {
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--theme-structural);
+}
+
+/* ── 分类（句子即版式） ───────────────────────────────── */
+
+.a8-class-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 480ms var(--ease-soft), transform 480ms var(--ease-soft);
+}
+
+.a8-class-rows.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.a8-class-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.a8-class-label {
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.a8-class-join {
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  color: var(--text-mute);
+}
+
+.a8-class-sep {
+  display: block;
+  height: 16px;
+  margin: 2px 0 2px 2px;
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  line-height: 16px;
+  color: var(--text-mute);
+}
+
+.a8-tile {
+  padding: 14px 24px;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--theme-structural);
+  white-space: nowrap;
+}
+
+.a8-class-row:nth-child(2) .a8-tile {
+  background: var(--theme-process-surface);
+}
+
+/* ── 关键位置 ─────────────────────────────────────────── */
+
+.a8-position {
+  padding-top: 14px;
+  border-top: 2px solid var(--theme-structural);
+  opacity: 0;
+  transition: opacity 560ms var(--ease-soft) 120ms;
+}
+
+.a8-position.is-on {
+  opacity: 1;
+}
+
+.a8-claims {
+  display: flex;
+  gap: 18px;
+}
+
+.a8-claim {
+  flex: 1;
+  padding: 12px 16px;
+  background: var(--surface-2);
+  border: 2px dashed var(--theme-dashed-line);
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--theme-structural);
+}
+
+.a8-position-note {
+  margin: 12px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--theme-process);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a8-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a8-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes a8-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

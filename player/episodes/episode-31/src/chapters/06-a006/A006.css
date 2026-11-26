@@ -1,0 +1,354 @@
+/* a006 · A-page A006 — linear-steps-to-result
+   mechanism: ordered-progression — 去程走上方正交回路，回程沿下方长轨反向推进，
+   走过的段落留痕不撤销，末态在结果位落缓存
+   prefix: az- */
+
+.az-scene {
+  justify-content: flex-start;
+}
+
+.az-head {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.az-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 58px;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  color: var(--theme-structural);
+  animation: az-rise 560ms var(--ease-quart) backwards;
+}
+
+.az-scene .az-rule {
+  flex: 1;
+  border-top: 3px dashed var(--theme-dashed-line);
+  transform-origin: left;
+  animation: az-wipe 700ms var(--ease-quart) 180ms backwards;
+}
+
+.az-board {
+  position: relative;
+  width: 1700px;
+  height: 800px;
+  margin: auto 0;
+  flex: none;
+}
+
+.az-wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+/* ── 走线 ─────────────────────────────────────────────── */
+
+.az-wire {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: miter;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+  transition: stroke-dashoffset 640ms var(--ease-quart), opacity 160ms linear;
+}
+
+.az-wire-out {
+  stroke: var(--theme-structural);
+}
+
+.az-wire-r1,
+.az-wire-r2,
+.az-wire-r3 {
+  stroke: var(--theme-process);
+}
+
+.az-wire-addr {
+  stroke: var(--theme-dashed-line);
+  stroke-dasharray: 0.018 0.014;
+  stroke-dashoffset: 0;
+  stroke-width: 2;
+}
+
+.az-wire.is-on {
+  opacity: 1;
+  stroke-dashoffset: 0;
+}
+
+.az-wire-r3.is-on {
+  transition-delay: 120ms;
+}
+
+.az-wire-r2.is-on {
+  transition-delay: 520ms;
+}
+
+.az-wire-r1.is-on {
+  transition-delay: 760ms;
+}
+
+.az-wire-addr.is-on {
+  transition: opacity 320ms linear;
+  transition-delay: 900ms;
+}
+
+.az-arrow {
+  fill: var(--theme-structural);
+  opacity: 0;
+  transition: opacity 200ms linear;
+}
+
+.az-arrow-out.is-on {
+  opacity: 1;
+  transition-delay: 620ms;
+}
+
+.az-arrow-r3.is-on {
+  opacity: 1;
+  transition-delay: 760ms;
+}
+
+.az-arrow-r1.is-on {
+  opacity: 1;
+  transition-delay: 1400ms;
+}
+
+.az-arrow-r2.is-on {
+  opacity: 1;
+  transition-delay: 1080ms;
+}
+
+.az-arrow-addr {
+  fill: var(--theme-dashed-line);
+}
+
+.az-arrow-addr.is-on {
+  opacity: 1;
+  transition-delay: 1180ms;
+}
+
+/* ── 站点 ─────────────────────────────────────────────── */
+
+.az-node {
+  position: absolute;
+  top: 330px;
+  height: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-family: var(--font-body);
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--theme-structural);
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  border-radius: 10px;
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+  animation: az-rise 560ms var(--ease-quart) backwards;
+}
+
+.az-node-app {
+  left: 0;
+  width: 300px;
+  background: var(--theme-cool-surface);
+  animation-delay: 120ms;
+}
+
+.az-node-client {
+  left: 400px;
+  width: 300px;
+  animation-delay: 200ms;
+}
+
+.az-node-rec {
+  left: 800px;
+  width: 300px;
+  border-width: 3px;
+  animation-delay: 280ms;
+}
+
+.az-node-ent {
+  left: 1200px;
+  width: 300px;
+  background: var(--theme-process-surface);
+  border-color: var(--theme-process);
+  color: var(--theme-process);
+  animation-delay: 360ms;
+}
+
+.az-node-sub {
+  font-family: var(--font-body);
+  font-size: 19px;
+  font-style: normal;
+  font-weight: 700;
+  color: var(--theme-process);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 380ms var(--ease-soft), transform 380ms var(--ease-soft);
+}
+
+.az-node-sub.is-on {
+  opacity: 1;
+  transform: none;
+  transition-delay: 420ms;
+}
+
+/* ── 步骤票据 ─────────────────────────────────────────── */
+
+.az-ticket {
+  position: absolute;
+  left: 1170px;
+  top: 112px;
+  padding: 6px 14px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.04em;
+  color: var(--theme-structural);
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  border-radius: 6px;
+  white-space: nowrap;
+  animation: az-rise 520ms var(--ease-quart) 620ms backwards;
+}
+
+.az-ticket-back {
+  top: 508px;
+  left: 1366px;
+  color: var(--theme-process);
+  border-color: var(--theme-process);
+  opacity: 0;
+  animation: none;
+  transition: opacity 340ms var(--ease-soft);
+}
+
+.az-ticket-app {
+  top: 486px;
+  left: 452px;
+  color: var(--theme-process);
+  border-color: var(--theme-process);
+  opacity: 0;
+  animation: none;
+  transition: opacity 340ms var(--ease-soft);
+}
+
+.az-ticket-back.is-on {
+  opacity: 1;
+  transition-delay: 720ms;
+}
+
+.az-ticket-app.is-on {
+  opacity: 1;
+  transition-delay: 1080ms;
+}
+
+/* ── 地址支路 ─────────────────────────────────────────── */
+
+.az-ghosts {
+  position: absolute;
+  left: 800px;
+  top: 30px;
+  width: 300px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+}
+
+.az-ghosts.is-on {
+  opacity: 1;
+  transform: none;
+  transition-delay: 320ms;
+}
+
+.az-ghost {
+  padding: 7px 16px;
+  font-family: var(--font-body);
+  font-size: 22px;
+  color: var(--text-mute);
+  background: var(--surface-2);
+  border: 2px dashed var(--theme-dashed-line);
+  border-radius: 6px;
+}
+
+.az-ghost-note {
+  margin-top: 4px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  color: var(--theme-warning);
+}
+
+/* ── 结果回执 ─────────────────────────────────────────── */
+
+.az-cache {
+  position: absolute;
+  left: 800px;
+  top: 655px;
+  width: 300px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface-2);
+  border: 2px dashed var(--theme-dashed-line);
+  border-radius: 10px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 400ms var(--ease-soft), transform 400ms var(--ease-soft),
+    border-color 400ms var(--ease-soft), background-color 400ms var(--ease-soft);
+}
+
+.az-cache.is-on {
+  opacity: 1;
+  transform: none;
+  background: var(--theme-warning-surface);
+  border-color: var(--theme-warning);
+  transition-delay: 260ms;
+}
+
+.az-cache-name {
+  font-family: var(--font-body);
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.az-cache-note {
+  font-family: var(--font-body);
+  font-size: 20px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes az-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes az-wipe {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

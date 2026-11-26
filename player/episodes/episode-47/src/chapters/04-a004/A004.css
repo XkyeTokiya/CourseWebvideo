@@ -1,0 +1,417 @@
+/* 04-a004 · A004 image-with-insight-rail
+   mechanism: persistent-media-reading — 现场图持续在左，右侧洞察栏按映射、边界、对接与认证推进
+   prefix: a4- */
+
+.a4-scene {
+  justify-content: flex-start;
+}
+
+.a4-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.a4-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+  animation: a4-rise 480ms var(--ease-soft) backwards;
+}
+
+.a4-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 58px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--theme-structural);
+  animation: a4-rise 560ms var(--ease-expo) 80ms backwards;
+}
+
+.a4-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 680px minmax(0, 1fr);
+  gap: 56px;
+  margin-top: 26px;
+}
+
+/* ── 现场图 ────────────────────────────────────────────── */
+
+.a4-media {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-self: start;
+}
+
+.a4-photo {
+  height: 560px;
+  overflow: hidden;
+  background: var(--theme-paper);
+  border: var(--bw-2) solid var(--theme-structural);
+  box-shadow: var(--card-shadow);
+  animation: a4-rise 620ms var(--ease-expo) 160ms backwards;
+}
+
+.a4-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.a4-cap {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  color: var(--text-mute);
+}
+
+.a4-cap span:last-child {
+  color: var(--text-faint);
+}
+
+/* ── 洞察栏 ────────────────────────────────────────────── */
+
+.a4-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-height: 0;
+}
+
+.a4-station {
+  position: relative;
+  padding: 18px 24px;
+  border: var(--bw-2) solid var(--theme-structural);
+  border-radius: 12px;
+  background: var(--theme-paper);
+  box-shadow: var(--card-shadow);
+}
+
+.a4-station2,
+.a4-station3 {
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 480ms var(--ease-soft), transform 480ms var(--ease-soft);
+}
+
+.a4-station2.is-on,
+.a4-station3.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.a4-station2.is-on {
+  transition-delay: 220ms;
+}
+
+.a4-station3.is-on {
+  transition-delay: 220ms;
+}
+
+.a4-station-head {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.a4-no {
+  font-size: 34px;
+  line-height: 1;
+  color: var(--theme-process);
+}
+
+.a4-station-name {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.a4-station-label {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.a4-station-tag {
+  padding: 3px 10px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  color: var(--theme-process);
+  border: 2px solid var(--theme-process);
+}
+
+.a4-station2 .a4-station-tag {
+  color: var(--theme-warning);
+  border-color: var(--theme-warning);
+}
+
+.a4-station3 .a4-station-tag {
+  color: var(--theme-warning);
+  border-color: var(--theme-warning);
+}
+
+.a4-station-foot {
+  margin: 12px 0 0;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.03em;
+  color: var(--text-mute);
+}
+
+/* ── 01 映射 ───────────────────────────────────────────── */
+
+.a4-map {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 16px;
+}
+
+.a4-code-plate {
+  flex: 0 0 250px;
+  padding: 16px 20px;
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--theme-structural);
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+  box-shadow: 3px 4px 0 var(--theme-offset-shadow);
+  animation: a4-slide-left 560ms var(--ease-expo) 260ms backwards;
+}
+
+.a4-dash {
+  position: relative;
+  flex: 1;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--theme-process) 0 12px,
+    transparent 12px 22px
+  );
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: a4-grow-x 620ms var(--ease-expo) 500ms both;
+}
+
+.a4-dash i {
+  position: absolute;
+  top: -6px;
+  right: -2px;
+  width: 12px;
+  height: 12px;
+  border-top: 3px solid var(--theme-process);
+  border-right: 3px solid var(--theme-process);
+  transform: rotate(45deg);
+}
+
+.a4-node {
+  flex: 0 0 288px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 7px;
+  height: 116px;
+  padding: 14px 18px;
+  background: var(--theme-process-surface);
+  border: 2px solid var(--theme-process);
+  animation: a4-slide-right 560ms var(--ease-expo) 360ms backwards;
+}
+
+.a4-node-label {
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--theme-structural);
+}
+
+.a4-node i {
+  display: block;
+  height: 4px;
+  background: var(--theme-process);
+  opacity: 0.65;
+}
+
+/* ── 02 边界对照 ───────────────────────────────────────── */
+
+.a4-compare {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.a4-side {
+  position: relative;
+  padding: 14px 16px;
+  border: 2px solid var(--theme-structural);
+  background: var(--theme-paper);
+}
+
+.a4-side.is-locate {
+  background: var(--theme-process-surface);
+  border-color: var(--theme-process);
+}
+
+.a4-side.is-move {
+  background: var(--theme-warning-surface);
+  border-color: var(--theme-warning);
+  border-style: dashed;
+}
+
+.a4-side-tag {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  color: var(--theme-process);
+}
+
+.a4-side.is-move .a4-side-tag {
+  color: var(--theme-warning);
+}
+
+.a4-side-mark {
+  position: absolute;
+  top: 10px;
+  right: 14px;
+  font-family: var(--font-mono);
+  font-size: 26px;
+  line-height: 1;
+  color: var(--theme-process);
+}
+
+.a4-side.is-move .a4-side-mark {
+  color: var(--theme-danger);
+}
+
+.a4-side p {
+  margin: 10px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--theme-structural);
+}
+
+/* ── 03 对接与认证 ─────────────────────────────────────── */
+
+.a4-link {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.a4-link-box {
+  padding: 12px 16px;
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--theme-structural);
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+}
+
+.a4-link-box.is-cloud {
+  flex: 0 0 250px;
+}
+
+.a4-link-box.is-data {
+  flex: 0 0 96px;
+  text-align: center;
+  color: var(--theme-process);
+  background: var(--theme-process-surface);
+  border-color: var(--theme-process);
+}
+
+.a4-link-line {
+  flex: 1;
+  height: 3px;
+  background: var(--theme-process);
+}
+
+.a4-link-node {
+  position: relative;
+  flex: 0 0 220px;
+  padding: 16px 14px;
+  text-align: center;
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--theme-paper);
+  background: var(--theme-structural);
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+}
+
+.a4-auth-tag {
+  position: absolute;
+  top: -16px;
+  left: 50%;
+  padding: 3px 10px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  color: var(--theme-warning);
+  background: var(--theme-warning-surface);
+  border: 2px solid var(--theme-warning);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+/* ── 动效 ──────────────────────────────────────────────── */
+
+@keyframes a4-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a4-slide-left {
+  from {
+    opacity: 0;
+    transform: translateX(-22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a4-slide-right {
+  from {
+    opacity: 0;
+    transform: translateX(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a4-grow-x {
+  from {
+    opacity: 0;
+    transform: scaleX(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleX(1);
+  }
+}

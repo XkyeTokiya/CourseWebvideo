@@ -1,0 +1,285 @@
+/* A007 · common-anchor-association-groups
+   mechanism: chain-anchor-with-groups — 层级链是共享锚点，内部连接与对象通路围绕它补充
+   prefix: a7- */
+
+.a7-scene {
+  justify-content: flex-start;
+  gap: 30px;
+}
+
+.a7-head {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.a7-title {
+  margin: 0;
+  flex: 0 0 auto;
+  font-family: var(--font-display-cn);
+  font-size: 60px;
+  font-weight: 900;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+  animation: a7-rise 620ms var(--ease-overshoot) backwards;
+}
+
+.a7-head-rule {
+  flex: 1 1 auto;
+  width: auto;
+}
+
+.a7-main {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ── 链条读法 ─────────────────────────────────────────── */
+
+.a7-read {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 760px;
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.62;
+  color: var(--text-2);
+  animation: a7-fade 700ms var(--ease-soft) 120ms backwards;
+}
+
+/* ── 企业节点内部 ─────────────────────────────────────── */
+
+.a7-inside {
+  position: absolute;
+  left: 800px;
+  right: 0;
+  top: 120px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 460ms var(--ease-soft),
+    transform 560ms var(--ease-soft);
+}
+
+.a7-inside.is-on {
+  opacity: 1;
+  transform: none;
+  transition: opacity 520ms var(--ease-soft) 100ms,
+    transform 620ms var(--ease-soft) 100ms;
+}
+
+.a7-inside-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.a7-inside-boxes {
+  display: flex;
+  gap: 26px;
+}
+
+.a7-box {
+  flex: 1;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  padding: 0 28px;
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--theme-structural);
+  background: var(--surface-2);
+  border: 2px solid var(--rule);
+  border-top: 6px solid var(--theme-process);
+}
+
+/* ── 层级链 ───────────────────────────────────────────── */
+
+.a7-chain {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 320px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 60px;
+}
+
+.a7-node {
+  position: relative;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--theme-structural);
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  border-left: 8px solid var(--rule);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+  animation: a7-node-in 520ms var(--ease-soft) backwards;
+  animation-delay: calc(120ms + var(--a7-i) * 140ms);
+}
+
+.a7-node:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  right: -60px;
+  top: 50%;
+  width: 60px;
+  border-top: 3px solid var(--rule);
+  transition: border-color 420ms var(--ease-soft);
+}
+
+.a7-chain.is-linked .a7-node-enterprise {
+  border-left-color: var(--theme-process);
+}
+
+.a7-chain.is-path .a7-node-second::after {
+  border-top-style: dashed;
+  border-top-color: var(--theme-process);
+}
+
+.a7-chain.is-path .a7-node-enterprise {
+  background: var(--theme-process-surface);
+}
+
+/* 内部连接落到企业节点的竖向引线 */
+
+.a7-drop {
+  position: absolute;
+  left: 1506px;
+  top: 280px;
+  height: 40px;
+  border-left: 3px dashed var(--rule);
+  opacity: 0;
+  transition: opacity 420ms var(--ease-soft),
+    border-color 420ms var(--ease-soft);
+}
+
+.a7-drop.is-on {
+  opacity: 1;
+}
+
+.a7-chain.is-path ~ .a7-drop {
+  border-left-color: var(--theme-process);
+}
+
+/* ── 对象通路说明 ─────────────────────────────────────── */
+
+.a7-path-note {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 500px;
+  margin: 0;
+  padding: 12px 26px;
+  text-align: center;
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--theme-process);
+  background: var(--theme-process-surface);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 420ms var(--ease-soft),
+    transform 480ms var(--ease-soft);
+}
+
+.a7-path-note.is-on {
+  opacity: 1;
+  transform: none;
+  transition: opacity 440ms var(--ease-soft) 120ms,
+    transform 500ms var(--ease-soft) 120ms;
+}
+
+/* ── 二级节点支撑说明 ─────────────────────────────────── */
+
+.a7-bridge {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 572px;
+  display: flex;
+  align-items: baseline;
+  gap: 40px;
+  padding: 28px 36px;
+  background: var(--surface-2);
+  border: 2px solid var(--rule);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 420ms var(--ease-soft),
+    transform 520ms var(--ease-soft);
+}
+
+.a7-bridge.is-on {
+  opacity: 1;
+  transform: none;
+  transition: opacity 500ms var(--ease-soft) 120ms,
+    transform 600ms var(--ease-soft) 120ms;
+}
+
+.a7-bridge-label {
+  margin: 0;
+  flex: 0 0 auto;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.a7-bridge-hero {
+  margin: 0;
+  flex: 0 0 auto;
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.a7-bridge-note {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a7-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a7-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes a7-node-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

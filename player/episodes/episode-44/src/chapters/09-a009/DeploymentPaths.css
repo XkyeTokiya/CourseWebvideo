@@ -1,0 +1,490 @@
+/* 09-a009 · split-compare-with-thesis
+   mechanism: compare-and-reweight — 左右两栏持续并置自建与委托的责任分工，
+   底部判断条把两种方式收束到同一组资源要求；不指定厂商、品牌或拓扑。
+   prefix: a9- */
+
+.a9-scene {
+  gap: 16px;
+}
+
+/* ── 标题区 ───────────────────────────────────────────── */
+
+.a9-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.a9-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+  animation: a9-head-in 500ms var(--ease-soft) backwards;
+}
+
+.a9-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: 0.01em;
+  color: var(--theme-structural);
+  animation: a9-head-in 560ms var(--ease-soft) 70ms backwards;
+}
+
+/* ── 主区：左右两栏 + 中缝 ────────────────────────────── */
+
+.a9-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 64px minmax(0, 1fr);
+  gap: 18px;
+}
+
+.a9-col {
+  --a9-accent: var(--theme-structural);
+  --a9-soft: var(--theme-cool-surface);
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 26px;
+  border: 3px solid var(--a9-accent);
+  border-radius: var(--r-card);
+  background: var(--surface-2);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+}
+
+.a9-col.is-self {
+  animation: a9-col-left 600ms var(--ease-soft) backwards;
+}
+
+.a9-col.is-entrusted {
+  --a9-accent: var(--theme-process);
+  --a9-soft: var(--theme-process-surface);
+  animation: a9-col-right 600ms var(--ease-soft) 120ms backwards;
+}
+
+.a9-col-head {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.a9-col-no {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.12em;
+  color: var(--a9-accent);
+}
+
+.a9-col-head h2 {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: var(--theme-structural);
+}
+
+.a9-col-side {
+  margin-left: auto;
+  padding-left: 14px;
+  border-left: 2px dashed var(--rule);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+}
+
+/* ── 责任流向示意 ─────────────────────────────────────── */
+
+.a9-flow {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+}
+
+.a9-owner {
+  max-width: 92%;
+  padding: 12px 30px;
+  border: 3px solid var(--a9-accent);
+  border-radius: 6px;
+  background: var(--a9-soft);
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: var(--a9-accent);
+  white-space: nowrap;
+  animation: a9-owner-in 480ms var(--ease-overshoot) 200ms backwards;
+}
+
+.a9-link {
+  position: relative;
+  flex: none;
+  width: 0;
+  height: 54px;
+  border-left: 3px dashed var(--a9-accent);
+  transform-origin: top center;
+  animation: a9-link-in 520ms var(--ease-soft) backwards;
+  animation-delay: var(--a9-delay, 320ms);
+}
+
+.a9-link::after {
+  content: "";
+  position: absolute;
+  bottom: -5px;
+  left: -6px;
+  width: 0;
+  height: 0;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 9px solid var(--a9-accent);
+}
+
+.a9-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.a9-chip {
+  padding: 10px 26px;
+  border: 2.5px solid var(--a9-accent);
+  border-radius: 4px;
+  background: var(--surface-2);
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  color: var(--a9-accent);
+  animation: a9-chip-in 440ms var(--ease-overshoot) backwards;
+}
+
+.a9-chip:nth-child(1) {
+  animation-delay: 460ms;
+}
+
+.a9-chip:nth-child(2) {
+  animation-delay: 560ms;
+}
+
+.a9-target {
+  padding: 14px 38px;
+  border-radius: 4px;
+  background: var(--a9-accent);
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: var(--surface-2);
+  animation: a9-target-in 480ms var(--ease-overshoot) 760ms backwards;
+}
+
+.a9-col-copy {
+  flex: none;
+  margin: 0;
+  padding-top: 12px;
+  border-top: 2px dashed var(--rule);
+  font-family: var(--font-body);
+  font-size: 22px;
+  line-height: 1.45;
+  text-align: center;
+  color: var(--text-2);
+  animation: a9-fade 460ms var(--ease-soft) 900ms backwards;
+}
+
+/* ── 中缝 ─────────────────────────────────────────────── */
+
+.a9-divider {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  padding: 10px 0;
+}
+
+.a9-divider-line {
+  flex: 1;
+  width: 0;
+  border-left: 2px dashed var(--rule);
+}
+
+.a9-divider-tag {
+  padding: 10px 8px;
+  border: 2px solid var(--rule);
+  border-radius: 3px;
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  color: var(--text-2);
+  writing-mode: vertical-rl;
+}
+
+/* ── 底部共同要求 ─────────────────────────────────────── */
+
+.a9-thesis {
+  flex: 0 0 178px;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  padding: 18px 30px;
+  border: 3px dashed var(--rule);
+  border-radius: var(--r-card);
+}
+
+.a9-thesis.is-filled {
+  border-style: solid;
+  border-color: var(--theme-structural);
+  background: var(--surface-2);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  animation: a9-thesis-in 560ms var(--ease-overshoot) both;
+}
+
+.a9-thesis-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.a9-thesis-kicker {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.a9-thesis-copy p {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.4;
+  color: var(--theme-structural);
+}
+
+.a9-meters {
+  flex: 0 0 620px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.a9-meter {
+  display: grid;
+  grid-template-columns: 58px minmax(0, 1fr) 34px;
+  align-items: center;
+  gap: 10px;
+  animation: a9-meter-in 460ms var(--ease-soft) backwards;
+  animation-delay: calc(180ms + var(--a9-i) * 110ms);
+}
+
+.a9-meter-label {
+  font-family: var(--font-display-cn);
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.a9-meter-track {
+  height: 14px;
+  border: 2px solid var(--rule);
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.a9-meter-fill {
+  display: block;
+  width: 62%;
+  height: 100%;
+  background: var(--theme-process);
+  transform-origin: left center;
+  animation: a9-fill-in 720ms var(--ease-soft) backwards;
+  animation-delay: calc(260ms + var(--a9-i) * 110ms);
+}
+
+.a9-meter-arrow {
+  display: flex;
+  justify-content: flex-end;
+  color: var(--theme-warning);
+  animation: a9-arrow-in 460ms var(--ease-soft) backwards;
+  animation-delay: calc(420ms + var(--a9-i) * 110ms);
+}
+
+.a9-meter-arrow svg {
+  width: 32px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.a9-meter-note {
+  align-self: flex-end;
+  padding-top: 2px;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.1em;
+  color: var(--theme-warning);
+}
+
+/* ── 等待态 ───────────────────────────────────────────── */
+
+.a9-wait {
+  margin: auto;
+  text-align: center;
+  font-family: var(--font-display-cn);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text-faint);
+}
+
+/* ── 动画 ─────────────────────────────────────────────── */
+
+@keyframes a9-head-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a9-col-left {
+  from {
+    opacity: 0;
+    transform: translateX(-26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a9-col-right {
+  from {
+    opacity: 0;
+    transform: translateX(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a9-owner-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a9-link-in {
+  from {
+    opacity: 0;
+    transform: scaleY(0);
+  }
+  to {
+    opacity: 1;
+    transform: scaleY(1);
+  }
+}
+
+@keyframes a9-chip-in {
+  from {
+    opacity: 0;
+    transform: scale(0.88);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a9-target-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a9-thesis-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a9-meter-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a9-fill-in {
+  from {
+    transform: scaleX(0.15);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes a9-arrow-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a9-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

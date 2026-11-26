@@ -1,0 +1,411 @@
+/* A005 · 自建怎么走
+   prefix: pfl- (process flow)
+   mechanism: ordered-progression — 条件区四个流程节点按真实先后推进，
+   版本与环境条件固定在关键区，目标区收束整条路径。 */
+
+.pfl-scene {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow: hidden;
+}
+
+/* ── 标题 ─────────────────────────────────────────────── */
+
+.pfl-kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+  animation: pfl-rise 600ms var(--ease-soft) 80ms backwards;
+}
+
+.pfl-kicker-mark {
+  width: 14px;
+  height: 14px;
+  background: var(--theme-process);
+  box-shadow: 4px 4px 0 var(--theme-offset-shadow);
+}
+
+.pfl-title {
+  margin: 14px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 68px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+  animation: pfl-rise 680ms var(--ease-soft) 140ms backwards;
+}
+
+/* ── 主区：关键条件 + 流程链 + 目标 ───────────────────── */
+
+.pfl-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.pfl-key {
+  flex: 0 0 54px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 44px;
+  opacity: 0;
+  transform: translateY(-8px);
+  transition:
+    opacity 420ms var(--ease-soft),
+    transform 420ms var(--ease-soft);
+}
+
+.pfl-scene.is-deployed .pfl-key {
+  opacity: 1;
+  transform: none;
+}
+
+.pfl-key-bracket {
+  position: relative;
+  grid-column: 2 / 4;
+  height: 42px;
+  border-top: 2px dashed var(--rule);
+  border-right: 2px dashed var(--rule);
+  border-left: 2px dashed var(--rule);
+}
+
+.pfl-key-label {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  padding: 2px 12px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-mute);
+  background: var(--surface);
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+
+.pfl-chain {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 44px;
+  transition:
+    opacity 560ms var(--ease-soft),
+    filter 560ms var(--ease-soft);
+}
+
+.pfl-node {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+  padding: 26px 26px;
+  transition:
+    background-color 520ms var(--ease-soft),
+    border-color 520ms var(--ease-soft),
+    box-shadow 520ms var(--ease-soft);
+  animation: pfl-node-in 620ms var(--ease-overshoot) backwards;
+}
+
+.pfl-node[data-node="01"] {
+  animation-delay: 360ms;
+}
+
+.pfl-node.is-ghost {
+  background: transparent;
+  border-color: var(--rule);
+  border-style: dashed;
+  box-shadow: none;
+}
+
+.pfl-ghosttag {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--text-faint);
+  transition: opacity 320ms var(--ease-soft);
+}
+
+.pfl-node:not(.is-ghost) .pfl-ghosttag {
+  opacity: 0;
+}
+
+.pfl-node-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 100%;
+  min-height: 0;
+  opacity: 0;
+  transition: opacity 460ms var(--ease-soft);
+}
+
+.pfl-glyph {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+
+.pfl-glyph svg {
+  display: block;
+  width: 150px;
+  height: 110px;
+  max-height: 100%;
+}
+
+.pfl-glyph-main {
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 2.6;
+  stroke-linejoin: round;
+}
+
+.pfl-glyph-line {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pfl-glyph-line.is-soft {
+  opacity: 0.45;
+}
+
+.pfl-glyph-line.is-accent {
+  stroke-width: 3.2;
+}
+
+.pfl-glyph-fill {
+  fill: var(--theme-process);
+}
+
+.pfl-node-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pfl-node[data-node="01"] .pfl-node-inner {
+  opacity: 1;
+}
+
+.pfl-scene.is-deployed .pfl-node .pfl-node-inner {
+  opacity: 1;
+}
+
+.pfl-scene.is-deployed .pfl-node[data-node="02"] .pfl-node-inner {
+  transition-delay: 80ms;
+}
+
+.pfl-scene.is-deployed .pfl-node[data-node="03"] .pfl-node-inner {
+  transition-delay: 160ms;
+}
+
+.pfl-scene.is-deployed .pfl-node[data-node="04"] .pfl-node-inner {
+  transition-delay: 240ms;
+}
+
+.pfl-node-num {
+  font-size: 44px;
+  line-height: 1;
+  color: var(--theme-process);
+}
+
+.pfl-node-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 33px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--theme-structural);
+}
+
+.pfl-node-sub {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-mute);
+}
+
+.pfl-condition {
+  align-self: flex-start;
+  margin-top: 8px;
+  padding: 5px 12px;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--theme-process);
+  background: var(--theme-process-surface);
+  border: 2px solid var(--theme-process);
+}
+
+.pfl-node[data-key="true"] {
+  border-color: var(--theme-process);
+}
+
+.pfl-node:not(:last-child)::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: -44px;
+  width: 44px;
+  border-top: 2px solid var(--rule);
+  opacity: 0;
+  transition: opacity 420ms var(--ease-soft);
+}
+
+.pfl-scene.is-deployed .pfl-node:not(:last-child)::after {
+  opacity: 1;
+}
+
+/* ── 目标区 ───────────────────────────────────────────── */
+
+.pfl-goal {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  gap: 22px;
+  max-height: 0;
+  padding: 0 30px;
+  overflow: hidden;
+  opacity: 0;
+  background: var(--surface-2);
+  transition:
+    max-height 600ms var(--ease-soft),
+    opacity 600ms var(--ease-soft),
+    padding 600ms var(--ease-soft);
+}
+
+.pfl-scene.is-bounded .pfl-goal {
+  max-height: 220px;
+  padding: 22px 30px;
+  opacity: 1;
+}
+
+.pfl-scene.is-bounded .pfl-chain {
+  opacity: 0.55;
+  filter: saturate(0.72);
+}
+
+.pfl-goal-mark {
+  flex: 0 0 10px;
+  align-self: stretch;
+  background: var(--theme-process);
+}
+
+.pfl-goal-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.pfl-goal-head {
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+  flex-wrap: wrap;
+}
+
+.pfl-goal-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+  white-space: nowrap;
+}
+
+.pfl-goal-items {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.pfl-goal-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 27px;
+  font-weight: 800;
+  color: var(--theme-structural);
+}
+
+.pfl-goal-arrow {
+  color: var(--theme-process);
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 700;
+}
+
+.pfl-boundary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-mute);
+}
+
+.pfl-boundary-mark {
+  display: inline-grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--theme-warning);
+  border: 2px solid var(--theme-warning);
+  background: var(--theme-warning-surface);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes pfl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes pfl-node-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

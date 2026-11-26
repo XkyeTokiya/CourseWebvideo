@@ -1,0 +1,424 @@
+/* a003 · 制度与监督
+   base-scene: 标题 / 左侧语境图 / 制度规则带 / 监督对象带 / 底部秩序判断条
+   mechanism: parallel-bands-to-order-line — 两条治理带并列装入，末拍由判断条收束
+   prefix: a3- */
+
+.a3-scene {
+  justify-content: flex-start;
+}
+
+/* ── 标题 ─────────────────────────────────────────────── */
+
+.a3-head {
+  animation: a3-rise var(--dur-slow) var(--ease-soft) 40ms backwards;
+}
+
+.a3-kicker {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.18em;
+  color: var(--theme-warning);
+}
+
+.a3-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 70px;
+  line-height: 1.08;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+}
+
+.a3-lede {
+  margin: 12px 0 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+/* ── 主区：左图 + 右侧双治理带 ────────────────────────── */
+
+.a3-main {
+  flex: 1;
+  min-height: 0;
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: 560px minmax(0, 1fr);
+  gap: 44px;
+}
+
+.a3-media {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  animation: a3-rise var(--dur-cinematic) var(--ease-soft) 220ms backwards;
+}
+
+.a3-media-frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.a3-media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.a3-media-tag {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  padding: 7px 13px;
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  color: var(--theme-structural);
+}
+
+.a3-media-cap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 16px;
+}
+
+.a3-media-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--theme-structural);
+}
+
+.a3-media-note {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.14em;
+  color: var(--text-mute);
+}
+
+.a3-rail {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+/* ── 治理带 ───────────────────────────────────────────── */
+
+.a3-band {
+  position: relative;
+  min-height: 0;
+  padding: 24px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.a3-band-ghost {
+  position: absolute;
+  left: 30px;
+  right: 30px;
+  top: 64px;
+  bottom: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  transition: opacity var(--dur-base) var(--ease-soft);
+}
+
+.a3-band-ghost span {
+  height: 0;
+  border-top: 2px dashed var(--rule);
+}
+
+.a3-band-ghost span:nth-child(2) {
+  width: 86%;
+}
+
+.a3-band-ghost span:nth-child(3) {
+  width: 72%;
+}
+
+.a3-state-rules-in-place .a3-band--rules .a3-band-ghost,
+.a3-state-supervision-in-place .a3-band--rules .a3-band-ghost,
+.a3-state-order-by-rules .a3-band--rules .a3-band-ghost,
+.a3-state-supervision-in-place .a3-band--supervision .a3-band-ghost,
+.a3-state-order-by-rules .a3-band--supervision .a3-band-ghost {
+  opacity: 0;
+}
+
+.a3-band-head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.a3-band-no {
+  font-size: 26px;
+  color: var(--theme-process);
+}
+
+.a3-band-label {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.18em;
+  color: var(--text-mute);
+}
+
+.a3-band-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  line-height: 1.2;
+  font-weight: 900;
+  color: var(--theme-structural);
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.a3-band-sub {
+  margin: 0;
+  font-size: 25px;
+  color: var(--text-2);
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.a3-state-rules-in-place .a3-band--rules .a3-band-title,
+.a3-state-rules-in-place .a3-band--rules .a3-band-sub,
+.a3-state-supervision-in-place .a3-band--rules .a3-band-title,
+.a3-state-supervision-in-place .a3-band--rules .a3-band-sub,
+.a3-state-order-by-rules .a3-band--rules .a3-band-title,
+.a3-state-order-by-rules .a3-band--rules .a3-band-sub,
+.a3-state-supervision-in-place .a3-band--supervision .a3-band-title,
+.a3-state-supervision-in-place .a3-band--supervision .a3-band-sub,
+.a3-state-order-by-rules .a3-band--supervision .a3-band-title,
+.a3-state-order-by-rules .a3-band--supervision .a3-band-sub {
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
+}
+
+/* ── 制度：注册 / 解析 / 应用流程 ─────────────────────── */
+
+.a3-rule-flow {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.a3-state-rules-in-place .a3-rule-flow,
+.a3-state-supervision-in-place .a3-rule-flow,
+.a3-state-order-by-rules .a3-rule-flow {
+  opacity: 1;
+  transform: none;
+  transition-delay: 240ms;
+}
+
+.a3-rule-node {
+  padding: 12px 22px;
+  border: 2px solid var(--theme-structural);
+  background: var(--surface-3);
+  font-family: var(--font-display-cn);
+  font-size: 27px;
+  font-weight: 900;
+  color: var(--theme-structural);
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.a3-state-rules-in-place .a3-rule-node,
+.a3-state-supervision-in-place .a3-rule-node,
+.a3-state-order-by-rules .a3-rule-node {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(300ms + var(--a3-i) * 150ms);
+}
+
+.a3-rule-link {
+  position: relative;
+  width: 56px;
+  height: 2px;
+  background: var(--theme-process);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 420ms var(--ease-quart);
+}
+
+.a3-state-rules-in-place .a3-rule-link,
+.a3-state-supervision-in-place .a3-rule-link,
+.a3-state-order-by-rules .a3-rule-link {
+  transform: scaleX(1);
+  transition-delay: 380ms;
+}
+
+.a3-rule-link::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  margin-top: -5px;
+  border-left: 9px solid var(--theme-process);
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+
+/* ── 监督：状态 / 责任 / 异常 ─────────────────────────── */
+
+.a3-supervision-grid {
+  position: relative;
+  margin-top: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  padding-top: 6px;
+  overflow: hidden;
+}
+
+.a3-supervision-cell {
+  padding: 20px 12px;
+  border: 2px dashed var(--theme-dashed-line);
+  background: var(--theme-cool-surface);
+  text-align: center;
+  font-family: var(--font-display-cn);
+  font-size: 27px;
+  font-weight: 900;
+  color: var(--theme-structural);
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.a3-state-supervision-in-place .a3-supervision-cell,
+.a3-state-order-by-rules .a3-supervision-cell {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(200ms + var(--a3-i) * 150ms);
+}
+
+.a3-scan {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--theme-process);
+  opacity: 0;
+  pointer-events: none;
+}
+
+.a3-state-supervision-in-place .a3-scan,
+.a3-state-order-by-rules .a3-scan {
+  animation: a3-scan 1.6s var(--ease-soft) 420ms 1 backwards;
+}
+
+/* ── 底部秩序判断条 ───────────────────────────────────── */
+
+.a3-order {
+  height: 92px;
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  border-top: 2px dashed var(--rule);
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.a3-state-order-by-rules .a3-order {
+  opacity: 1;
+  transform: none;
+  transition-delay: 200ms;
+}
+
+.a3-order-kicker {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.18em;
+  color: var(--text-mute);
+}
+
+.a3-order-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.a3-order-text em {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+.a3-order-seal {
+  margin-left: auto;
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--theme-process);
+  color: var(--theme-process);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.12em;
+  transform: rotate(-6deg);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a3-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a3-scan {
+  0% {
+    top: 0;
+    opacity: 0;
+  }
+  12% {
+    opacity: 0.9;
+  }
+  88% {
+    opacity: 0.9;
+  }
+  100% {
+    top: calc(100% - 2px);
+    opacity: 0;
+  }
+}

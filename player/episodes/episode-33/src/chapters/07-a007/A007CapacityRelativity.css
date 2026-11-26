@@ -1,0 +1,752 @@
+/* a007 · capacity-relativity · condition-key-goal
+   mechanism: condition-key-goal — 横向三段条件轨道固定：
+   变量条件区（左）→ 关键判断区（中）→ 可用结论区（右），三段始终同时可见。
+   第一步由条件区向关键区建立「变量变化 → 无统一数值」；
+   第二步保持条件区与关键区，把限定后的可用结论落到结论区。
+   全章不出现容量数值、单位、排行榜或伪数据。
+   prefix: a7- */
+
+.a7-scene {
+  justify-content: flex-start;
+  gap: 18px;
+}
+
+/* ── 标题区（outline：可见标题保留） ───────────────────── */
+
+.a7-head {
+  flex: none;
+  height: 116px;
+  display: flex;
+  align-items: center;
+  animation: a7-head-in 620ms var(--ease-soft) 40ms backwards;
+}
+
+.a7-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 88px;
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -0.03em;
+  color: var(--theme-structural);
+  white-space: nowrap;
+}
+
+.a7-title em {
+  position: relative;
+  font-style: normal;
+  color: var(--theme-structural);
+}
+
+.a7-title em::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 9px;
+  background: var(--theme-process);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: a7-rule-in 780ms var(--ease-expo) 620ms forwards;
+}
+
+/* ── 三段轨道 ──────────────────────────────────────────── */
+
+.a7-track {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: stretch;
+}
+
+.a7-zone {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  border: 3px solid var(--rule);
+  border-radius: 10px;
+  background: var(--surface-3);
+  transition:
+    background 460ms var(--ease-soft),
+    border-color 460ms var(--ease-soft),
+    box-shadow 460ms var(--ease-soft);
+}
+
+.a7-zone--cond {
+  width: 616px;
+}
+
+.a7-zone--key {
+  width: 408px;
+}
+
+.a7-zone--goal {
+  width: 500px;
+}
+
+.a7-zone-head {
+  flex: none;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 2px dashed var(--theme-dashed-line);
+}
+
+.a7-zone-no {
+  font-size: 31px;
+  color: var(--theme-process);
+}
+
+.a7-zone-name {
+  font-family: var(--font-mono);
+  font-size: 23px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--theme-structural);
+}
+
+/* 第一步：条件区与关键区依次落位；第二步由 phase-1 规则保持点亮。 */
+
+.a7-scene.a7-phase-1 .a7-zone--cond {
+  background: var(--surface-2);
+  border-color: var(--theme-structural);
+  box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+}
+
+.a7-scene.a7-phase-1 .a7-zone--key {
+  background: var(--theme-warning-surface);
+  border-color: var(--theme-warning);
+  box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+}
+
+.a7-scene.a7-phase-1 .a7-zone--goal {
+  background: var(--theme-process-surface);
+  border-color: var(--theme-process);
+  box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+  transition-delay: 1s;
+}
+
+.a7-scene.a7-phase-0 .a7-zone--cond {
+  animation:
+    a7-zone-in 560ms var(--ease-soft) 120ms backwards,
+    a7-cond-fill 640ms var(--ease-soft) 7.35s both;
+}
+
+.a7-scene.a7-phase-0 .a7-zone--key {
+  animation:
+    a7-zone-in 560ms var(--ease-soft) 260ms backwards,
+    a7-key-fill 700ms var(--ease-soft) 9.95s both;
+}
+
+.a7-scene.a7-phase-0 .a7-zone--goal {
+  animation: a7-zone-in 560ms var(--ease-soft) 400ms backwards;
+}
+
+/* ── 条件区：三枚变量标记与刻度滑轨 ───────────────────── */
+
+.a7-vars {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.a7-var {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border-bottom: 2px dashed var(--theme-dashed-line);
+}
+
+.a7-var:last-child {
+  border-bottom: 0;
+}
+
+.a7-scene.a7-phase-0 .a7-var {
+  animation: a7-row-in 520ms var(--ease-soft) calc(4.2s + var(--a7-i) * 1.2s) backwards;
+}
+
+.a7-var-label {
+  flex: none;
+  width: 150px;
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--theme-structural);
+}
+
+.a7-var-scale {
+  position: relative;
+  flex: 1;
+  height: 108px;
+}
+
+.a7-var-scale::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 52px;
+  height: 5px;
+  background: var(--theme-structural);
+  opacity: 0.18;
+}
+
+.a7-var-scale::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 57px;
+  height: 34px;
+  background-image:
+    repeating-linear-gradient(90deg, var(--theme-dashed-line) 0 2px, transparent 2px 88px),
+    repeating-linear-gradient(90deg, var(--rule) 0 2px, transparent 2px 22px);
+  background-size: 88px 34px, 22px 18px;
+  background-repeat: repeat-x;
+  opacity: 0.9;
+}
+
+.a7-var-handle {
+  position: absolute;
+  top: 22px;
+  left: var(--a7-pos);
+  width: 26px;
+  height: 62px;
+  margin-left: -13px;
+  background: var(--theme-process);
+  border: 3px solid var(--theme-structural);
+  box-shadow: 3px 3px 0 var(--theme-offset-shadow);
+}
+
+.a7-scene.a7-phase-0 .a7-var-handle {
+  animation: a7-handle-shift 620ms var(--ease-soft) calc(8.4s + var(--a7-i) * 90ms) forwards;
+}
+
+.a7-scene.a7-phase-1 .a7-var-handle {
+  left: calc(var(--a7-pos) + var(--a7-shift));
+}
+
+.a7-var-note {
+  flex: none;
+  height: 62px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display-cn);
+  font-size: 27px;
+  font-weight: 800;
+  color: var(--theme-structural);
+}
+
+.a7-var-note::before {
+  content: "";
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: var(--theme-process);
+  transform: rotate(45deg);
+}
+
+.a7-scene.a7-phase-0 .a7-var-note {
+  animation: a7-rise 480ms var(--ease-soft) 8.6s backwards;
+}
+
+/* ── 连接件：变量汇聚 → 判断；判断 → 结论 ─────────────── */
+
+.a7-link {
+  position: relative;
+  flex: none;
+  width: 88px;
+}
+
+.a7-link-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.a7-merge-arm,
+.a7-forward-line {
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 2.5;
+  stroke-dasharray: 9 8;
+}
+
+.a7-merge-hub {
+  fill: var(--theme-warning);
+  stroke: var(--theme-structural);
+  stroke-width: 2.5;
+}
+
+.a7-merge-head,
+.a7-forward-head {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.a7-merge-head {
+  stroke: var(--theme-warning);
+}
+
+.a7-forward-head {
+  stroke: var(--theme-process);
+}
+
+.a7-scene.a7-phase-0 .a7-link-svg {
+  animation: a7-link-in 560ms var(--ease-soft) 0.85s backwards;
+}
+
+.a7-scene.a7-phase-0 .a7-merge-arm {
+  animation: a7-dash-flow 900ms linear 1.3s;
+}
+
+.a7-scene.a7-phase-0 .a7-forward-line {
+  animation: a7-dash-flow 800ms linear 1.5s;
+}
+
+/* ── 关键判断区：读数窗 + 判断句 ──────────────────────── */
+
+.a7-key-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 30px;
+}
+
+.a7-readout {
+  flex: none;
+  height: 300px;
+  padding: 22px 22px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--surface-2);
+  border: 2px dashed var(--rule);
+  border-radius: 8px;
+}
+
+.a7-readout-cap {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.a7-readout-glyph {
+  margin: 6px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 118px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--theme-warning);
+}
+
+.a7-readout-rail {
+  position: relative;
+  width: 100%;
+  height: 58px;
+  margin-top: auto;
+  border-top: 3px solid var(--theme-structural);
+}
+
+.a7-readout-rail::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 3px;
+  height: 22px;
+  background-image: repeating-linear-gradient(90deg, var(--rule) 0 2px, transparent 2px 20px);
+  background-repeat: repeat-x;
+  opacity: 0.8;
+}
+
+.a7-readout-needle {
+  position: absolute;
+  top: 0;
+  left: 18px;
+  width: 4px;
+  height: 54px;
+  background: var(--theme-warning);
+  opacity: 0;
+}
+
+.a7-scene.a7-phase-0 .a7-readout {
+  animation: a7-rise 520ms var(--ease-soft) 1.2s backwards;
+}
+
+.a7-scene.a7-phase-0 .a7-readout-needle {
+  animation: a7-needle 2600ms var(--ease-soft) 8.2s backwards;
+}
+
+.a7-scene.a7-phase-0 .a7-readout-glyph {
+  animation: a7-glyph-lock 520ms var(--ease-overshoot) 10.05s backwards;
+}
+
+.a7-key-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1.32;
+  letter-spacing: -0.01em;
+  color: var(--theme-structural);
+}
+
+.a7-key-line {
+  display: block;
+}
+
+.a7-scene.a7-phase-0 .a7-key-line {
+  animation: a7-rise 520ms var(--ease-soft) calc(10.15s + var(--a7-i) * 130ms) backwards;
+}
+
+.a7-key-mark {
+  font-style: normal;
+  border-bottom: 5px dashed var(--theme-warning);
+}
+
+/* ── 结论区：空槽 → 限定结论 + 余量示意 ───────────────── */
+
+.a7-goal-frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-top: 18px;
+  padding: 26px;
+  border: 3px dashed var(--rule);
+  border-radius: 8px;
+  background: var(--surface);
+}
+
+.a7-goal-ghost {
+  position: absolute;
+  inset: 26px;
+  display: grid;
+  place-items: center;
+  opacity: 1;
+  transition: opacity 420ms var(--ease-soft);
+}
+
+.a7-scene.a7-phase-1 .a7-goal-ghost {
+  opacity: 0;
+  transition-delay: 1.3s;
+}
+
+.a7-goal-target {
+  width: 120px;
+  height: 120px;
+  color: var(--rule);
+}
+
+.a7-scene.a7-phase-0 .a7-goal-target {
+  animation: a7-target-in 520ms var(--ease-overshoot) 1.15s backwards;
+}
+
+.a7-target-frame {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-dasharray: 7 7;
+}
+
+.a7-target-cross {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.5;
+  opacity: 0.7;
+}
+
+.a7-target-core {
+  fill: currentColor;
+}
+
+.a7-goal-fill {
+  position: absolute;
+  inset: 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  opacity: 0;
+}
+
+.a7-scene.a7-phase-1 .a7-goal-fill {
+  opacity: 1;
+}
+
+.a7-goal-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.a7-goal-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.5;
+  color: var(--theme-structural);
+}
+
+.a7-goal-line {
+  display: block;
+}
+
+.a7-goal-text em {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+.a7-margin {
+  margin-top: 4px;
+}
+
+.a7-margin-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.a7-margin-room {
+  fill: var(--accent-soft);
+}
+
+.a7-margin-outline {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 3;
+  stroke-dasharray: 12 9;
+}
+
+.a7-margin-task {
+  fill: var(--theme-structural);
+}
+
+.a7-margin-task-cap {
+  fill: var(--theme-paper);
+  font-family: var(--font-body);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.a7-margin-cap {
+  fill: var(--theme-process);
+  font-family: var(--font-body);
+  font-size: 24px;
+  font-weight: 800;
+}
+
+.a7-margin-tie {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+}
+
+.a7-scene.a7-phase-1 .a7-goal-kicker {
+  animation: a7-rise 480ms var(--ease-soft) 1.5s backwards;
+}
+
+.a7-scene.a7-phase-1 .a7-goal-line {
+  animation: a7-rise 520ms var(--ease-soft) calc(1.9s + var(--a7-i) * 280ms) backwards;
+}
+
+.a7-scene.a7-phase-1 .a7-margin {
+  animation: a7-rise 560ms var(--ease-soft) 5.9s backwards;
+}
+
+.a7-scene.a7-phase-1 .a7-margin-room {
+  animation: a7-room-pulse 900ms var(--ease-soft) 6.3s backwards;
+}
+
+/* ── keyframes ─────────────────────────────────────────── */
+
+@keyframes a7-head-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a7-rule-in {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes a7-zone-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a7-cond-fill {
+  from {
+    background: var(--surface-3);
+    border-color: var(--rule);
+    box-shadow: 0 0 0 var(--theme-offset-shadow);
+  }
+  to {
+    background: var(--surface-2);
+    border-color: var(--theme-structural);
+    box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+  }
+}
+
+@keyframes a7-key-fill {
+  from {
+    background: var(--surface-3);
+    border-color: var(--rule);
+    box-shadow: 0 0 0 var(--theme-offset-shadow);
+  }
+  to {
+    background: var(--theme-warning-surface);
+    border-color: var(--theme-warning);
+    box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+  }
+}
+
+@keyframes a7-glyph-lock {
+  from {
+    opacity: 0.2;
+    transform: scale(0.86);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a7-row-in {
+  from {
+    opacity: 0;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a7-handle-shift {
+  from {
+    left: var(--a7-pos);
+  }
+  to {
+    left: calc(var(--a7-pos) + var(--a7-shift));
+  }
+}
+
+@keyframes a7-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a7-needle {
+  0% {
+    opacity: 0;
+    left: 16px;
+  }
+  10% {
+    opacity: 1;
+    left: 34px;
+  }
+  30% {
+    opacity: 1;
+    left: 204px;
+  }
+  48% {
+    opacity: 1;
+    left: 92px;
+  }
+  68% {
+    opacity: 1;
+    left: 236px;
+  }
+  84% {
+    opacity: 1;
+    left: 148px;
+  }
+  100% {
+    opacity: 0;
+    left: 148px;
+  }
+}
+
+@keyframes a7-link-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes a7-dash-flow {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -17;
+  }
+}
+
+@keyframes a7-target-in {
+  from {
+    opacity: 0;
+    transform: scale(0.82);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a7-room-pulse {
+  0% {
+    opacity: 0;
+  }
+  55% {
+    opacity: 0.55;
+  }
+  100% {
+    opacity: 1;
+  }
+}

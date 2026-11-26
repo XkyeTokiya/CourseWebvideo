@@ -1,0 +1,329 @@
+/* http-rest · A003 · parallel-cards-self-contained
+   mechanism: equal-weight-accumulation — 约定卡、方法卡、边界卡从左到右依次立起，
+   三卡等权；方法卡用方法名到意图的连线演示映射，边界卡用具象文档收束。
+   prefix: hp- */
+
+.hp-scene {
+  gap: 26px;
+}
+
+.hp-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  animation: hp-rise 560ms var(--ease-soft) 60ms backwards;
+}
+
+.hp-cards {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.hp-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 38px 36px 36px;
+  border: 3px solid var(--text);
+  border-radius: 16px;
+  background: var(--surface-2);
+  box-shadow: 9px 10px 0 var(--theme-offset-shadow);
+}
+
+/* ── 约定卡 ──────────────────────────────────────────── */
+
+.hp-conv {
+  animation: hp-rise 620ms var(--ease-soft) 120ms backwards;
+}
+
+.hp-conv-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 46px;
+}
+
+.hp-token {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.hp-token-word {
+  font-family: var(--font-mono);
+  font-size: 84px;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--text);
+  animation: hp-rise 520ms var(--ease-soft) 120ms backwards;
+}
+
+.hp-token:first-child .hp-token-word {
+  color: var(--accent);
+}
+
+.hp-token:nth-child(2) .hp-token-word {
+  animation-delay: 380ms;
+}
+
+.hp-token-role {
+  font-family: var(--font-display-cn);
+  font-size: 27px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--text-2);
+  animation: hp-rise 480ms var(--ease-soft) 260ms backwards;
+}
+
+.hp-token:nth-child(2) .hp-token-role {
+  animation-delay: 520ms;
+}
+
+.hp-conv-line {
+  margin: auto 0 0;
+  padding-top: 26px;
+  border-top: 2px dashed var(--rule);
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  font-weight: 500;
+  line-height: 1.7;
+  color: var(--text-mute);
+  animation: hp-rise 520ms var(--ease-soft) 700ms backwards;
+}
+
+/* ── 方法卡 ──────────────────────────────────────────── */
+
+.hp-methods,
+.hp-bound {
+  opacity: 0;
+  transform: translateY(26px);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+}
+
+.hp-scene[data-state="methods-mapped"] .hp-methods,
+.hp-scene[data-state="method-boundary"] .hp-methods,
+.hp-scene[data-state="method-boundary"] .hp-bound {
+  opacity: 1;
+  transform: none;
+}
+
+.hp-scene[data-state="methods-mapped"] .hp-methods,
+.hp-scene[data-state="method-boundary"] .hp-methods {
+  transition-delay: 260ms;
+}
+
+.hp-scene[data-state="method-boundary"] .hp-bound {
+  transition-delay: 300ms;
+}
+
+.hp-methods-head {
+  margin: 0;
+  padding-bottom: 22px;
+  border-bottom: 2px dashed var(--rule);
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.hp-method-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+
+.hp-method {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 360ms var(--ease-soft), transform 360ms var(--ease-soft);
+}
+
+.hp-method-name {
+  flex: none;
+  width: 150px;
+  height: 66px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  background: var(--text);
+  font-family: var(--font-mono);
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--surface);
+}
+
+.hp-method-wire {
+  flex: 1;
+  height: 0;
+  border-top: 2px dashed var(--rule);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 420ms var(--ease-soft);
+}
+
+.hp-method-intent {
+  flex: none;
+  width: 128px;
+  font-family: var(--font-display-cn);
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.hp-scene[data-state="methods-mapped"] .hp-method,
+.hp-scene[data-state="method-boundary"] .hp-method {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(200ms + var(--hp-i) * 140ms);
+}
+
+.hp-scene[data-state="methods-mapped"] .hp-method-wire,
+.hp-scene[data-state="method-boundary"] .hp-method-wire {
+  transform: scaleX(1);
+  transition-delay: calc(280ms + var(--hp-i) * 140ms);
+}
+
+/* ── 边界卡 ──────────────────────────────────────────── */
+
+.hp-bound {
+  border-style: dashed;
+  align-items: center;
+  text-align: left;
+}
+
+.hp-doc {
+  width: 190px;
+  height: 232px;
+  margin-top: 34px;
+  align-self: center;
+  overflow: visible;
+}
+
+.hp-doc-sheet {
+  stroke: var(--text);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  stroke-dasharray: 640;
+  stroke-dashoffset: 640;
+  transition: stroke-dashoffset 1000ms var(--ease-soft);
+}
+
+.hp-doc-fold {
+  stroke: var(--text);
+  stroke-width: 4;
+  stroke-linejoin: round;
+  opacity: 0;
+  transition: opacity 300ms var(--ease-soft);
+}
+
+.hp-doc-line {
+  stroke: var(--rule);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 90;
+  stroke-dashoffset: 90;
+  transition: stroke-dashoffset 460ms var(--ease-soft);
+}
+
+.hp-doc-check {
+  opacity: 0;
+  transform: scale(0.6);
+  transform-origin: 139px 192px;
+  transform-box: view-box;
+  transition: opacity 320ms var(--ease-soft), transform 420ms var(--ease-soft);
+}
+
+.hp-doc-check circle {
+  fill: var(--accent);
+}
+
+.hp-doc-check path {
+  stroke: var(--surface);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.hp-scene[data-state="method-boundary"] .hp-doc-sheet {
+  stroke-dashoffset: 0;
+  transition-delay: 350ms;
+}
+
+.hp-scene[data-state="method-boundary"] .hp-doc-fold {
+  opacity: 1;
+  transition-delay: 700ms;
+}
+
+.hp-scene[data-state="method-boundary"] .hp-doc-line:nth-of-type(3) {
+  stroke-dashoffset: 0;
+  transition-delay: 700ms;
+}
+
+.hp-scene[data-state="method-boundary"] .hp-doc-line:nth-of-type(4) {
+  stroke-dashoffset: 0;
+  transition-delay: 780ms;
+}
+
+.hp-scene[data-state="method-boundary"] .hp-doc-line:nth-of-type(5) {
+  stroke-dashoffset: 0;
+  transition-delay: 860ms;
+}
+
+.hp-scene[data-state="method-boundary"] .hp-doc-check {
+  opacity: 1;
+  transform: none;
+  transition-delay: 950ms;
+}
+
+.hp-bound-line {
+  margin: auto 0 0;
+  padding-top: 24px;
+  border-top: 2px dashed var(--rule);
+  width: 100%;
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+}
+
+.hp-scene[data-state="method-boundary"] .hp-bound-line {
+  opacity: 1;
+  transform: none;
+  transition-delay: 900ms;
+}
+
+/* ── keyframes ───────────────────────────────────────── */
+
+@keyframes hp-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

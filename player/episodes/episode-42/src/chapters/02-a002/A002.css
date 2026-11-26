@@ -1,0 +1,425 @@
+/* a002 · 选型起点：不问行业，先问对象
+   mechanism: layered-argument-bands — 问题带在上、维度带在下、边界提示在侧，只推进带内内容
+   prefix: ls- */
+
+.ls-scene {
+  gap: 34px;
+}
+
+/* ── 标题区 ───────────────────────────────────────────── */
+
+.ls-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ls-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  animation: ls-fade 620ms var(--ease-soft) backwards;
+}
+
+.ls-head-rule {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ls-head-rule span {
+  width: 96px;
+  height: 4px;
+  background: var(--accent);
+}
+
+.ls-head-rule::after {
+  content: "";
+  flex: 1;
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+}
+
+/* ── 主区 ─────────────────────────────────────────────── */
+
+.ls-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* ── 问题带：一个对象，两个方向 ───────────────────────── */
+
+.ls-qband {
+  flex: none;
+  height: 430px;
+  padding: 22px 44px;
+  display: grid;
+  grid-template-columns: 400px 220px minmax(0, 1fr);
+  align-items: center;
+  background: var(--surface-2);
+  border-top: 3px solid var(--text);
+  border-bottom: var(--rule-w) var(--rule-style) var(--rule);
+  transition: opacity 620ms var(--ease-soft), filter 620ms var(--ease-soft);
+}
+
+.ls-qband.is-weak {
+  opacity: 0.55;
+  filter: grayscale(0.3);
+}
+
+.ls-object {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.ls-object-svg {
+  display: block;
+  width: 300px;
+  height: 240px;
+  overflow: visible;
+}
+
+.ls-object-cap {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-2);
+  animation: ls-fade 560ms var(--ease-soft) 420ms backwards;
+}
+
+/* 图面线条 */
+.ls-struct {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.ls-soft {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 2;
+}
+
+.ls-soft-fill {
+  fill: var(--surface-3);
+  stroke: var(--rule);
+  stroke-width: 2;
+}
+
+.ls-accent-stroke {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.ls-accent-fill {
+  fill: var(--accent);
+}
+
+.ls-tag {
+  fill: var(--accent-soft);
+  stroke: var(--accent);
+  stroke-width: 2;
+}
+
+.ls-dash {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+}
+
+.ls-draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ls-draw 900ms var(--ease-soft) 150ms forwards;
+}
+
+/* 分叉 */
+.ls-fork-svg {
+  display: block;
+  width: 220px;
+  height: 340px;
+  overflow: visible;
+}
+
+.ls-fork-line {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 2.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: ls-draw 760ms var(--ease-soft) forwards;
+}
+
+.ls-fork-line:nth-of-type(1) {
+  animation-delay: 420ms;
+}
+
+.ls-fork-line:nth-of-type(2) {
+  animation-delay: 620ms;
+}
+
+.ls-fork-line:nth-of-type(3) {
+  animation-delay: 620ms;
+}
+
+.ls-fork-head {
+  fill: var(--text-2);
+  opacity: 0;
+  animation: ls-fade 420ms var(--ease-soft) 1180ms forwards;
+}
+
+.ls-fork-node {
+  fill: var(--surface-2);
+  stroke: var(--accent);
+  stroke-width: 3;
+  opacity: 0;
+  animation: ls-fade 420ms var(--ease-soft) 420ms forwards;
+}
+
+/* 两个问题 */
+.ls-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  min-width: 0;
+  padding-left: 8px;
+}
+
+.ls-q {
+  padding-top: 16px;
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+  animation: ls-rise 620ms var(--ease-soft) backwards;
+}
+
+.ls-q:first-child {
+  animation-delay: 900ms;
+}
+
+.ls-q:last-child {
+  animation-delay: 1060ms;
+}
+
+.ls-q-tag {
+  display: block;
+  margin-bottom: 8px;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+.ls-q-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+/* ── 维度带：入口、三件事、边界提示 ───────────────────── */
+
+.ls-dband {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr) 340px;
+  gap: 36px;
+  align-items: center;
+}
+
+.ls-gate {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 520ms var(--ease-soft), transform 520ms var(--ease-soft);
+}
+
+.ls-gate-svg {
+  display: block;
+  width: 180px;
+  height: 135px;
+}
+
+.ls-gate-tag {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--text);
+}
+
+.ls-gate-cap {
+  margin: 0;
+  font-size: 24px;
+  color: var(--accent);
+}
+
+.ls-dims {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.ls-dim {
+  height: 210px;
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  background: var(--surface-2);
+  border: 2px dashed var(--rule);
+  opacity: 0.4;
+  transition: opacity 520ms var(--ease-soft), border-color 520ms var(--ease-soft);
+}
+
+.ls-dim-idx {
+  font-size: 34px;
+  line-height: 1;
+  color: var(--text-faint);
+  transition: color 520ms var(--ease-soft);
+}
+
+.ls-dim-label {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--text);
+  opacity: 0;
+  transition: opacity 460ms var(--ease-soft);
+}
+
+/* 侧栏边界提示 */
+.ls-note {
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface-3);
+  border: 2px dashed var(--rule);
+  opacity: 0;
+  transform: translateX(18px);
+  transition: opacity 520ms var(--ease-soft), transform 520ms var(--ease-soft);
+}
+
+.ls-range-svg {
+  display: block;
+  width: 140px;
+  height: 110px;
+}
+
+.ls-note-line {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+.ls-note-line.is-strong {
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--text);
+}
+
+/* 锁定态：维度带内容落位 */
+
+.ls-dband.is-locked .ls-dim {
+  opacity: 1;
+  border-style: solid;
+}
+
+.ls-dband.is-locked .ls-dim-idx {
+  color: var(--accent);
+}
+
+.ls-dband.is-locked .ls-dim:nth-child(1) {
+  transition-delay: 40ms;
+}
+
+.ls-dband.is-locked .ls-dim:nth-child(2) {
+  transition-delay: 160ms;
+}
+
+.ls-dband.is-locked .ls-dim:nth-child(3) {
+  transition-delay: 280ms;
+}
+
+.ls-dband.is-locked .ls-dim-label {
+  opacity: 1;
+}
+
+.ls-dband.is-locked .ls-dim:nth-child(1) .ls-dim-label {
+  transition-delay: 160ms;
+}
+
+.ls-dband.is-locked .ls-dim:nth-child(2) .ls-dim-label {
+  transition-delay: 280ms;
+}
+
+.ls-dband.is-locked .ls-dim:nth-child(3) .ls-dim-label {
+  transition-delay: 400ms;
+}
+
+.ls-dband.is-locked .ls-gate {
+  opacity: 1;
+  transform: none;
+}
+
+.ls-dband.is-locked .ls-note {
+  opacity: 1;
+  transform: none;
+  transition-delay: 480ms;
+}
+
+.ls-dband.is-ghost .ls-gate,
+.ls-dband.is-ghost .ls-note {
+  transition-delay: 0ms;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes ls-fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ls-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ls-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}

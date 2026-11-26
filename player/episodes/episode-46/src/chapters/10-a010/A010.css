@@ -1,0 +1,477 @@
+/* a010 · 六问取证与收束
+   mechanism: evidence-frame-then-judgment — 现场图常驻，取证框架先立空位再逐项落位，标准与结论依次收束
+   base-scene: image | questions | criteria | conclusion
+   prefix: ev- */
+
+.ev-scene {
+  justify-content: flex-start;
+}
+
+/* ── 顶部标记 ─────────────────────────────────────────── */
+
+.ev-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  animation: ev-head-in 560ms var(--ease-soft) 60ms backwards;
+}
+
+.ev-layer {
+  flex: none;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--theme-structural);
+}
+
+.ev-num {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  background: var(--theme-warning);
+  color: var(--theme-paper);
+  font-size: 24px;
+  line-height: 1;
+}
+
+.ev-title {
+  margin: 0;
+  flex: none;
+  font-family: var(--font-display-cn);
+  font-size: 46px;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  color: var(--theme-structural);
+}
+
+.ev-head-rule {
+  flex: 1;
+  height: 0;
+  border-top: 2px dashed var(--rule);
+}
+
+.ev-head-note {
+  flex: none;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+}
+
+/* ── 主体：现场图 + 六问取证框架 ──────────────────────── */
+
+.ev-main {
+  flex: 1;
+  min-height: 0;
+  margin-top: 20px;
+  display: flex;
+  gap: 24px;
+}
+
+.ev-media {
+  flex: none;
+  width: 470px;
+  margin: 0;
+  display: flex;
+}
+
+.ev-frame {
+  position: relative;
+  flex: 1;
+  overflow: hidden;
+  border: 3px solid var(--theme-structural);
+  background: var(--theme-cool-surface);
+  box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+  animation: ev-media-in 640ms var(--ease-soft) 120ms backwards;
+}
+
+.ev-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, transparent 52%, var(--theme-offset-shadow));
+}
+
+.ev-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: grayscale(0.72) contrast(1.04) brightness(0.97);
+}
+
+.ev-frame-tag,
+.ev-frame-flag {
+  position: absolute;
+  z-index: 1;
+  top: 14px;
+  padding: 5px 10px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.05em;
+}
+
+.ev-frame-tag {
+  left: 14px;
+  background: var(--theme-warning-surface);
+  border: 2px solid var(--theme-warning);
+  color: var(--theme-warning);
+}
+
+.ev-frame-flag {
+  right: 14px;
+  background: var(--theme-structural);
+  border: 2px solid var(--theme-structural);
+  color: var(--theme-paper);
+}
+
+.ev-frame-cap {
+  position: absolute;
+  z-index: 1;
+  left: 16px;
+  bottom: 14px;
+  padding: 5px 11px;
+  background: var(--theme-structural);
+  border: 2px solid var(--theme-structural);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.05em;
+  color: var(--theme-paper);
+}
+
+/* ── 六问取证框架 ─────────────────────────────────────── */
+
+.ev-rail {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.ev-rail-head {
+  flex: none;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ev-rail-title {
+  margin: 0;
+  flex: none;
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  color: var(--theme-structural);
+}
+
+.ev-rail-rule {
+  flex: 1;
+  height: 0;
+  border-top: 2px dashed var(--rule);
+}
+
+.ev-rail-note {
+  margin: 0;
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.ev-questions {
+  flex: 1;
+  min-height: 0;
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.ev-question {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 46px 172px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  padding: 0 20px;
+  border: 2px dashed var(--rule);
+  background: transparent;
+  transition:
+    border-color 280ms var(--ease-soft),
+    background 280ms var(--ease-soft);
+}
+
+.ev-scene.is-questions .ev-question {
+  border-style: solid;
+  border-color: var(--rule);
+  background: var(--surface-2);
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+}
+
+.ev-question-idx {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--rule);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--text-faint);
+  transition:
+    border-color 280ms var(--ease-soft),
+    background 280ms var(--ease-soft),
+    color 280ms var(--ease-soft);
+}
+
+.ev-scene.is-questions .ev-question-idx {
+  border-style: solid;
+  border-color: var(--theme-structural);
+  background: var(--theme-structural);
+  color: var(--theme-paper);
+}
+
+.ev-question-layer {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--theme-process);
+}
+
+.ev-question-text {
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--theme-structural);
+}
+
+.ev-question-layer,
+.ev-question-text {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.ev-scene.is-questions .ev-question-layer,
+.ev-scene.is-questions .ev-question-text {
+  visibility: visible;
+  opacity: 1;
+  animation: ev-question-in 460ms var(--ease-soft) backwards;
+  animation-delay: calc(120ms + var(--ev-i) * 80ms);
+}
+
+/* ── 判断标准条（step 3） ─────────────────────────────── */
+
+.ev-criteria {
+  flex: none;
+  margin-top: 16px;
+  height: 112px;
+  padding: 12px 22px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-rows: auto auto;
+  align-content: center;
+  gap: 8px 26px;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  border-left: 7px solid var(--theme-process);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.ev-scene.is-criteria .ev-criteria {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  animation: ev-bar-in 540ms var(--ease-overshoot) 80ms backwards;
+}
+
+.ev-criteria-head {
+  grid-column: 1 / 2;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  min-width: 0;
+}
+
+.ev-criteria-label {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.ev-criteria-lede {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.ev-criteria-items {
+  grid-column: 1 / 2;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.ev-criteria-item {
+  padding-left: 14px;
+  border-left: 3px solid var(--theme-process);
+  font-family: var(--font-display-cn);
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: var(--theme-structural);
+}
+
+.ev-scene.is-criteria .ev-criteria-item {
+  animation: ev-item-in 440ms var(--ease-overshoot) backwards;
+  animation-delay: calc(180ms + var(--ev-c) * 110ms);
+}
+
+.ev-boundary {
+  grid-column: 2 / 3;
+  grid-row: 1 / 3;
+  align-self: center;
+  margin: 0;
+  max-width: 320px;
+  padding: 8px 12px;
+  border: 2px dashed var(--theme-warning);
+  background: var(--theme-warning-surface);
+  font-size: 17px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--theme-structural);
+}
+
+/* ── 最终结论条（step 4） ─────────────────────────────── */
+
+.ev-conclusion {
+  flex: none;
+  margin-top: 16px;
+  height: 116px;
+  padding: 0 26px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  background: var(--theme-structural);
+  border: 3px solid var(--theme-structural);
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.ev-scene.is-conclusion .ev-conclusion {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  animation: ev-bar-in 580ms var(--ease-overshoot) 100ms backwards;
+}
+
+.ev-conclusion-label {
+  flex: none;
+  padding-right: 22px;
+  border-right: 2px dashed var(--surface-3);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1.6;
+  color: var(--theme-process-surface);
+}
+
+.ev-conclusion-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 29px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--theme-paper);
+}
+
+.ev-conclusion-text b {
+  color: var(--theme-warning);
+  font-weight: 900;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes ev-head-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ev-media-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ev-question-in {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ev-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ev-bar-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

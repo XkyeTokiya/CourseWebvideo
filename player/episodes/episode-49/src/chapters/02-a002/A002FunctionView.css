@@ -1,0 +1,267 @@
+/* chapter 02-a002 · function-view
+   recipe: common-anchor-association-groups — 产品锚在上，三组功能沿分布总线展开
+   mechanism: anchor-and-association — 锚点与总线持续，关联组逐项落位，底部说明收束视角
+   prefix: fv- */
+
+.fv-scene {
+  justify-content: flex-start;
+}
+
+/* ── 标题与观察口径 ─────────────────────────────────── */
+
+.fv-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 24px;
+  animation: fv-rise 640ms var(--ease-soft) 60ms backwards;
+}
+
+.fv-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.fv-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 68px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--theme-structural);
+}
+
+.fv-lead {
+  margin: 2px 0 0;
+  min-height: 40px;
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--text-2);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 460ms var(--ease-soft), transform 460ms var(--ease-soft);
+}
+
+.fv-scene.is-associated .fv-lead {
+  opacity: 1;
+  transform: none;
+  transition-delay: 80ms;
+}
+
+/* ── 共享锚点、分布总线与关联组 ──────────────────────── */
+
+.fv-board {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.fv-anchor {
+  position: relative;
+  z-index: 2;
+  width: 660px;
+  height: 170px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  background: var(--surface-2);
+  border: 3px solid var(--theme-structural);
+  border-radius: var(--r-card);
+  box-shadow: 10px 12px 0 var(--theme-offset-shadow);
+  animation: fv-rise 680ms var(--ease-soft) 160ms backwards;
+}
+
+.fv-anchor-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.2em;
+  color: var(--text-faint);
+}
+
+.fv-anchor-name {
+  margin: 0;
+  font-size: 76px;
+  line-height: 1;
+  color: var(--theme-structural);
+}
+
+.fv-anchor-sub {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--theme-process);
+}
+
+.fv-fan {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 300px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.fv-fan-base {
+  fill: none;
+  stroke: var(--theme-dashed-line);
+  stroke-width: 2;
+  stroke-dasharray: 7 7;
+}
+
+.fv-fan-live {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 3;
+  stroke-linecap: square;
+  stroke-dasharray: 1600;
+  stroke-dashoffset: 1600;
+  transition: stroke-dashoffset 900ms var(--ease-soft);
+}
+
+.fv-scene.is-associated .fv-fan-live {
+  stroke-dashoffset: 0;
+  transition-delay: 120ms;
+}
+
+.fv-socket {
+  fill: var(--surface-2);
+  stroke: var(--theme-dashed-line);
+  stroke-width: 2;
+  transition: fill 420ms var(--ease-soft), stroke 420ms var(--ease-soft);
+}
+
+.fv-scene.is-associated .fv-socket {
+  fill: var(--theme-process);
+  stroke: var(--theme-process);
+  transition-delay: 720ms;
+}
+
+.fv-groups {
+  list-style: none;
+  margin: 130px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 500px);
+  gap: 60px;
+}
+
+.fv-group {
+  position: relative;
+  height: 220px;
+  padding: 26px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 460ms var(--ease-soft), transform 460ms var(--ease-soft);
+}
+
+.fv-group::after {
+  content: "";
+  position: absolute;
+  left: 30px;
+  bottom: 24px;
+  width: 56px;
+  height: 4px;
+  background: var(--theme-process);
+}
+
+.fv-scene.is-associated .fv-group {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(180ms + var(--fv-i) * 140ms);
+}
+
+.fv-group-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.fv-group-idx {
+  font-size: 34px;
+  line-height: 1;
+  color: var(--theme-process);
+}
+
+.fv-glyph {
+  width: 62px;
+  height: 62px;
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.fv-group-name {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--theme-structural);
+}
+
+/* ── 底部支持说明：观察视角 ─────────────────────────── */
+
+.fv-note {
+  margin-top: auto;
+  width: 1240px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 22px 32px;
+  background: var(--surface-3);
+  border-top: 3px dashed var(--theme-structural);
+  border-bottom: 1px solid var(--rule);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 520ms var(--ease-soft), transform 520ms var(--ease-soft);
+}
+
+.fv-scene.is-framed .fv-note {
+  opacity: 1;
+  transform: none;
+  transition-delay: 100ms;
+}
+
+.fv-note-kicker {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.fv-note-text {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--theme-structural);
+}
+
+/* ── keyframes ───────────────────────────────────────── */
+
+@keyframes fv-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

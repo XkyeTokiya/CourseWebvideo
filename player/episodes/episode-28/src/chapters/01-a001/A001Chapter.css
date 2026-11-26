@@ -1,0 +1,315 @@
+/* A001 · time-anchor-opening
+   mechanism: premise-to-question — 两端情境卡持续建立，问题行落位后成为焦点
+   prefix: a1- */
+
+.a1-scene {
+  justify-content: flex-start;
+  gap: 32px;
+}
+
+/* ── 标题 ─────────────────────────────────────────────── */
+
+.a1-head {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  transition: opacity var(--dur-slow) var(--ease-soft),
+    filter var(--dur-slow) var(--ease-soft);
+}
+
+.a1-title {
+  margin: 0;
+  flex: 0 0 auto;
+  font-family: var(--font-display-cn);
+  font-size: 60px;
+  font-weight: 900;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+  animation: a1-rise 620ms var(--ease-overshoot) backwards;
+}
+
+.a1-head-rule {
+  flex: 1 1 auto;
+  width: auto;
+  align-self: center;
+}
+
+/* ── 主区：设备现场 + 两端情境 ─────────────────────────── */
+
+.a1-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 940px 1fr;
+  gap: 72px;
+  align-items: center;
+  padding-bottom: 130px;
+  transition: opacity var(--dur-slow) var(--ease-soft),
+    filter var(--dur-slow) var(--ease-soft);
+}
+
+.a1-media {
+  margin: 0;
+  display: flex;
+}
+
+.a1-media-frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  animation: a1-media-in 720ms var(--ease-soft) 120ms backwards;
+}
+
+.a1-media-frame img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.a1-media-tag {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 10px 20px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.14em;
+  color: var(--surface-2);
+  background: var(--theme-structural);
+}
+
+/* ── 右栏：情境卡与流转路径 ───────────────────────────── */
+
+.a1-context {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 0;
+}
+
+.a1-card {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  padding: 26px 30px 24px;
+  animation: a1-fade 560ms var(--ease-soft) backwards;
+}
+
+.a1-card-first {
+  transition: transform 720ms var(--ease-soft);
+}
+
+.a1-scene[data-state="internal-established"] .a1-card-first {
+  transform: translateY(148px);
+}
+
+.a1-card-label {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.a1-card-label::before {
+  content: "";
+  width: 12px;
+  height: 12px;
+  background: var(--theme-process);
+}
+
+.a1-card-body {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.44;
+  color: var(--theme-structural);
+}
+
+.a1-card-note {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.a1-card-second {
+  opacity: 0;
+  transform: translateY(20px);
+  visibility: hidden;
+  transition: opacity 560ms var(--ease-soft),
+    transform 560ms var(--ease-soft), visibility 0s 560ms;
+}
+
+.a1-context.is-cross .a1-card-second {
+  opacity: 1;
+  transform: none;
+  visibility: visible;
+  transition: opacity 560ms var(--ease-soft) 120ms,
+    transform 560ms var(--ease-overshoot) 120ms, visibility 0s 0s;
+}
+
+/* 流转路径：虚线在两步之间建立，标识牌沿路径下落 */
+
+.a1-path {
+  position: relative;
+  flex: 0 0 104px;
+  height: 104px;
+}
+
+.a1-path-line {
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  bottom: -4px;
+  border-left: 4px dashed var(--theme-dashed-line);
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 420ms var(--ease-soft);
+}
+
+.a1-context.is-cross .a1-path-line {
+  opacity: 1;
+}
+
+.a1-tag {
+  position: absolute;
+  left: 50%;
+  top: 4px;
+  padding: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.08em;
+  white-space: nowrap;
+  color: var(--surface-2);
+  background: var(--theme-structural);
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+  transform: translateX(-50%);
+  opacity: 0;
+  transition: opacity 300ms var(--ease-soft), top 500ms var(--ease-soft);
+}
+
+.a1-context.is-cross .a1-tag {
+  opacity: 1;
+  top: 64px;
+  transition: opacity 300ms var(--ease-soft) 180ms,
+    top 1000ms var(--ease-soft) 420ms;
+}
+
+/* ── 问题行：底部纸带抬起 ─────────────────────────────── */
+
+.a1-question {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: 34px var(--stage-pad-x) 42px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--surface-2);
+  border-top: 3px solid var(--theme-structural);
+  box-shadow: 0 -12px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(100%);
+  pointer-events: none;
+  transition: opacity 420ms var(--ease-soft),
+    transform 620ms var(--ease-soft);
+}
+
+.a1-scene.is-question .a1-question {
+  opacity: 1;
+  transform: none;
+  transition: opacity 480ms var(--ease-soft) 120ms,
+    transform 680ms var(--ease-soft) 120ms;
+}
+
+.a1-question-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 50px;
+  font-weight: 900;
+  line-height: 1.32;
+  letter-spacing: -0.015em;
+  color: var(--theme-structural);
+}
+
+.a1-mark {
+  display: inline-block;
+  padding: 0 8px;
+  color: var(--theme-process);
+  background: var(--theme-process-surface);
+}
+
+.a1-mark-second {
+  color: var(--theme-structural);
+  background: var(--theme-cool-surface);
+}
+
+.a1-question-sub {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+.a1-question-sub::before {
+  content: "";
+  display: inline-block;
+  width: 26px;
+  height: 3px;
+  margin-right: 14px;
+  vertical-align: middle;
+  background: var(--theme-process);
+}
+
+/* ── 焦点转移 ─────────────────────────────────────────── */
+
+.a1-scene.is-question .a1-head {
+  opacity: 0.34;
+  filter: grayscale(0.35);
+}
+
+.a1-scene.is-question .a1-main {
+  opacity: 0.3;
+  filter: grayscale(0.4);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a1-rise {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a1-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes a1-media-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

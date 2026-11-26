@@ -1,0 +1,413 @@
+/* a006 · 持续改进的动作与方向
+   base-scene: 标题 / 同一轨道上的四项改进动作 / 汇聚线 / 底部方向条
+   mechanism: actions-plus-ecosystem-to-direction — 四项动作在一条轨道上并列，
+   末拍由汇聚线收进“维持现状 → 围绕应用反馈不断调整”的方向条
+   prefix: a6- */
+
+.a6-scene {
+  justify-content: flex-start;
+}
+
+/* ── 标题 ─────────────────────────────────────────────── */
+
+.a6-head {
+  animation: a6-rise var(--dur-slow) var(--ease-soft) 40ms backwards;
+}
+
+.a6-kicker {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.18em;
+  color: var(--theme-warning);
+}
+
+.a6-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  line-height: 1.08;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+}
+
+/* ── 改进轨道 ─────────────────────────────────────────── */
+
+.a6-track {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-top: 30px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* 左侧起笔、向右延展的轨道线 */
+.a6-track::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 6px;
+  border-top: 2px solid var(--theme-structural);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: a6-track 680ms var(--ease-soft) 180ms forwards;
+}
+
+.a6-plates {
+  flex: 1;
+  min-height: 0;
+  margin-top: 58px;
+  margin-bottom: 40px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 26px;
+}
+
+.a6-plate {
+  position: relative;
+  padding: 28px 28px 22px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 2px solid var(--theme-structural);
+  border-radius: var(--r-card);
+  background: var(--surface-2);
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+  animation: a6-plate-in var(--dur-base) var(--ease-soft)
+    calc(200ms + var(--a6-i) * 140ms) backwards;
+  transition:
+    opacity var(--dur-base) var(--ease-soft),
+    border-color var(--dur-base) var(--ease-soft),
+    box-shadow var(--dur-base) var(--ease-soft);
+}
+
+/* 挂在轨道上的方节点与吊杆 */
+.a6-plate::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -52px;
+  height: 50px;
+  border-left: 2px solid var(--theme-structural);
+}
+
+.a6-plate::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -60px;
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  border: 2px solid var(--theme-structural);
+  background: var(--surface-2);
+  transform: translateX(-50%) rotate(45deg);
+}
+
+.a6-plate--eco {
+  background: var(--theme-process-surface);
+}
+
+.a6-plate-no {
+  position: absolute;
+  right: 20px;
+  top: 12px;
+  font-size: 118px;
+  color: var(--theme-structural);
+  opacity: 0.1;
+}
+
+.a6-plate-kicker {
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.a6-plate-name {
+  position: relative;
+  margin: 16px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  line-height: 1.22;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.a6-plate--eco .a6-plate-name {
+  font-size: 30px;
+}
+
+.a6-plate-sub {
+  position: relative;
+  margin: 10px 0 0;
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+.a6-plate-glyph {
+  position: relative;
+  margin-top: auto;
+  padding-top: 18px;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+}
+
+.a6-glyph {
+  width: 200px;
+  height: 132px;
+}
+
+.a6-glyph-line {
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.a6-glyph-accent {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.a6-glyph-dash {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 2.5;
+  stroke-dasharray: 6 6;
+  stroke-linecap: round;
+}
+
+/* ── 四项动作的汇聚 ───────────────────────────────────── */
+
+.a6-plate-drain {
+  position: absolute;
+  left: 50%;
+  top: 100%;
+  width: 0;
+  height: 40px;
+  border-left: 2px dashed var(--theme-structural);
+  opacity: 0;
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition:
+    opacity 320ms var(--ease-soft),
+    transform 460ms var(--ease-soft);
+}
+
+.a6-collect {
+  position: relative;
+  height: 54px;
+  opacity: 1;
+}
+
+.a6-collect::before {
+  content: "";
+  position: absolute;
+  left: 12.5%;
+  right: 12.5%;
+  top: 0;
+  border-top: 2px dashed var(--theme-structural);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 620ms var(--ease-soft) 120ms;
+}
+
+.a6-collect-drop {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 54px;
+  border-left: 2px dashed var(--theme-structural);
+  transform: translateX(-50%) scaleY(0);
+  transform-origin: top center;
+  transition: transform 380ms var(--ease-soft) 620ms;
+}
+
+/* ── 方向条（末拍） ───────────────────────────────────── */
+
+.a6-direction {
+  position: relative;
+  height: 170px;
+  margin-top: 0;
+  padding: 0 36px;
+  display: grid;
+  grid-template-columns: 300px minmax(0, 1fr) 470px 84px;
+  column-gap: 26px;
+  align-items: center;
+  border-top: 2px solid var(--theme-structural);
+  border-bottom: 2px solid var(--theme-structural);
+  background: var(--theme-process-surface);
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.a6-dir-kicker {
+  display: block;
+  margin-bottom: 10px;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.18em;
+  color: var(--text-mute);
+}
+
+.a6-dir-now {
+  display: block;
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  font-weight: 900;
+  color: var(--text-2);
+}
+
+.a6-dir-move {
+  position: relative;
+  height: 112px;
+}
+
+.a6-dir-label {
+  position: absolute;
+  top: 10px;
+  left: 50%;
+  padding: 0 12px;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.2em;
+  color: var(--text-mute);
+  background: var(--theme-process-surface);
+}
+
+.a6-dir-arrow {
+  position: absolute;
+  left: 0;
+  right: 8px;
+  top: 60px;
+  border-top: 2px solid var(--theme-structural);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 900ms var(--ease-soft) 360ms;
+}
+
+.a6-dir-arrow::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: -9px;
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  border-top: 2px solid var(--theme-structural);
+  border-right: 2px solid var(--theme-structural);
+  transform: rotate(45deg);
+}
+
+.a6-dir-goal {
+  display: block;
+  font-family: var(--font-display-cn);
+  font-size: 38px;
+  line-height: 1.24;
+  font-weight: 900;
+  color: var(--theme-process);
+}
+
+.a6-dir-goal span {
+  display: block;
+}
+
+.a6-dir-loop {
+  width: 84px;
+  height: 84px;
+  opacity: 0;
+  transition: opacity var(--dur-slow) var(--ease-soft) 900ms;
+}
+
+.a6-loop-line,
+.a6-loop-head {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── 末拍状态 ─────────────────────────────────────────── */
+
+.a6-state-feedback-direction .a6-plate {
+  opacity: 0.55;
+  border-color: var(--rule);
+  box-shadow: none;
+}
+
+.a6-state-feedback-direction .a6-plate-drain {
+  opacity: 1;
+  transform: scaleY(1);
+  transition-delay: calc(40ms + var(--a6-i) * 80ms);
+}
+
+.a6-state-feedback-direction .a6-collect::before {
+  transform: scaleX(1);
+}
+
+.a6-state-feedback-direction .a6-collect-drop {
+  transform: translateX(-50%) scaleY(1);
+}
+
+.a6-state-feedback-direction .a6-direction {
+  opacity: 1;
+  transform: none;
+  transition-delay: 180ms;
+}
+
+.a6-state-feedback-direction .a6-dir-arrow {
+  transform: scaleX(1);
+}
+
+.a6-state-feedback-direction .a6-dir-loop {
+  opacity: 1;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a6-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a6-track {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes a6-plate-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,395 @@
+/* a006 · condition-key-goal — cumulative-assembly
+   三层竖叠：条件（定义+三项梳理）→ 关键（生命周期画像+轴）→ 目标（评价标准+系统连线）
+   步进动画：条件层内三项勾选依次落位；关键层落位后，生命周期轴从左向右生长、节点依次点亮；
+   目标层落位后三系统由连线自绘连接。无图片、无卡片框，区别前三章。
+   prefix: a6- */
+
+.a6-scene {
+  gap: 20px;
+}
+
+.a6-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.a6-title {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  font-weight: 900;
+  color: var(--text);
+  animation: a6-rise 500ms var(--ease-soft) 40ms backwards;
+}
+
+.a6-title-code {
+  font-family: var(--font-mono);
+  font-size: 32px;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+.a6-head-rule {
+  transform-origin: left center;
+  animation: a6-grow-x 640ms var(--ease-soft) 220ms backwards;
+}
+
+/* ── 三层：共用左侧标记 + 内容 ──────────────────────────── */
+
+.a6-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.a6-layer {
+  position: relative;
+  min-height: 0;
+  padding: 30px 38px 32px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  background: var(--surface-3);
+  border-left: 7px solid var(--rule);
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.a6-layer.is-on {
+  opacity: 1;
+  transform: none;
+  transition: opacity 440ms var(--ease-soft), transform 440ms var(--ease-soft);
+}
+
+.a6-condition {
+  flex: 1;
+}
+
+.a6-condition.is-on {
+  border-left-color: var(--text);
+}
+
+.a6-key {
+  flex: 1.12;
+  background: var(--theme-process-surface);
+}
+
+.a6-key.is-on {
+  border-left-color: var(--accent);
+}
+
+.a6-goal {
+  flex: 0.94;
+  background: var(--surface-2);
+}
+
+.a6-goal.is-on {
+  border-left-color: var(--theme-warning);
+}
+
+.a6-tag {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.15em;
+  color: var(--text-mute);
+}
+
+.a6-tag-key {
+  color: var(--accent);
+}
+
+.a6-tag-goal {
+  color: var(--theme-warning);
+}
+
+/* ── 条件层 ────────────────────────────────────────────── */
+
+.a6-condition-line {
+  margin: 0;
+  font-size: 40px;
+  line-height: 1.42;
+  color: var(--text);
+}
+
+.a6-sorts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 26px;
+}
+
+.a6-sort {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 31px;
+  font-weight: 700;
+  color: var(--text-2);
+  opacity: 0;
+  transform: translateX(-8px);
+}
+
+.a6-condition.is-on .a6-sort {
+  opacity: 1;
+  transform: none;
+  transition: opacity 380ms var(--ease-soft), transform 380ms var(--ease-soft);
+  transition-delay: calc(360ms + var(--a6-i) * 260ms);
+}
+
+.a6-sort-mark {
+  position: relative;
+  flex: none;
+  width: 26px;
+  height: 26px;
+  border: 2px solid var(--accent);
+  border-radius: 3px;
+}
+
+.a6-sort-mark::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 10px;
+  width: 15px;
+  height: 8px;
+  border-left: 3px solid var(--accent);
+  border-bottom: 3px solid var(--accent);
+  transform: rotate(-45deg) scale(0);
+  transform-origin: center;
+  transition: transform 300ms var(--ease-overshoot);
+}
+
+.a6-condition.is-on .a6-sort-mark::after {
+  transform: rotate(-45deg) scale(1);
+  transition-delay: calc(620ms + var(--a6-i) * 260ms);
+}
+
+/* ── 关键层：生命周期轴（步进绘制）───────────────────────── */
+
+.a6-key-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.a6-key-line {
+  margin: 0;
+  font-size: 40px;
+  line-height: 1.42;
+  color: var(--text);
+}
+
+.a6-key-line strong {
+  font-weight: 900;
+  color: var(--accent);
+}
+
+.a6-axis {
+  position: relative;
+  margin-top: 10px;
+  height: 92px;
+  display: flex;
+  align-items: center;
+  gap: 0;
+}
+
+.a6-axis-rail {
+  position: absolute;
+  left: 8px;
+  right: 84px;
+  top: 50%;
+  height: 0;
+  border-top: 3px dashed var(--rule);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.a6-key.is-on .a6-axis-rail {
+  transform: none;
+  transition: transform 760ms var(--ease-soft) 260ms;
+}
+
+.a6-phase {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.a6-phase-node {
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  background: var(--surface-2);
+  transform: scale(0);
+}
+
+.a6-key.is-on .a6-phase-node {
+  transform: none;
+  transition: transform 380ms var(--ease-overshoot);
+  transition-delay: calc(420ms + var(--a6-i) * 300ms);
+}
+
+.a6-phase-label {
+  font-family: var(--font-mono);
+  font-size: 25px;
+  letter-spacing: 0.12em;
+  color: var(--text-2);
+  opacity: 0;
+}
+
+.a6-key.is-on .a6-phase-label {
+  opacity: 1;
+  transition: opacity 340ms var(--ease-soft);
+  transition-delay: calc(560ms + var(--a6-i) * 300ms);
+}
+
+.a6-axis-tick {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: 84px;
+  height: 0;
+  border-top: 3px solid var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.a6-key.is-on .a6-axis-tick {
+  transform: none;
+  transition: transform 420ms var(--ease-soft) 1240ms;
+}
+
+/* 边界澄清：拍 3 就地补充，与轴并置 */
+
+.a6-scope {
+  flex: none;
+  padding: 8px 20px;
+  border: 2px dashed var(--theme-warning);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  color: var(--theme-warning);
+  opacity: 0;
+  transition: opacity 340ms var(--ease-soft);
+}
+
+.a6-scope.is-on {
+  opacity: 1;
+  transition-delay: 120ms;
+}
+
+.a6-scope-note {
+  margin: 0;
+  font-size: 30px;
+  color: var(--text-2);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 340ms var(--ease-soft), transform 340ms var(--ease-soft);
+}
+
+.a6-scope-note.is-on {
+  opacity: 1;
+  transform: none;
+  transition-delay: 420ms;
+}
+
+/* ── 目标层：三系统 + 连线（末拍绘制）────────────────────── */
+
+.a6-goal-line {
+  margin: 0;
+  font-size: 40px;
+  line-height: 1.42;
+  color: var(--text);
+}
+
+.a6-goal-line strong {
+  font-weight: 900;
+  color: var(--theme-warning);
+}
+
+.a6-goal-systems {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.a6-sys {
+  width: 118px;
+  height: 44px;
+  border: 2px solid var(--text);
+  border-radius: 5px;
+  background: var(--surface-3);
+  opacity: 0;
+}
+
+.a6-goal.is-on .a6-sys {
+  opacity: 1;
+  transition: opacity 360ms var(--ease-soft);
+}
+
+.a6-goal.is-on .a6-sys:nth-of-type(1) {
+  transition-delay: 300ms;
+}
+
+.a6-goal.is-on .a6-sys:nth-of-type(3) {
+  transition-delay: 760ms;
+}
+
+.a6-goal.is-on .a6-sys:nth-of-type(5) {
+  transition-delay: 1220ms;
+}
+
+.a6-sys-link {
+  flex: none;
+  width: 68px;
+  height: 0;
+  border-top: 3px solid var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.a6-goal.is-on .a6-sys-link:nth-of-type(2) {
+  transform: none;
+  transition: transform 380ms var(--ease-soft) 560ms;
+}
+
+.a6-goal.is-on .a6-sys-link:nth-of-type(4) {
+  transform: none;
+  transition: transform 380ms var(--ease-soft) 1020ms;
+}
+
+/* ── keyframes ─────────────────────────────────────────── */
+
+@keyframes a6-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a6-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}

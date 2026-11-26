@@ -1,0 +1,190 @@
+/* recap · A009 · image-with-summary-rail
+   mechanism: recap-to-judgment — 收束图与两条总结轨道常驻，四层逐条回收，
+   规律句随后补上，最后在底部判断条落定核心判断。
+   prefix: sm- */
+
+.sm-scene {
+  gap: 20px;
+}
+
+.sm-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  animation: sm-rise 560ms var(--ease-soft) 60ms backwards;
+}
+
+.sm-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 620px minmax(0, 1fr);
+  gap: 36px;
+  align-items: center;
+}
+
+.sm-photo {
+  margin: 0;
+  border: 3px solid var(--text);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface-2);
+  box-shadow: 9px 10px 0 var(--theme-offset-shadow);
+  animation: sm-rise 640ms var(--ease-soft) 120ms backwards;
+}
+
+.sm-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.sm-photo-cap {
+  padding: 10px 20px 11px;
+  background: var(--text);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  color: var(--surface);
+}
+
+.sm-rails {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.sm-card {
+  border: 3px solid var(--text);
+  border-radius: 16px;
+  background: var(--surface-2);
+  box-shadow: 9px 10px 0 var(--theme-offset-shadow);
+  padding: 26px 34px;
+  animation: sm-rise 620ms var(--ease-soft) 300ms backwards;
+}
+
+.sm-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.sm-row {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding: 15px 0;
+  border-bottom: 2px dashed var(--rule);
+}
+
+.sm-row:last-child {
+  border-bottom: 0;
+}
+
+.sm-row-key {
+  flex: 0 0 210px;
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  opacity: 0.18;
+  transition: opacity 420ms var(--ease-soft);
+}
+
+.sm-row-note {
+  font-family: var(--font-display-cn);
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-2);
+  opacity: 0;
+  transform: translateY(6px);
+  transition: opacity 380ms var(--ease-soft), transform 380ms var(--ease-soft);
+}
+
+.sm-scene[data-state="layers-recollected"] .sm-row-key,
+.sm-scene[data-state="responsibility-settled"] .sm-row-key,
+.sm-scene[data-state="judgment-settled"] .sm-row-key {
+  opacity: 1;
+  transition-delay: calc(200ms + var(--sm-i) * 140ms);
+}
+
+.sm-scene[data-state="layers-recollected"] .sm-row-note,
+.sm-scene[data-state="responsibility-settled"] .sm-row-note,
+.sm-scene[data-state="judgment-settled"] .sm-row-note {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(260ms + var(--sm-i) * 140ms);
+}
+
+.sm-rail2 {
+  margin: 0;
+  padding: 22px 26px;
+  border: 2px dashed var(--accent);
+  border-radius: 12px;
+  background: var(--accent-soft);
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.6;
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+}
+
+.sm-rail2 strong {
+  font-weight: 900;
+  color: var(--accent);
+}
+
+.sm-scene[data-state="responsibility-settled"] .sm-rail2,
+.sm-scene[data-state="judgment-settled"] .sm-rail2 {
+  opacity: 1;
+  transform: none;
+  transition-delay: 180ms;
+}
+
+.sm-judge {
+  margin: 0;
+  flex: 0 0 104px;
+  display: flex;
+  align-items: center;
+  padding: 0 40px;
+  border-radius: 14px;
+  background: var(--text);
+  box-shadow: 10px 11px 0 var(--theme-offset-shadow);
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  line-height: 1.4;
+  color: var(--surface);
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 460ms var(--ease-soft), transform 460ms var(--ease-soft);
+}
+
+.sm-scene[data-state="judgment-settled"] .sm-judge {
+  opacity: 1;
+  transform: none;
+  transition-delay: 220ms;
+}
+
+@keyframes sm-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

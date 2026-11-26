@@ -1,0 +1,424 @@
+/* A003 · parallel-cards-with-takeaway
+   mechanism: cumulative-assembly — 枢纽定位、两向对接职责、体系能力逐层补齐
+   prefix: a3- */
+
+.a3-scene {
+  justify-content: flex-start;
+  gap: 26px;
+}
+
+.a3-head {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.a3-title {
+  margin: 0;
+  flex: 0 0 auto;
+  font-family: var(--font-display-cn);
+  font-size: 60px;
+  font-weight: 900;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+  animation: a3-rise 620ms var(--ease-overshoot) backwards;
+}
+
+.a3-head-rule {
+  flex: 1 1 auto;
+  width: auto;
+}
+
+/* ── 装配区 ───────────────────────────────────────────── */
+
+.a3-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.a3-rail {
+  position: absolute;
+  left: 0;
+  top: 6px;
+  width: 4px;
+  height: 570px;
+  background: var(--rule);
+}
+
+.a3-rail-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 4px;
+  height: 75px;
+  background: var(--theme-process);
+  transition: height 620ms var(--ease-soft);
+}
+
+.a3-scene[data-state="global-linked"] .a3-rail-fill,
+.a3-scene[data-state="registry-complete"] .a3-rail-fill {
+  height: 326px;
+}
+
+.a3-scene[data-state="capabilities-added"] .a3-rail-fill,
+.a3-scene[data-state="boundary-distinguished"] .a3-rail-fill {
+  height: 570px;
+}
+
+.a3-rail-node {
+  position: absolute;
+  left: -5px;
+  width: 14px;
+  height: 14px;
+  border: 3px solid var(--theme-structural);
+  background: var(--surface);
+  border-radius: 50%;
+}
+
+.a3-rail-node-1 {
+  top: 68px;
+}
+
+.a3-rail-node-2 {
+  top: 319px;
+}
+
+.a3-rail-node-3 {
+  top: 563px;
+}
+
+/* ── 枢纽定位卡 ───────────────────────────────────────── */
+
+.a3-hub {
+  position: absolute;
+  left: 56px;
+  right: 0;
+  top: 0;
+  height: 150px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+  padding: 0 40px;
+  transition: opacity 620ms var(--ease-soft),
+    filter 620ms var(--ease-soft);
+  animation: a3-card-in 640ms var(--ease-soft) backwards;
+}
+
+.a3-hub-text {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.a3-hub-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.a3-hub-body {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--theme-structural);
+}
+
+.a3-hub-glyph {
+  position: relative;
+  flex: 0 0 116px;
+  width: 116px;
+  height: 116px;
+}
+
+.a3-ring {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+
+.a3-ring-outer {
+  width: 112px;
+  height: 112px;
+  border: 2px dashed var(--theme-dashed-line);
+}
+
+.a3-ring-middle {
+  width: 78px;
+  height: 78px;
+  border: 3px solid var(--theme-structural);
+}
+
+.a3-ring-inner {
+  width: 44px;
+  height: 44px;
+  border: 3px solid var(--theme-process);
+}
+
+.a3-glyph-core {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  transform: translate(-50%, -50%);
+  background: var(--theme-process);
+}
+
+/* ── 它做什么？ ───────────────────────────────────────── */
+
+.a3-ask {
+  position: absolute;
+  left: 56px;
+  right: 0;
+  top: 176px;
+  height: 300px;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  padding-left: 24px;
+  font-family: var(--font-display-cn);
+  font-size: 96px;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--text-2);
+  opacity: 1;
+  transform: none;
+  transition: opacity 420ms var(--ease-soft),
+    transform 520ms var(--ease-soft);
+  pointer-events: none;
+}
+
+.a3-scene.is-duty .a3-ask {
+  opacity: 0;
+  transform: translateY(-12px);
+}
+
+/* ── 对接职责卡 ───────────────────────────────────────── */
+
+.a3-duty {
+  position: absolute;
+  left: 56px;
+  right: 0;
+  top: 176px;
+  height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 22px 40px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 520ms var(--ease-soft),
+    transform 560ms var(--ease-soft), filter 620ms var(--ease-soft);
+  pointer-events: none;
+}
+
+.a3-scene.is-duty .a3-duty {
+  opacity: 1;
+  transform: none;
+}
+
+.a3-duty-row {
+  flex: 1 1 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.a3-duty-peer {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  color: var(--theme-process);
+}
+
+.a3-duty-body {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.36;
+  color: var(--theme-structural);
+}
+
+.a3-duty-note {
+  margin: 0;
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+.a3-duty-row-two {
+  flex: 0 0 auto;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: max-height 560ms var(--ease-soft),
+    opacity 420ms var(--ease-soft), transform 520ms var(--ease-soft);
+}
+
+.a3-scene.is-registry .a3-duty-row-two {
+  max-height: 190px;
+  opacity: 1;
+  transform: none;
+  transition: max-height 620ms var(--ease-soft) 120ms,
+    opacity 480ms var(--ease-soft) 160ms,
+    transform 520ms var(--ease-soft) 120ms;
+}
+
+/* ── 体系能力卡 ───────────────────────────────────────── */
+
+.a3-cap {
+  position: absolute;
+  left: 56px;
+  right: 0;
+  top: 480px;
+  height: 140px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 0 40px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 500ms var(--ease-soft),
+    transform 540ms var(--ease-soft), filter 620ms var(--ease-soft);
+  pointer-events: none;
+}
+
+.a3-scene.is-cap .a3-cap {
+  opacity: 1;
+  transform: none;
+  transition: opacity 500ms var(--ease-soft) 120ms,
+    transform 540ms var(--ease-soft) 120ms;
+}
+
+.a3-cap-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.a3-cap-body {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  font-size: 34px;
+  font-weight: 800;
+  color: var(--theme-structural);
+}
+
+.a3-cap-dot {
+  width: 9px;
+  height: 9px;
+  background: var(--theme-warning);
+  border-radius: 50%;
+}
+
+/* ── 底部区分条 ───────────────────────────────────────── */
+
+.a3-takeaway {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 3;
+  padding: 24px var(--stage-pad-x) 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--theme-structural);
+  color: var(--surface-2);
+  opacity: 0;
+  transform: translateY(100%);
+  pointer-events: none;
+  transition: opacity 420ms var(--ease-soft),
+    transform 620ms var(--ease-soft);
+}
+
+.a3-scene.is-boundary .a3-takeaway {
+  opacity: 1;
+  transform: none;
+  transition: opacity 480ms var(--ease-soft) 140ms,
+    transform 700ms var(--ease-soft) 140ms;
+}
+
+.a3-takeaway-lead {
+  margin: 0 0 4px;
+  font-size: 26px;
+  letter-spacing: 0.04em;
+  color: var(--theme-process-surface);
+}
+
+.a3-takeaway-line {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  font-size: 36px;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.a3-not {
+  flex: 0 0 auto;
+  padding: 2px 12px;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  color: var(--theme-structural);
+  background: var(--theme-warning);
+}
+
+.a3-takeaway-close {
+  margin: 4px 0 0;
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--theme-cool-surface);
+}
+
+/* ── 收束时主区退让 ───────────────────────────────────── */
+
+.a3-scene.is-boundary .a3-hub,
+.a3-scene.is-boundary .a3-duty,
+.a3-scene.is-boundary .a3-cap,
+.a3-scene.is-boundary .a3-rail {
+  opacity: 0.32;
+  filter: grayscale(0.5);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a3-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a3-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

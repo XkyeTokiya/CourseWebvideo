@@ -1,0 +1,377 @@
+/* a002 · parallel-cards-self-contained
+   mechanism: equal-weight-accumulation — 对象 / 分配 / 锚点三卡在固定轨道上
+   依次补入，保持同宽等权，不以选中态表示推进
+   prefix: a2- */
+
+.a2-scene.scene-pad {
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+}
+
+/* ── 标题 ────────────────────────────────────────────── */
+
+.a2-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-bottom: 18px;
+  border-bottom: var(--rule-w) var(--rule-style) var(--rule);
+  animation: a2-rise 600ms var(--ease-soft) 40ms backwards;
+}
+
+.a2-eyebrow {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.a2-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 82px;
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+}
+
+/* ── 三卡轨道 ────────────────────────────────────────── */
+
+.a2-cards {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+  animation: a2-rise 640ms var(--ease-soft) 120ms backwards;
+}
+
+.a2-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  padding: 22px 24px 18px;
+  border: 2px solid var(--theme-structural);
+  border-radius: 10px;
+  background: var(--theme-paper);
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+}
+
+.a2-card-kicker {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding-bottom: 16px;
+  border-bottom: var(--rule-w) var(--rule-style) var(--rule);
+}
+
+.a2-card-num {
+  font-size: 32px;
+  line-height: 1;
+  color: var(--theme-process);
+}
+
+.a2-card-label {
+  font-family: var(--font-body);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  color: var(--theme-structural);
+}
+
+.a2-card-main {
+  flex: 1;
+  min-height: 0;
+  margin-top: 14px;
+  padding: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  border: 2px dashed var(--rule);
+  border-radius: 8px;
+  transition: border-color 420ms var(--ease-soft);
+}
+
+.a2-objects .a2-card-main,
+.a2-card.is-on .a2-card-main {
+  border-color: transparent;
+}
+
+.a2-objects .a2-card-main,
+.a2-anchor .a2-card-main {
+  justify-content: space-evenly;
+}
+
+.a2-card-note {
+  margin-top: 14px;
+  padding-top: 12px;
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-mute);
+  opacity: 0;
+  transition: opacity 380ms var(--ease-soft);
+}
+
+.a2-card.is-on .a2-card-note {
+  opacity: 1;
+  transition-delay: 200ms;
+}
+
+/* ── 卡 01：两类对象 ─────────────────────────────────── */
+
+.a2-object-row {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  animation: a2-rise 520ms var(--ease-soft) backwards;
+}
+
+.a2-object-row:nth-child(1) {
+  animation-delay: 220ms;
+}
+
+.a2-object-row:nth-child(2) {
+  animation-delay: 340ms;
+}
+
+.a2-object-row + .a2-object-row {
+  padding-top: 18px;
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+}
+
+.a2-glyph {
+  width: 84px;
+  height: 84px;
+  flex: none;
+  color: var(--theme-process);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.a2-clause {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--theme-structural);
+}
+
+/* ── 卡 02：唯一分配 ─────────────────────────────────── */
+
+.a2-stamp {
+  position: relative;
+  align-self: center;
+  width: 200px;
+  height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  border: 3px dashed var(--theme-process);
+  border-radius: 50%;
+  background: var(--theme-process-surface);
+  color: var(--theme-process);
+  opacity: 0;
+  transform: rotate(-14deg) scale(0.6);
+  transition: opacity 480ms var(--ease-soft),
+    transform 560ms var(--ease-overshoot);
+}
+
+.a2-assign.is-on .a2-stamp {
+  opacity: 1;
+  transform: rotate(-6deg) scale(1);
+  transition-delay: 60ms;
+}
+
+.a2-stamp-ring {
+  position: absolute;
+  inset: 10px;
+  border: 1px solid var(--theme-process);
+  border-radius: 50%;
+  opacity: 0.35;
+}
+
+.a2-stamp .a2-fingerprint {
+  width: 72px;
+  height: 72px;
+}
+
+.a2-stamp-word {
+  font-family: var(--font-body);
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 0.2em;
+  line-height: 1;
+}
+
+.a2-exact-assign {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.5;
+  text-align: center;
+  color: var(--theme-structural);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 460ms var(--ease-soft),
+    transform 460ms var(--ease-soft);
+}
+
+.a2-assign.is-on .a2-exact-assign {
+  opacity: 1;
+  transform: none;
+  transition-delay: 180ms;
+}
+
+/* ── 卡 03：身份锚点与边界 ───────────────────────────── */
+
+.a2-anchor-token {
+  align-self: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 18px 24px;
+  border: 2px solid var(--theme-process);
+  border-radius: 10px;
+  background: var(--theme-process-surface);
+  color: var(--theme-structural);
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 460ms var(--ease-soft),
+    transform 460ms var(--ease-soft);
+}
+
+.a2-anchor-token .a2-glyph {
+  width: 52px;
+  height: 52px;
+}
+
+.a2-anchor.is-on .a2-anchor-token {
+  opacity: 1;
+  transform: none;
+  transition-delay: 40ms;
+}
+
+.a2-exclusions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 420ms var(--ease-soft),
+    transform 420ms var(--ease-soft);
+}
+
+.a2-anchor.is-on .a2-exclusions {
+  opacity: 1;
+  transform: none;
+  transition-delay: 180ms;
+}
+
+.a2-not {
+  font-family: var(--font-body);
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--theme-warning);
+}
+
+.a2-exclusion {
+  position: relative;
+  padding: 6px 12px;
+  border: 2px dashed var(--theme-warning);
+  border-radius: 4px;
+  background: var(--theme-warning-surface);
+  color: var(--theme-warning);
+  font-family: var(--font-body);
+  font-size: 22px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.a2-exclusion::after {
+  content: "";
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  top: 50%;
+  height: 2px;
+  background: var(--theme-warning);
+}
+
+.a2-four {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 420ms var(--ease-soft),
+    transform 420ms var(--ease-soft);
+}
+
+.a2-anchor.is-on .a2-four {
+  opacity: 1;
+  transform: none;
+  transition-delay: 320ms;
+}
+
+.a2-four-label {
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--text-mute);
+}
+
+.a2-four-chips {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.a2-four-chip {
+  padding: 5px 10px;
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  background: var(--theme-cool-surface);
+  color: var(--theme-structural);
+  font-family: var(--font-body);
+  font-size: 20px;
+  font-weight: 700;
+}
+
+/* ── keyframes ───────────────────────────────────────── */
+
+@keyframes a2-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

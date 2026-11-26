@@ -1,0 +1,730 @@
+/* a006 · barcode-structures · parallel-cards-self-contained
+   mechanism: branching-from-plane — 顶部统领平面卡持续不动，两张结构卡同层并列挂出，
+   容量结论卡在右侧独立承接结构差异。
+   prefix: a6- */
+
+.a6-scene {
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+/* ── 标题区 ──────────────────────────────────────────── */
+
+.a6-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+  animation: a6-head-in 560ms var(--ease-soft) backwards;
+}
+
+.a6-kicker {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.a6-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 62px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+  white-space: nowrap;
+}
+
+.a6-title em {
+  position: relative;
+  font-style: normal;
+  color: var(--theme-structural);
+}
+
+.a6-title em::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 8px;
+  background: var(--theme-process);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: a6-rule-in 760ms var(--ease-expo) 500ms forwards;
+}
+
+.a6-head-tag {
+  flex: none;
+  padding: 9px 14px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  color: var(--theme-process);
+  background: var(--theme-process-surface);
+  border: 2px dashed var(--theme-process);
+  animation: a6-head-in 560ms var(--ease-soft) 160ms backwards;
+}
+
+/* ── 主区：统领平面卡 + 底部并列层 ───────────────────── */
+
+.a6-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: 420px minmax(0, 1fr);
+  gap: 26px;
+}
+
+/* ── 统领平面卡 ─────────────────────────────────────── */
+
+.a6-plane.card {
+  position: relative;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 0.38fr 0.62fr;
+  gap: 34px;
+  padding: 26px 30px;
+  background: var(--surface);
+  border: 3px solid var(--theme-structural);
+  animation: a6-plane-in 720ms var(--ease-soft) 260ms backwards;
+  overflow: hidden;
+}
+
+.a6-plane-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+}
+
+.a6-plane-labels {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.a6-plane-label {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--theme-structural);
+}
+
+.a6-plane-en {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.a6-plane-statement {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1.26;
+  letter-spacing: -0.01em;
+  color: var(--theme-structural);
+  animation: a6-rise 560ms var(--ease-soft) 720ms backwards;
+}
+
+.a6-plane-statement em {
+  position: relative;
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+.a6-plane-statement em::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 9px;
+  background: var(--theme-process);
+  opacity: 0.16;
+}
+
+.a6-plane-count {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  animation: a6-rise 560ms var(--ease-soft) 940ms backwards;
+}
+
+.a6-plane-count-num {
+  font-size: 58px;
+  line-height: 1;
+  color: var(--theme-process);
+}
+
+.a6-plane-count-label {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--text-2);
+}
+
+/* ── 二维平面：模块分布图 ───────────────────────────── */
+
+.a6-field {
+  position: relative;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: repeat(24, minmax(0, 1fr));
+  grid-template-rows: repeat(8, minmax(0, 1fr));
+  gap: 6px;
+  padding: 22px 6px 6px 26px;
+  border-left: 2px solid var(--theme-grid-line);
+  border-bottom: 2px solid var(--theme-grid-line);
+}
+
+.a6-field-axis {
+  position: absolute;
+  background: var(--theme-dashed-line);
+  pointer-events: none;
+}
+
+.a6-field-axis--x {
+  left: 26px;
+  right: 6px;
+  top: 12px;
+  height: 2px;
+}
+
+.a6-field-axis--y {
+  left: 16px;
+  top: 22px;
+  bottom: 6px;
+  width: 2px;
+}
+
+.a6-field-axis--x::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -5px;
+  height: 6px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--theme-dashed-line) 0 2px,
+    transparent 2px 20px
+  );
+}
+
+.a6-field-axis--y::before {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: repeating-linear-gradient(
+    180deg,
+    var(--theme-dashed-line) 0 2px,
+    transparent 2px 20px
+  );
+}
+
+.a6-module {
+  display: block;
+  min-width: 0;
+  min-height: 0;
+  background: var(--theme-structural);
+  border-radius: 2px;
+  animation: a6-module-in 460ms var(--ease-overshoot) calc(1250ms + var(--a6-i) * 9ms) backwards;
+}
+
+/* ── 底部并列层：结构卡 ×2 + 容量结论卡 ─────────────── */
+
+.a6-bottom {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr 0.84fr;
+  gap: 26px;
+}
+
+.a6-struct.card {
+  position: relative;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 20px 22px 18px;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  animation: a6-card-in 620ms var(--ease-overshoot) backwards;
+  transition: opacity 480ms var(--ease-soft);
+}
+
+.a6-struct.a6-struct--stack {
+  animation-delay: 5600ms;
+}
+
+.a6-struct.a6-struct--matrix {
+  animation-delay: 5840ms;
+}
+
+.a6-phase-1 .a6-struct.card {
+  opacity: 0.93;
+}
+
+/* 从平面卡垂下的分支线：两张结构卡同层挂在同一平面上 */
+
+.a6-hang {
+  position: absolute;
+  left: 50%;
+  top: -28px;
+  width: 2px;
+  height: 28px;
+  margin-left: -1px;
+  background: var(--theme-process);
+  transform-origin: bottom;
+  animation: a6-hang-in 420ms var(--ease-soft) backwards;
+  transition: opacity 480ms var(--ease-soft);
+}
+
+.a6-struct--stack .a6-hang {
+  animation-delay: 5720ms;
+}
+
+.a6-struct--matrix .a6-hang {
+  animation-delay: 5960ms;
+}
+
+.a6-hang-node {
+  position: absolute;
+  left: 50%;
+  top: -4px;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  background: var(--theme-process);
+}
+
+.a6-phase-1 .a6-hang {
+  opacity: 0.42;
+}
+
+.a6-struct-head {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.a6-struct-kicker {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.a6-struct-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--theme-structural);
+}
+
+.a6-struct-note {
+  flex: none;
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--text-2);
+  animation: a6-rise 520ms var(--ease-soft) backwards;
+}
+
+.a6-struct--stack .a6-struct-note {
+  animation-delay: 7060ms;
+}
+
+.a6-struct--matrix .a6-struct-note {
+  animation-delay: 11560ms;
+}
+
+/* 堆叠式：多行短的一维码 */
+
+.a6-stack {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.a6-stack-row {
+  display: flex;
+  align-items: stretch;
+  justify-content: center;
+  gap: 4px;
+  height: 36px;
+  padding-bottom: 2px;
+  border-bottom: 2px dashed var(--theme-dashed-line);
+}
+
+.a6-bar {
+  display: block;
+  width: var(--a6-w);
+  background: var(--theme-structural);
+  border-radius: 1px;
+  transform-origin: bottom;
+  animation: a6-bar-in 440ms var(--ease-overshoot)
+    calc(7100ms + var(--a6-r) * 140ms + var(--a6-b) * 12ms) backwards;
+}
+
+/* 矩阵式：黑白模块在平面上的分布 */
+
+.a6-matrix {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(9, 34px);
+  grid-template-rows: repeat(5, 34px);
+  gap: 8px;
+  align-content: center;
+  justify-content: center;
+}
+
+.a6-mcell {
+  display: block;
+  background: var(--theme-grid-line);
+  border-radius: 3px;
+}
+
+.a6-mcell.is-on {
+  background: var(--theme-structural);
+  animation: a6-mcell-in 420ms var(--ease-overshoot) calc(11250ms + var(--a6-d) * 55ms) backwards;
+}
+
+/* ── 容量结论卡 ─────────────────────────────────────── */
+
+.a6-cap.card {
+  position: relative;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px 24px 24px 68px;
+  background: var(--surface-3);
+  border: 2px dashed var(--theme-dashed-line);
+  box-shadow: none;
+  animation: a6-card-in 620ms var(--ease-overshoot) 6100ms backwards;
+  transition: background 480ms var(--ease-soft), border-color 480ms var(--ease-soft),
+    box-shadow 480ms var(--ease-soft);
+}
+
+.a6-phase-1 .a6-cap.card {
+  background: var(--theme-process-surface);
+  border: 3px solid var(--theme-process);
+  box-shadow: var(--card-shadow);
+}
+
+.a6-cap-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+  transition: color 480ms var(--ease-soft);
+}
+
+.a6-phase-1 .a6-cap-kicker {
+  color: var(--theme-process);
+}
+
+.a6-cap-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.a6-cap-hero {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+  opacity: 0;
+}
+
+.a6-phase-1 .a6-cap-hero {
+  opacity: 1;
+  animation: a6-cap-rise 560ms var(--ease-overshoot) 1800ms backwards;
+}
+
+.a6-cap-hero em {
+  position: relative;
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+.a6-cap-hero em::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 7px;
+  background: var(--theme-process);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+.a6-phase-1 .a6-cap-hero em::after {
+  transform: scaleX(1);
+  animation: a6-rule-in 620ms var(--ease-expo) 2400ms backwards;
+}
+
+.a6-cap-sub {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-2);
+  opacity: 0;
+}
+
+.a6-phase-1 .a6-cap-sub {
+  opacity: 1;
+  animation: a6-cap-rise 520ms var(--ease-soft) 3300ms backwards;
+}
+
+.a6-cap-rule {
+  display: block;
+  flex: none;
+  height: 0;
+  margin: 6px 0;
+  border-top: 2px dashed var(--theme-process);
+  opacity: 0;
+}
+
+.a6-phase-1 .a6-cap-rule {
+  opacity: 0.5;
+  animation: a6-cap-fade 520ms var(--ease-soft) 3500ms backwards;
+}
+
+.a6-cap-point {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  opacity: 0;
+}
+
+.a6-phase-1 .a6-cap-point {
+  opacity: 1;
+  animation: a6-cap-rise 540ms var(--ease-soft) 6500ms backwards;
+}
+
+.a6-cap-check {
+  flex: none;
+  width: 26px;
+  height: 26px;
+  margin-top: 1px;
+  color: var(--theme-process);
+}
+
+.a6-icon {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.a6-cap-point p {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--theme-structural);
+}
+
+.a6-cap-caveat {
+  margin: 0;
+  padding: 10px 12px;
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text);
+  background: var(--theme-warning-surface);
+  border-left: 4px solid var(--theme-warning);
+  opacity: 0;
+}
+
+.a6-phase-1 .a6-cap-caveat {
+  opacity: 1;
+  animation: a6-cap-rise 540ms var(--ease-soft) 9300ms backwards;
+}
+
+/* 结构差异汇入结论卡的分支括线 */
+
+.a6-cap-link {
+  position: absolute;
+  left: -26px;
+  top: 18px;
+  bottom: 18px;
+  width: 70px;
+  overflow: visible;
+}
+
+.a6-cap-link path {
+  fill: none;
+  stroke: var(--theme-warning);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  opacity: 0;
+}
+
+.a6-phase-1 .a6-cap-link path {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  animation: a6-link-draw 620ms var(--ease-soft)
+    calc(620ms + var(--a6-path) * 120ms) backwards;
+}
+
+/* ── keyframes ──────────────────────────────────────── */
+
+@keyframes a6-head-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a6-plane-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.994);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a6-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a6-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a6-hang-in {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes a6-bar-in {
+  from {
+    opacity: 0;
+    transform: scaleY(0.12);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a6-mcell-in {
+  from {
+    opacity: 0;
+    transform: scale(0.35);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a6-module-in {
+  from {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a6-rule-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes a6-cap-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a6-cap-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 0.5;
+  }
+}
+
+@keyframes a6-link-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

@@ -1,0 +1,399 @@
+/* a008 · 共同逻辑：不是行业标签
+   mechanism: linear-steps-to-result — 三个条件横向串链，条件条压成一句，底部归因条从留白问到答案
+   prefix: ts- */
+
+.ts-scene {
+  gap: 26px;
+}
+
+/* ── 标题区 ───────────────────────────────────────────── */
+
+.ts-head {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.ts-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  animation: ts-fade 600ms var(--ease-soft) backwards;
+}
+
+.ts-head-note {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  letter-spacing: 0.2em;
+  color: var(--text-mute);
+}
+
+/* ── 主区 ─────────────────────────────────────────────── */
+
+.ts-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+/* 三个条件：横向链 */
+
+.ts-band {
+  flex: none;
+  height: 360px;
+  display: grid;
+  grid-template-columns: 1fr 64px 1fr 64px 1fr;
+  align-items: stretch;
+}
+
+.ts-card {
+  padding: 26px 30px 24px;
+  display: flex;
+  flex-direction: column;
+  animation: ts-rise 640ms var(--ease-soft) backwards;
+}
+
+.ts-card:nth-child(3) {
+  animation-delay: 140ms;
+}
+
+.ts-card:nth-child(5) {
+  animation-delay: 280ms;
+}
+
+.ts-card-head {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+}
+
+.ts-num {
+  font-size: 84px;
+}
+
+.ts-label {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  letter-spacing: 0.18em;
+  color: var(--text-mute);
+}
+
+.ts-text {
+  margin: 20px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.ts-glyph {
+  display: block;
+  width: 150px;
+  height: 100px;
+  margin-top: auto;
+  align-self: flex-end;
+  overflow: visible;
+}
+
+/* 连接箭头 */
+
+.ts-arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ts-arrow svg {
+  display: block;
+  width: 44px;
+  height: 16px;
+  overflow: visible;
+}
+
+.ts-arrow-line {
+  fill: none;
+  stroke: var(--text-2);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+  animation: ts-draw 620ms var(--ease-soft) 320ms backwards;
+}
+
+.ts-arrow-head {
+  fill: var(--text-2);
+  animation: ts-fade 320ms var(--ease-soft) 780ms backwards;
+}
+
+/* 条件条 */
+
+.ts-strip {
+  flex: none;
+  height: 96px;
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+}
+
+.ts-strip-label {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.2em;
+  color: var(--text-mute);
+}
+
+.ts-conditions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  align-items: baseline;
+  gap: 26px;
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--text);
+}
+
+.ts-conditions li {
+  animation: ts-soft-rise 460ms var(--ease-soft) backwards;
+}
+
+.ts-conditions li:nth-child(1) {
+  animation-delay: 320ms;
+}
+
+.ts-conditions li:nth-child(2) {
+  animation-delay: 520ms;
+}
+
+.ts-conditions li:nth-child(3) {
+  animation-delay: 720ms;
+}
+
+.ts-conditions li + li::before {
+  content: "＋";
+  margin-right: 26px;
+  font-family: var(--font-mono);
+  font-size: 26px;
+  color: var(--text-faint);
+}
+
+/* 向下连接 */
+
+.ts-drop {
+  flex: none;
+  display: block;
+  width: 14px;
+  height: 40px;
+  margin: 0 auto;
+  overflow: visible;
+}
+
+.ts-drop-line {
+  fill: none;
+  stroke: var(--text-faint);
+  stroke-width: 2;
+}
+
+.ts-drop-head {
+  fill: var(--text-faint);
+}
+
+/* 底部归因条 */
+
+.ts-result {
+  position: relative;
+  flex: none;
+  height: 230px;
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 3px dashed var(--rule);
+  border-radius: 0;
+  transition: border-color 520ms var(--ease-soft), background 520ms var(--ease-soft);
+}
+
+.ts-result.is-on {
+  align-items: stretch;
+  justify-content: flex-start;
+  border: 2px solid var(--text);
+  border-radius: var(--r-card);
+}
+
+.ts-ghost {
+  font-family: var(--font-mono);
+  font-size: 140px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--rule);
+  transition: opacity 380ms var(--ease-soft);
+}
+
+.ts-result.is-on .ts-ghost {
+  opacity: 0;
+}
+
+.ts-answer {
+  position: absolute;
+  inset: 0;
+  padding: 24px 34px;
+  display: grid;
+  grid-template-columns: 640px minmax(0, 1fr);
+  align-items: center;
+}
+
+.ts-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  min-width: 0;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 460ms var(--ease-soft), transform 460ms var(--ease-soft);
+}
+
+.ts-col + .ts-col {
+  border-left: 2px solid var(--rule);
+  padding-left: 44px;
+}
+
+.ts-result.is-on .ts-col {
+  opacity: 1;
+  transform: none;
+}
+
+.ts-result.is-on .ts-col + .ts-col {
+  transition-delay: 120ms;
+}
+
+.ts-result-label {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.ts-not-row {
+  display: flex;
+  align-items: baseline;
+  gap: 22px;
+}
+
+.ts-tag {
+  position: relative;
+  display: inline-block;
+  padding: 0 10px;
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--text-faint);
+}
+
+.ts-tag::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 52%;
+  height: 3px;
+  background: var(--text-faint);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 420ms var(--ease-soft) 320ms;
+}
+
+.ts-result.is-on .ts-tag::after {
+  transform: scaleX(1);
+}
+
+.ts-tag-note {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+}
+
+.ts-why-line {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.ts-why-line em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+/* 图面线条 */
+
+.ts-struct {
+  fill: var(--surface-3);
+  stroke: var(--text);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ts-dash {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-dasharray: 7 6;
+}
+
+.ts-accent-stroke {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes ts-fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes ts-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes ts-soft-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+@keyframes ts-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}

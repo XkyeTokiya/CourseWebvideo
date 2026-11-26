@@ -1,0 +1,386 @@
+/* locate-interface · A005 · layered-bands-with-side-notes
+   mechanism: locate-then-select — 定位链先建立，模式对照再补出选择与页面边界。
+   prefix: lo- */
+
+.lo-scene { gap: 24px; }
+
+.lo-head { display: flex; flex-direction: column; gap: 14px; }
+
+.lo-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1.16;
+  color: var(--text);
+  animation: lo-rise 520ms var(--ease-soft) backwards;
+}
+
+.lo-rule { transform-origin: left center; animation: lo-grow 560ms var(--ease-soft) 140ms backwards; }
+
+.lo-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 600px;
+  gap: 56px;
+}
+
+/* ── 左侧定位链 ─────────────────────────────────────── */
+
+.lo-chain {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 40px;
+  padding-left: 8px;
+}
+
+.lo-rail {
+  position: absolute;
+  left: 27px;
+  top: 20px;
+  bottom: 20px;
+  border-left: 2px dashed var(--rule);
+}
+
+.lo-node {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+}
+
+.lo-marker {
+  position: relative;
+  z-index: 1;
+  flex: none;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+  border: 2px solid var(--text);
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.lo-marker--accent {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: var(--surface-2);
+}
+
+.lo-node-body {
+  flex: 1;
+  min-width: 0;
+  padding-top: 2px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.lo-project-plate {
+  flex: none;
+  width: 190px;
+  padding: 16px 22px;
+  background: var(--text);
+  border-radius: 8px;
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--surface-2);
+}
+
+.lo-node-note {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.lo-entry {
+  width: 100%;
+  padding: 22px 28px 24px;
+  animation: lo-rise 560ms var(--ease-soft) 160ms backwards;
+}
+
+.lo-entry-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.lo-entry-name {
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--text);
+}
+
+.lo-entry-tag {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.lo-fields {
+  margin-top: 18px;
+  display: flex;
+  gap: 18px;
+}
+
+.lo-field {
+  flex: 1;
+  min-width: 0;
+  padding: 10px 14px;
+  border: 2px dashed var(--rule);
+  border-radius: 8px;
+}
+
+.lo-field-label {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+}
+
+.lo-field-slot {
+  display: block;
+  margin-top: 10px;
+  height: 4px;
+  background: var(--rule);
+  opacity: 0.55;
+}
+
+.lo-debug-row {
+  align-items: center;
+}
+
+.lo-debug-tag {
+  flex: none;
+  padding: 8px 24px;
+  background: var(--accent);
+  border-radius: 6px;
+  font-family: var(--font-display-cn);
+  font-size: 27px;
+  font-weight: 800;
+  color: var(--surface-2);
+}
+
+/* ── 右侧模式对照 ───────────────────────────────────── */
+
+.lo-modes {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  justify-content: center;
+}
+
+.lo-void {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--rule);
+  border-radius: var(--r-card);
+  font-family: var(--font-display-en);
+  font-size: 170px;
+  line-height: 1;
+  color: var(--text-mute);
+  opacity: 0.28;
+  transition: opacity 300ms var(--ease-soft);
+}
+
+.lo-modes-head {
+  display: flex;
+  align-items: center;
+  opacity: 0;
+  transition: opacity 300ms var(--ease-soft);
+}
+
+.lo-kicker {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.18em;
+  color: var(--text-mute);
+}
+
+.lo-mode {
+  padding: 22px 28px 24px;
+  background: var(--surface-2);
+  border: 2px solid var(--rule);
+  border-radius: var(--r-card);
+  opacity: 0;
+  transform: translateX(16px);
+  transition: opacity 360ms var(--ease-soft), transform 360ms var(--ease-soft),
+    border-color 300ms var(--ease-soft), background 300ms var(--ease-soft);
+}
+
+.lo-mode-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.lo-mode-name {
+  font-family: var(--font-display-cn);
+  font-size: 31px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.lo-mode-mark {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+}
+
+.lo-mode-mark--on {
+  padding: 2px 9px;
+  border: 1px solid var(--accent);
+  border-radius: 4px;
+  color: var(--accent);
+  opacity: 0;
+}
+
+.lo-mode-line {
+  margin: 12px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  color: var(--text-2);
+}
+
+.lo-exact {
+  margin: 4px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.72;
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 360ms var(--ease-soft), transform 360ms var(--ease-soft);
+}
+
+/* ── 状态门控 ───────────────────────────────────────── */
+
+.lo-scene[data-state="mode-selected"] .lo-void,
+.lo-scene[data-state="page-authoritative"] .lo-void { opacity: 0; }
+
+.lo-scene[data-state="mode-selected"] .lo-modes-head,
+.lo-scene[data-state="page-authoritative"] .lo-modes-head { opacity: 1; }
+
+.lo-scene[data-state="mode-selected"] .lo-mode,
+.lo-scene[data-state="page-authoritative"] .lo-mode {
+  opacity: 1;
+  transform: none;
+}
+
+.lo-scene[data-state="mode-selected"] .lo-mode--doc,
+.lo-scene[data-state="page-authoritative"] .lo-mode--doc {
+  transition-delay: 120ms;
+  opacity: 0.55;
+}
+
+.lo-scene[data-state="mode-selected"] .lo-mode--debug,
+.lo-scene[data-state="page-authoritative"] .lo-mode--debug {
+  transition-delay: 220ms;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent-soft);
+}
+
+.lo-scene[data-state="mode-selected"] .lo-mode-mark--on,
+.lo-scene[data-state="page-authoritative"] .lo-mode-mark--on {
+  opacity: 1;
+  transition-delay: 420ms;
+}
+
+.lo-scene[data-state="mode-selected"] .lo-exact,
+.lo-scene[data-state="page-authoritative"] .lo-exact {
+  opacity: 1;
+  transform: none;
+  transition-delay: 520ms;
+}
+
+/* ── 底部注记 ───────────────────────────────────────── */
+
+.lo-note {
+  flex: none;
+  min-height: 96px;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 16px 30px;
+  background: var(--surface-3);
+  border: 2px dashed var(--rule);
+  border-radius: var(--r-card);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 400ms var(--ease-soft), transform 400ms var(--ease-soft);
+}
+
+.lo-note-part {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.lo-note-kicker {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.14em;
+  color: var(--text-mute);
+}
+
+.lo-note-line {
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.lo-note-arrow {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 26px;
+  color: var(--accent);
+}
+
+.lo-note-part--fallback {
+  padding-left: 24px;
+  border-left: 2px solid var(--rule);
+}
+
+.lo-scene[data-state="page-authoritative"] .lo-note {
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
+}
+
+@keyframes lo-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes lo-grow {
+  from { transform: scaleX(0); }
+  to { transform: none; }
+}

@@ -1,0 +1,234 @@
+/* request-four · A004 · parallel-cards-with-takeaway
+   mechanism: requirement-to-layer-mapping — 上半部四件事逐个点出，下半部四层
+   与之逐列对应，虚线连接逐条落下，最后由判断条收束文档边界。
+   prefix: rq- */
+
+.rq-scene {
+  gap: 22px;
+}
+
+.rq-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  animation: rq-rise 560ms var(--ease-soft) 60ms backwards;
+}
+
+.rq-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.rq-card {
+  display: flex;
+  flex-direction: column;
+  padding: 30px 39px 26px;
+  border: 3px solid var(--text);
+  border-radius: 16px;
+  background: var(--surface-2);
+  box-shadow: 9px 10px 0 var(--theme-offset-shadow);
+}
+
+.rq-needs {
+  flex: 0 0 296px;
+  animation: rq-rise 600ms var(--ease-soft) 140ms backwards;
+}
+
+.rq-layers {
+  flex: 1;
+  min-height: 0;
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 440ms var(--ease-soft), transform 440ms var(--ease-soft);
+}
+
+.rq-scene[data-state="layers-mapped"] .rq-layers,
+.rq-scene[data-state="takeaway-settled"] .rq-layers {
+  opacity: 1;
+  transform: none;
+  transition-delay: 160ms;
+}
+
+.rq-card-head {
+  margin: 0;
+  padding-bottom: 18px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  color: var(--text-mute);
+}
+
+.rq-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.rq-cell {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 0 26px;
+  border-right: 2px dashed var(--rule);
+}
+
+.rq-cell:last-child {
+  border-right: 0;
+}
+
+.rq-need {
+  border-top: 2px dashed var(--rule);
+  opacity: 0;
+  transform: translateY(14px);
+  animation: rq-cell-in 420ms var(--ease-soft) var(--rq-delay) both;
+}
+
+.rq-need-key {
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+.rq-need-ask {
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-mute);
+}
+
+.rq-layer {
+  border-top: 2px dashed var(--rule);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 360ms var(--ease-soft), transform 360ms var(--ease-soft);
+}
+
+.rq-scene[data-state="layers-mapped"] .rq-layer,
+.rq-scene[data-state="takeaway-settled"] .rq-layer {
+  opacity: 1;
+  transform: none;
+  transition-delay: var(--rq-delay);
+}
+
+.rq-layer-key {
+  font-family: var(--font-display-cn);
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+.rq-layer-note {
+  font-family: var(--font-display-cn);
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+.rq-links {
+  flex: 0 0 44px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: 0 39px;
+}
+
+.rq-link {
+  justify-self: center;
+  width: 0;
+  height: 100%;
+  border-left: 2px dashed var(--accent);
+  opacity: 0.55;
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform 380ms var(--ease-soft);
+}
+
+.rq-scene[data-state="layers-mapped"] .rq-link,
+.rq-scene[data-state="takeaway-settled"] .rq-link {
+  transform: scaleY(1);
+  transition-delay: calc(500ms + var(--rq-link-delay, 0ms));
+}
+
+.rq-scene[data-state="layers-mapped"] .rq-link:nth-child(1),
+.rq-scene[data-state="takeaway-settled"] .rq-link:nth-child(1) {
+  transition-delay: 360ms;
+}
+
+.rq-scene[data-state="layers-mapped"] .rq-link:nth-child(2),
+.rq-scene[data-state="takeaway-settled"] .rq-link:nth-child(2) {
+  transition-delay: 240ms;
+}
+
+.rq-scene[data-state="layers-mapped"] .rq-link:nth-child(3),
+.rq-scene[data-state="takeaway-settled"] .rq-link:nth-child(3) {
+  transition-delay: 480ms;
+}
+
+.rq-scene[data-state="layers-mapped"] .rq-link:nth-child(4),
+.rq-scene[data-state="takeaway-settled"] .rq-link:nth-child(4) {
+  transition-delay: 600ms;
+}
+
+.rq-takeaway {
+  margin: 22px 0 0;
+  flex: 0 0 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 12px;
+  background: var(--text);
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--surface);
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 440ms var(--ease-soft), transform 440ms var(--ease-soft);
+}
+
+.rq-takeaway strong {
+  font-weight: 900;
+  color: var(--surface);
+}
+
+.rq-scene[data-state="takeaway-settled"] .rq-takeaway {
+  opacity: 1;
+  transform: none;
+  transition-delay: 200ms;
+}
+
+@keyframes rq-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rq-cell-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

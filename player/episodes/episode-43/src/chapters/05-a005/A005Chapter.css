@@ -1,0 +1,376 @@
+/* a005 · image-with-insight-rail
+   mechanism: persistent-media-reading — 多方协作情境持续，右侧洞察轨从组成方式、
+   适用条件逐步补到协同前提；最后用“相加 vs 合力”的对比收束。
+   prefix: a5- */
+
+.a5-scene {
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+/* ── 页头 ─────────────────────────────────────────────── */
+
+.a5-anchor {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  animation: a5-rise 520ms var(--ease-soft) backwards;
+}
+
+.a5-anchor-mark {
+  width: 10px;
+  height: 10px;
+  flex: none;
+}
+
+.a5-anchor-title {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  color: var(--text);
+}
+
+.a5-anchor-rule {
+  flex: 1;
+  height: 0;
+  border-top: 2px dashed var(--theme-dashed-line);
+}
+
+.a5-anchor-meta {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+}
+
+.a5-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.a5-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.a5-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.a5-sub {
+  margin: 0;
+  font-size: 30px;
+  color: var(--text-2);
+}
+
+/* ── 情境图 + 洞察轨 ─────────────────────────────────── */
+
+.a5-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.02fr 0.98fr;
+  gap: 48px;
+  align-items: stretch;
+}
+
+.a5-media {
+  margin: 0;
+  align-self: start;
+  justify-self: center;
+  margin-top: 22px;
+  width: 820px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.a5-photo-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--theme-paper);
+  border: 3px solid var(--theme-structural);
+  box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+  animation: a5-media-in 620ms var(--ease-soft) 120ms backwards;
+}
+
+.a5-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.a5-photo-flag {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  padding: 5px 14px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.1em;
+  color: var(--theme-warning);
+  background: var(--theme-warning-surface);
+  border: 2px solid var(--theme-warning);
+}
+
+.a5-media-cap {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.02em;
+  color: var(--text-mute);
+}
+
+.a5-rail {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.a5-block {
+  padding: 12px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  border-radius: var(--r-card);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+}
+
+.a5-tag {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.a5-tag-mute {
+  color: var(--text-mute);
+}
+
+.a5-tag-green {
+  color: var(--theme-process);
+}
+
+.a5-forms {
+  opacity: 1;
+}
+
+.a5-form {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.a5-form-mark {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  margin-top: 10px;
+  background: var(--theme-process);
+}
+
+.a5-form p {
+  margin: 0;
+  font-size: 25px;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.a5-scene[data-state="collaboration-forms"] .a5-forms {
+  animation: a5-rise 520ms var(--ease-soft) 180ms backwards;
+}
+
+.a5-scene[data-state="collaboration-forms"] .a5-form:nth-child(2) {
+  animation: a5-rise 440ms var(--ease-soft) 320ms backwards;
+}
+
+.a5-scene[data-state="collaboration-forms"] .a5-form:nth-child(3) {
+  animation: a5-rise 440ms var(--ease-soft) 460ms backwards;
+}
+
+/* 适用条件 */
+
+.a5-fit {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 400ms var(--ease-soft) 120ms, transform 400ms var(--ease-soft) 120ms;
+}
+
+.a5-fit.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.a5-fit-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.a5-fit-row {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+.a5-fit-row span {
+  font-family: var(--font-mono);
+  color: var(--text-mute);
+}
+
+/* 关键前提 */
+
+.a5-premise {
+  border-color: var(--theme-process);
+  background: var(--theme-process-surface);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 420ms var(--ease-soft) 160ms, transform 420ms var(--ease-soft) 160ms;
+}
+
+.a5-premise.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.a5-premise-lead {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 29px;
+  font-weight: 900;
+  color: var(--text);
+}
+
+.a5-contrast {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.a5-contrast-col {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 9px 12px;
+  background: var(--theme-paper);
+  border: 1px solid var(--rule);
+}
+
+.a5-contrast-label {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+}
+
+.a5-contrast-bond .a5-contrast-label {
+  color: var(--theme-process);
+}
+
+.a5-sum-dots {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 0;
+}
+
+.a5-sum-dots i {
+  width: 22px;
+  height: 22px;
+  background: var(--surface-3);
+  border: 2px solid var(--rule);
+}
+
+.a5-contrast-note {
+  margin: 0;
+  font-size: 18px;
+  color: var(--text-mute);
+}
+
+.a5-bond {
+  width: 100%;
+  height: 52px;
+  overflow: visible;
+}
+
+.a5-bond-line {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 2;
+  stroke-dasharray: 220;
+  stroke-dashoffset: 0;
+}
+
+.a5-premise.is-on .a5-bond-line {
+  animation: a5-draw 520ms var(--ease-soft) 260ms both;
+}
+
+.a5-bond-nodes rect {
+  fill: var(--theme-paper);
+  stroke: var(--theme-process);
+  stroke-width: 3;
+}
+
+.a5-premise-verdict {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--theme-process);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a5-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a5-media-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a5-draw {
+  from {
+    stroke-dashoffset: 220;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

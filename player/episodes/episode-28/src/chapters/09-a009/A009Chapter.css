@@ -1,0 +1,183 @@
+/* A009 · image-with-summary-rail
+   mechanism: persistent-media-reading — 设备图持续，右侧收束轨道逐段回收
+   prefix: a9- */
+
+.a9-scene {
+  justify-content: flex-start;
+  gap: 30px;
+}
+
+.a9-head {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.a9-title {
+  margin: 0;
+  flex: 0 0 auto;
+  font-family: var(--font-display-cn);
+  font-size: 60px;
+  font-weight: 900;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+  animation: a9-rise 620ms var(--ease-overshoot) backwards;
+}
+
+.a9-head-rule {
+  flex: 1 1 auto;
+  width: auto;
+}
+
+/* ── 主区：设备图 + 收束轨道 ─────────────────────────── */
+
+.a9-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 880px 1fr;
+  gap: 68px;
+  align-items: center;
+}
+
+.a9-media {
+  margin: 0;
+  display: flex;
+}
+
+.a9-frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  animation: a9-media-in 720ms var(--ease-soft) 120ms backwards;
+}
+
+.a9-frame img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.a9-fig-tag {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 9px 18px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.1em;
+  color: var(--surface-2);
+  background: var(--theme-structural);
+}
+
+/* ── 收束轨道 ─────────────────────────────────────────── */
+
+.a9-rows {
+  position: relative;
+  padding-left: 46px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.a9-line {
+  position: absolute;
+  left: 8px;
+  top: 22px;
+  bottom: 22px;
+  border-left: 3px dashed var(--rule);
+}
+
+.a9-row {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 26px;
+  background: var(--surface-2);
+  border: 2px solid var(--rule);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 460ms var(--ease-soft),
+    transform 540ms var(--ease-soft);
+}
+
+.a9-row.is-on {
+  opacity: 1;
+  transform: none;
+  transition: opacity 500ms var(--ease-soft) 80ms,
+    transform 560ms var(--ease-soft) 80ms;
+}
+
+.a9-row.is-final {
+  background: var(--theme-process-surface);
+  border-color: var(--theme-process);
+  border-left-width: 8px;
+}
+
+.a9-node {
+  position: absolute;
+  left: -46px;
+  top: 24px;
+  width: 16px;
+  height: 16px;
+  background: var(--surface);
+  border: 3px solid var(--rule);
+  transition: background 360ms var(--ease-soft),
+    border-color 360ms var(--ease-soft);
+}
+
+.a9-row.is-on .a9-node {
+  background: var(--theme-process);
+  border-color: var(--theme-process);
+}
+
+.a9-row.is-final.is-on .a9-node {
+  box-shadow: 0 0 0 6px var(--accent-soft);
+}
+
+.a9-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.a9-text {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.42;
+  color: var(--theme-structural);
+}
+
+.a9-row.is-final .a9-text {
+  font-weight: 900;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a9-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a9-media-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

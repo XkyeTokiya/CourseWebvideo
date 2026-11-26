@@ -1,0 +1,270 @@
+/* 04-a004 · A004 split-compare-with-pivot
+   mechanism: side-by-side-then-clarify — 两类按行并列立住，右侧脊线挂出共性服务，
+   最后由澄清条排除数量联想
+   prefix: a4- */
+
+.a4-scene {
+  gap: 24px;
+}
+
+.a4-head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.a4-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--theme-structural);
+  animation: a4-rise 540ms var(--ease-soft) backwards;
+}
+
+.a4-head-rule {
+  animation: a4-fade 520ms var(--ease-soft) 140ms backwards;
+}
+
+/* ── 对照区 ───────────────────────────────────────────── */
+
+.a4-compare {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 330px;
+  gap: 40px;
+  transition: opacity var(--dur-slow) var(--ease-soft),
+    filter var(--dur-slow) var(--ease-soft);
+}
+
+.a4-compare.is-weak {
+  opacity: 0.5;
+  filter: grayscale(0.25);
+}
+
+.a4-rows {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+  min-width: 0;
+}
+
+.a4-row {
+  flex: 0 0 auto;
+  min-height: 232px;
+  display: grid;
+  grid-template-columns: 64px 1fr 330px;
+  align-items: center;
+  gap: 28px;
+  padding: 30px 34px;
+  background: var(--surface-2);
+  border: 3px solid var(--theme-structural);
+  box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+  animation: a4-row-in 560ms var(--ease-soft) backwards;
+}
+
+.a4-row[data-row="industry"] {
+  animation-delay: 80ms;
+}
+
+.a4-row[data-row="general"] {
+  animation-delay: 220ms;
+}
+
+.a4-idx {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: var(--text-mute);
+}
+
+.a4-line {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1.4;
+  text-wrap: balance;
+  color: var(--theme-structural);
+}
+
+.a4-line b {
+  font-weight: 900;
+  color: var(--theme-process);
+}
+
+/* 覆盖宽度 */
+
+.a4-scope {
+  min-width: 0;
+}
+
+.a4-scope-label {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.a4-scope-track {
+  display: block;
+  position: relative;
+  height: 16px;
+  margin-top: 10px;
+  border-left: 2px solid var(--theme-structural);
+  border-bottom: 2px solid var(--theme-dashed-line);
+}
+
+.a4-scope-bar {
+  position: absolute;
+  left: 2px;
+  bottom: 0;
+  height: 12px;
+  width: 0;
+  background: var(--theme-process);
+  transition: width 760ms var(--ease-soft) 120ms;
+}
+
+.a4-scope.is-on .a4-scope-bar[data-side="left"] {
+  width: 34%;
+}
+
+.a4-scope.is-on .a4-scope-bar[data-side="right"] {
+  width: calc(100% - 2px);
+}
+
+/* ── 右侧脊线与共性服务 ───────────────────────────────── */
+
+.a4-pivot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-left: 40px;
+}
+
+.a4-pivot::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 4%;
+  bottom: 4%;
+  border-left: 2px dashed var(--theme-dashed-line);
+}
+
+.a4-common {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 460ms var(--ease-soft) 120ms,
+    transform 460ms var(--ease-soft) 120ms;
+}
+
+.a4-common.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.a4-common-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.a4-common-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.a4-common-list li {
+  padding-bottom: 10px;
+  border-bottom: 2px dashed var(--theme-dashed-line);
+  font-family: var(--font-display-cn);
+  font-size: 27px;
+  font-weight: 700;
+  color: var(--theme-structural);
+}
+
+.a4-common-list li:last-child {
+  border-bottom: 0;
+}
+
+/* ── 澄清条 ───────────────────────────────────────────── */
+
+.a4-clarify {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  height: 92px;
+  padding-top: 10px;
+  border-top: 2px solid var(--theme-structural);
+  opacity: 0;
+  transition: opacity 560ms var(--ease-soft) 140ms;
+}
+
+.a4-clarify[aria-hidden="false"] {
+  opacity: 1;
+}
+
+.a4-clarify-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.a4-clarify-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a4-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a4-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes a4-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

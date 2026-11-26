@@ -1,0 +1,271 @@
+/* A007 · 机密性之外 — condition-key-goal
+   mechanism: boundary-to-mechanism — 条件区先立机密性边界，关键区补完整性 /
+   来源真实性机制，目标区把机制放回安全认证与数据传输的语义对应；
+   不写成协议、接口或部署要求。
+   prefix: ic- */
+
+.ic-scene {
+  justify-content: flex-start;
+  gap: 24px;
+}
+
+/* ── 顶部 ─────────────────────────────────────────────── */
+
+.ic-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.ic-head-main {
+  min-width: 0;
+}
+
+.ic-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  color: var(--theme-process);
+}
+
+.ic-title {
+  margin: 12px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 68px;
+  font-weight: 900;
+  line-height: 1.12;
+  color: var(--theme-structural);
+}
+
+.ic-head-side {
+  flex: none;
+  max-width: 520px;
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: right;
+}
+
+.ic-head-tag {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+.ic-head-note {
+  margin: 0;
+  font-size: 19px;
+  color: var(--text-mute);
+}
+
+/* ── 条件区：加密能覆盖 / 不自动覆盖 ─────────────────── */
+
+.ic-cond {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
+}
+
+.ic-claim {
+  padding: 26px 30px;
+  min-height: 240px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ic-claim--ok {
+  background: var(--theme-process-surface);
+}
+
+.ic-claim--gap {
+  background: var(--theme-paper);
+}
+
+.ic-claim-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.ic-claim-label {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.1em;
+  color: var(--theme-process);
+}
+
+.ic-claim-label.is-gap {
+  color: var(--theme-warning);
+}
+
+.ic-claim-mark {
+  font-family: var(--font-mono);
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--theme-process);
+}
+
+.ic-claim-mark.is-danger {
+  color: var(--theme-danger);
+}
+
+.ic-claim-text {
+  margin: 0;
+  font-size: 31px;
+  font-weight: 900;
+  line-height: 1.4;
+  color: var(--theme-structural);
+}
+
+.ic-bar {
+  margin-top: auto;
+  height: 14px;
+}
+
+.ic-bar.is-full {
+  background: var(--theme-process);
+}
+
+.ic-bar.is-empty {
+  border: 2px dashed var(--rule);
+  background: repeating-linear-gradient(
+    45deg,
+    var(--surface-3),
+    var(--surface-3) 8px,
+    var(--surface-2) 8px,
+    var(--surface-2) 16px
+  );
+}
+
+/* ── 关键区：完整性 / 来源真实性机制 ───────────────────── */
+
+.ic-key {
+  padding: 18px 26px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--surface-2);
+  border: 2px dashed var(--rule);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity var(--dur-slow) var(--ease-soft),
+    transform var(--dur-slow) var(--ease-soft);
+}
+
+.ic-phase-1 .ic-key,
+.ic-phase-2 .ic-key {
+  opacity: 1;
+  transform: none;
+}
+
+.ic-key-head {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+}
+
+.ic-key-label {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.1em;
+  color: var(--theme-process);
+}
+
+.ic-key-note {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.ic-mech-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.ic-mech {
+  padding: 8px 22px;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 10px;
+  font-size: 25px;
+  font-weight: 900;
+  color: var(--theme-structural);
+  background: var(--theme-cool-surface);
+  border: 2px solid var(--theme-structural);
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+}
+
+.ic-mech b {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 700;
+  color: var(--theme-process);
+}
+
+.ic-key-foot {
+  margin: 0;
+  font-size: 19px;
+  color: var(--text-mute);
+}
+
+/* ── 目标区：架构语义对应 ─────────────────────────────── */
+
+.ic-goal {
+  padding-top: 16px;
+  border-top: 2px dashed var(--rule);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--dur-slow) var(--ease-soft),
+    transform var(--dur-slow) var(--ease-soft);
+}
+
+.ic-phase-2 .ic-goal {
+  opacity: 1;
+  transform: none;
+}
+
+.ic-goal-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.ic-map {
+  padding: 14px 22px;
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  background: var(--surface-2);
+  border: 2px solid var(--rule);
+}
+
+.ic-map-key {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.ic-map-eq {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: var(--text-mute);
+}
+
+.ic-map-val {
+  font-size: 22px;
+  color: var(--text-2);
+}
+
+.ic-goal-note {
+  margin: 10px 0 0;
+  font-size: 19px;
+  color: var(--text-mute);
+}

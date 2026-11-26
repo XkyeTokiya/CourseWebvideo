@@ -1,0 +1,289 @@
+/* check-order · A008 · image-with-insight-rail
+   mechanism: sequential-check-then-link — 核对场景图持续在场，右侧先给四步核对
+   顺序，再给 OpenAPI 与标识数据模型的衔接，最后收回它的范围边界。
+   prefix: ck- */
+
+.ck-scene {
+  gap: 22px;
+}
+
+.ck-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  animation: ck-rise 560ms var(--ease-soft) 60ms backwards;
+}
+
+.ck-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 620px minmax(0, 1fr);
+  gap: 36px;
+  align-items: center;
+}
+
+.ck-photo {
+  margin: 0;
+  border: 3px solid var(--text);
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--surface-2);
+  box-shadow: 9px 10px 0 var(--theme-offset-shadow);
+  animation: ck-rise 640ms var(--ease-soft) 120ms backwards;
+}
+
+.ck-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.ck-photo-cap {
+  padding: 10px 20px 11px;
+  background: var(--text);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: var(--surface);
+}
+
+.ck-rails {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  justify-content: center;
+}
+
+.ck-card {
+  border: 3px solid var(--text);
+  border-radius: 16px;
+  background: var(--surface-2);
+  box-shadow: 9px 10px 0 var(--theme-offset-shadow);
+  padding: 28px 34px;
+}
+
+.ck-check {
+  animation: ck-rise 620ms var(--ease-soft) 300ms backwards;
+}
+
+.ck-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.ck-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 15px 0;
+  border-bottom: 2px dashed var(--rule);
+  opacity: 0;
+  transform: translateX(-14px);
+  animation: ck-item-in 420ms var(--ease-soft)
+    calc(200ms + var(--ck-i) * 140ms) both;
+}
+
+.ck-item:last-child {
+  border-bottom: 0;
+}
+
+.ck-box {
+  position: relative;
+  flex: none;
+  width: 30px;
+  height: 30px;
+  border: 2px solid var(--rule);
+  border-radius: 6px;
+}
+
+.ck-box::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  background: var(--accent);
+  transform: scale(0);
+  animation: ck-tick 300ms var(--ease-soft)
+    calc(330ms + var(--ck-i) * 140ms) both;
+}
+
+.ck-item-key {
+  font-family: var(--font-display-cn);
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.ck-item-note {
+  margin-left: auto;
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 500;
+  color: var(--text-mute);
+  white-space: nowrap;
+}
+
+/* ── 衔接轨 ──────────────────────────────────────────── */
+
+.ck-link {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 440ms var(--ease-soft), transform 440ms var(--ease-soft);
+}
+
+.ck-scene[data-state="mechanism-linked"] .ck-link,
+.ck-scene[data-state="scope-boundary"] .ck-link {
+  opacity: 1;
+  transform: none;
+  transition-delay: 180ms;
+}
+
+.ck-pair {
+  display: grid;
+  grid-template-columns: 1fr 300px 1fr;
+  align-items: center;
+  gap: 14px;
+}
+
+.ck-node {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  border: 2px dashed var(--rule);
+  border-radius: 10px;
+}
+
+.ck-node-name {
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+.ck-node-sub {
+  font-family: var(--font-display-cn);
+  font-size: 21px;
+  font-weight: 500;
+  color: var(--text-2);
+}
+
+.ck-bridge {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.ck-bridge-line {
+  flex: 1;
+  height: 0;
+  border-top: 2px dashed var(--accent);
+  transform: scaleX(0);
+  transition: transform 520ms var(--ease-soft);
+}
+
+.ck-bridge-label {
+  font-family: var(--font-display-cn);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+  white-space: nowrap;
+}
+
+.ck-scene[data-state="mechanism-linked"] .ck-bridge-line,
+.ck-scene[data-state="scope-boundary"] .ck-bridge-line {
+  transform: scaleX(1);
+  transition-delay: 520ms;
+}
+
+.ck-scope {
+  margin: 22px 0 0;
+  padding-top: 20px;
+  border-top: 2px dashed var(--rule);
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+}
+
+.ck-scope em {
+  position: relative;
+  font-style: normal;
+  color: var(--text-mute);
+  white-space: nowrap;
+}
+
+.ck-scope em::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: 54%;
+  height: 0;
+  border-top: 3px solid var(--accent);
+  transform: rotate(-1deg) scaleX(0);
+  transform-origin: left center;
+  transition: transform 460ms var(--ease-soft);
+}
+
+.ck-scene[data-state="scope-boundary"] .ck-scope {
+  opacity: 1;
+  transform: none;
+  transition-delay: 180ms;
+}
+
+.ck-scene[data-state="scope-boundary"] .ck-scope em:nth-of-type(1)::after {
+  transform: rotate(-1deg) scaleX(1);
+  transition-delay: 620ms;
+}
+
+.ck-scene[data-state="scope-boundary"] .ck-scope em:nth-of-type(2)::after {
+  transform: rotate(-1deg) scaleX(1);
+  transition-delay: 900ms;
+}
+
+@keyframes ck-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ck-item-in {
+  from {
+    opacity: 0;
+    transform: translateX(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ck-tick {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: scale(1);
+  }
+}

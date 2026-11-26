@@ -1,0 +1,259 @@
+/* a002 · layer-boundaries
+   recipe: layered-bands-with-side-notes — 三条管理带 + 右侧规律栏
+   mechanism: cumulative-assembly — 带位固定，逐层补齐，规律由侧栏汇总
+   prefix: lb- */
+
+.lb-scene {
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+.lb-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.lb-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 60px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--theme-structural);
+  animation: lb-rise 560ms var(--ease-soft) backwards;
+}
+
+.lb-lead {
+  margin: 0;
+  font-size: 29px;
+  font-weight: 700;
+  color: var(--text-2);
+  animation: lb-rise 560ms var(--ease-soft) 80ms backwards;
+}
+
+/* ── 三条管理带 ───────────────────────────────────────── */
+
+.lb-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1170px 480px;
+  gap: 50px;
+  align-items: start;
+}
+
+.lb-stack {
+  display: flex;
+  flex-direction: column;
+}
+
+.lb-band {
+  height: 190px;
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  padding: 0 48px;
+  animation: lb-band-in 560ms var(--ease-overshoot) backwards;
+  animation-delay: calc(var(--lb-i) * 140ms);
+}
+
+.lb-abbr {
+  flex: none;
+  font-size: 56px;
+  color: var(--theme-structural);
+}
+
+.lb-name {
+  font-family: var(--font-display-cn);
+  font-size: 42px;
+  font-weight: 900;
+  color: var(--theme-structural);
+  letter-spacing: -0.005em;
+}
+
+.lb-node {
+  margin-left: auto;
+  padding-left: 24px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.14em;
+  color: var(--text-faint);
+  white-space: nowrap;
+}
+
+/* ── 带间：承接与上下交互 ─────────────────────────────── */
+
+.lb-gap {
+  position: relative;
+  height: 85px;
+}
+
+.lb-gap-line {
+  position: absolute;
+  left: 96px;
+  top: 0;
+  bottom: 0;
+  border-left: 2px dashed var(--theme-dashed-line);
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform 520ms var(--ease-soft);
+}
+
+.lb-scene.is-bound .lb-gap-line {
+  transform: scaleY(1);
+}
+
+.lb-gap-link {
+  position: absolute;
+  left: 120px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.22em;
+  color: var(--text-faint);
+  opacity: 0;
+  transition: opacity 420ms var(--ease-soft) 180ms;
+}
+
+.lb-scene.is-bound .lb-gap-link {
+  opacity: 1;
+}
+
+.lb-gap-flows {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: flex;
+  gap: 34px;
+  opacity: 0;
+  transition: opacity 520ms var(--ease-soft);
+}
+
+.lb-scene.is-ruled .lb-gap-flows {
+  opacity: 1;
+}
+
+.lb-gap-flows em {
+  font-style: normal;
+  font-size: 28px;
+  font-weight: 800;
+}
+
+.lb-gap-flows .is-up {
+  color: var(--theme-process);
+}
+
+.lb-gap-flows .is-down {
+  color: var(--theme-structural);
+}
+
+/* ── 右侧规律栏 ───────────────────────────────────────── */
+
+.lb-rail {
+  position: relative;
+  height: 740px;
+}
+
+.lb-rail-label {
+  position: absolute;
+  top: 0;
+  left: 0;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.24em;
+  color: var(--theme-process);
+}
+
+.lb-rail-line {
+  position: absolute;
+  left: 24px;
+  top: 95px;
+  bottom: 95px;
+  border-left: 2px dashed var(--theme-dashed-line);
+}
+
+.lb-rail-pos {
+  position: absolute;
+  left: 56px;
+  top: calc(95px + var(--lb-i) * 275px);
+  transform: translateY(-50%);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-2);
+  transition: opacity 420ms var(--ease-soft);
+}
+
+.lb-rail-pos::before {
+  content: "";
+  position: absolute;
+  left: -32px;
+  top: 50%;
+  width: 22px;
+  border-top: 2px solid var(--theme-dashed-line);
+}
+
+.lb-scene.is-ruled .lb-rail-pos {
+  opacity: 0;
+}
+
+.lb-rule {
+  position: absolute;
+  left: 44px;
+  right: 0;
+  bottom: 0;
+  padding: 24px 28px;
+  background: var(--surface-2);
+  border-top: 4px solid var(--theme-process);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 520ms var(--ease-soft), transform 520ms var(--ease-soft);
+}
+
+.lb-scene.is-ruled .lb-rule {
+  opacity: 1;
+  transform: none;
+  transition-delay: 220ms;
+}
+
+.lb-rule-text {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--theme-structural);
+}
+
+.lb-rule-text em {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes lb-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes lb-band-in {
+  from {
+    opacity: 0;
+    transform: translateY(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

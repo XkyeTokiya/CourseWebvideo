@@ -1,0 +1,367 @@
+/* a005 · 服务对象与基本服务
+   base-scene: 标题 / 服务对象条 / 三类服务卡 / 共同目标 / 底部落地判断
+   mechanism: target-to-cards-to-verdict — 对象条在上，三类卡等权，判断条最后落下
+   prefix: a5- */
+
+.a5-scene {
+  justify-content: flex-start;
+}
+
+/* ── 标题 ─────────────────────────────────────────────── */
+
+.a5-head {
+  animation: a5-rise var(--dur-slow) var(--ease-soft) 40ms backwards;
+}
+
+.a5-kicker {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.18em;
+  color: var(--theme-warning);
+}
+
+.a5-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  line-height: 1.08;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+}
+
+/* ── 服务对象条 ───────────────────────────────────────── */
+
+.a5-target {
+  height: 100px;
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  border-bottom: 2px dashed var(--rule);
+  animation: a5-rise var(--dur-slow) var(--ease-soft) 120ms backwards;
+}
+
+.a5-target-kicker {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.a5-target-name {
+  font-family: var(--font-display-cn);
+  font-size: 44px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.a5-target-boundary {
+  margin-left: auto;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-size: 23px;
+  color: var(--text-2);
+}
+
+.a5-target-boundary .mono {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.14em;
+  color: var(--text-mute);
+}
+
+/* ── 共同服务目标 ─────────────────────────────────────── */
+
+.a5-goal {
+  position: relative;
+  height: 116px;
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.a5-state-convenience-goal .a5-goal,
+.a5-state-landing-verdict .a5-goal {
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
+}
+
+.a5-goal-kicker {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.a5-goal-word {
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  line-height: 1.05;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--theme-process);
+}
+
+.a5-goal-note {
+  font-size: 21px;
+  color: var(--text-2);
+}
+
+.a5-goal-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -18px;
+  width: 100%;
+  height: 18px;
+  overflow: visible;
+}
+
+.a5-goal-rail-line,
+.a5-goal-rail-tick {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+  stroke-linecap: round;
+}
+
+/* ── 三类基本服务 ─────────────────────────────────────── */
+
+.a5-cards {
+  flex: 1;
+  min-height: 0;
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+}
+
+.a5-card {
+  position: relative;
+  padding: 28px 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  border: 2px dashed var(--rule);
+  border-radius: var(--r-card);
+  background: transparent;
+  transition:
+    background-color var(--dur-base) var(--ease-soft),
+    border-color var(--dur-base) var(--ease-soft),
+    box-shadow var(--dur-base) var(--ease-soft);
+}
+
+.a5-state-three-services-equal .a5-card,
+.a5-state-convenience-goal .a5-card,
+.a5-state-landing-verdict .a5-card {
+  border-style: solid;
+  border-color: var(--theme-structural);
+  background: var(--surface-2);
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+}
+
+.a5-card-ghost {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 64px;
+  color: var(--text-faint);
+  opacity: 0.55;
+  transition: opacity var(--dur-base) var(--ease-soft);
+}
+
+.a5-state-three-services-equal .a5-card-ghost,
+.a5-state-convenience-goal .a5-card-ghost,
+.a5-state-landing-verdict .a5-card-ghost {
+  opacity: 0;
+}
+
+.a5-card-inner {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.a5-state-three-services-equal .a5-card-inner,
+.a5-state-convenience-goal .a5-card-inner,
+.a5-state-landing-verdict .a5-card-inner {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(120ms + var(--a5-i) * 160ms);
+}
+
+.a5-card-kicker {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.a5-card-name {
+  font-family: var(--font-display-cn);
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--theme-structural);
+}
+
+.a5-card-sub {
+  font-size: 24px;
+  color: var(--text-2);
+}
+
+.a5-card-glyph {
+  margin-top: auto;
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.a5-state-three-services-equal .a5-card-glyph,
+.a5-state-convenience-goal .a5-card-glyph,
+.a5-state-landing-verdict .a5-card-glyph {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(220ms + var(--a5-i) * 160ms);
+}
+
+.a5-glyph {
+  width: 150px;
+  height: 110px;
+}
+
+.a5-glyph-line {
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.a5-glyph-accent {
+  fill: var(--accent-soft);
+  stroke: var(--theme-process);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── 底部落地判断 ─────────────────────────────────────── */
+
+.a5-verdict {
+  height: 112px;
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2px minmax(0, 1.25fr);
+  align-items: stretch;
+  border-top: 2px solid var(--theme-structural);
+  border-bottom: 2px solid var(--theme-structural);
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.a5-state-landing-verdict .a5-verdict {
+  opacity: 1;
+  transform: none;
+  transition-delay: 140ms;
+}
+
+.a5-verdict-cell {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 28px;
+}
+
+.a5-verdict-cell--bad {
+  background: var(--surface-3);
+}
+
+.a5-verdict-cell--good {
+  background: var(--theme-process-surface);
+}
+
+.a5-verdict-mark {
+  font-family: var(--font-display-cn);
+  font-size: 52px;
+  line-height: 1;
+  font-weight: 900;
+}
+
+.a5-verdict-cell--bad .a5-verdict-mark {
+  color: var(--theme-warning);
+}
+
+.a5-verdict-cell--good .a5-verdict-mark {
+  color: var(--theme-process);
+}
+
+.a5-verdict-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.a5-verdict-kicker {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.a5-verdict-claim {
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.a5-verdict-cell--good .a5-verdict-claim {
+  color: var(--theme-process);
+}
+
+.a5-verdict-divider {
+  width: 0;
+  justify-self: center;
+  border-left: 2px dashed var(--rule);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a5-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

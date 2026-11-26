@@ -1,0 +1,469 @@
+/* a006 · 前缀能证明什么
+   mechanism: layered-bands — 前缀随数据带、作用范围带、唯一性边界带自上而下，右侧边注持续解释
+   prefix: a6- */
+
+.a6-scene {
+  gap: 18px;
+}
+
+/* ── 标题 ─────────────────────────────────────────────── */
+
+.a6-head {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 44px;
+}
+
+.a6-title-block {
+  min-width: 0;
+}
+
+.a6-kicker {
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+  animation: a6-rise 560ms var(--ease-soft) 60ms both;
+}
+
+.a6-kicker-mark {
+  width: 54px;
+  height: 3px;
+  background: var(--theme-process);
+}
+
+.a6-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 60px;
+  line-height: 1.12;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+  animation: a6-rise 680ms var(--ease-soft) 140ms both;
+}
+
+.a6-head-mark {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border: 2px dashed var(--theme-process);
+  background: var(--theme-process-surface);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  color: var(--theme-process);
+  animation: a6-rise 520ms var(--ease-overshoot) 300ms both;
+}
+
+.a6-head-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--theme-process);
+}
+
+/* ── 主区：三条分层带 ─────────────────────────────────── */
+
+.a6-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.a6-band {
+  flex: none;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  border: 2px solid var(--theme-structural);
+  background: var(--surface-2);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+}
+
+.a6-band-data {
+  height: 250px;
+  animation: a6-rise 680ms var(--ease-soft) 200ms both;
+}
+
+.a6-band-scope {
+  height: 200px;
+  background: var(--surface-3);
+  animation: a6-rise 680ms var(--ease-soft) 320ms both;
+}
+
+.a6-band-main {
+  min-width: 0;
+  padding: 18px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+.a6-band-label {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+}
+
+.a6-band-idx {
+  font-size: 24px;
+  color: var(--theme-process);
+}
+
+/* ── 01 前缀随数据 ────────────────────────────────────── */
+
+.a6-pipeline {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  min-width: 0;
+}
+
+.a6-ticket {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 18px;
+  border: 2px solid var(--theme-structural);
+  background: var(--surface);
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+  animation: a6-ticket-in 640ms var(--ease-soft) 520ms both;
+}
+
+.a6-ticket-label {
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--theme-structural);
+}
+
+.a6-prefix-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 5px 12px;
+  border: 2px solid var(--theme-process);
+  background: var(--theme-process-surface);
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--theme-process);
+}
+
+.a6-prefix-chip.is-solid {
+  background: var(--theme-process);
+  color: var(--surface-2);
+}
+
+.a6-arrow {
+  position: relative;
+  flex: 1;
+  min-width: 90px;
+  height: 20px;
+}
+
+.a6-arrow-line {
+  position: absolute;
+  left: 0;
+  right: 14px;
+  top: 9px;
+  border-top: 3px dashed var(--theme-process);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: a6-line-in 720ms var(--ease-expo) 780ms both;
+}
+
+.a6-arrow-head {
+  position: absolute;
+  right: 2px;
+  top: 2px;
+  width: 16px;
+  height: 16px;
+  border-top: 3px solid var(--theme-process);
+  border-right: 3px solid var(--theme-process);
+  transform: rotate(45deg);
+}
+
+.a6-cloud {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 16px 20px;
+  border: 2px dashed var(--theme-process);
+  background: var(--theme-process-surface);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--theme-process);
+}
+
+.a6-cloud-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--theme-process);
+}
+
+/* ── 02 作用范围 ──────────────────────────────────────── */
+
+.a6-scope-visual {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+
+.a6-scope-link {
+  width: 54px;
+  height: 0;
+  border-top: 3px dashed var(--theme-process);
+}
+
+.a6-scope-ring {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 20px;
+  border: 2px dashed var(--theme-process);
+  border-radius: 999px;
+  background: var(--theme-process-surface);
+}
+
+.a6-scope-id {
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--theme-process);
+  background: var(--surface-2);
+  transform: rotate(45deg);
+}
+
+.a6-scope-caption {
+  margin-left: 10px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--theme-process);
+}
+
+/* ── 右侧边注 ─────────────────────────────────────────── */
+
+.a6-side {
+  min-width: 0;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  border-left: 2px dashed var(--rule);
+  background: var(--theme-warning-surface);
+}
+
+.a6-band-scope .a6-side {
+  background: var(--surface-2);
+}
+
+.a6-side-kicker {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--theme-warning);
+}
+
+.a6-side p {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+/* ── 03 唯一性边界 ────────────────────────────────────── */
+
+.a6-boundary {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  border: 2px dashed var(--rule);
+  background: transparent;
+}
+
+.a6-boundary.is-on {
+  border: 2px solid var(--theme-warning);
+  background: var(--theme-warning-surface);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  animation: a6-boundary-in 520ms var(--ease-soft) both;
+}
+
+.a6-boundary-pending {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.a6-boundary-label {
+  display: inline-block;
+  padding: 5px 11px;
+  background: var(--theme-warning);
+  color: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.a6-boundary-label.is-pending {
+  background: var(--surface-3);
+  border: 2px dashed var(--rule);
+  color: var(--text-mute);
+}
+
+.a6-boundary-pending-text {
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--text-2);
+}
+
+.a6-boundary-pending-dots {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  letter-spacing: 0.2em;
+  color: var(--rule);
+}
+
+.a6-boundary.is-on {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+}
+
+.a6-boundary-main {
+  min-width: 0;
+  padding: 20px 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+}
+
+.a6-boundary-exact {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.38;
+  font-weight: 800;
+  color: var(--theme-structural);
+}
+
+.a6-boundary-needs {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.a6-boundary-needs span,
+.a6-boundary-needs strong {
+  padding: 6px 11px;
+  border: 2px solid var(--theme-structural);
+  background: var(--surface-2);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--theme-structural);
+}
+
+.a6-boundary-needs strong {
+  background: var(--theme-structural);
+  color: var(--surface-2);
+}
+
+.a6-plus,
+.a6-arrow-inline {
+  border: 0 !important;
+  background: transparent !important;
+  padding: 0 !important;
+  font-size: 22px !important;
+  color: var(--theme-warning) !important;
+}
+
+.a6-boundary-stamp {
+  align-self: flex-start;
+  margin: 0;
+  padding: 7px 13px;
+  border: 2px dashed var(--theme-danger);
+  background: var(--theme-danger-surface);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--theme-danger);
+}
+
+.a6-side-boundary {
+  background: var(--surface-2);
+}
+
+.a6-side-boundary .a6-side-kicker {
+  color: var(--theme-danger);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a6-rise {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a6-ticket-in {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a6-line-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes a6-boundary-in {
+  from {
+    opacity: 0.5;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

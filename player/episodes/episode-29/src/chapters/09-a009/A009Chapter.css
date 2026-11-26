@@ -1,0 +1,229 @@
+/* 09-a009 · A009 image-with-summary-rail
+   mechanism: three-stage-recap — 语境图固定不动，右侧轨道三段依次落位，
+   最后一段压成核心判断
+   prefix: a9- */
+
+.a9-scene {
+  gap: 24px;
+}
+
+.a9-head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.a9-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--theme-structural);
+  animation: a9-rise 540ms var(--ease-soft) backwards;
+}
+
+.a9-head-rule {
+  animation: a9-fade 520ms var(--ease-soft) 140ms backwards;
+}
+
+.a9-stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 760px;
+  gap: 52px;
+  align-items: center;
+}
+
+/* ── 语境图 ───────────────────────────────────────────── */
+
+.a9-figure {
+  position: relative;
+  margin: 0;
+  align-self: center;
+  border: 3px solid var(--theme-structural);
+  box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+  animation: a9-fade 660ms var(--ease-soft) 120ms backwards;
+}
+
+.a9-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.a9-figure-tag {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 16px 10px;
+  background: var(--card-glass-bg);
+  border-top: 2px solid var(--theme-structural);
+}
+
+.a9-tag-label {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.14em;
+  color: var(--theme-structural);
+}
+
+.a9-tag-note {
+  font-size: 16px;
+  color: var(--text-faint);
+}
+
+/* ── 总结轨道 ─────────────────────────────────────────── */
+
+.a9-rail {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  align-self: center;
+  position: relative;
+}
+
+.a9-rail::before {
+  content: "";
+  position: absolute;
+  left: 17px;
+  top: 26px;
+  bottom: 26px;
+  border-left: 2px dashed var(--theme-dashed-line);
+}
+
+.a9-seg {
+  position: relative;
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 20px;
+  padding: 18px 0 22px;
+}
+
+.a9-seg-body {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 500ms var(--ease-soft), transform 500ms var(--ease-soft);
+}
+
+.a9-seg.is-on .a9-seg-body {
+  opacity: 1;
+  transform: none;
+}
+
+.a9-seg.is-past .a9-seg-body {
+  opacity: 0.55;
+}
+
+.a9-seg.is-on .a9-seg-idx {
+  background: var(--theme-process-surface);
+  border-color: var(--theme-process);
+  color: var(--theme-process);
+}
+
+.a9-seg-idx {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  background: var(--surface);
+  border: 2px solid var(--theme-structural);
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.a9-seg-body {
+  min-width: 0;
+}
+
+.a9-seg-kicker {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.a9-seg-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.6;
+  color: var(--text);
+}
+
+.a9-systems {
+  display: flex;
+  gap: 10px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.a9-systems span {
+  padding: 8px 16px;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  font-family: var(--font-display-cn);
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+/* 末段：核心判断 */
+
+.a9-seg-final {
+  border-top: 2px solid var(--theme-structural);
+  margin-top: 4px;
+  padding-top: 22px;
+}
+
+.a9-seg-final .a9-seg-idx {
+  border-color: var(--theme-process);
+  color: var(--theme-process);
+}
+
+.a9-seg-final .a9-seg-kicker {
+  color: var(--theme-process);
+}
+
+.a9-seg-final.is-on .a9-seg-text {
+  color: var(--theme-process);
+  font-weight: 900;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a9-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a9-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
