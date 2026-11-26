@@ -27,6 +27,8 @@
 2. 检查 episode-47 已有的 `.tmp/work/narration-pipeline/episode-47/`、`.tmp/work/player/episode-47/`、`player/episodes/episode-47/inputs/`、`script.md`、`outline.md` 和 `src/`，判断可恢复到哪个阶段。
 3. 优先认同并复用包含本集的当前单集或范围分支。当前分支不适用时，查找现有分支与已有 worktree，确认可安全复用的执行位置；只有确实需要创建时才提出方案并停止等待用户确认，不自行创建。
 
+4. 读取 ${repoRoot}/docs/episode-25-51-topic-resolution-plan.md 中本期的处理状态、相邻期边界和未决项；这只用于制作编排，不作为 Stage 1 的额外事实输入。
+
 【完成标准】
 - ${episodeBranch} 已存在且其起点明确。
 - 已明确当前产物、缺失产物和下一个应执行阶段。
@@ -54,6 +56,9 @@
 开始前完整阅读：
 - ${repoRoot}/.agents/skills/rewrite-course-narration/SKILL.md
 - 该 Skill 在 Brief 和 Stage 1 阶段指定的契约与短 Prompt
+
+【恢复与分集边界】
+先检查现有 Brief、连续稿、已有批准及正式输入，并阅读 ${repoRoot}/docs/episode-25-51-topic-resolution-plan.md 的本期记录。已有适用草稿时停止本阶段的重新生成，转入现稿审查或相应恢复点，不覆盖草稿和 Brief；若状态冲突或出现正式输入，先核对保护范围。确需重新生成时保留原文件，并严格遵守 Skill 的隔离规则：Stage 1 写作者只接收 Brief 与短 Prompt，处理台账、旧稿和冲突记录不作为其输入。
 
 【需要完成】
 1. 只读 ${repoRoot}/narration-pipeline/episodes/module-5-node-construction-operation/episode-47-enterprise-node-five-core-functions-task-package.md，按 Brief 契约生成 ${repoRoot}/.tmp/work/narration-pipeline/episode-47/narration-brief.json。
@@ -90,13 +95,16 @@
 - ${repoRoot}/.tmp/work/narration-pipeline/episode-47/narration-brief.json
 - ${repoRoot}/.tmp/work/narration-pipeline/episode-47/stage1-continuous-draft.md
 
+【本期既有处理】
+先核对 ${repoRoot}/docs/episode-25-51-topic-resolution-plan.md 中本期状态和已有局部差异，保留已完成的调整及适用的用户决定；对草稿摘要变化后的旧审查，不得当作当前版本已通过。只在 Brief 义务允许时处理重复；事实或职责冲突单独记录，未解决时不以润色替代决策。
+
 【需要完成】
-1. 完整通读后，给出“红线清理”和“常规朗读润色”两份清单，等待用户确认。
-2. 用户确认后，由当前任务的同一 Agent 按确认范围修改原稿。
+1. 完整通读后，给出“红线清理”和“常规朗读润色”两份清单；沿用适用于本稿和本轮范围的用户既有批量授权，未覆盖且需要确认的项目集中提交，不逐期重复询问。
+2. 用户确认或有效的既有批量授权覆盖后，由当前任务的同一 Agent 按授权范围修改原稿。
 3. 对修改后全文回读，检查句法、搭配、指代、专业关系、停顿、信息密度、衔接、重复和收束。
 
 【完成标准】
-- 只修改用户确认的项目。
+- 只修改用户确认或有效批量授权覆盖的项目；批量处理授权不等于批准连续口播成稿。
 - 不改叙事结构、不新增事实、不替换案例、不改受保护术语。
 - 红线外壳已删除，替换句没有换一种说法保留内部话语。
 - ${repoRoot}/.tmp/work/narration-pipeline/episode-47/stage1-continuous-draft.md 已保存确认后的最终修改。
@@ -116,7 +124,7 @@
 先读取实际 Git 根目录作为 ${repoRoot}，检查当前分支、git status 和 worktree。当前非受保护分支若对应 episode-47，或名称中的 EP 闭区间包含本集（如 ep18-30、episode-18-30、codex/ep18-30，允许补零和连字符、下划线分隔），直接确认为 ${episodeBranch}，留在当前分支和 worktree 制作，不新建分支或 worktree。按数字比较并包含两端，不用字符串包含判断；多个冲突范围、倒置范围或无法明确解析时停止请求用户确认。当前分支不适用时，先安全复用现有分支或已有 worktree，多个候选无法唯一确定时停止请求用户选择。复用其他已有 worktree 后，重新读取 Git 根目录，所有后续路径以该目录为准。凡需创建本地分支（包括从远程跟踪分支创建）或 worktree，必须停止，报告原因、拟用名称、起点和路径并请求用户明确确认，确认前不创建、不继续制作。不得覆盖用户改动或在 main 制作；detached HEAD 不算已确认分支。后续写入、提交、push 和 PR 均使用本次确认的制作分支。
 
 【目标】
-判断润色后的连续稿是否仍存在学习者口播红线；无红线问题时冻结放行稿。
+审查连续稿的红线、质量、内容义务与事实边界；只有当前版本经用户明确批准且没有未解决冲突时才能冻结放行稿。
 
 【执行依据】
 开始前完整阅读 ${repoRoot}/.agents/skills/polish-stage1-narration/SKILL.md，使用其红线定义、二次扫描和独立口播测试。
@@ -125,17 +133,21 @@
 - ${repoRoot}/.tmp/work/narration-pipeline/episode-47/narration-brief.json
 - ${repoRoot}/.tmp/work/narration-pipeline/episode-47/stage1-continuous-draft.md
 
+【本期处理记录】
+审查前核对 ${repoRoot}/docs/episode-25-51-topic-resolution-plan.md 中本期状态；待决问题须解决后才能进入放行。
+
 【需要完成】
 1. 完整审查连续稿，判断是否包含红线表达、红线的同义改写或无法独立成立的内部话语。
 2. 同时检查口播是否超出 Brief 的事实、术语和范围。
-3. 审查通过时，将连续稿原样写入 ${repoRoot}/.tmp/work/narration-pipeline/episode-47/approved-spoken-text.txt。
+3. 核对本期处理台账及当前稿的内容义务、事实冲突和版本摘要；旧审查摘要不一致时必须重新审查。审查通过且用户已明确批准当前版本时，才将连续稿原样写入 ${repoRoot}/.tmp/work/narration-pipeline/episode-47/approved-spoken-text.txt。
 
 【完成标准】
-- 有红线或事实冲突：明确判定不通过，列出位置与原因，返回阶段 04；本阶段不直接改稿。
-- 无红线且无未解决冲突：approved-spoken-text.txt 已存在，并与通过审查的连续稿内容完全一致。
+- 有红线、内容义务缺口或事实冲突：明确列出位置与原因，保持待修改或待决；本阶段不直接改稿。
+- 无红线且无未解决冲突，但缺少适用于当前版本的用户明确批准：提交可审阅稿和审查结论，停止等待批准，不创建 approved-spoken-text.txt。
+- 审查通过且用户已明确批准当前版本：approved-spoken-text.txt 与获批连续稿内容完全一致。
 
 【结束输出】
-只报告“通过并已冻结”或“不通过并返回阶段 04”，附必要原因。
+报告“通过并已冻结”“通过但待用户批准”或“待修改／待决”，附当前版本摘要和必要原因。
 ```
 
 ---

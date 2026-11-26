@@ -1,6 +1,8 @@
-# 第 25–51 期选题与讲述范围处理方案（修订）
+# 第 25–51 期选题与讲述范围处理方案及实施台账
 
-修订日期：2026-11-17。依据：[第 25–51 期选题与讲述大纲评估](./episode-25-51-topic-outline-review.md)以及用户对第 25 期制作状态和保护范围的说明。本方案替代此前要求调整第 25–32、36 期及取消第 49 期的建议；目前仅为内容处理建议，并非已执行的生产变更。
+修订及实施日期：2026-11-17。依据：[第 25–51 期选题与讲述大纲评估](./episode-25-51-topic-outline-review.md)、用户对第 25 期及上游成果保护的要求，以及本工作区的实际产物。本方案替代此前要求调整第 25–32、36 期及取消第 49 期的建议。第 33、38、41、42、44、48–51 期已做局部草稿调整，具体前后文本见[草稿修改记录](./episode-25-51-topic-change-record.md)；各期状态和未决事项见文末台账。
+
+> **2026-11-17 准确性更新：** 用户明确暂不再次评估重复介绍。本轮对第 33–34、37–39、41–44、46、49–50 期工作稿作了事实性修订，现状与依据以[准确性核查和修改记录](./episode-33-51-content-accuracy-review.md)及本台账第五节为准。下方第二至四节、第六至七节保留为本轮前的历史计划与问题快照；其中去重建议及“尚未修改”等旧状态不作为本轮继续执行要求。旧 Brief 与任务包冲突、未取得的资料和正式审批仍须处理。
 
 ## 一、已有制作状态与处理边界
 
@@ -14,7 +16,7 @@
 
 第 25 期不修改是用户明确要求；其他已完成上游的期次先按保护基线处理，是本方案的默认选择。现有五件套和报告证明相应文件与登记状态存在，不单独证明网页、音频、成片或用户逐期验收全部完成。
 
-## 二、分集处理方案
+## 二、分集处理方向
 
 ### 25–32：保留既有上游内容
 
@@ -74,4 +76,64 @@
 4. 对每项候选检查与冻结任务包和作者契约是否一致；如范围调整冲突，先明确现行治理允许的处理路径，不通过篡改或替换冻结任务包来消除冲突。
 5. 在进入后续编译、发布和下游制作前，沿用仍适用的既有批准；对确实发生变化的内容，按项目现行阶段契约核对验证与批准。不得改动第 25 期，也不得仅因去重覆盖其他已完成上游成果。
 
-本修订保留原有 51 个期次和实例编号，未执行任何口播、A-page、视觉稿或网页变更。主题评估依然以范围重叠和重复介绍为重点，不按教材覆盖、学习价值或单集时长决定去留。
+本次保留原有 51 个期次和实例编号。已调整的内容仅为第 33、38、41、42、44、48–51 期的本地工作草稿；未改动正式批准口播、A-page、视觉稿、网页及冻结任务包，也未将这些草稿标记为用户批准。主题处理以范围重叠和重复介绍为重点，不按教材覆盖、学习价值或单集时长决定去留。
+
+## 五、逐期实施台账
+
+以下为 2026-11-17 工作区快照；执行时重新检查实际文件和批准依据。摘要为对应口播的 SHA-256 前 12 位。保护期使用正式口播；其余期次使用工作草稿。草稿与差异位于本机 `.tmp/work/narration-pipeline/episode-XX/`，不随 Git 提交；跨工作区恢复须先核对文件及摘要。
+
+主题范围调整的前后文本见[草稿修改记录](./episode-25-51-topic-change-record.md)；本轮事实性修改、来源和前后文本见[准确性核查记录](./episode-33-51-content-accuracy-review.md)。这些修改会使对应的旧草稿审查与现稿版本不匹配；旧报告原样保留，不能作为新稿的通过证明。历史 `polish_passed` 是模型审查结论，不等于用户批准。
+
+| 期次 | 状态 | 当前口播摘要 | 处理与剩余事项 |
+|---|---|---|---|
+| 25 | 保护 | [`2a01e343664e`](../player/episodes/episode-25/inputs/approved-spoken-text.txt) | 用户明确已制作，本次不修改。 |
+| 26 | 保护 | [`0fcdc4e720e7`](../player/episodes/episode-26/inputs/approved-spoken-text.txt) | 保留请求结构及已有上游成果。 |
+| 27 | 保护 | [`5c85be307ae3`](../player/episodes/episode-27/inputs/approved-spoken-text.txt) | 保留调试稿；与第 26 期的存量重复不重做。 |
+| 28 | 保护 | [`c8c74ee49f68`](../player/episodes/episode-28/inputs/approved-spoken-text.txt) | 保留顶级节点与企业节点角色内容。 |
+| 29 | 保护 | [`cebc2f9273bc`](../player/episodes/episode-29/inputs/approved-spoken-text.txt) | 保留二级节点公共服务平台内容。 |
+| 30 | 保护 | [`4d309dd15ecc`](../player/episodes/episode-30/inputs/approved-spoken-text.txt) | 保留三级业务系统、申请与托管责任的已有内容。 |
+| 31 | 保护 | [`284c5390d210`](../player/episodes/episode-31/inputs/approved-spoken-text.txt) | 保留递归解析与逐级查询。 |
+| 32 | 保护 | [`e4d3dfe40a1c`](../player/episodes/episode-32/inputs/approved-spoken-text.txt) | 保留业务闭环及其存量承接。 |
+| 33 | 事实已修；任务冲突待决 | [`90a19d306090`](../.tmp/work/narration-pipeline/episode-33/stage1-continuous-draft.md) | 多码读取与 QR Code 术语已按一手资料纠正；与冻结 Brief 的单码及术语义务冲突待处理。 |
+| 34 | 事实已修；任务冲突待决 | [`f13fe27309bf`](../.tmp/work/narration-pipeline/episode-34/stage1-continuous-draft.md) | 已限定多标签识读、供电及可写条件；原 Brief 的绝对口径待协调。 |
+| 35 | 保护 | [`fd02af2dc6a8`](../player/episodes/episode-35/inputs/approved-spoken-text.txt) | 保留已有上游输入和网页。 |
+| 36 | 保护 | [`f0ef56ce0e82`](../player/episodes/episode-36/inputs/approved-spoken-text.txt) | 保留现有标题、上游输入和网页。 |
+| 37 | 事实已修；待复审 | [`ed5211e0f66c`](../.tmp/work/narration-pipeline/episode-37/stage1-continuous-draft.md) | 已区分 UICC 应用发起请求与终端提供网络承载，待当前稿复审。 |
+| 38 | 事实已修；任务冲突待决 | [`e0b6f9e8cc3e`](../.tmp/work/narration-pipeline/episode-38/stage1-continuous-draft.md) | 已纠正标签、密钥承载位置和固定终端蜂窝联网的绝对表述；Brief 相关口径待协调。 |
+| 39 | 事实已修；任务冲突待决 | [`fa9e50cccee7`](../.tmp/work/narration-pipeline/episode-39/stage1-continuous-draft.md) | 已纠正 CA、认证时机、前缀唯一性与中间件无条件断言；任务包 E007–E009 仍待协调。 |
+| 40 | 保留草稿 | [`9e3c3fb47985`](../.tmp/work/narration-pipeline/episode-40/stage1-continuous-draft.md) | 现有认证等内容是动作到架构职责的映射，没有重演第 39 期完整时序。 |
+| 41 | 事实已修；任务冲突待决 | [`257429aeb9a3`](../.tmp/work/narration-pipeline/episode-41/stage1-continuous-draft.md) | 已区分保密、完整性与身份认证，并限定 SM2 使用条件；当前稿待复审。 |
+| 42 | 事实已修；待复审 | [`35c35110e689`](../.tmp/work/narration-pipeline/episode-42/stage1-continuous-draft.md) | 已区分自身或终端承载联网，并修正把持续采集视为必要条件的说法；示例部署未逐一核验。 |
+| 43 | 事实已修；任务冲突待决 | [`9f7e2defc1f1`](../.tmp/work/narration-pipeline/episode-43/stage1-continuous-draft.md) | 已按 2021 年导则补入独立法人责任主体的历史限定；原 C01 与当前适用性仍待审定。 |
+| 44 | 事实已修；任务冲突待决 | [`8325422455c7`](../.tmp/work/narration-pipeline/episode-44/stage1-continuous-draft.md) | 已纠正多协议支持范围、接口关系和灾备描述；指标限于 2021 年导则，现行标准全文未核验。 |
+| 45 | 保留草稿 | [`ece7424cb60a`](../.tmp/work/narration-pipeline/episode-45/stage1-continuous-draft.md) | 保留服务、人员和报告；运营分工不等同于部署分工。 |
+| 46 | 事实已修；待复审 | [`bbb863d3c69e`](../.tmp/work/narration-pipeline/episode-46/stage1-continuous-draft.md) | 已修正委托部署下的物理防护表述并补充稳定运行收束；当前稿待复审。 |
+| 47 | 保留草稿 | [`49afa9734979`](../.tmp/work/narration-pipeline/episode-47/stage1-continuous-draft.md) | 保留五项功能及必要位置背景，不展开同步细节。 |
+| 48 | 已调整；待复审 | [`56c3d3e955a0`](../.tmp/work/narration-pipeline/episode-48/stage1-continuous-draft.md) | 压缩数据概念背景，保留元数据、对象基础信息及六类同步关系。 |
+| 49 | 已改保守口径；任务冲突待决 | [`d215f318d705`](../.tmp/work/narration-pipeline/episode-49/stage1-continuous-draft.md) | 改为有厂家文档支持的标准接口功能视角；原版本关系与三层架构证据不足，任务包覆盖冲突待解决。 |
+| 50 | 事实已修；任务冲突待决 | [`b6fb5022ec91`](../.tmp/work/narration-pipeline/episode-50/stage1-continuous-draft.md) | 已补足国家顶级节点承接托管的可能性并取消未经核实的一键部署断言；任务包具体步骤待协调。 |
+| 51 | 已调整；待复审 | [`bce1e09ec9b1`](../.tmp/work/narration-pipeline/episode-51/stage1-continuous-draft.md) | 压缩渠道解释，保留申请人准备、校验、提交与审核。 |
+
+## 六、本轮前记录的事实与内容义务（历史快照）
+
+1. **第 33 期：光学识读数量。** 冻结任务包和 Brief 将两类图形码的识读概括为一次读取一个标签；现稿还将其说成“只能”逐件读取。[Zebra DS9300 系列规格](https://medialibrary.zebra.com/content/dam/zebra_new_ia/en-us/solutions-verticals/product/barcode-scanners/hands-free/ds9300-series/spec-sheet/ds9300-series-spec-sheet-a4-en-us.pdf)列有单次扫描捕获多个条码的能力，因此不能把单次只读一个码作为无条件结论。多个条码不必然等同多个物品标签；现场能否读取多个标签，还取决于设备、设置与场景。现稿仍含绝对化表述，本次未篡改任务包或将其作为已通过事实；正式放行前须处理这一冲突。
+2. **第 37 期：UICC 与终端。** 现稿既称 UICC 不是完整终端，又有“凭自己的联网能力”等概括；[ETSI 的 UICC 与终端接口资料](https://portal.etsi.org/webapp/WorkProgram/Report_WorkItem.asp?SearchPage=TRUE&WKI_ID=22460&butExpertSearch=Search&curItemNr=1009&includeNonActiveTB=FALSE&includeSubProjectCode=FALSE&optDisplay=100000&qCLUSTER_BOOLEAN=OR&qETSI_ALL=&qETSI_STANDARD_TYPE=%27TR%27&qFREQUENCIES_BOOLEAN=OR&qINCLUDE_MOVED_ON=&qINCLUDE_SUB_TB=&qKEYWORD_BOOLEAN=OR&qREPORT_TYPE=SUMMARY&qSORT=HIGHVERSION&qSTOPPING_OUTDATED=&qSTOP_FLG=N&qTB_ID=534%3BSCP&totalNrItems=1095)涉及经终端建立连接的方式。需核对卡应用发起请求与终端提供通信承载的层级，再决定现稿如何表述。
+3. **第 41 期：保密与完整性。** 本次去除把“防止改动”直接归给 SM1 加密的说法；开场仍提出内容被改动的风险。加密本身不自动提供完整性保护，参见 [NIST 对保密模式与认证的说明](https://csrc.nist.gov/Projects/block-cipher-techniques/bcm/authentication-for-confidentiality-modes)。如何在不超出任务包的前提下承接完整性问题仍待确定；这并不证明某个具体产品的安全能力。
+4. **第 43 期：责任主体。** 与当前稿摘要一致的旧审查指出“独立法人责任主体”义务缺口，以及旧导则时点限定与口播红线的冲突。[产业联盟 2021 年建设导则](https://www.aii-alliance.org/uploads/1/20211231/011075df802418ee7629a95a35e74f90.pdf)第 10.2 节可核对该历史表述，但不能仅凭这一来源断言现行要求；须确定可用口径或处理该内容义务后再放行。
+5. **第 44 期：指标版本与旧审查。** [2021 年建设导则](https://www.aii-alliance.org/uploads/1/20211231/011075df802418ee7629a95a35e74f90.pdf)第 10.4–10.5 节列出了现稿所引用的一组历史指标；[全国标准信息公共服务平台](https://std.samr.gov.cn/hb/search/stdHBDetailed?id=2F7B4471A6DBF3B1E06397BE0A0A6557)登记 YD/T 6122-2024 为现行推荐性行业标准，2025-04-01 实施。尚未核对该标准全文，不能据此认定它替代 2021 导则，也不能推断现行指标是否相同。现稿“适用版本和验收口径还需要核验”属于制作待办，且 Brief 又要求保留版本边界；该冲突须在口播外解决。旧报告的摘要与现稿不一致；现稿已有“能跑不等于建成”和各层应有证据的表述，是否覆盖旧报告指出的全部验收义务须重新审查。
+6. **第 46 期：收束与委托边界。** 与现稿匹配的旧审查指出，稿件未明确收束“六层共同服务于节点稳定运行”；不得在局部润色中静默补造内容。另外，“委托部署不自动承担该层责任”的说法可能与第 43 期“委托不转移责任”的主体责任表述混淆，应厘清现场执行与主体责任的层级，不能据此推导具体法律义务。
+7. **第 49–50 期：产品版本。** [泰尔英福公开文档入口](https://snms.teleinfo.cn/zst-docs/)列有 IDHub 标准版 API 文档，但不足以确认现稿中社区版／标准版的全部能力、产品当前版本或“一键部署”现状；相关说法应限定为已核实的材料范围，未解决前不当作已核验的当前产品事实。
+
+第 25–32、35–36 期及第 24/25、26/27、31/32、35/36 期间的存量关联按保护基线保留；不宣称所有重复已经消除。
+
+## 七、本轮前的待决项处理路径（历史快照）
+
+| 期次 | 建议处理 | 恢复条件 |
+|---|---|---|
+| 33 | 将逐件扫码作为一种常见使用方式，按设备条件区分多码捕获；不把识读数量当成光学码与 RFID 的绝对分界。 | 先按项目的上游决策流程处理它与冻结任务包、Brief 的冲突，再核对稿件和后续覆盖；不改写或替代冻结任务包。 |
+| 37 | 分清卡应用提出请求、终端提供通信承载的层级，同时保留 UICC 在主动标识场景中的既有定位。 | 对照任务包、Brief 和技术来源确认允许的表述后再处理现稿。 |
+| 41 | 将保密、完整性和身份认证作为不同职责；完整性由具体方案中的相应认证机制承担，不推断某个产品的部署实现。 | 确定 Brief 与任务包允许的讲述范围，必要时按重写流程补齐内容；当前局部修改不能视为已完成完整性讲解。 |
+| 43 | 保留责任主体与部署分工的主线，先核对独立法人要求的适用依据及时间范围。 | 在不制造无条件现行结论的前提下，由上游决定如何覆盖该义务；未解决前不放行。 |
+| 44 | 取得可核验的 YD/T 6122-2024 全文与适用说明，逐项对照 2021 年导则中的指标；将核验待办留在制作记录中。 | 确定可讲的指标与版本口径，并重新检查验收证据义务和口播红线后再放行。 |
+| 46 | 补齐或明确处理“六层共同服务于节点稳定运行”的收束义务，同时区分委托后的现场执行与主体责任。 | 先确认冻结任务包允许的责任口径，再按适用创作流程处理，不能在普通润色中擅补内容。 |
+| 49–50 | 取得带版本和日期的 IDHub 原始产品资料，分别核对版本架构与安装部署步骤；无法核实时保持未确认状态。 | 确认资料适用范围与当前草稿的表述一致后，再进行正式口播审查。 |
