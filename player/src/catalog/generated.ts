@@ -500,15 +500,15 @@ export const GENERATED_EPISODES = [
     "id": "episode-34",
     "project": {
       "id": "episode-34",
-      "title": "第 34 期（待制作）",
-      "status": "planned",
+      "title": "射频识别 RFID",
+      "status": "in-progress",
       "theme": "active-identification-note",
       "progress": {
-        "completed": 0,
-        "total": 0,
-        "current": null
+        "completed": 17,
+        "total": 17,
+        "current": "a016"
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-11-26"
     }
   },
   {
@@ -545,15 +545,15 @@ export const GENERATED_EPISODES = [
     "id": "episode-37",
     "project": {
       "id": "episode-37",
-      "title": "第 37 期（待制作）",
-      "status": "planned",
+      "title": "主动标识载体与 UICC",
+      "status": "in-progress",
       "theme": "active-identification-note",
       "progress": {
-        "completed": 0,
-        "total": 0,
+        "completed": 13,
+        "total": 13,
         "current": null
       },
-      "updatedAt": "2026-09-02"
+      "updatedAt": "2026-11-26"
     }
   },
   {
@@ -561,14 +561,14 @@ export const GENERATED_EPISODES = [
     "project": {
       "id": "episode-38",
       "title": "通信模组与工业互联网终端怎样承载工业 ID",
-      "status": "planned",
+      "status": "in-progress",
       "theme": "active-identification-note",
       "progress": {
-        "completed": 0,
-        "total": 0,
-        "current": null
+        "completed": 11,
+        "total": 11,
+        "current": "a011"
       },
-      "updatedAt": "2026-11-23"
+      "updatedAt": "2026-11-26"
     }
   },
   {
