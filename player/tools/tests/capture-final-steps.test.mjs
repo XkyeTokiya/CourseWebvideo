@@ -629,9 +629,9 @@ test("CLI --dry-run against a fixture player root reports planned counts", async
 });
 
 test("CLI dry-run output matches the batch baseline when run on the repository", async () => {
-  // Guards the 48 期 / 557 章 / 1696 张 baseline the Lead verifies against
-  // .tmp/validation/batch-check-20261126/inventory.md.
+  // Guards the repository-wide inventory baseline: 51 期 / 599 章 / 1818 step，
+  // 截图数 = 章数。EP34/37/38 制作后由 48 期 / 557 章 / 1696 step 基线刷新。
   const result = await execFileAsync(process.execPath, [tool, "--dry-run", "--json", "--date", "20261126"], { cwd: playerRoot });
   const payload = JSON.parse(result.stdout);
-  assert.deepEqual(payload.totals, { episodes: 48, chapters: 557, steps: 1696, screenshots: 557 });
+  assert.deepEqual(payload.totals, { episodes: 51, chapters: 599, steps: 1818, screenshots: 599 });
 });
