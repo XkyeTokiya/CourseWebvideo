@@ -1,0 +1,266 @@
+/* A003 · 承接主动载体，不复述定义
+   base scene: 中央「主动标识载体」共享锚点 + 两侧同类载体节点 + 下方承接/范围条
+   mechanism: anchor-and-context — 锚点不换位，承接条与范围条向其归附
+   prefix: ca- */
+
+.ca-scene {
+  justify-content: flex-start;
+  gap: 26px;
+}
+
+.ca-head {
+  flex: none;
+}
+
+.ca-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 62px;
+  font-weight: 900;
+  line-height: 1.16;
+  color: var(--theme-structural);
+  animation: ca-title-in 680ms var(--ease-expo) 60ms backwards;
+}
+
+.ca-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+
+/* ── 锚点图：两侧节点 + 中央载体 ─────────────────────── */
+
+.ca-diagram {
+  flex: 1.35;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 34px;
+}
+
+.ca-node {
+  flex: none;
+  width: 300px;
+  padding: 24px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface-2);
+  border: 3px solid var(--theme-structural);
+  box-shadow: var(--card-shadow);
+  animation: ca-node-in 560ms var(--ease-overshoot) 300ms backwards;
+}
+
+.ca-node-terminal {
+  animation-delay: 460ms;
+}
+
+.ca-node-kicker {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.ca-node-name {
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--theme-structural);
+}
+
+.ca-link {
+  flex: 1;
+  min-width: 40px;
+  height: 0;
+  border-top: 3px dashed var(--theme-process);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: ca-link-in 640ms var(--ease-quart) 180ms forwards;
+}
+
+.ca-link-right {
+  transform-origin: right center;
+}
+
+.ca-hub {
+  flex: none;
+  width: 560px;
+  padding: 42px 40px 38px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  text-align: center;
+  background: var(--theme-structural);
+  border: 3px solid var(--theme-structural);
+  box-shadow: var(--card-shadow);
+  animation: ca-hub-in 720ms var(--ease-overshoot) 80ms backwards;
+}
+
+.ca-hub-kicker {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.2em;
+  color: var(--theme-process-surface);
+  opacity: 0.72;
+}
+
+.ca-hub-name {
+  font-size: 58px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--surface-2);
+  letter-spacing: 0.01em;
+}
+
+.ca-hub-note {
+  margin-top: 4px;
+  font-size: 22px;
+  line-height: 1.4;
+  color: var(--surface-3);
+  opacity: 0.86;
+}
+
+/* ── 下方两条承接/范围带 ──────────────────────────────── */
+
+.ca-bands {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+
+.ca-band {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 20px 28px;
+  background: var(--surface-2);
+  border: 2px dashed var(--theme-dashed-line);
+  opacity: 0.35;
+  transition: opacity 520ms var(--ease-soft), border-color 520ms var(--ease-soft),
+    background-color 520ms var(--ease-soft);
+}
+
+.ca-band.is-on {
+  opacity: 1;
+  border-style: solid;
+  border-color: var(--rule);
+}
+
+.ca-band-stamp,
+.ca-band-copy,
+.ca-band-arrow {
+  opacity: 0;
+  transition: opacity 420ms var(--ease-soft);
+}
+
+.ca-band.is-on .ca-band-stamp,
+.ca-band.is-on .ca-band-copy,
+.ca-band.is-on .ca-band-arrow {
+  opacity: 1;
+}
+
+.ca-band-last.is-on {
+  transition-delay: 260ms;
+}
+
+.ca-band-last.is-on .ca-band-stamp,
+.ca-band-last.is-on .ca-band-copy {
+  transition-delay: 300ms;
+}
+
+.ca-band-scope.is-on {
+  transition-delay: 460ms;
+  border-color: var(--theme-process);
+  background: var(--theme-process-surface);
+}
+
+.ca-band-scope.is-on .ca-band-copy,
+.ca-band-scope.is-on .ca-band-arrow {
+  transition-delay: 520ms;
+}
+
+.ca-band-stamp {
+  flex: none;
+  padding: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.08em;
+  color: var(--surface-2);
+  background: var(--theme-structural);
+}
+
+.ca-band-copy {
+  min-width: 0;
+}
+
+.ca-band-title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--theme-structural);
+}
+
+.ca-band-sub {
+  margin: 4px 0 0;
+  font-size: 22px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+.ca-band-arrow {
+  margin-left: auto;
+  font-family: var(--font-display-en);
+  font-size: 44px;
+  line-height: 1;
+  color: var(--theme-process);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes ca-title-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes ca-node-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ca-hub-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ca-link-in {
+  to {
+    transform: scaleX(1);
+  }
+}

@@ -1,0 +1,279 @@
+/* A008 · 五类模块分工
+   base scene: 终端宿主条 + 五张等权模块卡 + 底部职责说明
+   mechanism: equal-weight-accumulation — 五卡等权并列，依次落位后不留下当前选中项
+   prefix: mm- */
+
+.mm-scene {
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+.mm-head {
+  flex: none;
+}
+
+.mm-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 58px;
+  font-weight: 900;
+  line-height: 1.16;
+  color: var(--theme-structural);
+  animation: mm-title-in 680ms var(--ease-expo) 60ms backwards;
+}
+
+.mm-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── 终端宿主条 ───────────────────────────────────────── */
+
+.mm-host {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0;
+  animation: mm-host-in 520ms var(--ease-quart) 120ms backwards;
+}
+
+.mm-host-label {
+  padding: 8px 30px;
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--surface-2);
+  background: var(--theme-structural);
+  border: 2px solid var(--theme-structural);
+  letter-spacing: 0.06em;
+}
+
+.mm-host-line {
+  width: 78%;
+  height: 0;
+  border-top: 3px dashed var(--theme-structural);
+  opacity: 0.6;
+}
+
+/* ── 五张模块卡 ───────────────────────────────────────── */
+
+.mm-cards {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.mm-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 10px;
+  padding: 32px 18px 24px;
+  text-align: center;
+  background: var(--surface-2);
+  border: 3px solid var(--theme-structural);
+  box-shadow: var(--card-shadow);
+  animation: mm-card-in 560ms var(--ease-overshoot) calc(520ms + var(--mm-i) * 130ms) backwards;
+}
+
+.mm-idx {
+  position: absolute;
+  top: 18px;
+  left: 20px;
+  font-size: 26px;
+  line-height: 1;
+  color: var(--theme-process);
+}
+
+.mm-icon {
+  width: 196px;
+  height: 154px;
+  display: grid;
+  place-items: center;
+  background: var(--theme-process-surface);
+  border: 2px dashed var(--theme-process);
+}
+
+.mm-glyph {
+  width: 156px;
+  height: 124px;
+}
+
+.mm-chip {
+  fill: var(--surface-2);
+  stroke: var(--theme-structural);
+  stroke-width: 3;
+}
+
+.mm-chip-core {
+  fill: var(--theme-process-surface);
+  stroke: var(--theme-process);
+  stroke-width: 2;
+}
+
+.mm-pin {
+  stroke: var(--theme-structural);
+  stroke-width: 3;
+}
+
+.mm-dot {
+  fill: var(--theme-process);
+}
+
+.mm-wave {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 3;
+}
+
+.mm-base {
+  stroke: var(--theme-structural);
+  stroke-width: 2;
+  opacity: 0.4;
+}
+
+.mm-node {
+  fill: var(--theme-process-surface);
+  stroke: var(--theme-process);
+  stroke-width: 3;
+}
+
+.mm-link {
+  stroke: var(--theme-structural);
+  stroke-width: 2;
+}
+
+.mm-battery {
+  fill: var(--theme-process-surface);
+  stroke: var(--theme-structural);
+  stroke-width: 3;
+}
+
+.mm-battery-cap {
+  fill: var(--theme-structural);
+}
+
+.mm-bolt {
+  fill: var(--theme-process);
+}
+
+.mm-plug {
+  fill: var(--theme-process-surface);
+  stroke: var(--theme-structural);
+  stroke-width: 3;
+}
+
+.mm-port {
+  fill: var(--surface-2);
+  stroke: var(--theme-structural);
+  stroke-width: 2;
+}
+
+.mm-cable {
+  stroke: var(--theme-structural);
+  stroke-width: 3;
+}
+
+.mm-name {
+  margin: auto 0 0;
+  padding-top: 16px;
+  border-top: 2px dashed var(--rule);
+  width: 100%;
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--theme-structural);
+}
+
+.mm-duty {
+  margin: 0 0 8px;
+  font-size: 22px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+.mm-card::after {
+  content: "";
+  position: absolute;
+  top: 200px;
+  bottom: 170px;
+  left: 50%;
+  width: 0;
+  border-left: 2px dashed var(--theme-grid-line);
+  pointer-events: none;
+}
+
+.mm-connector {
+  position: absolute;
+  top: -17px;
+  left: 50%;
+  width: 0;
+  height: 17px;
+  border-left: 2px dashed var(--theme-structural);
+  opacity: 0.45;
+}
+
+/* ── 底部职责说明 ─────────────────────────────────────── */
+
+.mm-caption {
+  flex: none;
+  margin: 0;
+  padding-top: 4px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  color: var(--text-mute);
+  animation: mm-caption-in 520ms var(--ease-soft) 1500ms backwards;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes mm-title-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes mm-host-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mm-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mm-caption-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

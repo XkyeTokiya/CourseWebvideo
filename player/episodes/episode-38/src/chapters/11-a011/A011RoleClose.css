@@ -1,0 +1,400 @@
+/* A011 · 各管一段的收束
+   base scene: 回扣问题条 + 三张等权角色卡 + 共同规律条 + 核心判断条
+   mechanism: recap-to-judgment — 回扣问题起手，三角色等权展开，规律与判断向下收束
+   prefix: rl- */
+
+.rl-scene {
+  justify-content: flex-start;
+  gap: 18px;
+}
+
+.rl-head {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: 24px;
+}
+
+.rl-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 58px;
+  font-weight: 900;
+  line-height: 1.16;
+  color: var(--theme-structural);
+  animation: rl-title-in 680ms var(--ease-expo) 60ms backwards;
+}
+
+.rl-head-note {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.18em;
+  color: var(--text-mute);
+}
+
+.rl-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* ── 回扣问题条 ───────────────────────────────────────── */
+
+.rl-recap {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 40px;
+  padding: 16px 26px;
+  background: var(--surface-2);
+  border: 2px solid var(--rule);
+  border-left: 8px solid var(--theme-structural);
+  transition: opacity 500ms var(--ease-soft), filter 500ms var(--ease-soft);
+}
+
+.rl-recap.is-weak {
+  opacity: 0.45;
+  filter: grayscale(0.3);
+}
+
+.rl-recap-question {
+  flex: 1;
+  min-width: 0;
+}
+
+.rl-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.rl-question {
+  margin: 6px 0 0;
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1.32;
+  color: var(--theme-structural);
+}
+
+.rl-answer {
+  margin: 4px 0 0;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  color: var(--theme-process);
+}
+
+.rl-premise {
+  flex: none;
+  width: 660px;
+  padding-left: 26px;
+  border-left: 2px dashed var(--theme-process);
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: opacity 480ms var(--ease-soft), transform 480ms var(--ease-soft);
+}
+
+.rl-premise.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.rl-premise-line {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--theme-structural);
+}
+
+.rl-premise-line-2 {
+  margin: 6px 0 0;
+  font-size: 22px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+/* ── 三张角色卡 ───────────────────────────────────────── */
+
+.rl-roles {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.rl-role {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 22px 22px 26px;
+  text-align: center;
+  background: var(--surface-2);
+  border: 2px dashed var(--theme-dashed-line);
+  opacity: 0.55;
+  transition: opacity 500ms var(--ease-soft), border-color 500ms var(--ease-soft),
+    background-color 500ms var(--ease-soft), box-shadow 500ms var(--ease-soft),
+    filter 500ms var(--ease-soft);
+}
+
+.rl-role.is-on {
+  opacity: 1;
+  border-style: solid;
+  border-color: var(--theme-structural);
+  box-shadow: var(--card-shadow);
+}
+
+.rl-role.is-on:not(.is-current) {
+  opacity: 0.55;
+}
+
+.rl-role.is-current {
+  background: var(--theme-process-surface);
+  border-color: var(--theme-process);
+}
+
+.rl-role.is-weak {
+  opacity: 0.4;
+  filter: grayscale(0.35);
+}
+
+.rl-idx {
+  position: absolute;
+  top: 16px;
+  left: 20px;
+  font-size: 24px;
+  line-height: 1;
+  color: var(--text-faint);
+}
+
+.rl-role.is-current .rl-idx {
+  color: var(--theme-process);
+}
+
+.rl-role-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 440ms var(--ease-soft), transform 440ms var(--ease-soft);
+}
+
+.rl-role.is-on .rl-role-body {
+  opacity: 1;
+  transform: none;
+  transition-delay: 160ms;
+}
+
+.rl-role-glyph {
+  width: 104px;
+  height: 84px;
+  display: grid;
+  place-items: center;
+  background: var(--theme-process-surface);
+  border: 2px dashed var(--theme-process);
+}
+
+.rl-glyph {
+  width: 88px;
+  height: 70px;
+}
+
+.rl-box {
+  fill: var(--surface-2);
+  stroke: var(--theme-structural);
+  stroke-width: 3;
+}
+
+.rl-screen {
+  fill: var(--theme-process-surface);
+  stroke: var(--theme-process);
+  stroke-width: 2;
+}
+
+.rl-pin {
+  stroke: var(--theme-structural);
+  stroke-width: 2.5;
+}
+
+.rl-dot {
+  fill: var(--theme-process);
+}
+
+.rl-wave {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 2.5;
+}
+
+.rl-ring {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 3;
+}
+
+.rl-role-name {
+  margin: 4px 0 0;
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--theme-structural);
+}
+
+.rl-role-line {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--theme-process);
+}
+
+.rl-role-line-2 {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+/* ── 汇聚箭头 ─────────────────────────────────────────── */
+
+.rl-converge {
+  flex: none;
+  height: 22px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  opacity: 0;
+  transition: opacity 420ms var(--ease-soft);
+}
+
+.rl-converge.is-on {
+  opacity: 1;
+}
+
+.rl-converge span {
+  justify-self: center;
+  width: 0;
+  height: 22px;
+  border-left: 3px dashed var(--theme-process);
+}
+
+/* ── 共同规律条 ───────────────────────────────────────── */
+
+.rl-rule {
+  flex: none;
+  min-height: 86px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 14px 26px;
+  background: var(--theme-process-surface);
+  border: 2px solid var(--theme-process);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 500ms var(--ease-soft), transform 500ms var(--ease-soft),
+    filter 500ms var(--ease-soft);
+}
+
+.rl-rule.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.rl-rule.is-weak {
+  opacity: 0.5;
+  filter: grayscale(0.2);
+}
+
+.rl-rule-index {
+  flex: none;
+  font-size: 26px;
+  color: var(--theme-process);
+}
+
+.rl-rule-text {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1.34;
+  color: var(--theme-structural);
+}
+
+/* ── 核心判断条 ───────────────────────────────────────── */
+
+.rl-judgment {
+  flex: none;
+  min-height: 112px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 16px 26px;
+  background: var(--theme-structural);
+  border: 2px solid var(--theme-structural);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 540ms var(--ease-soft), transform 540ms var(--ease-soft);
+}
+
+.rl-judgment.is-on {
+  opacity: 1;
+  transform: none;
+  transition-delay: 180ms;
+}
+
+.rl-judgment-rule {
+  flex: none;
+  width: 7px;
+  height: 76px;
+  background: var(--theme-process);
+}
+
+.rl-judgment-copy {
+  flex: 1;
+}
+
+.rl-judgment-line {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 900;
+  line-height: 1.34;
+  color: var(--surface-2);
+}
+
+.rl-judgment-line-2 {
+  margin: 6px 0 0;
+  font-size: 24px;
+  line-height: 1.34;
+  color: var(--surface-3);
+}
+
+.rl-judgment-mark {
+  flex: none;
+  padding: 8px 14px;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--theme-structural);
+  background: var(--theme-process-surface);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes rl-title-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}

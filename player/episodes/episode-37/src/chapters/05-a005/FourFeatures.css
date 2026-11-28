@@ -1,0 +1,242 @@
+/* a005 · feature-embedded → remote-management-shown → security-zone-established → field-fit-completed
+   mechanism: equal-weight-accumulation — 四张问题卡等权累加，图像语境持续
+   prefix: ff- */
+
+.ff-scene {
+  gap: 22px;
+}
+
+.ff-header {
+  padding-bottom: 14px;
+  border-bottom: 2px dashed var(--rule);
+  animation: ff-rise 600ms var(--ease-quart) 80ms backwards;
+}
+
+.ff-kicker {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.ff-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1.14;
+  color: var(--theme-structural);
+}
+
+.ff-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 480px;
+  gap: 52px;
+}
+
+.ff-grid {
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 18px;
+}
+
+.ff-card {
+  position: relative;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 24px 28px;
+  overflow: hidden;
+  background: var(--theme-paper);
+  border: 2px solid var(--rule);
+  opacity: 0.34;
+  transition: opacity 520ms var(--ease-soft), border-color 520ms var(--ease-soft),
+    box-shadow 520ms var(--ease-soft), transform 520ms var(--ease-soft);
+}
+
+.ff-card.is-on {
+  opacity: 1;
+  border-color: var(--theme-structural);
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+}
+
+.ff-card.is-on:nth-child(1) {
+  animation: ff-card-in 560ms var(--ease-quart) 120ms backwards;
+}
+
+.ff-card.is-on:nth-child(2) {
+  animation: ff-card-in 560ms var(--ease-quart) 120ms backwards;
+}
+
+.ff-card.is-on:nth-child(3) {
+  animation: ff-card-in 560ms var(--ease-quart) 120ms backwards;
+}
+
+.ff-card.is-on:nth-child(4) {
+  animation: ff-card-in 560ms var(--ease-quart) 120ms backwards;
+}
+
+.ff-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.ff-card-no {
+  font-size: 30px;
+  color: var(--theme-process);
+}
+
+.ff-glyph {
+  width: 54px;
+  height: 54px;
+}
+
+.ff-glyph-stroke {
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 2.2;
+}
+
+.ff-glyph-accent {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 2.6;
+}
+
+.ff-glyph-accent-fill {
+  fill: var(--theme-process);
+}
+
+.ff-card-name {
+  margin: 4px 0 0;
+  font-size: 31px;
+  font-weight: 900;
+  line-height: 1.24;
+  color: var(--theme-structural);
+}
+
+.ff-card-desc {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.ff-card-desc.is-exact {
+  color: var(--theme-structural);
+  font-weight: 700;
+}
+
+.ff-card-slot {
+  margin-top: auto;
+  width: 100%;
+  height: 0;
+  border-top: 2px dashed var(--rule);
+}
+
+.ff-card.is-ghost .ff-card-name,
+.ff-card.is-ghost .ff-card-desc {
+  opacity: 0;
+}
+
+.ff-card.is-ghost {
+  border-style: dashed;
+  background: transparent;
+  box-shadow: none;
+}
+
+.ff-card.is-ghost .ff-card-no,
+.ff-card.is-ghost .ff-glyph {
+  opacity: 0.42;
+}
+
+/* ── 现场图像 ──────────────────────────────────────────── */
+
+.ff-media {
+  margin: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--theme-paper);
+  animation: ff-media-in 700ms var(--ease-quart) 160ms backwards;
+}
+
+.ff-photo {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--theme-cool-surface);
+}
+
+.ff-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ff-photo-tag {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 2;
+  padding: 5px 12px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  color: var(--theme-warning);
+  background: var(--theme-warning-surface);
+  border: 1.5px solid var(--theme-warning);
+}
+
+.ff-caption {
+  flex: 0 0 auto;
+  padding: 14px 20px;
+  font-size: 20px;
+  color: var(--text-2);
+  border-top: 2px dashed var(--rule);
+}
+
+/* ── keyframes ─────────────────────────────────────────── */
+
+@keyframes ff-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ff-media-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ff-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

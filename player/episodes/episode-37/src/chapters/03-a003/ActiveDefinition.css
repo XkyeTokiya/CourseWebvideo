@@ -1,0 +1,351 @@
+/* a003 · carrier-defined → connection-established
+   mechanism: split-definition-converge — 左栏建立“承载内容”，右栏补“主动连接”，底部判断汇合
+   prefix: ad- */
+
+.ad-scene {
+  gap: 22px;
+}
+
+.ad-header {
+  padding-bottom: 16px;
+  border-bottom: 2px dashed var(--rule);
+  animation: ad-rise 620ms var(--ease-quart) 80ms backwards;
+}
+
+.ad-kicker {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.ad-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 1.14;
+  color: var(--theme-structural);
+}
+
+.ad-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 250px 1fr;
+  gap: 36px;
+}
+
+.ad-side {
+  position: relative;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.ad-side-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.18em;
+  color: var(--text-mute);
+}
+
+.ad-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.ad-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 22px 0;
+  border-bottom: 2px dashed var(--rule);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 200ms var(--ease-soft), transform 200ms var(--ease-soft);
+}
+
+.ad-item:first-child {
+  border-top: 2px dashed var(--rule);
+}
+
+.ad-item.is-exact {
+  border-left: 6px solid var(--theme-process);
+  padding-left: 20px;
+  background: var(--theme-process-surface);
+}
+
+.ad-glyph {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+}
+
+.ad-glyph-stroke {
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 2.2;
+}
+
+.ad-glyph-accent {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 2.8;
+}
+
+.ad-glyph-fill {
+  fill: var(--theme-process);
+}
+
+.ad-glyph-strike {
+  stroke: var(--theme-warning);
+  stroke-width: 2.4;
+}
+
+.ad-item-text {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  min-width: 0;
+}
+
+.ad-item-no {
+  flex: 0 0 auto;
+  font-size: 24px;
+  color: var(--theme-process);
+}
+
+.ad-item-line {
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.42;
+  color: var(--theme-structural);
+}
+
+/* 中轴：载体节点 */
+
+.ad-axis {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.ad-axis-line {
+  position: absolute;
+  top: 8%;
+  bottom: 8%;
+  width: 0;
+  border-left: 2px dashed var(--theme-dashed-line);
+}
+
+.ad-carrier {
+  position: relative;
+  width: 190px;
+  height: 246px;
+  animation: ad-carrier-in 700ms var(--ease-quart) 160ms backwards;
+}
+
+.ad-carrier-body {
+  fill: var(--theme-paper);
+  stroke: var(--theme-structural);
+  stroke-width: 4;
+}
+
+.ad-carrier-chip {
+  fill: var(--theme-process-surface);
+  stroke: var(--theme-process);
+  stroke-width: 2.6;
+}
+
+.ad-carrier-lines {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 1.8;
+}
+
+.ad-carrier-wave {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+  opacity: 0;
+  transition: stroke-dashoffset 200ms var(--ease-soft), opacity 200ms var(--ease-soft);
+}
+
+.ad-axis-caption {
+  margin: 0;
+  padding: 4px 12px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+  background: var(--surface);
+  border: 1.5px solid var(--rule);
+}
+
+/* 连接侧占位：step 1 只显示“接头”，step 2 由条目接管 */
+
+.ad-connect-slot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  border: 2px dashed var(--rule);
+  background: var(--theme-cool-surface);
+  transition: opacity 420ms var(--ease-soft);
+}
+
+.ad-slot-glyph {
+  width: 150px;
+  height: 76px;
+}
+
+.ad-slot-stroke {
+  fill: var(--theme-paper);
+  stroke: var(--theme-warning);
+  stroke-width: 2.4;
+}
+
+.ad-slot-dot {
+  fill: var(--theme-warning);
+}
+
+.ad-slot-link {
+  stroke: var(--theme-structural);
+  stroke-width: 2.2;
+  stroke-dasharray: 6 5;
+}
+
+.ad-slot-arrow {
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 2.2;
+}
+
+.ad-slot-label {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  color: var(--text-mute);
+}
+
+/* 底部判断 */
+
+.ad-thesis {
+  position: relative;
+  flex: 0 0 104px;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 0 34px;
+  background: var(--theme-paper);
+  border: 3px solid var(--theme-structural);
+  box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 200ms var(--ease-soft), transform 200ms var(--ease-soft);
+}
+
+.ad-thesis-rule {
+  flex: 0 0 auto;
+  width: 8px;
+  height: 56px;
+  background: var(--theme-process);
+}
+
+.ad-thesis-text {
+  margin: 0;
+  flex: 1;
+  font-size: 31px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.ad-thesis-text em {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+.ad-thesis-tag {
+  flex: 0 0 auto;
+  padding: 7px 16px;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.1em;
+  color: var(--theme-paper);
+  background: var(--theme-structural);
+}
+
+/* ── 状态推进 ──────────────────────────────────────────── */
+
+.ad-scene.is-carrier-defined .ad-side-carry .ad-item,
+.ad-scene.is-connection-established .ad-side-carry .ad-item,
+.ad-scene.is-connection-established .ad-side-connect .ad-item {
+  opacity: 1;
+  transform: none;
+  transition: opacity 560ms var(--ease-quart), transform 560ms var(--ease-quart);
+  transition-delay: calc(160ms + var(--ad-i) * 130ms);
+}
+
+.ad-scene.is-connection-established .ad-side-connect .ad-item {
+  transition-delay: calc(140ms + var(--ad-i) * 130ms);
+}
+
+.ad-scene.is-connection-established .ad-connect-slot {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ad-scene.is-connection-established .ad-carrier-wave {
+  opacity: 1;
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 720ms var(--ease-quart) 240ms, opacity 480ms var(--ease-soft) 160ms;
+}
+
+.ad-scene.is-connection-established .ad-thesis {
+  opacity: 1;
+  transform: none;
+  transition: opacity 620ms var(--ease-quart) 260ms, transform 620ms var(--ease-quart) 260ms;
+}
+
+/* ── keyframes ─────────────────────────────────────────── */
+
+@keyframes ad-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ad-carrier-in {
+  from {
+    opacity: 0;
+    transform: scale(0.94) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

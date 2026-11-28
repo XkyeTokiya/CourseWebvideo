@@ -1,0 +1,222 @@
+/* a010 · interaction-chain · linear-steps-to-result
+   mechanism: ordered-progression — 单向链按真实先后推进，已过节点保留为过去状态
+   prefix: fl- */
+
+.fl-scene {
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+.fl-head {
+  animation: fl-head-in 600ms var(--ease-soft) 80ms backwards;
+}
+
+.fl-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 60px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+}
+
+.fl-body {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+}
+
+/* ── 链轨道 ───────────────────────────────────────────── */
+
+.fl-track {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: var(--theme-structural);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: fl-track-draw 820ms var(--ease-expo) 180ms forwards;
+}
+
+.fl-track-pulse {
+  position: absolute;
+  top: -7px;
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--theme-process);
+  animation: fl-pulse 5s linear infinite;
+}
+
+/* ── 横向链 ───────────────────────────────────────────── */
+
+.fl-chain {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+}
+
+.fl-node {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 26px 26px 28px;
+  background: var(--surface-2);
+  border: 3px solid var(--theme-structural);
+  box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+  transition: opacity 620ms var(--ease-soft), filter 620ms var(--ease-soft),
+    transform 620ms var(--ease-soft);
+  animation: fl-node-in 640ms var(--ease-soft) backwards;
+}
+
+.fl-node:nth-of-type(2) {
+  animation-delay: 200ms;
+}
+
+.fl-node.is-past {
+  opacity: 0.62;
+  filter: grayscale(0.32);
+}
+
+.fl-node--interaction {
+  border-left: 8px solid var(--theme-process);
+}
+
+.fl-node--computer {
+  animation: none;
+  opacity: 0;
+  transform: translateY(16px);
+}
+
+.fl-node--computer.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.fl-node--result {
+  animation: none;
+  opacity: 0;
+  transform: translateY(16px) scale(0.97);
+  background: var(--theme-structural);
+  border-color: var(--theme-structural);
+}
+
+.fl-node--result.is-on {
+  opacity: 1;
+  transform: none;
+  transition-delay: 180ms;
+}
+
+.fl-node-tag {
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.fl-node-title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--theme-structural);
+}
+
+.fl-node-note {
+  margin: auto 0 0;
+  font-size: 23px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+.fl-node-list {
+  margin: 0;
+  padding: 0 0 0 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+/* 结果节点反转色 */
+.fl-node--result .fl-node-tag {
+  color: var(--theme-process-surface);
+}
+
+.fl-node--result .fl-node-title {
+  color: var(--surface);
+}
+
+.fl-node--result .fl-node-note {
+  color: var(--theme-process-surface);
+}
+
+.fl-arrow {
+  flex: none;
+  align-self: center;
+  width: 54px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 34px;
+  color: var(--theme-process);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes fl-head-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fl-node-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fl-track-draw {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fl-pulse {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  10% {
+    opacity: 1;
+  }
+  90% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 16px);
+    opacity: 0;
+  }
+}

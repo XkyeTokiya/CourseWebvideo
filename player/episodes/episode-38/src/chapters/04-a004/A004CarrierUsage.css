@@ -1,0 +1,269 @@
+/* A004 · 承载用法与两个例项
+   base scene: 两张动作卡（装下 → 用起来）+ 底部等权例项带
+   mechanism: sequence-then-parallel — 动作有先后，例项最终等权并列
+   prefix: cu- */
+
+.cu-scene {
+  justify-content: flex-start;
+  gap: 26px;
+}
+
+.cu-head {
+  flex: none;
+}
+
+.cu-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 62px;
+  font-weight: 900;
+  line-height: 1.16;
+  color: var(--theme-structural);
+  animation: cu-title-in 680ms var(--ease-expo) 60ms backwards;
+}
+
+/* ── 两张动作卡 ───────────────────────────────────────── */
+
+.cu-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 22px;
+}
+
+.cu-action {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 30px 34px;
+  background: var(--surface-2);
+  border: 3px solid var(--theme-structural);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+
+.cu-action-fit {
+  animation: cu-card-in 600ms var(--ease-quart) 260ms backwards;
+}
+
+.cu-action-use {
+  animation: cu-card-in 600ms var(--ease-quart) 460ms backwards;
+}
+
+.cu-idx {
+  font-size: 34px;
+  line-height: 1;
+  color: var(--theme-process);
+}
+
+.cu-kicker {
+  margin: 12px 0 0;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.cu-action-title {
+  margin: 10px 0 0;
+  font-size: 48px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--theme-structural);
+}
+
+.cu-action-sub {
+  margin: 10px 0 0;
+  font-size: 24px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.cu-glyph {
+  width: 78%;
+  max-height: none;
+  height: auto;
+  margin: 26px auto 0;
+}
+
+.cu-device {
+  fill: var(--surface-3);
+  stroke: var(--theme-structural);
+  stroke-width: 3;
+}
+
+.cu-socket {
+  fill: var(--theme-cool-surface);
+  stroke: var(--theme-process);
+  stroke-width: 2;
+  stroke-dasharray: 6 5;
+}
+
+.cu-chip {
+  fill: var(--theme-process-surface);
+  stroke: var(--theme-process);
+  stroke-width: 3;
+  animation: cu-chip-in 700ms var(--ease-overshoot) 700ms backwards;
+}
+
+.cu-chip-line {
+  stroke: var(--theme-process);
+  stroke-width: 2;
+  animation: cu-chip-in 700ms var(--ease-overshoot) 700ms backwards;
+}
+
+.cu-arrow {
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cu-terminal {
+  fill: var(--surface-3);
+  stroke: var(--theme-structural);
+  stroke-width: 3;
+}
+
+.cu-screen {
+  fill: var(--theme-process-surface);
+  stroke: var(--theme-process);
+  stroke-width: 2;
+}
+
+.cu-terminal-line {
+  stroke: var(--theme-structural);
+  stroke-width: 2;
+  opacity: 0.35;
+}
+
+.cu-signal-dot {
+  fill: var(--theme-process);
+}
+
+.cu-signal-wave {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 3;
+  stroke-dasharray: 60;
+  stroke-dashoffset: 60;
+  animation: cu-wave 900ms var(--ease-soft) 760ms forwards;
+}
+
+.cu-between {
+  flex: none;
+  align-self: center;
+  font-family: var(--font-display-en);
+  font-size: 54px;
+  line-height: 1;
+  color: var(--theme-process);
+  animation: cu-between-in 500ms var(--ease-soft) 620ms backwards;
+}
+
+/* ── 例项带（第二拍） ────────────────────────────────── */
+
+.cu-band {
+  flex: none;
+  min-height: 106px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 18px 30px;
+  background: var(--theme-process-surface);
+  border: 2px solid var(--theme-process);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 520ms var(--ease-soft), transform 520ms var(--ease-soft);
+}
+
+.cu-band.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.cu-band-label {
+  margin-right: 10px;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.cu-band-chip {
+  padding: 12px 26px;
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--theme-structural);
+  background: var(--surface-2);
+  border: 3px solid var(--theme-structural);
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+}
+
+.cu-band-eq {
+  font-family: var(--font-display-en);
+  font-size: 30px;
+  color: var(--text-mute);
+}
+
+.cu-band-note {
+  margin-left: auto;
+  font-size: 22px;
+  color: var(--text-2);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes cu-title-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes cu-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cu-chip-in {
+  from {
+    opacity: 0;
+    transform: translateX(-26px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cu-wave {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes cu-between-in {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

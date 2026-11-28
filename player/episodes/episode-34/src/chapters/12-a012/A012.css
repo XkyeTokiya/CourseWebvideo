@@ -1,0 +1,223 @@
+/* a012 · motion-capability · parallel-cards-with-takeaway
+   mechanism: equal-weight-accumulation — 两张能力卡等权并置，底部条件条统一收回判断
+   prefix: cb- */
+
+.cb-scene {
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+.cb-head {
+  animation: cb-head-in 600ms var(--ease-soft) 80ms backwards;
+}
+
+.cb-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 58px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+}
+
+.cb-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 32px;
+  align-items: stretch;
+}
+
+/* ── 两张能力卡 ───────────────────────────────────────── */
+
+.cb-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 30px 34px 30px;
+  background: var(--surface-2);
+  border: 3px solid var(--theme-structural);
+  box-shadow: 9px 10px 0 var(--theme-offset-shadow);
+  animation: cb-card-in 660ms var(--ease-soft) 180ms backwards;
+}
+
+.cb-card--second {
+  animation: none;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 620ms var(--ease-soft), transform 620ms var(--ease-soft);
+}
+
+.cb-card--second.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.cb-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.cb-card-tag {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.cb-card-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1.24;
+  color: var(--theme-structural);
+}
+
+.cb-card-note {
+  margin: auto 0 0;
+  font-size: 25px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+/* ── 图形 ─────────────────────────────────────────────── */
+
+.cb-glyph {
+  flex: none;
+  width: 150px;
+  height: 84px;
+}
+
+.cb-glyph-box {
+  fill: var(--theme-process-surface);
+  stroke: var(--theme-structural);
+  stroke-width: 2.5;
+}
+
+.cb-glyph-streak {
+  stroke: var(--theme-dashed-line);
+  stroke-width: 3;
+  stroke-dasharray: 12 6;
+  animation: cb-streak 2.6s linear infinite;
+}
+
+.cb-glyph-streak.is-strong {
+  stroke: var(--theme-process);
+}
+
+.cb-glyph-loop {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 3;
+  stroke-dasharray: 8 6;
+  animation: cb-loop 6s linear infinite;
+}
+
+.cb-glyph-head {
+  fill: var(--theme-process);
+}
+
+.cb-glyph-core {
+  fill: var(--theme-process-surface);
+  stroke: var(--theme-structural);
+  stroke-width: 2;
+}
+
+/* ── 底部条件条 ───────────────────────────────────────── */
+
+.cb-takeaway {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 18px 28px;
+  background: var(--surface-2);
+  border-left: 8px solid var(--theme-process);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 620ms var(--ease-soft), transform 620ms var(--ease-soft);
+}
+
+.cb-takeaway.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.cb-takeaway-tag {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.cb-takeaway-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--theme-structural);
+}
+
+.cb-takeaway-chips {
+  margin-left: auto;
+  display: flex;
+  gap: 10px;
+}
+
+.cb-takeaway-chips span {
+  padding: 5px 12px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.06em;
+  color: var(--theme-process);
+  border: 2px solid var(--theme-process);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes cb-head-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cb-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cb-streak {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -36;
+  }
+}
+
+@keyframes cb-loop {
+  from {
+    stroke-dashoffset: 0;
+  }
+  to {
+    stroke-dashoffset: -42;
+  }
+}

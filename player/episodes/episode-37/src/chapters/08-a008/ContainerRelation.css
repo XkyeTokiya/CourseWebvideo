@@ -1,0 +1,338 @@
+/* a008 · container-boundary-set → contents-grouped → terminal-collaboration-clarified
+   mechanism: anchor-with-containment — UICC 容器持续，关联组按包含关系补入，范围说明守住边界
+   prefix: ct- */
+
+.ct-scene {
+  gap: 22px;
+}
+
+.ct-header {
+  padding-bottom: 14px;
+  border-bottom: 2px dashed var(--rule);
+  animation: ct-rise 600ms var(--ease-quart) 80ms backwards;
+}
+
+.ct-kicker {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.ct-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 1.14;
+  color: var(--theme-structural);
+}
+
+.ct-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 170px 0.62fr;
+  align-items: stretch;
+}
+
+/* ── 容器 ──────────────────────────────────────────────── */
+
+.ct-container {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 28px 30px;
+  background: var(--theme-paper);
+  border: 3px solid var(--theme-structural);
+  box-shadow: 9px 10px 0 var(--theme-offset-shadow);
+  animation: ct-container-in 700ms var(--ease-quart) 140ms backwards;
+}
+
+.ct-container-head {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+}
+
+.ct-container-tag {
+  padding: 5px 14px;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.14em;
+  color: var(--theme-paper);
+  background: var(--theme-structural);
+}
+
+.ct-container-title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.ct-inner {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  padding: 24px 26px;
+  background: var(--theme-cool-surface);
+  border: 2px dashed var(--rule);
+}
+
+.ct-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ct-group-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.ct-chips {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.ct-chip {
+  padding: 9px 18px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.04em;
+  color: var(--theme-structural);
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 200ms var(--ease-soft), transform 200ms var(--ease-soft);
+}
+
+.ct-chip.is-system {
+  color: var(--theme-process);
+  border-color: var(--theme-process);
+  background: var(--theme-process-surface);
+}
+
+.ct-exact {
+  margin: auto 0 0;
+  padding-left: 16px;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.48;
+  color: var(--theme-structural);
+  border-left: 6px solid var(--theme-process);
+}
+
+.ct-boundary {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--theme-warning);
+}
+
+/* ── 接口与终端 ────────────────────────────────────────── */
+
+.ct-gap {
+  position: relative;
+  align-self: center;
+  height: 300px;
+}
+
+.ct-link {
+  position: absolute;
+  left: -10px;
+  right: -10px;
+  top: 50%;
+  height: 0;
+  border-top: 2px dashed var(--rule);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms var(--ease-soft);
+}
+
+.ct-link::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: -6px;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 8px solid var(--theme-process);
+}
+
+.ct-link-label {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% - 44px);
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: var(--text-mute);
+  opacity: 0;
+  transition: opacity 200ms var(--ease-soft);
+}
+
+.ct-link-note {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(50% + 22px);
+  text-align: center;
+  font-size: 16px;
+  line-height: 1.4;
+  color: var(--text-mute);
+  opacity: 0;
+  transition: opacity 200ms var(--ease-soft);
+}
+
+.ct-terminal {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 26px 28px;
+  background: var(--theme-paper);
+  border: 2px dashed var(--rule);
+  transition: border-color 520ms var(--ease-soft), box-shadow 520ms var(--ease-soft);
+}
+
+.ct-terminal-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.ct-terminal-tag {
+  padding: 5px 14px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  color: var(--theme-structural);
+  background: var(--theme-cool-surface);
+  border: 1.5px solid var(--theme-structural);
+}
+
+.ct-terminal-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.ct-terminal-body {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 200ms var(--ease-soft), transform 200ms var(--ease-soft);
+}
+
+.ct-terminal-chip {
+  align-self: flex-start;
+  padding: 10px 20px;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.06em;
+  color: var(--theme-process);
+  background: var(--theme-process-surface);
+  border: 2px solid var(--theme-process);
+}
+
+.ct-terminal-note {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.ct-terminal-scope {
+  margin: 0;
+  padding-top: 14px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--theme-warning);
+  border-top: 2px dashed var(--rule);
+  opacity: 0;
+  transition: opacity 200ms var(--ease-soft);
+}
+
+/* ── 状态推进 ──────────────────────────────────────────── */
+
+.ct-scene.is-contents-grouped .ct-chip,
+.ct-scene.is-terminal-collaboration-clarified .ct-chip {
+  opacity: 1;
+  transform: none;
+  transition: opacity 520ms var(--ease-quart), transform 520ms var(--ease-quart);
+  transition-delay: calc(120ms + var(--ct-i) * 110ms);
+}
+
+.ct-scene.is-contents-grouped .ct-exact,
+.ct-scene.is-terminal-collaboration-clarified .ct-exact {
+  opacity: 1;
+}
+
+.ct-scene.is-contents-grouped .ct-inner,
+.ct-scene.is-terminal-collaboration-clarified .ct-inner {
+  border-color: var(--theme-structural);
+}
+
+.ct-scene.is-terminal-collaboration-clarified .ct-link {
+  transform: scaleX(1);
+  transition: transform 760ms var(--ease-quart) 160ms;
+}
+
+.ct-scene.is-terminal-collaboration-clarified .ct-link-label,
+.ct-scene.is-terminal-collaboration-clarified .ct-link-note {
+  opacity: 1;
+  transition: opacity 520ms var(--ease-soft) 420ms;
+}
+
+.ct-scene.is-terminal-collaboration-clarified .ct-terminal {
+  border-style: solid;
+  border-color: var(--theme-structural);
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+}
+
+.ct-scene.is-terminal-collaboration-clarified .ct-terminal-body,
+.ct-scene.is-terminal-collaboration-clarified .ct-terminal-scope {
+  opacity: 1;
+  transform: none;
+  transition: opacity 560ms var(--ease-quart) 260ms, transform 560ms var(--ease-quart) 260ms;
+}
+
+/* ── keyframes ─────────────────────────────────────────── */
+
+@keyframes ct-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ct-container-in {
+  from {
+    opacity: 0;
+    transform: scale(0.985) translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

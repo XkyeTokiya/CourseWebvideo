@@ -1,0 +1,287 @@
+/* a004 · capability-attributed → registration-boundary-set
+   mechanism: layered-correction — 条件 → 关键 → 边界三段逐层校正，目标区最后立住
+   prefix: ab- */
+
+.ab-scene {
+  gap: 22px;
+}
+
+.ab-header {
+  padding-bottom: 14px;
+  border-bottom: 2px dashed var(--rule);
+  animation: ab-rise 600ms var(--ease-quart) 80ms backwards;
+}
+
+.ab-kicker {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.ab-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 1.14;
+  color: var(--theme-structural);
+}
+
+.ab-stack {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ab-band {
+  flex: 1 1 0;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 180px 1fr 250px;
+  align-items: center;
+  gap: 26px;
+  padding: 22px 34px;
+  overflow: hidden;
+  background: var(--theme-paper);
+  border: 2px solid var(--rule);
+  animation: ab-band-in 620ms var(--ease-quart) backwards;
+}
+
+.ab-band:nth-child(2) {
+  animation-delay: 160ms;
+}
+
+.ab-band-label {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.ab-band-no {
+  font-size: 32px;
+  color: var(--theme-process);
+}
+
+.ab-band-name {
+  margin: 0;
+  font-size: 38px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.ab-band-line {
+  margin: 10px 0 0;
+  max-width: 780px;
+  font-size: 26px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.ab-band-mark {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.ab-chip {
+  padding: 8px 18px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: var(--theme-structural);
+  background: var(--theme-cool-surface);
+  border: 2px solid var(--theme-structural);
+}
+
+.ab-chip.is-green {
+  color: var(--theme-paper);
+  background: var(--theme-process);
+  border-color: var(--theme-process);
+}
+
+.ab-chip.is-clay {
+  color: var(--theme-paper);
+  background: var(--theme-warning);
+  border-color: var(--theme-warning);
+}
+
+.ab-mark-note {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+}
+
+/* 关键区的分工示意 */
+
+.ab-split {
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ab-split-node {
+  padding: 8px 16px;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--theme-structural);
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+}
+
+.ab-split-node.is-terminal {
+  color: var(--theme-process);
+  background: var(--theme-process-surface);
+  border-color: var(--theme-process);
+}
+
+.ab-split-link {
+  position: relative;
+  flex: 0 0 120px;
+  height: 0;
+  border-top: 2px dashed var(--rule);
+}
+
+.ab-split-link::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: -6px;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 8px solid var(--theme-process);
+}
+
+/* 第三步：注册边界 */
+
+.ab-band-boundary {
+  flex: 0 0 auto;
+  max-height: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  border-width: 0;
+  opacity: 0;
+  background: var(--theme-warning-surface);
+  transition: max-height 640ms var(--ease-quart), opacity 520ms var(--ease-soft) 100ms,
+    padding 640ms var(--ease-quart), border-width 0ms linear 200ms;
+}
+
+.ab-band-boundary .ab-band-no {
+  color: var(--theme-warning);
+}
+
+.ab-inequality {
+  margin-top: 12px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.ab-ineq-side {
+  padding: 10px 20px;
+  font-size: 25px;
+  font-weight: 900;
+  color: var(--theme-structural);
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+}
+
+.ab-ineq-sign {
+  font-family: var(--font-display-en);
+  font-size: 66px;
+  font-weight: 900;
+  line-height: 0.8;
+  color: var(--theme-warning);
+}
+
+.ab-exact {
+  margin: 14px 0 0;
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--theme-warning);
+}
+
+/* ── 状态推进 ──────────────────────────────────────────── */
+
+.ab-scene.is-registration-boundary-set .ab-band-boundary {
+  max-height: 360px;
+  padding-top: 22px;
+  padding-bottom: 22px;
+  border-width: 2px;
+  opacity: 1;
+  transition: max-height 640ms var(--ease-quart), opacity 520ms var(--ease-soft) 220ms,
+    padding 640ms var(--ease-quart), border-width 0ms linear 0ms;
+}
+
+.ab-scene.is-registration-boundary-set .ab-ineq-side {
+  animation: ab-chip-in 520ms var(--ease-overshoot) backwards;
+}
+
+.ab-scene.is-registration-boundary-set .ab-ineq-side:nth-of-type(3) {
+  animation-delay: 160ms;
+}
+
+.ab-scene.is-registration-boundary-set .ab-ineq-sign {
+  animation: ab-sign-in 620ms var(--ease-overshoot) 120ms backwards;
+}
+
+/* ── keyframes ─────────────────────────────────────────── */
+
+@keyframes ab-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ab-band-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ab-chip-in {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ab-sign-in {
+  0% {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+  70% {
+    opacity: 1;
+    transform: scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}

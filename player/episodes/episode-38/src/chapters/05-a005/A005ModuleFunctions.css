@@ -1,0 +1,379 @@
+/* A005 · 模组的功能单元
+   base scene: 左侧工作台观察图（带 01/02/03 读图标记）+ 右侧读图注释栏
+   mechanism: persistent-media-reading — 图像持续，注释按「定位 → 三单元 → 常见功能 → 接口」迁移
+   prefix: mf- */
+
+.mf-scene {
+  justify-content: flex-start;
+  gap: 26px;
+}
+
+.mf-head {
+  flex: none;
+}
+
+.mf-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 1.16;
+  color: var(--theme-structural);
+  animation: mf-title-in 700ms var(--ease-expo) 60ms backwards;
+}
+
+.mf-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 620px minmax(0, 1fr);
+  gap: 56px;
+}
+
+/* ── 左：观察工作台图 ────────────────────────────────── */
+
+.mf-media {
+  margin: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: mf-media-in 680ms var(--ease-quart) 140ms backwards;
+}
+
+.mf-photo {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 12px;
+  background: var(--surface-2);
+  border: 3px solid var(--theme-structural);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+
+.mf-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mf-photo-tag {
+  position: absolute;
+  right: 22px;
+  bottom: 22px;
+  padding: 6px 14px;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  color: var(--theme-warning);
+  background: var(--theme-warning-surface);
+  border: 2px solid var(--theme-warning);
+}
+
+.mf-marker {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--surface-2);
+  background: var(--theme-process);
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px var(--accent-soft);
+  animation: mf-marker-in 460ms var(--ease-overshoot) backwards;
+}
+
+.mf-marker-1 {
+  left: 18%;
+  top: 24%;
+  animation-delay: 620ms;
+}
+
+.mf-marker-2 {
+  left: 68%;
+  top: 46%;
+  animation-delay: 760ms;
+}
+
+.mf-marker-3 {
+  left: 30%;
+  top: 74%;
+  animation-delay: 900ms;
+}
+
+.mf-cap {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 18px;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  color: var(--text-mute);
+}
+
+.mf-cap-note {
+  letter-spacing: 0.1em;
+}
+
+/* ── 右：读图注释栏 ──────────────────────────────────── */
+
+.mf-notes {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.mf-position {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 26px;
+  background: var(--theme-process-surface);
+  border-left: 8px solid var(--theme-process);
+}
+
+.mf-position-index {
+  font-size: 30px;
+  color: var(--theme-process);
+}
+
+.mf-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.14em;
+  color: var(--text-mute);
+}
+
+.mf-position-line {
+  margin: 8px 0 0;
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--theme-structural);
+}
+
+.mf-position-sub {
+  margin: 4px 0 0;
+  font-size: 22px;
+  color: var(--text-2);
+}
+
+/* 三类单元 */
+
+.mf-units {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.mf-unit {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 16px 24px;
+  border: 2px dashed var(--theme-dashed-line);
+  background: var(--surface-2);
+  opacity: 0.55;
+  transition: opacity 500ms var(--ease-soft), border-color 500ms var(--ease-soft),
+    background-color 500ms var(--ease-soft);
+}
+
+.mf-unit.is-on {
+  opacity: 1;
+  border-style: solid;
+  border-color: var(--theme-structural);
+}
+
+.mf-unit-1.is-on {
+  border-color: var(--theme-process);
+  background: var(--theme-process-surface);
+}
+
+.mf-unit-index {
+  flex: none;
+  font-size: 30px;
+  line-height: 1;
+  color: var(--text-faint);
+}
+
+.mf-unit.is-on .mf-unit-index {
+  color: var(--theme-process);
+}
+
+.mf-unit-body {
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+}
+
+.mf-unit.is-on .mf-unit-body {
+  opacity: 1;
+  transform: none;
+  transition-delay: 160ms;
+}
+
+.mf-unit-name {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.mf-unit-duty {
+  margin: 4px 0 0;
+  font-size: 23px;
+  color: var(--text-2);
+}
+
+/* 常见功能注条 */
+
+.mf-more {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 14px 24px;
+  background: var(--surface-3);
+  border: 2px dashed var(--theme-dashed-line);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 460ms var(--ease-soft), transform 460ms var(--ease-soft);
+}
+
+.mf-more.is-on {
+  opacity: 1;
+  transform: none;
+  border-style: solid;
+  border-color: var(--theme-process);
+}
+
+.mf-more-head {
+  flex: none;
+}
+
+.mf-exact {
+  margin: 6px 0 0;
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--theme-process);
+}
+
+.mf-chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  gap: 12px;
+}
+
+.mf-chips li {
+  padding: 7px 18px;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--theme-structural);
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+}
+
+/* 接口条 */
+
+.mf-interfaces {
+  flex: none;
+  padding: 14px 24px;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 460ms var(--ease-soft), transform 460ms var(--ease-soft);
+}
+
+.mf-interfaces.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.mf-interface-row {
+  margin-top: 8px;
+  display: flex;
+  gap: 16px;
+}
+
+.mf-interface-card {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--theme-cool-surface);
+  border: 2px solid var(--rule);
+}
+
+.mf-interface-name {
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.mf-interface-link {
+  font-size: 24px;
+  color: var(--theme-process);
+}
+
+.mf-interface-target {
+  font-size: 22px;
+  color: var(--text-2);
+}
+
+.mf-interface-note {
+  margin: 8px 0 0;
+  font-size: 20px;
+  font-family: var(--font-mono);
+  letter-spacing: 0.06em;
+  color: var(--text-mute);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes mf-title-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes mf-media-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mf-marker-in {
+  from {
+    opacity: 0;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

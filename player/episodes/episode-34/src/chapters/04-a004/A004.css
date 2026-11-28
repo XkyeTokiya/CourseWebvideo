@@ -1,0 +1,293 @@
+/* a004 · boundary-contrast · split-compare-with-pivot
+   mechanism: compare-and-reweight — 已排除边界与未声明能力左右对照，底部判断收束
+   prefix: ct- */
+
+.ct-scene {
+  justify-content: flex-start;
+  gap: 18px;
+}
+
+.ct-head {
+  animation: ct-head-in 600ms var(--ease-soft) 80ms backwards;
+}
+
+.ct-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 66px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+}
+
+/* ── 左右对照 ─────────────────────────────────────────── */
+
+.ct-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 600px 2px minmax(0, 1fr);
+  gap: 46px;
+  align-items: stretch;
+}
+
+.ct-side {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  transition: opacity 620ms var(--ease-soft), filter 620ms var(--ease-soft);
+}
+
+.ct-side--known {
+  padding: 26px 30px 28px;
+  background: var(--theme-cool-surface);
+  border: 2px dashed var(--rule);
+  animation: ct-side-in 620ms var(--ease-soft) 140ms backwards;
+}
+
+.ct-side--unknown {
+  padding: 26px 0 10px;
+  animation: ct-side-in 620ms var(--ease-soft) 240ms backwards;
+}
+
+.ct-side-tag {
+  align-self: flex-start;
+  padding: 4px 14px;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+  border: 2px solid var(--theme-process);
+}
+
+.ct-side-tag.is-warning {
+  color: var(--theme-warning);
+  border-color: var(--theme-warning);
+}
+
+.ct-known-items {
+  display: flex;
+  gap: 16px;
+}
+
+.ct-known-item {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 14px 10px 16px;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+}
+
+.ct-known-item p {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.ct-known-note {
+  margin: auto 0 0;
+  font-size: 25px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+/* 排除图形：接触块 + 斜杠 */
+.ct-glyph {
+  width: 120px;
+  height: 76px;
+}
+
+.ct-glyph-block {
+  fill: var(--theme-cool-surface);
+  stroke: var(--theme-structural);
+  stroke-width: 2.5;
+}
+
+.ct-glyph-gap {
+  stroke: var(--theme-dashed-line);
+  stroke-width: 2;
+  stroke-dasharray: 4 4;
+}
+
+.ct-glyph-eye {
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 2.5;
+}
+
+.ct-glyph-pupil {
+  fill: var(--theme-structural);
+}
+
+.ct-glyph-slash {
+  stroke: var(--theme-danger);
+  stroke-width: 3.5;
+  stroke-dasharray: 130;
+  stroke-dashoffset: 130;
+  animation: ct-strike 520ms var(--ease-expo) 640ms forwards;
+}
+
+/* ── 分栏导线 ─────────────────────────────────────────── */
+
+.ct-divider {
+  width: 2px;
+  background-image: repeating-linear-gradient(
+    180deg,
+    var(--theme-dashed-line) 0 9px,
+    transparent 9px 18px
+  );
+  transform-origin: top;
+  animation: ct-divider-draw 700ms var(--ease-soft) 120ms backwards;
+}
+
+/* ── 未声明能力 ───────────────────────────────────────── */
+
+.ct-unknown-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.ct-unknown-item {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 26px 4px;
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+  animation: ct-row-in 580ms var(--ease-soft) backwards;
+  animation-delay: calc(340ms + var(--ct-i) * 130ms);
+}
+
+.ct-unknown-item:first-child {
+  border-top: 0;
+}
+
+.ct-neq {
+  flex: none;
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display-en);
+  font-size: 48px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--theme-warning);
+  background: var(--theme-warning-surface);
+  border: 2px solid var(--theme-warning);
+}
+
+.ct-unknown-item p {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--theme-structural);
+}
+
+/* ── 底部判断条 ───────────────────────────────────────── */
+
+.ct-pivot {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 22px 34px;
+  background: var(--surface-2);
+  border-left: 8px solid var(--theme-process);
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 620ms var(--ease-soft), transform 620ms var(--ease-soft);
+}
+
+.ct-pivot.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.ct-pivot-tag {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.ct-pivot-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--theme-structural);
+}
+
+.ct-pivot-text em {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+/* ── 判断落位后，两栏弱化为前提 ────────────────────────── */
+
+.ct-phase-1 .ct-side--known,
+.ct-phase-1 .ct-side--unknown {
+  opacity: 0.5;
+  filter: grayscale(0.35);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes ct-head-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ct-side-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ct-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ct-divider-draw {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes ct-strike {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
