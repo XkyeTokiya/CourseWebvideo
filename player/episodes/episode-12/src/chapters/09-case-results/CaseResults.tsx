@@ -38,9 +38,6 @@ export default function CaseResults({ step }: ChapterStepProps) {
           <div className="cr-grid">
             {/* 证据卡 1（U023 · S042 exact） */}
             <article className="cr-ev card cr-ev-1">
-              <div className="cr-slot mono" aria-hidden="true">
-                待补
-              </div>
               <div className="cr-face">
                 <span className="cr-ev-tag mono">结果 01</span>
                 <h3 className="cr-ev-title serif-cn">零部件本体的永久标识</h3>
@@ -60,9 +57,6 @@ export default function CaseResults({ step }: ChapterStepProps) {
 
             {/* 证据卡 2（U023 · S043 exact） */}
             <article className="cr-ev card cr-ev-2">
-              <div className="cr-slot mono" aria-hidden="true">
-                待补
-              </div>
               <div className="cr-face">
                 <span className="cr-ev-tag mono">结果 02</span>
                 <h3 className="cr-ev-title serif-cn">订单一致性</h3>
@@ -81,9 +75,6 @@ export default function CaseResults({ step }: ChapterStepProps) {
 
             {/* 证据卡 3（U023 · S044 exact） */}
             <article className="cr-ev card cr-ev-3">
-              <div className="cr-slot mono" aria-hidden="true">
-                待补
-              </div>
               <div className="cr-face">
                 <span className="cr-ev-tag mono">结果 03</span>
                 <h3 className="cr-ev-title serif-cn">配件物流管理</h3>
@@ -111,9 +102,6 @@ export default function CaseResults({ step }: ChapterStepProps) {
 
             {/* 证据卡 4（U023 · S045） */}
             <article className="cr-ev card cr-ev-4">
-              <div className="cr-slot mono" aria-hidden="true">
-                待补
-              </div>
               <div className="cr-face">
                 <span className="cr-ev-tag mono">结果 04</span>
                 <h3 className="cr-ev-title serif-cn">服务与满意度</h3>

@@ -52,9 +52,7 @@ export default function A002Chapter({ step }: ChapterStepProps) {
           <p
             className={`a2-ghost a2-forms-ghost${formsOn ? " is-off" : ""}`}
             aria-hidden="true"
-          >
-            两族形态 · 待落位
-          </p>
+          />
 
           <article
             className="a2-form card"
@@ -100,9 +98,7 @@ export default function A002Chapter({ step }: ChapterStepProps) {
             <p
               className={`a2-ghost a2-limit-ghost${limitOn ? " is-off" : ""}`}
               aria-hidden="true"
-            >
-              形态边界 · 待落位
-            </p>
+            />
             <section className="a2-limit a2-limit-org">
               <p className="a2-limit-cap">形态 · 组织方式</p>
               <p className="a2-limit-line">
@@ -127,9 +123,7 @@ export default function A002Chapter({ step }: ChapterStepProps) {
             <p
               className={`a2-ghost a2-limit-ghost${gapOn ? " is-off" : ""}`}
               aria-hidden="true"
-            >
-              距离 · 待落位
-            </p>
+            />
             <section className="a2-limit a2-limit-gap">
               <p className="a2-limit-cap">采集 · 要素</p>
               <div className="a2-gap-row" aria-hidden="true">

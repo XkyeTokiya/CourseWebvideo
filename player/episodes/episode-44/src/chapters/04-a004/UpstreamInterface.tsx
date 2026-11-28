@@ -87,7 +87,7 @@ export default function UpstreamInterface({ step }: ChapterStepProps) {
           <section className={`a4-rail a4-rail-actions${railActions ? " is-on" : ""}`}>
             <header className="a4-rail-head">
               <span className="a4-rail-kicker">阅读项二 · 对上四项动作</span>
-              <span className="a4-rail-tag">{railActions ? "按关系核对" : "待展开"}</span>
+              <span className="a4-rail-tag">{railActions ? "按关系核对" : ""}</span>
             </header>
             {railActions ? (
               <ol className="a4-actions">
@@ -115,7 +115,7 @@ export default function UpstreamInterface({ step }: ChapterStepProps) {
           >
             <header className="a4-rail-head">
               <span className="a4-rail-kicker">阅读项三 · 这一段在讲什么</span>
-              <span className="a4-rail-tag">{railResponsibility ? "责任关系" : "待收束"}</span>
+              <span className="a4-rail-tag">{railResponsibility ? "责任关系" : ""}</span>
             </header>
             {railResponsibility ? (
               <div className="a4-responsibility">

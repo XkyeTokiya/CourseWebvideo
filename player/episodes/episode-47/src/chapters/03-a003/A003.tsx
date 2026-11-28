@@ -103,7 +103,6 @@ export default function A003Chapter({ step }: ChapterStepProps) {
               </p>
               <span className="a3-note-foot">变更 · 删除 · 查询 · 运营统计</span>
             </div>
-            <span className="a3-note-ghost">待展开</span>
           </aside>
         </div>
 
@@ -141,7 +140,6 @@ export default function A003Chapter({ step }: ChapterStepProps) {
               </p>
               <span className="a3-note-foot">生命周期之外的一条边界</span>
             </div>
-            <span className="a3-note-ghost">待展开</span>
           </aside>
         </div>
       </div>

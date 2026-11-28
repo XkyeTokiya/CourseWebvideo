@@ -51,7 +51,7 @@ export default function ExistingSystems({ step }: ChapterStepProps) {
                   className={`es-slot-empty ${i === 0 ? "es-slot-a" : "es-slot-b"}`}
                   aria-hidden="true"
                 >
-                  <span className="mono">系统带 · 待补</span>
+                  <span className="mono" />
                 </div>
                 <article className={`es-sys card ${i === 0 ? "es-qts" : "es-mes"}`}>
                   <span className="es-sys-tag mono">{sys.tag}</span>

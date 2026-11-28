@@ -60,7 +60,6 @@ export default function A006Chapter({ step }: ChapterStepProps) {
           ) : (
             <div className="a6-ghost">
               <span className="a6-ghost-tag">身份凭证</span>
-              <span className="a6-ghost-text">类比 · 待展开</span>
             </div>
           )}
         </section>

@@ -138,7 +138,7 @@ export default function A007({ step }: ChapterStepProps) {
           })}
         </section>
 
-        <section className={`a7-boundary${final ? " is-final" : " is-pending"}`} aria-label={final ? "部署边界" : "部署边界位，待确认"}>
+        <section className={`a7-boundary${final ? " is-final" : " is-pending"}`} aria-label={final ? "部署边界" : "部署边界位"}>
           {final ? (
             <>
               <span className="a7-boundary-label">部署边界</span>
@@ -148,7 +148,6 @@ export default function A007({ step }: ChapterStepProps) {
           ) : (
             <div className="a7-boundary-pending">
               <span className="a7-boundary-label is-pending">部署边界</span>
-              <span className="a7-boundary-pending-text">组件与呈现方式 · 待确认</span>
               <span className="a7-boundary-pending-dots" aria-hidden>
                 ···
               </span>

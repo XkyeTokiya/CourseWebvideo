@@ -99,9 +99,7 @@ export default function A008Chapter({ step }: ChapterStepProps) {
                 的信息，在相应的语境里<strong>保持关联</strong>
               </p>
             </div>
-          ) : (
-            <p className="rr-band-ghost-text">语境关联 · 待落位</p>
-          )}
+          ) : null}
         </section>
 
         {/* 段 3：线索识别带（拍 2 随关联带落位） */}
@@ -120,14 +118,11 @@ export default function A008Chapter({ step }: ChapterStepProps) {
                 </span>
               ))}
             </div>
-          ) : (
-            <p className="rr-band-ghost-text">线索识别 · 待落位</p>
-          )}
+          ) : null}
         </section>
 
         {/* 段 4：末态结果区（拍 3 收底，exact S047） */}
         <div className={`rr-goal${goalOn ? " is-on" : ""}`} aria-hidden={!goalOn}>
-          <p className="rr-goal-ghost">目标 · 待收底</p>
           <div className="rr-goal-plate card-glass">
             <span className="rr-goal-kicker">它的目标</span>
             <div className="rr-goal-lines">

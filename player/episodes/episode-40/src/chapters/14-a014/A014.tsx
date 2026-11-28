@@ -64,7 +64,6 @@ export default function A014Chapter({ step }: ChapterStepProps) {
           ) : (
             <div className="a14-ghost">
               <span className="a14-ghost-tag">分工回顾</span>
-              <span className="a14-ghost-text">按层回看 · 待展开</span>
             </div>
           )}
         </aside>

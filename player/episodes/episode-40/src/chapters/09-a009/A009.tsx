@@ -71,9 +71,7 @@ export default function A009Chapter({ step }: ChapterStepProps) {
                   现场数据经载体进入服务侧，再由业务云组织成应用可用的形式
                 </p>
               </>
-            ) : (
-              <span className="a9-route-ghost">数据方向 · 待展开</span>
-            )}
+            ) : null}
           </div>
 
           <div className={`a9-route${stateIndex >= 2 ? " is-on" : ""}`}>
@@ -99,9 +97,7 @@ export default function A009Chapter({ step }: ChapterStepProps) {
                   用户按标识发起请求，服务侧依据标识与数据的对应关系定位数据
                 </p>
               </>
-            ) : (
-              <span className="a9-route-ghost">查询方向 · 待展开</span>
-            )}
+            ) : null}
           </div>
         </aside>
       </div>

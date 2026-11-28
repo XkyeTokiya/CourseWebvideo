@@ -113,7 +113,7 @@ export default function DataFoundation({ step }: ChapterStepProps) {
               >
                 <div className="a2-card-top">
                   <span className="a2-card-idx hero-num">{item.no}</span>
-                  <span className="a2-card-tag">{scoped ? "数据对象" : "待展开"}</span>
+                  <span className="a2-card-tag">{scoped ? "数据对象" : ""}</span>
                 </div>
                 <span className="a2-card-glyph" aria-hidden>
                   <DataGlyph kind={item.kind} />

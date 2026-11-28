@@ -88,7 +88,6 @@ export default function A004Chapter({ step }: ChapterStepProps) {
           ) : (
             <div className="a4-boundary-ghost">
               <span className="a4-boundary-ghost-tag">终端定位</span>
-              <span className="a4-boundary-ghost-text">边界 · 待展开</span>
             </div>
           )}
         </section>

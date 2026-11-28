@@ -105,9 +105,6 @@ export default function A004({ step }: ChapterStepProps) {
           className={`rsc-card card${cardTwo ? "" : " is-ghost"}`}
           data-card="direction"
         >
-          <span className="rsc-ghosttag" aria-hidden>
-            资源账 · 待展开
-          </span>
           <div className="rsc-card-inner" aria-hidden={!cardTwo}>
             <div className="rsc-card-top">
               <span className="rsc-num hero-num">02</span>
@@ -142,9 +139,6 @@ export default function A004({ step }: ChapterStepProps) {
           className={`rsc-card card${cardThree ? "" : " is-ghost"}`}
           data-card="responsibility"
         >
-          <span className="rsc-ghosttag" aria-hidden>
-            资源账 · 待展开
-          </span>
           <div className="rsc-card-inner" aria-hidden={!cardThree}>
             <div className="rsc-card-top">
               <span className="rsc-num hero-num">03</span>

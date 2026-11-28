@@ -129,9 +129,6 @@ export default function A001Chapter({ step }: ChapterStepProps) {
             {/* 生产系统·外部源：未落位时保留虚线空槽 */}
             <g className="op-src-b-ghost">
               <rect x="6" y="280" width="316" height="180" rx="14" />
-              <text x="164" y="378" textAnchor="middle">
-                待落位
-              </text>
             </g>
             <g className="op-src-b" aria-hidden="true">
               <rect x="14" y="288" width="316" height="180" rx="14" className="op-plate-shadow" />
@@ -213,7 +210,7 @@ export default function A001Chapter({ step }: ChapterStepProps) {
 
       {/* 问题收束区：ghost 槽位常驻，末拍 plate 落位 */}
       <div className="op-question" aria-hidden={!questionOn}>
-        <p className="op-question-ghost">本集问题 · 待收束</p>
+        <p className="op-question-ghost" />
         <div className="op-question-plate card-glass">
           <div className="op-question-main">
             <p className="op-question-kicker">本集问题</p>

@@ -132,9 +132,7 @@ export default function PerformanceEvidence({ step }: ChapterStepProps) {
                 </p>
                 <span className="a7-prov-stamp">按适用标准确定</span>
               </>
-            ) : (
-              <span className="a7-prov-tag">典型指标 · 待确认归属</span>
-            )}
+            ) : null}
           </div>
         </section>
 
@@ -149,7 +147,7 @@ export default function PerformanceEvidence({ step }: ChapterStepProps) {
               >
                 <div className="a7-card-top">
                   <span className="a7-card-no hero-num">{item.no}</span>
-                  <span className="a7-card-kicker">{filled ? item.kicker : "待展开"}</span>
+                  <span className="a7-card-kicker">{filled ? item.kicker : ""}</span>
                 </div>
                 {filled ? (
                   <>

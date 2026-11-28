@@ -134,7 +134,7 @@ export default function A006Chapter({ step }: ChapterStepProps) {
 
       {/* 底部结论条：不能只依靠一次性统计（R007 收束） */}
       <div className="it-takeaway" aria-hidden={!takeawayOn}>
-        <p className="it-takeaway-ghost">结论 · 待收束</p>
+        <p className="it-takeaway-ghost" />
         <div className="it-takeaway-plate card-glass">
           <span className="it-takeaway-kicker">正因为这样</span>
           <p className="it-takeaway-hero">

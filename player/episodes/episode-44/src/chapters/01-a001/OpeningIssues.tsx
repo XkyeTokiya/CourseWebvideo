@@ -112,7 +112,7 @@ export default function OpeningIssues({ step }: ChapterStepProps) {
               >
                 <div className="a1-card-top">
                   <span className="a1-card-idx hero-num">{issue.no}</span>
-                  <span className="a1-card-state">{cardsFilled ? "验收问题" : "待展开"}</span>
+                  <span className="a1-card-state">{cardsFilled ? "验收问题" : ""}</span>
                 </div>
                 {cardsFilled ? (
                   <div className="a1-card-body">
@@ -124,9 +124,7 @@ export default function OpeningIssues({ step }: ChapterStepProps) {
                       <IssueGlyph kind={issue.glyph} />
                     </span>
                   </div>
-                ) : (
-                  <p className="a1-card-empty">问题待落位</p>
-                )}
+                ) : null}
               </li>
             ))}
           </ol>
@@ -149,7 +147,7 @@ export default function OpeningIssues({ step }: ChapterStepProps) {
               <span className="a1-position-title">
                 {cardsFilled ? "二级节点 · 承上启下" : "二级节点 · 角色位置"}
               </span>
-              <span className="a1-position-tag">{cardsFilled ? "向上 / 向下" : "待标出"}</span>
+              <span className="a1-position-tag">{cardsFilled ? "向上 / 向下" : ""}</span>
             </header>
             {cardsFilled ? (
               <div className="a1-position-body">

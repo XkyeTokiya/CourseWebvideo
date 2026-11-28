@@ -69,9 +69,7 @@ export default function A001Chapter({ step }: ChapterStepProps) {
       <div className="a1-main">
         <figure className="a1-media">
           <div className="a1-photo-wrap">
-            <p className={`a1-ghost a1-media-ghost${recordsOn ? " is-off" : ""}`} aria-hidden="true">
-              现场语境图 · 待落位
-            </p>
+            <p className={`a1-ghost a1-media-ghost${recordsOn ? " is-off" : ""}`} aria-hidden="true" />
             <div className="a1-photo card">
               <img src={m001} alt="设备与多系统记录核对现场（占位图，原图待提供）" />
               <span className="a1-photo-tag">现场图 · 原图待提供</span>
@@ -84,9 +82,7 @@ export default function A001Chapter({ step }: ChapterStepProps) {
         </figure>
 
         <div className="a1-records">
-          <p className={`a1-ghost a1-records-ghost${recordsOn ? " is-off" : ""}`} aria-hidden="true">
-            同一台设备的三套记录 · 待落位
-          </p>
+          <p className={`a1-ghost a1-records-ghost${recordsOn ? " is-off" : ""}`} aria-hidden="true" />
 
           <div className="a1-compare">
             {SYSTEMS.map((s, i) => (
@@ -125,9 +121,7 @@ export default function A001Chapter({ step }: ChapterStepProps) {
       </div>
 
       <footer className="a1-footer">
-        <p className="a1-ghost a1-q-ghost" aria-hidden="true">
-          问题收束 · 待落位
-        </p>
+        <p className="a1-ghost a1-q-ghost" aria-hidden="true" />
         <div className="a1-q-plate card">
           <p className="a1-q-lead">
             数据已经采集，为什么还不能自然成为可以跨系统、跨企业利用的数据要素？

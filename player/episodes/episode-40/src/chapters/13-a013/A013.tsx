@@ -68,9 +68,7 @@ export default function A013Chapter({ step }: ChapterStepProps) {
                       {target}
                     </span>
                   ))
-                ) : (
-                  <span className="a13-target-ghost">职责层 · 待定位</span>
-                )}
+                ) : null}
               </div>
               <div className="a13-boundary-cell" aria-hidden={!closed} />
             </div>

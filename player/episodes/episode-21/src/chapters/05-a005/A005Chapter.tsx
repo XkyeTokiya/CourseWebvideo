@@ -64,7 +64,7 @@ export default function A005Chapter({ step }: ChapterStepProps) {
 
         {/* 侧栏解释注记：只说明价值密度低，不点亮任一特征带 */}
         <aside className={`gp-side${noteOn ? " is-on" : ""}`} aria-hidden={!noteOn}>
-          <p className="gp-side-ghost">解释注记 · 待落位</p>
+          <p className="gp-side-ghost" />
           <div className="gp-side-card card">
             <p className="gp-side-kicker">价值密度低 · 怎么理解</p>
             <figure className="gp-contrast" aria-label="大量记录里分散着少量有价值的线索">

@@ -85,7 +85,6 @@ export default function A010Chapter({ step }: ChapterStepProps) {
 
           {/* 汇总导轨 2：汇集处理带（拍 2 落位，exact S058） */}
           <section className={`sm-assembly card${assemblyOn ? " is-on" : ""}`} aria-hidden={!assemblyOn}>
-            <p className="sm-assembly-ghost-text">局部记录之后 · 待落位</p>
             {assemblyOn && (
               <>
                 <p className="sm-assembly-line">
@@ -114,7 +113,6 @@ export default function A010Chapter({ step }: ChapterStepProps) {
 
           {/* 末行判断（拍 3，exact S060） */}
           <div className={`sm-final${boundaryOn ? " is-on" : ""}`} aria-hidden={!boundaryOn}>
-            <p className="sm-final-ghost-text">末行判断 · 待收束</p>
             {boundaryOn && (
               <div className="sm-final-plate card-glass">
                 <span className="sm-final-kicker">今天我们界定的</span>

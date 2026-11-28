@@ -154,9 +154,7 @@ export default function A004Chapter({ step }: ChapterStepProps) {
           <p
             className={`a4-ghost a4-q-ghost${questionsOn ? " is-off" : ""}`}
             aria-hidden="true"
-          >
-            两个确认 · 待落位
-          </p>
+          />
           <article
             className="a4-qcard card"
             style={{ "--a4-q": "0" } as CSSProperties}
@@ -177,9 +175,7 @@ export default function A004Chapter({ step }: ChapterStepProps) {
           <p
             className={`a4-ghost a4-side-ghost${codeOn ? " is-off" : ""}`}
             aria-hidden="true"
-          >
-            标识编码 · 待落位
-          </p>
+          />
           <section className="a4-side-card card">
             <p className="a4-side-cap">标识编码</p>
 

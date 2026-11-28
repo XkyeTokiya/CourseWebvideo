@@ -49,7 +49,6 @@ export default function A008Chapter({ step }: ChapterStepProps) {
           ) : (
             <div className="a8-note-ghost">
               <span>寻址含义</span>
-              <span>待展开</span>
             </div>
           )}
         </aside>

@@ -56,9 +56,6 @@ export default function SummaryAnchor({ step }: ChapterStepProps) {
             </figure>
 
             <section className="sa-anchor card" aria-label="不变锚点：同一个可关联身份">
-              <div className="sa-slot mono" aria-hidden="true">
-                待补
-              </div>
               <p className="sa-not-tag">
                 <span className="sa-tag-chip mono">多贴一个标签</span>
                 <span className="sa-not-tag-text serif-cn">不靠多贴一个标签</span>

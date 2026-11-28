@@ -172,8 +172,6 @@ export default function A002PassiveEntry({ step }: ChapterStepProps) {
               <span className="a2-path-tag">逐层交接</span>
             </div>
 
-            <p className="a2-path-idle">读取路径待接入</p>
-
             <div className="a2-path-chain">
               <div className="a2-path-node">
                 <span className="a2-node-index hero-num">01</span>

@@ -108,9 +108,7 @@ export default function A003Chapter({ step }: ChapterStepProps) {
         <p
           className={`a3-ghost a3-feat-ghost${featuresOn ? " is-off" : ""}`}
           aria-hidden="true"
-        >
-          七项特性 · 待落位
-        </p>
+        />
 
         <div className="a3-feat-band card">
           <FeatureRow tokens={ROW_1} multOn={multOn} />
@@ -130,9 +128,7 @@ export default function A003Chapter({ step }: ChapterStepProps) {
       </section>
 
       <footer className="a3-footer">
-        <p className="a3-ghost a3-take-ghost" aria-hidden="true">
-          方向判断 · 待落位
-        </p>
+        <p className="a3-ghost a3-take-ghost" aria-hidden="true" />
         <div className="a3-take-plate card">
           <p className="a3-take-lead">这些特性概括的是</p>
           <p className="a3-take-line">

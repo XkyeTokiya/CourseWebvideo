@@ -130,9 +130,7 @@ export default function A005Chapter({ step }: ChapterStepProps) {
                 </div>
                 <p className="a5-item-foot">联网承载可由终端提供</p>
               </div>
-            ) : (
-              <p className="a5-item-ghost">能力 · 待展开</p>
-            )}
+            ) : null}
           </article>
         </aside>
       </div>

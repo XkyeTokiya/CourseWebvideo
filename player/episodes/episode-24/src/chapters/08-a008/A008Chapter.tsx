@@ -58,9 +58,7 @@ export default function A008Chapter({ step }: ChapterStepProps) {
             <p
               className={`a8-ghost a8-inst-ghost${instituteOn ? " is-off" : ""}`}
               aria-hidden="true"
-            >
-              制度边界 · 待落位
-            </p>
+            />
             <section className="a8-col card a8-inst" aria-label="制度边界">
               <p className="a8-cap">02 · 制度边界</p>
               <p className="a8-claim">
@@ -76,9 +74,7 @@ export default function A008Chapter({ step }: ChapterStepProps) {
           <p
             className={`a8-ghost a8-thesis-ghost${thesisOn ? " is-off" : ""}`}
             aria-hidden="true"
-          >
-            判断 · 待落位
-          </p>
+          />
           <div className="a8-thesis-plate card">
             <p className="a8-thesis-text">标识体系是必要的基础，但不是价值释放的全部条件</p>
           </div>

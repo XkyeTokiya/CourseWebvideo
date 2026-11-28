@@ -98,7 +98,6 @@ export default function A007Chapter({ step }: ChapterStepProps) {
               <p className="pc-chain-name">存储</p>
               <ChainCheck />
             </div>
-            {!storageOn && <p className="pc-chain-ghost-text">采集之后 · 待落位</p>}
             {storageOn && (
               <p className="pc-chain-line">采集之后要存储，把必要的<strong>时间和对象上下文</strong>保留住</p>
             )}
@@ -111,7 +110,6 @@ export default function A007Chapter({ step }: ChapterStepProps) {
               <p className="pc-chain-name">价值环节</p>
               <ChainCheck />
             </div>
-            {!valueOn && <p className="pc-chain-ghost-text">存储之后 · 待落位</p>}
             {valueOn && (
               <>
                 <div className="pc-value-chips">

@@ -61,9 +61,7 @@ export default function A009Chapter({ step }: ChapterStepProps) {
           <p
             className={`a9-q-ghost${questionsOn ? " is-off" : ""}`}
             aria-hidden="true"
-          >
-            三个问题 · 待落位
-          </p>
+          />
           <ol className="a9-questions">
             {QUESTIONS.map((q, i) => (
               <li key={q} style={{ "--a9-i": String(i) } as CSSProperties}>

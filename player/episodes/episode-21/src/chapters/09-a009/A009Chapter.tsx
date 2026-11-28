@@ -63,7 +63,7 @@ export default function A009Chapter({ step }: ChapterStepProps) {
 
       {/* 环节推进条：三环节 → 一步步走向价值（S054 exact） */}
       <div className={`vd-enabler${enablersOn ? " is-on" : ""}`} aria-hidden={!enablersOn}>
-        <p className="vd-enabler-ghost">环节支撑 · 待落位</p>
+        <p className="vd-enabler-ghost" />
         <div className="vd-enabler-plate card">
           <div className="vd-enabler-chips">
             {ENABLERS.map((e, i) => (
@@ -88,7 +88,7 @@ export default function A009Chapter({ step }: ChapterStepProps) {
 
       {/* 末行判断（拍 3，S055 reference） */}
       <div className={`vd-effort${effortOn ? " is-on" : ""}`} aria-hidden={!effortOn}>
-        <p className="vd-effort-ghost">末行判断 · 待收束</p>
+        <p className="vd-effort-ghost" />
         <div className="vd-effort-plate card-glass">
           <span className="vd-effort-kicker">要记住</span>
           <p className="vd-effort-hero">

@@ -67,7 +67,7 @@ export default function RecursiveExchange({ step }: ChapterStepProps) {
         <section className={`a5-protocol${protocolSet ? " is-on" : ""}`}>
           <header className="a5-protocol-head">
             <span className="a5-protocol-kicker">目标区 · 2021 年建设导则 · 通信协议要求</span>
-            <span className="a5-protocol-tag">{protocolSet ? "至少一种" : "待展开"}</span>
+            <span className="a5-protocol-tag">{protocolSet ? "至少一种" : ""}</span>
           </header>
           {protocolSet ? (
             <div className="a5-protocol-body">

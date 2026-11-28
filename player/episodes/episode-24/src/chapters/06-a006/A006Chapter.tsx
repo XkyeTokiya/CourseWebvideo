@@ -77,9 +77,7 @@ export default function A006Chapter({ step }: ChapterStepProps) {
       <div className="a6-layers">
         <div className={`a6-layer${layer1On ? " is-on" : ""}`}>
           <span className="a6-idx">01</span>
-          <span className="a6-layer-ghost" aria-hidden="true">
-            待落位
-          </span>
+          <span className="a6-layer-ghost" aria-hidden="true" />
           <div className="a6-layer-body">
             <span className="a6-layer-cap">第一层</span>
             <span className="a6-layer-text">
@@ -90,9 +88,7 @@ export default function A006Chapter({ step }: ChapterStepProps) {
 
         <div className={`a6-layer${layer2On ? " is-on" : ""}`}>
           <span className="a6-idx">02</span>
-          <span className="a6-layer-ghost" aria-hidden="true">
-            待落位
-          </span>
+          <span className="a6-layer-ghost" aria-hidden="true" />
           <div className="a6-layer-body">
             <span className="a6-layer-cap">再往上</span>
             <span className="a6-layer-text">
@@ -103,9 +99,7 @@ export default function A006Chapter({ step }: ChapterStepProps) {
       </div>
 
       <footer className={`a6-goal${goalOn ? " is-on" : ""}`}>
-        <p className="a6-goal-slot" aria-hidden="true">
-          目标 · 待落位
-        </p>
+        <p className="a6-goal-slot" aria-hidden="true" />
         <div className="a6-goal-plate card">
           <span className="a6-goal-cap">有了这两层</span>
           <span className="a6-goal-text">

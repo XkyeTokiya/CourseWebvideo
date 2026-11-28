@@ -117,9 +117,7 @@ export default function A005Chapter({ step }: ChapterStepProps) {
         <p
           className={`a5-ghost a5-div-ghost${divisionOn ? " is-off" : ""}`}
           aria-hidden="true"
-        >
-          标识与解析 · 待落位
-        </p>
+        />
 
         <article className="a5-role card" style={{ "--a5-r": "0" } as CSSProperties}>
           <div className="a5-role-head">
@@ -151,9 +149,7 @@ export default function A005Chapter({ step }: ChapterStepProps) {
         <p
           className={`a5-ghost a5-base-ghost${baseOn ? " is-off" : ""}`}
           aria-hidden="true"
-        >
-          服务基础 · 待落位
-        </p>
+        />
         <div className="a5-base-inner">
           <div className="a5-base-band">
             <span className="a5-base-name">标识注册 + 解析服务</span>
@@ -179,9 +175,7 @@ export default function A005Chapter({ step }: ChapterStepProps) {
         <p
           className={`a5-ghost a5-result-ghost${resultOn ? " is-off" : ""}`}
           aria-hidden="true"
-        >
-          互通共享基础 · 待落位
-        </p>
+        />
         <div className="a5-result-plate card">
           <p className="a5-result-cap">跨系统的能力 · 建立在这一层上</p>
           <div className="a5-result-row">

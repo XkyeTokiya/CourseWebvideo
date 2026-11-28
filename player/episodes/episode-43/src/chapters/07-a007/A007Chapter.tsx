@@ -63,9 +63,7 @@ export default function A007Chapter({ step }: ChapterStepProps) {
       </div>
 
       <div className={`a7-pivot-wrap${opened ? " is-on" : ""}`}>
-        <div className="a7-pivot-ghost" aria-hidden={opened}>
-          <span>部署模式 · 待定义</span>
-        </div>
+        <div className="a7-pivot-ghost" aria-hidden={opened} />
 
         <div className={`a7-pivot${opened ? " is-on" : ""}`} aria-hidden={!opened}>
           <span className="a7-pivot-tag">部署模式</span>

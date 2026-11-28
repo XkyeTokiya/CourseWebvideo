@@ -134,7 +134,7 @@ export default function A002Chapter({ step }: ChapterStepProps) {
 
         {/* 右区：数据集合的覆盖边界（U004），未点亮时保留 ghost 槽位 */}
         <div className="df-right">
-          <p className="df-set-ghost">覆盖范围 · 待点亮</p>
+          <p className="df-set-ghost" />
           <section className="df-set" aria-label="数据集合覆盖范围">
             <p className="df-set-cap">数据集合 · 覆盖范围</p>
             <div className="df-set-row">
@@ -171,7 +171,7 @@ export default function A002Chapter({ step }: ChapterStepProps) {
 
       {/* 底部判断条：双排除标记（U005，exact S014） */}
       <div className="df-thesis" aria-hidden={!thesisOn}>
-        <p className="df-thesis-ghost">排除口径 · 待收束</p>
+        <p className="df-thesis-ghost" />
         <div className="df-thesis-plate card-glass">
           <span className="df-thesis-kicker">所以 · 排除口径</span>
           <p className="df-thesis-line">

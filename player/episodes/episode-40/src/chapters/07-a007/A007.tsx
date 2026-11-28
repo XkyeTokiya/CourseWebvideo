@@ -66,9 +66,7 @@ export default function A007Chapter({ step }: ChapterStepProps) {
                   <span className="a7-station-name">{station.name}</span>
                   <p className="a7-station-duty">{station.duty}</p>
                 </>
-              ) : (
-                <span className="a7-station-ghost">下一段 · 待接入</span>
-              )}
+              ) : null}
             </article>
           );
         })}

@@ -183,7 +183,6 @@ export default function ShortlistDirections({ step }: ChapterStepProps) {
               ) : (
                 <div className="sd-slot">
                   <span className="sd-slot-id">{d.id}</span>
-                  <span className="sd-slot-label">候选方向 · 待落位</span>
                 </div>
               )}
             </li>

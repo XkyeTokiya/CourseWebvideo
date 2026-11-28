@@ -119,7 +119,6 @@ export default function A001({ step }: ChapterStepProps) {
                 能不能拿到
               </p>
               <span className="a1-socket-note">
-                <span className="a1-note-open">待接入</span>
                 <span className="a1-note-resolved">沿链回到请求方</span>
               </span>
             </div>

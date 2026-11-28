@@ -56,7 +56,7 @@ export default function RepairTraceback({ step }: ChapterStepProps) {
             {/* 摘要栏空槽（step1 待补，逐栏被内容补齐，非消失） */}
             <div className="rt-colbox">
               <div className="rt-slot rt-slot-1" aria-hidden="true">
-                <span className="mono">记录摘要 · 待补</span>
+                <span className="mono" />
               </div>
 
               {/* U020 · 前栏：核对与调档（R013 sequence：核对→调出→三类记录） */}
@@ -92,7 +92,7 @@ export default function RepairTraceback({ step }: ChapterStepProps) {
 
             <div className="rt-colbox">
               <div className="rt-slot rt-slot-2" aria-hidden="true">
-                <span className="mono">记录摘要 · 待补</span>
+                <span className="mono" />
               </div>
 
               {/* U021 · 后栏：真实性判断 + 查询入口边界（S038 方向，step4 补入） */}
@@ -151,7 +151,7 @@ export default function RepairTraceback({ step }: ChapterStepProps) {
           <div className="rt-prod">
             <span className="rt-prod-tag mono">延伸回查 · 生产侧</span>
             <div className="rt-prod-slot" aria-hidden="true">
-              <span className="mono">追溯要点 · 待补</span>
+              <span className="mono" />
             </div>
             <div className="rt-chain">
               <div className="rt-chain-row">
