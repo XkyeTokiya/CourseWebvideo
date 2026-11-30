@@ -27,7 +27,7 @@
 | A009 | S-A009 — 左侧回到调用场景的收束图，右侧两条总结轨道；底部判断条在最后一步收束核心判断 | image-with-summary-rail | 4 | ~47s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~15s）
 
 <!-- CHAPTER:A001:BEGIN tx=fd0f818c87b60939 -->
 ## 1. a001 — 二级节点 OpenAPI：一次请求包含什么（3 steps · ~27s）

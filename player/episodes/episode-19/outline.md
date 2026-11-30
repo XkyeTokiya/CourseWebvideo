@@ -29,7 +29,7 @@
 | A011 | S-A011 — 四步轨道页：四步沿线性轨道按先后落位，收束判断区收拢"选的是边界与责任"的全片结论，构成"四步轨道 → 判断"的收束页 | linear-steps-with-takeaway | 2 | ~29s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~20s）
 
 <!-- CHAPTER:A001:BEGIN tx=5be99b3244450fd7 -->
 ## 1. opening-title — 开场标题（1 step · ~4s）

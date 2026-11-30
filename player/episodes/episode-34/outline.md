@@ -34,7 +34,7 @@
 | A016 | S-A016 — 两张并列规律卡（不靠接触 / 多标签连续识别），下方预留判断位，由强调页承接。 | parallel-cards-with-takeaway | 3 | ~26s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~20s）
 
 <!-- CHAPTER:A001:BEGIN tx=6d404fc56f97f1c9 -->
 ## 1. a001 — 一批货经过识读区（3 steps · ~21s）

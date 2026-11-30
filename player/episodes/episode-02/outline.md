@@ -31,7 +31,7 @@
 | A014 | `image-with-summary-rail` | 编号 summary 阅读 | `persistent-media-reading` | 主图 + 编号 summary rail（基础—两组模式—条件） | final-judgment 槽 | M004（placeholder） | 与 A013 不同：回到媒体 + 编号 rail，五类分组呈现 |
 | A015 | `image-with-insight-rail` | 回顾式 rail 阅读 | `persistent-media-reading` | 主图与 A001 结果对照 + 三条回顾 rail | 第三项即全集终点 + `K-A015-01` accent | M005（placeholder） | 与 A014 不同：rail 改回顾三组；媒体与 A001 形成结果对照 |
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~18s）
 
 - 无口播，不进入正文统计。正式内容已从共享库 `episodes/_shared/covers/episode-02-cover.json` 原样复制到实例 `src/data/cover.json`；组件映射 `course` / `module` / `task` / `point` / `lede` / `chips` 并忽略 `style`。
 

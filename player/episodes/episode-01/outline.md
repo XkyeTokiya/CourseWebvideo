@@ -27,7 +27,7 @@
 | A010 | `split-compare-with-thesis` | 两个否定边界对照 | `compare-and-reweight` | 左右两大卡（边界一/边界二）+ 底部正面条件条 | 底部正面条件（并入末拍） | none | 与 A009 不同：定义文字带改为否定×2 对照卡 |
 | A011 | `image-with-summary-rail` | 回扣收束 | `ordered-progression` | 一侧协同场景图 + 四条编号总结带 + 最终判断 | `K-A011-01` accent（替代底部判断条） | M004 | 与 A010 不同：回到媒体 + 编号带收束；媒体与开场区分 |
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~16s）
 
 - 无口播，不进入正文统计。内容来自实例 `src/data/cover.json`（字段 `course` / `module` / `task` / `point` / `lede` / `chips`；源 JSON 未提供，Checkpoint Plan 时标记待提供）。
 

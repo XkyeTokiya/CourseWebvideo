@@ -8,6 +8,11 @@ import {
   parseVisualRoughV4,
   VISUAL_ROUGH_SCHEMA,
 } from "./courseplay-handoff.mjs";
+import {
+  narratedCoverHeading,
+  readCoverNarrationFile,
+  SILENT_COVER_HEADING,
+} from "./cover-narration.mjs";
 
 const ERROR_MESSAGES = {
   PHASE1_INPUT_MISSING: "必需输入不存在或无法解析。",
@@ -19,6 +24,7 @@ const ERROR_MESSAGES = {
   PHASE1_ARTIFACT_CONFLICT: "现有 script/outline 既不是原始模板，也不是可恢复的模块化格式。",
   PHASE1_BEAT_STEP_MISMATCH: "script Beat 与 outline step 不一致。",
   PHASE1_REFERENCE_UNKNOWN: "outline 丢失必要关系或引用了当前章节未知的稳定 ID。",
+  PHASE1_COVER_NARRATION_INVALID: "可选封面口播输入不符合 cover-narration/v1 结构。",
   PHASE1_INCOMPLETE: "仍有章节未完整提交，不能 finalize。",
   PHASE1_TOOL_DEFECT: "Phase 1 runner 出现未登记异常。",
 };
@@ -91,6 +97,7 @@ function standardPaths(root, episodeId) {
     project: path.join(episodeDir, "project.json"),
     aPage: path.join(inputsDir, `${episodeId}-a-page.json`),
     visualRough: path.join(inputsDir, `${episodeId}-visual-rough.md`),
+    approvedCoverNarration: path.join(inputsDir, "approved-cover-narration.txt"),
     outline: path.join(episodeDir, "outline.md"),
     script: path.join(episodeDir, "script.md"),
     templateOutline: path.join(root, "templates", "episode", "outline.md"),
@@ -182,7 +189,18 @@ export async function preflightPhase1({ root = process.cwd(), episodeId }) {
       fail("PHASE1_SOURCE_INTEGRITY", "approved_text", "ordered pages[].nx", aPage.approved_text);
     }
   }
-  return { files, project, projectText, aPage, aPageText, roughText, approvedText, ...core };
+  // 可选正式输入：封面口播。缺失时保持 legacy 静默 15s 封面。
+  const cover = await readCoverNarrationFile(files.approvedCoverNarration);
+  if (cover.issues.length) {
+    fail(
+      "PHASE1_COVER_NARRATION_INVALID",
+      relative(files.root, files.approvedCoverNarration),
+      "UTF-8 单自然段封面口播（无空行、无 ---、无 marker）",
+      cover.issues,
+    );
+  }
+  const coverNarration = cover.present ? { text: cover.text, timing: cover.timing } : null;
+  return { files, project, projectText, aPage, aPageText, roughText, approvedText, coverNarration, ...core };
 }
 
 async function atomicWrite(file, content, faultAt, options = {}) {
@@ -207,9 +225,12 @@ function scriptShell(pages) {
   return `# Video Script\n\n${sections}\n`;
 }
 
-function outlineShell(pages) {
+function outlineShell(pages, coverNarration) {
+  const coverHeading = coverNarration
+    ? narratedCoverHeading(coverNarration.timing.target_seconds)
+    : SILENT_COVER_HEADING;
   const sections = pages.map((page, index) => `${chapterBegin(page.a_id)}\n## ${index + 1}. ${page.a_id.toLowerCase()} — pending（0 steps · ~0s）\n\n**A-page / Chapter**：\`${page.a_id}\`\n\n<!-- CHAPTER-CONTENT: pending -->\n${chapterEnd(page.a_id)}`).join("\n\n");
-  return `# Video Outline\n\n${globalBegin("metadata")}\n> **编译状态**：in-progress\n> **主题**：pending（Checkpoint Plan 待选）\n> **章节**：${pages.length}\n${globalEnd("metadata")}\n\n## 整集视觉调度\n\n${globalBegin("schedule")}\n<!-- GLOBAL-CONTENT: pending -->\n${globalEnd("schedule")}\n\n## 0. cover — 封面（1 silent step · fixed 15s）\n\n${sections}\n\n## 素材清单\n\n${globalBegin("materials")}\n<!-- GLOBAL-CONTENT: pending -->\n${globalEnd("materials")}\n`;
+  return `# Video Outline\n\n${globalBegin("metadata")}\n> **编译状态**：in-progress\n> **主题**：pending（Checkpoint Plan 待选）\n> **章节**：${pages.length}\n${globalEnd("metadata")}\n\n## 整集视觉调度\n\n${globalBegin("schedule")}\n<!-- GLOBAL-CONTENT: pending -->\n${globalEnd("schedule")}\n\n${coverHeading}\n\n${sections}\n\n## 素材清单\n\n${globalBegin("materials")}\n<!-- GLOBAL-CONTENT: pending -->\n${globalEnd("materials")}\n`;
 }
 
 function chapterRange(text, aPageId) {
@@ -381,7 +402,7 @@ async function inspectArtifacts(files, pages) {
 export async function initPhase1({ root = process.cwd(), episodeId, testFault }) {
   const input = await preflightPhase1({ root, episodeId });
   const outline = await ensureArtifact({
-    file: input.files.outline, template: input.files.templateOutline, shell: outlineShell(input.pages), pages: input.pages,
+    file: input.files.outline, template: input.files.templateOutline, shell: outlineShell(input.pages, input.coverNarration), pages: input.pages,
     label: "outline", faultAt: "after-outline-init", testFault,
   });
   const script = await ensureArtifact({
@@ -524,7 +545,12 @@ Diagnostics:
   }
   try {
     const result = await runPhase1(parseArgs(process.argv.slice(2)));
-    const output = result.files ? { episode_id: result.files.episodeId, pages: result.pages.length, status: "preflight-passed" } : result;
+    const output = result.files ? {
+      episode_id: result.files.episodeId,
+      pages: result.pages.length,
+      cover: result.coverNarration ? `narrated 1 step · ~${result.coverNarration.timing.target_seconds}s` : "silent 15s",
+      status: "preflight-passed",
+    } : result;
     console.log(JSON.stringify(output, null, 2));
   } catch (error) {
     const detail = error.detail ?? new Phase1Error("PHASE1_TOOL_DEFECT", "tool", "registered diagnostic", error.message).detail;

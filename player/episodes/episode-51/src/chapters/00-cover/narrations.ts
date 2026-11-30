@@ -1,1 +1,1 @@
-export const narrations = [""];
+export const narrations = ["一家企业准备接入标识解析，先要申请自己的企业前缀。这份申请该交给谁？提交之前，哪些资料要备齐，哪些信息要核对？"];

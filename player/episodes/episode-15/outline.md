@@ -29,7 +29,7 @@
 | A011 | S-A011 — 收束页：开场电池旅程带重现，三张职责卡并列补齐，底部判断汇合三层职责并回到身份落点 | parallel-cards-with-takeaway | 6 | ~68s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~19s）
 
 <!-- CHAPTER:A001:BEGIN tx=b233931a49ec7381 -->
 ## 1. 01-identity-question — 片头与开场情境（6 steps · ~51s）

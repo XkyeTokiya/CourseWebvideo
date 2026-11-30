@@ -1,1 +1,1 @@
-export const narrations = [""];
+export const narrations = ["安全不能靠一两件防护设备顶住，二级节点的防护得整体看。基础设施、网络、应用、数据、安全管理，自建机房还多一层物理环境，每一层都要有对应措施。"];

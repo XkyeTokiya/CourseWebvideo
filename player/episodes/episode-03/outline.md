@@ -37,7 +37,7 @@
 
 相邻页配方两两不同；无相邻页仅替换文字而复用同一主构图、卡片比例与强调机制的情况（A005/A007 同配方但不相邻，且 A007 的收束判断切至 accent）。
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~16s）
 
 - 无口播 silent step；Auto 模式固定 15 秒后推进，手动模式可点击或按键推进；不计入正文 narration beat、base-scene 或 A-page 统计。
 - 正式内容已从共享库 `episodes/_shared/covers/episode-03-cover.json` 原样复制到 `src/data/cover.json`（SHA-256 校验一致）；`point.title`「新型工业化」为主标题，源 JSON 无 `subtitle`，以 `lede` 作副标题说明；组件显式映射 `course / module / task / point / lede / chips` 并忽略 `style`。

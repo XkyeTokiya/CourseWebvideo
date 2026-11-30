@@ -27,7 +27,7 @@
 | A009 | S-A009 — 左侧回到开场的接入场景图（M003），右侧总结轨由上而下累加，终点落在核心判断 | image-with-summary-rail | 5 | ~55s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~20s）
 
 <!-- CHAPTER:A001:BEGIN tx=e8020e27884764df -->
 ## 1. a001 — 接入问题：前缀归谁（3 steps · ~32s）

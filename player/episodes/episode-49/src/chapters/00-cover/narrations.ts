@@ -1,1 +1,1 @@
-export const narrations = [""];
+export const narrations = ["IDHub 的标准接口，是企业节点调用标识能力的入口。身份认证和标识操作都从接口走，企业数据由 IDLink 接进来，安全与标准化靠标识内核，业务对接交给应用集成工具包。"];

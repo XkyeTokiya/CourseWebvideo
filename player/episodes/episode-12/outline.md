@@ -28,7 +28,7 @@
 | A010 | S-A048 — 不变锚点与阶段职责对照：总装工位情境回访开场，四阶段链与各系统职责在固定区对照，收束到连续性判断 | lifecycle-identity-continuity | 4 | ~41s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~19s）
 
 <!-- CHAPTER:A001:BEGIN tx=60468736a739df9e -->
 ## 1. opening-check — 开场情境页（5 steps · ~54s）

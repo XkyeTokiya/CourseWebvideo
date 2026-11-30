@@ -1,0 +1,231 @@
+/* ─────────────────────────────────────────────────────────────────────
+ * 00-cover · episode-07
+ * A courseware-style knowledge-point cover page: graph-paper stage (drawn by
+ * the shared stage pattern), navy course line, green rail, one big left block.
+ * Class prefix `e7-` keeps the chapter's styles isolated.
+ * ───────────────────────────────────────────────────────────────────── */
+
+.e7-cover {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  font-family: var(--font-display-cn);
+  color: var(--text);
+}
+
+/* ── top bar ───────────────────────────────────────────────────────── */
+
+.e7-top {
+  position: absolute;
+  inset: 86px 101px auto 99px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  animation: e7-fade 620ms ease-out both;
+}
+
+.e7-course {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 23px;
+}
+
+.e7-course-tick {
+  width: 2px;
+  height: 49px;
+  margin-top: 5px;
+  background: var(--text);
+}
+
+.e7-course-text {
+  font-size: 29px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
+.e7-course-underline {
+  position: absolute;
+  left: 25px;
+  top: 53px;
+  width: 91px;
+  height: 3px;
+  background: var(--rule);
+}
+
+/* ── module / task markers (top right) ─────────────────────────────── */
+
+.e7-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 47px;
+  padding-top: 3px;
+}
+
+.e7-meta-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+}
+
+.e7-meta-tick {
+  flex: none;
+  width: 5px;
+  height: 30px;
+  background: var(--accent);
+}
+
+.e7-meta-text {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  font-size: 27px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.e7-meta-no {
+  color: var(--accent);
+  font-weight: 800;
+  word-spacing: 6px;
+}
+
+.e7-meta-name {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.e7-meta-row--ruled::after {
+  content: "";
+  position: absolute;
+  left: 33px;
+  right: 0;
+  bottom: -26px;
+  height: 3px;
+  background: var(--rule);
+}
+
+/* ── main block ────────────────────────────────────────────────────── */
+
+.e7-main {
+  position: absolute;
+  inset: 0;
+}
+
+.e7-rail {
+  position: absolute;
+  left: 97px;
+  top: 285px;
+  width: 14px;
+  height: 433px;
+  background: var(--accent);
+  transform-origin: 50% 0;
+  animation: e7-rail-grow 700ms cubic-bezier(0.22, 0.68, 0.2, 1) 40ms both;
+}
+
+.e7-point {
+  position: absolute;
+  left: 154px;
+  top: 277px;
+  font-size: 124px;
+  letter-spacing: -2px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--accent);
+  animation: e7-rise 580ms cubic-bezier(0.22, 0.68, 0.2, 1) 120ms both;
+}
+
+.e7-point-underline {
+  position: absolute;
+  left: 165px;
+  top: 429px;
+  width: 82px;
+  height: 10px;
+  background: var(--industrial-green-line, var(--accent));
+  transform-origin: left center;
+  animation: e7-line-grow 460ms ease-out 320ms both;
+}
+
+.e7-title {
+  position: absolute;
+  left: 160px;
+  top: 478px;
+  margin: 0;
+  max-width: 1660px;
+  font-size: var(--e7-title-size, 108px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -1px;
+  color: var(--text);
+  white-space: nowrap;
+  animation: e7-rise 640ms cubic-bezier(0.22, 0.68, 0.2, 1) 220ms both;
+}
+
+/* ── keyword row ───────────────────────────────────────────────────── */
+
+.e7-chips {
+  position: absolute;
+  left: 165px;
+  top: 653px;
+  display: flex;
+  align-items: center;
+  gap: 66px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.e7-chip {
+  display: flex;
+  align-items: center;
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1;
+  white-space: nowrap;
+  color: var(--accent);
+  animation: e7-rise 480ms cubic-bezier(0.22, 0.68, 0.2, 1) both;
+}
+
+.e7-chip-text {
+  display: block;
+}
+
+.e7-chip-sep {
+  width: 4px;
+  height: 52px;
+  margin-right: 66px;
+  background: var(--industrial-green-line, var(--accent));
+}
+
+.e7-chips > .e7-chip:nth-child(1) { animation-delay: 420ms; }
+.e7-chips > .e7-chip:nth-child(2) { animation-delay: 520ms; }
+.e7-chips > .e7-chip:nth-child(3) { animation-delay: 620ms; }
+.e7-chips > .e7-chip:nth-child(4) { animation-delay: 720ms; }
+.e7-chips > .e7-chip:nth-child(5) { animation-delay: 820ms; }
+
+/* ── motion ────────────────────────────────────────────────────────── */
+
+@keyframes e7-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes e7-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes e7-rail-grow {
+  from { opacity: 0; transform: scaleY(0.35); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes e7-line-grow {
+  from { transform: scaleX(0); }
+  to { transform: none; }
+}

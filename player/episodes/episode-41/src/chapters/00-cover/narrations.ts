@@ -1,1 +1,1 @@
-export const narrations = [""];
+export const narrations = ["数据离开设备时，发送方要回答两个问题：对面到底是谁，内容会不会被读走或改掉。SM1 用对称加密守住数据机密，SM2 负责身份鉴别、会话协商和签名，两种算法各管一段。"];

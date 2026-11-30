@@ -54,7 +54,7 @@ export default function A001({ step }: ChapterStepProps) {
               src={m001}
               alt="企业评估企业节点建设模式的现场语境占位图，正式素材待提供"
             />
-            <span className="fa-media-tag">教学情境 · 匿名企业</span>
+            <span className="fa-media-tag">匿名企业场景</span>
           </div>
           <figcaption className="fa-media-caption">
             <span className="fa-media-line" aria-hidden />

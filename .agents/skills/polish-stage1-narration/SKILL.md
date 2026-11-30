@@ -13,7 +13,7 @@ description: 仅限人类明确调用。用于局部润色连续口播稿或 cou
 
 ### 连续稿模式
 
-- 口播稿：`.tmp/work/narration-pipeline/episode-XX/stage1-continuous-draft.md`
+- 口播稿：`.tmp/work/narration-pipeline/episode-XX/stage1-continuous-draft.md`（可为四节格式；本 Skill 只润色【开场导入】+【正文讲解】）
 - 事实约束：同目录 `narration-brief.json`
 
 适用于 A-page 尚未发布，或用户明确要求润色连续稿的情况。
@@ -32,6 +32,7 @@ description: 仅限人类明确调用。用于局部润色连续口播稿或 cou
 
 - 本 Skill 必须以一份既有连续稿或既有 A-page Nx 为编辑对象，输出仍是同一稿件的局部修订版。
 - 不执行 `rewrite-course-narration` 的 Brief → 新连续稿流程，不重新设计叙事问题、开场、正文结构或结尾，也不以“整体更自然”为由成段替换原稿。
+- 封面口播不属于本 Skill 的处理范围：`【封面口播】` 与 `approved-cover-narration.txt` 不在确认清单内，润色正文时不得改写、删除或顺带润色封面口播；封面口播的规则见 [cover-narration v1 契约卡](../rewrite-course-narration/references/cover-narration-v1-author-contract.md)。
 - 如果问题必须通过重排论证、替换案例、补充事实、改变内容义务或重新切分页面才能解决，将其标为“需要重写/重新编译”，停止该项润色并建议转交相应 Skill；不要在当前 Skill 内继续扩展范围。
 
 ## 共同流程

@@ -33,7 +33,7 @@
 | A015 | S-A015 — 三张卡片纵向排成一列依次点亮（共同规律、选择终点、排除外观判断），无图像，末句在末卡内收束 | parallel-cards-self-contained | 3 | ~33s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~20s）
 
 <!-- CHAPTER:A001:BEGIN tx=f1636838f9c193a0 -->
 ## 1. a001 — 收货工位：同一件货，两种候选（4 steps · ~51s）

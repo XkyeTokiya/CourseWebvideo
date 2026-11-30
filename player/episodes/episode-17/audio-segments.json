@@ -1,0 +1,242 @@
+[
+  {
+    "chapter": "cover",
+    "step": 1,
+    "text": "不同组织、行业都要给对象命名，怎么避免撞名，还能继续往下扩展？OID 把名字放进一棵树：根下分分支，分支逐级分配，完整路径从根走到最末一层，对象的归属和唯一位置就都清楚了。",
+    "audio": "cover/1.mp3"
+  },
+  {
+    "chapter": "opening",
+    "step": 1,
+    "text": "OID 编码：树状命名如何保证唯一性",
+    "audio": "opening/1.mp3"
+  },
+  {
+    "chapter": "opening",
+    "step": 2,
+    "text": "一件工业电池，会在不同组织和系统之间被反复引用。",
+    "audio": "opening/2.mp3"
+  },
+  {
+    "chapter": "opening",
+    "step": 3,
+    "text": "出厂、装配、维护和回收的记录里，都会出现它。",
+    "audio": "opening/3.mp3"
+  },
+  {
+    "chapter": "naming-problem",
+    "step": 1,
+    "text": "可是只写“某企业的一块电池”还不够。这个名字可能和别处的重复，也说不清它落在哪个层级、归哪个分支管。引用它的地方越多，越需要一条大家都能对上号的命名路径。",
+    "audio": "naming-problem/1.mp3"
+  },
+  {
+    "chapter": "naming-problem",
+    "step": 2,
+    "text": "那么，怎样把这样一件对象，放进一条既能相互区分、又能继续往下扩展的命名路径里？",
+    "audio": "naming-problem/2.mp3"
+  },
+  {
+    "chapter": "oid-definition",
+    "step": 1,
+    "text": "OID 是对象标识符，英文是 Object Identifier。它用来对任意类型的对象、概念或者事物进行全球无歧义、唯一的命名。",
+    "audio": "oid-definition/1.mp3"
+  },
+  {
+    "chapter": "oid-definition",
+    "step": 2,
+    "text": "这里说的对象范围很宽，既可以是产品，也可以是算法、文件，或者任何需要被区分开的数字对象。",
+    "audio": "oid-definition/2.mp3"
+  },
+  {
+    "chapter": "oid-definition",
+    "step": 3,
+    "text": "一个对象有了这样的名字，换到哪个组织、哪个系统，都只对应这一份解释。",
+    "audio": "oid-definition/3.mp3"
+  },
+  {
+    "chapter": "oid-definition",
+    "step": 4,
+    "text": "还要说明一点，OID 是一套命名体系，但它不只是一个数字串。命名规则、分配方案、编码规则和解析管理体系，都属于同一套体系。",
+    "audio": "oid-definition/4.mp3"
+  },
+  {
+    "chapter": "oid-definition",
+    "step": 5,
+    "text": "把这四部分放在一起看，它更像一棵有管理边界的树：先定下从哪里分叉，再定下每个分支怎样继续往下命名，把走过的整条路径写成编码。",
+    "audio": "oid-definition/5.mp3"
+  },
+  {
+    "chapter": "oid-definition",
+    "step": 6,
+    "text": "学 OID，重点是看清这棵树的形状。",
+    "audio": "oid-definition/6.mp3"
+  },
+  {
+    "chapter": "root-branches",
+    "step": 1,
+    "text": "从最上面的根节点开始看。根下面分出三个分支。",
+    "audio": "root-branches/1.mp3"
+  },
+  {
+    "chapter": "root-branches",
+    "step": 2,
+    "text": "ITU 分支用数字 0 表示，ITU 是国际电信联盟。ISO 分支用数字 1 表示，ISO 是国际标准化组织。还有一个由两者联合管理的分支，用数字 2 表示。",
+    "audio": "root-branches/2.mp3"
+  },
+  {
+    "chapter": "root-branches",
+    "step": 3,
+    "text": "这三个编号不是产品类别，而是根部的管理和命名分叉。选定了走哪一条，后面的节点就沿着这条分支继续展开。",
+    "audio": "root-branches/3.mp3"
+  },
+  {
+    "chapter": "tree-encoding",
+    "step": 1,
+    "text": "编码的形状也是这样来的。OID 采用树状结构，上层节点包含下层节点，层级之间用点号分隔。",
+    "audio": "tree-encoding/1.mp3"
+  },
+  {
+    "chapter": "tree-encoding",
+    "step": 2,
+    "text": "一个对象的编码，由根到叶全部路径上的节点顺序组合而成。叶节点是树上不再往下分的那一层，也就是具体对象所在的位置。",
+    "audio": "tree-encoding/2.mp3"
+  },
+  {
+    "chapter": "tree-encoding",
+    "step": 3,
+    "text": "前面的数字说明这个对象从哪棵树、哪个分支来，后面的节点再把范围收窄到行业、企业或者某一个具体对象。",
+    "audio": "tree-encoding/3.mp3"
+  },
+  {
+    "chapter": "tree-encoding",
+    "step": 4,
+    "text": "它并不负责把产品规格、批次这些业务属性都塞进一串字符里。",
+    "audio": "tree-encoding/4.mp3"
+  },
+  {
+    "chapter": "china-prefixes",
+    "step": 1,
+    "text": "我国的分支正好可以说明这种位置关系。根下面这三个分支里，ISO 分支下有一条我国的前缀，是 1.2.156；联合分支下还有一条，是 2.16.156。它们说明我国在这两个根分支里各自处在什么位置。",
+    "audio": "china-prefixes/1.mp3"
+  },
+  {
+    "chapter": "china-prefixes",
+    "step": 2,
+    "text": "具体到数字，前缀里的 1.2.156 代表中国。在它下面，3001 是中国制造业领域的一个分支。越往右走，范围收得越窄。",
+    "audio": "china-prefixes/2.mp3"
+  },
+  {
+    "chapter": "china-prefixes",
+    "step": 3,
+    "text": "接下来用一件工业电池的示例，把这条路径完整走一遍。这家生产商的 OID 前缀是 1.2.156.3001，企业代码是 0501，它给这块具体电池分配的产品编号是 1001.01。",
+    "audio": "china-prefixes/3.mp3"
+  },
+  {
+    "chapter": "full-path",
+    "step": 1,
+    "text": "把这些层级按顺序连起来，就得到一条从根到叶的路径：先经过 1、2、156，再到 3001，接着到 0501，最后落到 1001.01。每个点号都表示一次层级推进。整条路径连起来读，就是 1.2.156.3001.0501.1001.01。",
+    "audio": "full-path/1.mp3"
+  },
+  {
+    "chapter": "full-path",
+    "step": 2,
+    "text": "这里有一个容易忽略的细节。下游节点不会抹掉上级路径，而是在既有分支下继续细化对象范围。",
+    "audio": "full-path/2.mp3"
+  },
+  {
+    "chapter": "full-path",
+    "step": 3,
+    "text": "每往下一层，节点管住的范围都更窄，可它前面那段路径一直保留着。",
+    "audio": "full-path/3.mp3"
+  },
+  {
+    "chapter": "flexible-growth",
+    "step": 1,
+    "text": "树状命名的好处，也就在这里显出来了。要新增一个行业或者一家企业，可以在已有的上级节点下面继续分配子节点；要新增一块产品，再在这家企业的节点下面添一个叶节点。",
+    "audio": "flexible-growth/1.mp3"
+  },
+  {
+    "chapter": "flexible-growth",
+    "step": 2,
+    "text": "往下长出来的新枝，可以一层一层接上去，不必为了增加对象去改动已经分好的路径。命名结构留了余地，用起来就比较灵活。",
+    "audio": "flexible-growth/2.mp3"
+  },
+  {
+    "chapter": "flexible-growth",
+    "step": 3,
+    "text": "这里的灵活，说的是命名结构上留了余地。数据采集不会因为有了一个好名字，就自动变准确。",
+    "audio": "flexible-growth/3.mp3"
+  },
+  {
+    "chapter": "uniqueness-path",
+    "step": 1,
+    "text": "再说唯一性。判断两个对象是不是同一个，要看完整路径，不能只看末尾那一段。",
+    "audio": "uniqueness-path/1.mp3"
+  },
+  {
+    "chapter": "uniqueness-path",
+    "step": 2,
+    "text": "两家企业完全可能有相似的内部编号，可只要它们位于不同的上级分支，完整的点分路径就能把这两个对象区分开。",
+    "audio": "uniqueness-path/2.mp3"
+  },
+  {
+    "chapter": "no-autocorrect",
+    "step": 1,
+    "text": "不过这里有一条边界要说清楚。如果分配边界没划清、后来的记录和采集出了问题，OID 字符串本身不会替你纠错。",
+    "audio": "no-autocorrect/1.mp3"
+  },
+  {
+    "chapter": "no-autocorrect",
+    "step": 2,
+    "text": "它能把对象放在一条明确的路径上，却保证不了每一个环节的操作都正确。",
+    "audio": "no-autocorrect/2.mp3"
+  },
+  {
+    "chapter": "goal-and-scope",
+    "step": 1,
+    "text": "还有一层也需要区分。全球唯一，是这套命名和分配体系要努力达到的目标。从根到叶的完整路径，说明的就是这个目标怎样落到层级结构上。",
+    "audio": "goal-and-scope/1.mp3"
+  },
+  {
+    "chapter": "goal-and-scope",
+    "step": 2,
+    "text": "它不等于每家企业的注册都已经办妥，也不等于系统已经能够查出这个对象的详情。",
+    "audio": "goal-and-scope/2.mp3"
+  },
+  {
+    "chapter": "goal-and-scope",
+    "step": 3,
+    "text": "解析管理确实是 OID 体系的一部分，但具体的接口和运行部署是另一层内容，这里讲的是从命名、分配、编码到解析管理这层机制上的分工。",
+    "audio": "goal-and-scope/3.mp3"
+  },
+  {
+    "chapter": "goal-and-scope",
+    "step": 4,
+    "text": "把整套机制收一下，就是四个动作：选根分支，走到国家或者领域节点，进入企业和产品节点，把从根到叶的顺序写成点分编码。",
+    "audio": "goal-and-scope/4.mp3"
+  },
+  {
+    "chapter": "goal-and-scope",
+    "step": 5,
+    "text": "每走一步，对象的范围都更小一点，而上级的语境一直保留在路径里。",
+    "audio": "goal-and-scope/5.mp3"
+  },
+  {
+    "chapter": "summary",
+    "step": 1,
+    "text": "回到开头那件工业电池。它要在好几个组织和系统之间被反复引用，靠的不是名字起得花哨，而是一条有边界的树路径，让它在每一级上都被清楚地命名。",
+    "audio": "summary/1.mp3"
+  },
+  {
+    "chapter": "summary",
+    "step": 2,
+    "text": "这套机制的分工可以这样概括：根节点提供方向，分支提供范围，叶节点指向具体对象，完整路径把这几层串成一个可以说清楚的身份。同一件对象之所以不会和别处的重名混在一起，是因为它走的路径和别人的不一样，而且这条路径还能继续往深处扩展。",
+    "audio": "summary/2.mp3"
+  },
+  {
+    "chapter": "summary",
+    "step": 3,
+    "text": "理解了这棵树，就抓住了 OID 最关键的地方：它用一条从根到叶的路径，把命名、范围和唯一性放在同一套结构里表达出来。",
+    "audio": "summary/3.mp3"
+  }
+]

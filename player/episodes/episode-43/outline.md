@@ -33,7 +33,7 @@
 | A015 | S-A015 — 问题顺序卡在上、两张分工卡向底部结论汇聚 | parallel-cards-self-contained | 2 | ~20s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~18s）
 
 <!-- CHAPTER:A001:BEGIN tx=aa1f9c2d6057a670 -->
 ## 1. a001 — 开场：先拍板的两件事（3 steps · ~30s）

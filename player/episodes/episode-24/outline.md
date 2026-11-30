@@ -27,7 +27,7 @@
 | A009 | S-A009 — 总结收束页：标题区在上方，回到开头的设备图持续作回扣锚点，三问条、分工条与基础判断沿汇总导轨自上而下落位，末段治理边界收束，构成"回到设备 → 三问分工 → 基础与边界"的收束页 | image-with-summary-rail | 5 | ~65s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~20s）
 
 <!-- CHAPTER:A001:BEGIN tx=dbab52c4133fd871 -->
 ## 1. a001 — 标题与开场问题（4 steps · ~42s）

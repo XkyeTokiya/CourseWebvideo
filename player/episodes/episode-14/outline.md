@@ -28,7 +28,7 @@
 | A010 | S-A010 — 收束页：零部件场景图与开场呼应并持续，边界线区呈现原则与实现的分界，summary-rail 逐项点亮五道关口，final-judgment 收束 | image-with-summary-rail | 8 | ~102s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~17s）
 
 <!-- CHAPTER:A001:BEGIN tx=e35ad11d6b5c0d0f -->
 ## 1. 01-opening-question — 情境提问(4 steps · ~40s)

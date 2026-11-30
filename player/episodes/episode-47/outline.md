@@ -29,7 +29,7 @@
 | A011 | S-A011 — 开场现场图回归与总结轨道：现场图回扣开篇，五项职责沿同一条链重新出现，右侧总结栏依次给出共同规律与职责边界判断 | image-with-summary-rail | 3 | ~55s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~17s）
 
 <!-- CHAPTER:A001:BEGIN tx=3f3ad76c8cbfa49c -->
 ## 1. a001 — 开场：编码不等于节点（2 steps · ~36s）

@@ -1,1 +1,1 @@
-export const narrations = [""];
+export const narrations = ["软件装了一套又一套，转型为什么还不算完成？连接要持续产生数据，数据要支撑判断，判断要落回业务行动，再按结果继续改进，这条链条走通才算数。"];

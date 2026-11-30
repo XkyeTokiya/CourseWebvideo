@@ -38,7 +38,6 @@ export default function A011Chapter({ step }: ChapterStepProps) {
           <div className={`a11-tags${tagsOn ? " is-on" : ""}`}>
             <span className="a11-tag">MQTT</span>
             <span className="a11-tag">CoAP</span>
-            <span className="a11-tags-note">教材图示标签</span>
           </div>
         </div>
 

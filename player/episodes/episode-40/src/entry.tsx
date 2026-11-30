@@ -41,7 +41,6 @@ export const CHAPTERS: ChapterDef[] = [
     id: "cover",
     title: "封面",
     narrations: coverNarrations,
-    stepDurationsMs: [15000],
     Component: Cover,
   },
   {

@@ -28,7 +28,7 @@
 | A010 | S-A010 — 案例回扣：回扣开场的外协模具现场持续，图侧短条收束分工与双向链路 | image-with-insight-rail | 3 | ~39s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~17s）
 
 <!-- CHAPTER:A001:BEGIN tx=e88b662b70c40b9f -->
 ## 1. a001-offsite-context — 模具离厂之后（4 steps · ~51s）

@@ -33,7 +33,7 @@
 | A015 | S-A015 — 四层分工并列卡，中部职责链把各层连成一条链路，底部结论条收束边界 | parallel-cards-with-takeaway | 3 | ~33s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~20s）
 
 <!-- CHAPTER:A001:BEGIN tx=e525d6beee7bd7b5 -->
 ## 1. a001 — 现场采集与三重需求（3 steps · ~31s）

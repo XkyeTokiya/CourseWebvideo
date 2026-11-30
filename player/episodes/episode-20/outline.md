@@ -29,7 +29,7 @@
 | A011 | S-A011 — 中央共享锚卡（同一条记录线：多环节 → 同一对象）持续在场，锚下三条分工关联卡横排，右侧收束列立一条边界竖卡；顶部标题 | common-anchor-association-groups | 2 | ~54s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~19s）
 
 <!-- CHAPTER:A001:BEGIN tx=0a05b25aca2414ac -->
 ## 1. a001 — 标题与问题页（2 steps · ~28s）

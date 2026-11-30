@@ -1,218 +1,251 @@
-/* ── 05-target-reading · S-A005 evidence-cards-with-provenance-boundary ──
-   主构图:总标签带(上)与推断边界带(下)把五张等权目标卡整体包夹在
-   “目标”语境中;两侧虚线轨随标签带落下而合拢成框。
-   机制 label-bounded-numbers:卡先等权浮现,标签带、边界带先后落位,
-   权重最终移向边界带。C009/C010:数字只作目标展示,无进度条/完成率。 */
+/* target-reading · A005 目标值，不是完成值（~32s · 3 steps）
+   recipe: evidence-cards-with-provenance-boundary
+   mechanism: label-bounded-numbers — 五张等权数字卡共享同一目标标签，
+   底部推断边界把数字整体包在“目标”语境里；不做完成率或当前值对比。
+   prefix: tr- */
 
-.tr-pad {
-  gap: 22px;
+.tr-scene {
+  gap: 0;
 }
 
-/* ── 标题区 ── */
 .tr-head {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  flex-shrink: 0;
+  height: 72px;
 }
-.tr-headline {
+
+.tr-title {
   margin: 0;
   font-family: var(--font-display-cn);
-  font-size: 62px;
+  font-size: 64px;
   font-weight: 900;
-  line-height: 1.15;
-  letter-spacing: 0.01em;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
   color: var(--theme-structural);
+  animation: tr-title-in 600ms var(--ease-soft) both;
 }
 
-/* ── 包夹框架:上标签带 | 五卡 | 下边界带,两侧虚线轨 ── */
-.tr-frame {
+/* ── 总标签带 ───────────────────────────────────────────── */
+
+.tr-labelband {
   position: relative;
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding: 0 26px;
-}
-.tr-frame::before,
-.tr-frame::after {
-  content: "";
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 0;
-  border-left: 3px dashed var(--theme-dashed-line);
-  transform: scaleY(0);
-  transform-origin: top center;
-  transition: transform 0.6s ease 0.15s;
-}
-.tr-frame::before {
-  left: 4px;
-}
-.tr-frame::after {
-  right: 4px;
-}
-
-/* 总标签带(上包夹) */
-.tr-band {
-  flex-shrink: 0;
-  border-radius: 10px;
-  opacity: 1;
-  transform: translateY(0);
-  transition: opacity 0.45s ease, transform 0.45s ease;
-}
-.tr-band-top {
-  background: var(--theme-structural);
-  color: var(--theme-paper);
-  padding: 14px 30px;
+  margin-top: 22px;
+  height: 100px;
   display: flex;
   align-items: center;
   justify-content: center;
-}
-.tr-band-text {
-  margin: 0;
-  font-family: var(--font-display-cn);
-  font-size: 27px;
-  font-weight: 800;
-  letter-spacing: 0.05em;
-}
-
-/* 五张等权目标卡 */
-.tr-cards {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  gap: 18px;
-  transition: opacity 0.55s ease;
-}
-.tr-card {
-  flex: 1;
-  min-width: 0;
-  padding: 22px 22px 16px;
-  display: flex;
-  flex-direction: column;
-  opacity: 1;
-  animation: tr-card-in 0.55s cubic-bezier(0.2, 0.7, 0.25, 1) both;
-}
-.tr-card:nth-child(2) {
-  animation-delay: 0.16s;
-}
-.tr-card:nth-child(3) {
-  animation-delay: 0.32s;
-}
-.tr-card:nth-child(4) {
-  animation-delay: 0.48s;
-}
-.tr-card:nth-child(5) {
-  animation-delay: 0.64s;
-}
-@keyframes tr-card-in {
-  from {
-    opacity: 0;
-    transform: translateY(20px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-.tr-dim {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 19px;
-  font-weight: 700;
-  letter-spacing: 0.08em;
-  color: var(--text-mute);
-}
-.tr-value {
-  margin: 0;
-  flex: 1;
-  display: flex;
-  align-items: center;
-  font-family: var(--font-display-cn);
-  font-size: 26px;
-  font-weight: 800;
-  line-height: 1.5;
-  color: var(--text);
-}
-.tr-year-tag {
-  margin: 0;
-  flex-shrink: 0;
-  border-top: var(--rule-w) dashed var(--rule);
-  padding-top: 12px;
-  font-family: var(--font-mono);
-  font-size: 16px;
-  font-weight: 500;
-  letter-spacing: 0.06em;
-  color: var(--text-mute);
-}
-
-/* 推断边界带(下包夹) */
-.tr-band-bottom {
   background: var(--theme-structural);
-  color: var(--theme-paper);
-  padding: 18px 34px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 30px;
-  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  border-radius: var(--r-card);
+  box-shadow: var(--card-shadow);
+  opacity: 0;
+  clip-path: inset(0 100% 0 0);
+  transition: opacity 380ms var(--ease-soft),
+    clip-path 820ms var(--ease-expo);
 }
-.tr-bound {
-  margin: 0;
-  flex-shrink: 0;
-  display: flex;
-  align-items: baseline;
-  gap: 14px;
+
+.tr-labelband::after {
+  content: "";
+  position: absolute;
+  left: 4%;
+  right: 4%;
+  bottom: -18px;
+  height: 0;
+  border-top: 2px dashed var(--theme-structural);
+  opacity: 0;
+  transition: opacity 380ms var(--ease-soft) 420ms;
+}
+
+.tr-scene[data-state="targets-bounded"] .tr-labelband,
+.tr-scene[data-state="inference-bounded"] .tr-labelband {
+  opacity: 1;
+  clip-path: inset(0 0 0 0);
+}
+
+.tr-scene[data-state="targets-bounded"] .tr-labelband::after,
+.tr-scene[data-state="inference-bounded"] .tr-labelband::after {
+  opacity: 1;
+}
+
+.tr-label-line {
   font-family: var(--font-display-cn);
-  font-size: 36px;
+  font-size: 34px;
   font-weight: 900;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.02em;
+  color: var(--surface-2);
 }
-.tr-neq {
-  font-family: var(--font-mono);
-  font-size: 42px;
-  font-weight: 700;
-  color: var(--theme-warning);
+
+/* ── 五张数字卡 ─────────────────────────────────────────── */
+
+.tr-cards {
+  margin-top: 24px;
+  height: 500px;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 18px;
+  transition: opacity 560ms var(--ease-soft);
 }
-.tr-bound-meta {
+
+.tr-scene[data-state="inference-bounded"] .tr-cards {
+  opacity: 0.72;
+}
+
+.tr-card {
   display: flex;
   flex-direction: column;
-  gap: 4px;
-  text-align: right;
+  gap: 12px;
+  padding: 26px 22px 20px;
   min-width: 0;
+  animation: tr-card-in 560ms var(--ease-overshoot) backwards;
+  animation-delay: calc(160ms + var(--tr-i) * 110ms);
+  transition: border-color 520ms var(--ease-soft);
 }
-.tr-meta-line {
+
+.tr-scene[data-state="targets-bounded"] .tr-card,
+.tr-scene[data-state="inference-bounded"] .tr-card {
+  border-color: var(--theme-structural);
+}
+
+.tr-cat {
   margin: 0;
   font-family: var(--font-mono);
   font-size: 18px;
-  font-weight: 500;
-  line-height: 1.5;
-  color: var(--theme-paper);
-  opacity: 0.85;
-  white-space: nowrap;
+  letter-spacing: 0.08em;
+  color: var(--text-mute);
 }
 
-/* 状态机:基础态 = 最终可见态;隐藏规则只挂 [data-state] */
-[data-state="numbers-displayed"] .tr-band-top,
-[data-state="numbers-displayed"] .tr-band-bottom {
+.tr-fig {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.tr-figline {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  color: var(--theme-structural);
+}
+
+.tr-num {
+  font-size: 70px;
+  line-height: 1;
+  color: var(--theme-structural);
+}
+
+.tr-unit {
+  margin-left: 2px;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text-2);
+}
+
+.tr-lead {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--theme-process);
+}
+
+.tr-date {
+  padding-top: 10px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  color: var(--text-faint);
+  border-top: 1px dashed var(--theme-grid-line);
+  transition: color 400ms var(--ease-soft),
+    border-color 400ms var(--ease-soft);
+}
+
+.tr-scene[data-state="targets-bounded"] .tr-date,
+.tr-scene[data-state="inference-bounded"] .tr-date {
+  color: var(--theme-process);
+  border-color: var(--theme-process);
+}
+
+/* ── 推断边界带 ─────────────────────────────────────────── */
+
+.tr-boundary {
+  margin-top: 22px;
+  height: 160px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 44px;
+  padding: 0 44px;
+  background: var(--theme-structural);
+  border-radius: var(--r-card);
+  box-shadow: var(--card-shadow);
   opacity: 0;
-  transform: translateY(-12px);
+  transform: translateY(18px);
+  clip-path: inset(0 100% 0 0);
+  transition: opacity 420ms var(--ease-soft),
+    transform 420ms var(--ease-soft), clip-path 900ms var(--ease-expo);
 }
-[data-state="numbers-displayed"] .tr-band-bottom {
-  transform: translateY(12px);
+
+.tr-scene[data-state="inference-bounded"] .tr-boundary {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 0 0);
 }
-[data-state="numbers-displayed"] .tr-frame::before,
-[data-state="numbers-displayed"] .tr-frame::after {
-  transform: scaleY(0);
+
+.tr-boundary-main {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 52px;
+  font-weight: 900;
+  color: var(--surface-2);
 }
-[data-state="targets-bounded"] .tr-cards {
-  opacity: 0.82;
+
+.tr-boundary-main em {
+  font-style: normal;
+  color: var(--theme-warning);
+  margin: 0 0.06em;
 }
-[data-state="inference-bounded"] .tr-cards {
-  opacity: 0.58;
+
+.tr-boundary-meta {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--surface-2);
+  opacity: 0.92;
 }
-[data-state="inference-bounded"] .tr-band-bottom {
-  box-shadow: 6px 7px 0 var(--theme-offset-shadow), 0 0 0 3px var(--theme-process);
+
+.tr-boundary-meta p {
+  margin: 0;
+}
+
+.tr-boundary-date {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.05em;
+  opacity: 0.85;
+}
+
+/* ── keyframes ──────────────────────────────────────────── */
+
+@keyframes tr-title-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes tr-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
 }

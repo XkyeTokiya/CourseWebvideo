@@ -30,7 +30,7 @@
 | A012 | S-A012 — 左侧匿名协作语境图，右侧回扣轨、分工轨、规律与判断区，底部最终判断 | image-with-summary-rail | 4 | ~81s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~19s）
 
 <!-- CHAPTER:A001:BEGIN tx=529a3961613d80d5 -->
 ## 1. a001 — 开场与治理问题（3 steps · ~59s）

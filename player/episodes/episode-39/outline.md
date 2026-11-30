@@ -26,7 +26,7 @@
 | A008 | S-A008 — 左侧工业现场与数据查询收束图，右侧纵向总结轨道从整链分工回顾推进到三状态与范围边界 | image-with-summary-rail | 4 | ~63s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~18s）
 
 <!-- CHAPTER:A001:BEGIN tx=582abd81a0ed6985 -->
 ## 1. a001 — 一条流程的开头（3 steps · ~25s）

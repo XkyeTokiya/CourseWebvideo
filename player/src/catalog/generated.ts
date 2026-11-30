@@ -95,15 +95,15 @@ export const GENERATED_EPISODES = [
     "id": "episode-07",
     "project": {
       "id": "episode-07",
-      "title": "我国标识解析从建设走向规模应用",
+      "title": "我国标识解析从建设走向规模化应用",
       "status": "in-progress",
       "theme": "active-identification-note",
       "progress": {
-        "completed": 8,
-        "total": 8,
-        "current": null
+        "completed": 7,
+        "total": 7,
+        "current": "wrap-check"
       },
-      "updatedAt": "2026-09-09"
+      "updatedAt": "2026-11-30"
     }
   },
   {

@@ -35,7 +35,7 @@
 | A017 | S-A017 · 主图与洞察短条对置收束的持续构图 | image-with-insight-rail | 2 | ~23s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~19s）
 
 <!-- CHAPTER:A001:BEGIN tx=cb3ae1fbb609052a -->
 ## 1. pharmacy-verification — 药房收货核验（3 steps · ~19s）

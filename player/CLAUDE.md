@@ -48,10 +48,13 @@ dist/manifests/assets.json        # 构建产物完整性与归属清单
 - `../narration-pipeline/episodes/` 是任务包事实源，播放器不得读取它来补齐语义。
 - 不擅自修改上游任务包、正式 inputs 或共享运行时契约；共享契约变更须在用户授权或明确委派范围内。
 - 正式输入只来自 `episodes/<id>/inputs/`，不得从 `.tmp`、历史归档或旧 `output/` 猜测。
+- `inputs/` 的正式内容为正文批准口播、封面口播、A-page v6、visual rough v4 及各自最终验证报告；报告是治理证据，不是 Phase 1 运行依赖。
 - `project.json` 是播放器实例状态；`planned` 允许没有 `src/entry.tsx`，只能显示为待制作，不能进入播放页。
 - `in-progress` 与 `ready` 必须具备有效 `src/entry.tsx`。
 - Phase 1 的唯一持久状态是 `script.md` 与 `outline.md`；它们由 runner 的 `init`、逐 A `commit-chapter` 和 `finalize` 管理。
-- Phase 1 的项目级输入是 `project.json`、批准的 A-page v6、approved visual rough，以及 A-page 声明的批准口播；runner 同时读取并维护本集的 `script.md` / `outline.md` 正式状态；候选内容可从 work 目录显式提交，但不把 `.tmp` 视为正式输入。它不读取 `narrations.ts`、历史归档或 narration unit/binding sidecar。
+- Phase 1 的项目级输入是 `project.json`、批准的 A-page v6、approved visual rough、A-page 声明的批准口播，以及可选的封面口播 `inputs/approved-cover-narration.txt`；runner 同时读取并维护本集的 `script.md` / `outline.md` 正式状态；候选内容可从 work 目录显式提交，但不把 `.tmp` 视为正式输入。它不读取 `narrations.ts`、历史归档或 narration unit/binding sidecar。
+- 封面章节 `00-cover` 默认 1 个静默 step（15 秒）；存在 `approved-cover-narration.txt` 时用 `pnpm cover:narration` 接入为 1 个口播 step：`narrations.ts` 逐字写入该文本、`outline.md` 封面行写 `1 step · ~<T>s`、`src/entry.tsx` 移除封面章节的 `stepDurationsMs`。封面文本只消费已发布版本，下游不得创作或改写；封面不计入正文 A-page、base-scene 或 narration beat 统计。
+- 封面口播的下游接入规则以根目录 `.agents/skills/rewrite-course-narration/references/cover-narration-v1-author-contract.md` 的 §11 为准；没有该输入的旧实例保持静默封面兼容。
 - `narrations.ts` 是 Phase 2 章节实现后的 step 数和 TTS 文本来源，不是 Phase 1 的输入。
 - 可选 handoff 的作者规则、canonical example 与错误索引见 [`docs/courseplay-handoff-v4-author-contract.md`](docs/courseplay-handoff-v4-author-contract.md)；handoff 不读取或验证 `narrations.ts`。
 
@@ -63,9 +66,10 @@ pnpm courseplay:phase1 -- --help
 pnpm courseplay:handoff -- --help
 pnpm themes:list
 pnpm audio:providers
+pnpm cover:narration -- --episode episode-XX [--check]
 ```
 
-Phase 1 命令与候选内容示例见 [runner 使用说明](docs/courseplay-phase1-runner.md)。单期音频提取使用 `pnpm audio:extract -- --episode episode-XX`（替换期次），会覆盖该期 `audio-segments.json`；当前不省略 `--episode`，避免扫描共享目录或其他实例。取得音频合成批准后才使用 `pnpm audio:synthesize -- --episode episode-XX --provider edge`，该命令会调用提供方并生成音频。
+Phase 1 命令与候选内容示例见 [runner 使用说明](docs/courseplay-phase1-runner.md)。封面口播用 `pnpm cover:narration -- --episode episode-XX` 接入已发布的 `inputs/approved-cover-narration.txt`，`--check` 只校验三处状态；没有该文件时命令 no-op 并提示 legacy 静默封面。单期音频提取使用 `pnpm audio:extract -- --episode episode-XX`（替换期次），会覆盖该期 `audio-segments.json`；当前不省略 `--episode`，避免扫描共享目录或其他实例。取得音频合成批准后才使用 `pnpm audio:synthesize -- --episode episode-XX --provider edge`，该命令会调用提供方并生成音频。
 
 不得为单期创建独立 `package.json`、锁文件、`node_modules`、Vite 配置或开发服务器。
 
@@ -81,6 +85,7 @@ Phase 1 按 `init` → 逐 A `commit-chapter` → `finalize` 执行；不创建�
 | --- | --- |
 | 章节实现 | `pnpm episode:check`、`pnpm typecheck`、`pnpm lint`，并预览受影响章节 |
 | `narrations.ts` | 上述检查加 `pnpm audio:extract -- --episode episode-XX`，核对生成分段 |
+| 封面口播接入 | `pnpm cover:narration -- --episode episode-XX --check`、`pnpm test:tools` |
 | 共享运行时、主题或完整交付 | 上述相关检查加 `pnpm build` |
 | 工具逻辑 | `pnpm test:tools`，并执行受影响命令的相关检查 |
 | 纯文档 | 链接、路径、命令与契约一致性检查 |

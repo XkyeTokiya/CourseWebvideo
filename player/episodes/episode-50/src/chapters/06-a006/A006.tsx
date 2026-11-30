@@ -34,7 +34,7 @@ export default function A006({ step }: ChapterStepProps) {
               src={m002}
               alt="企业运维与托管关系的现场语境占位图（M002），正式素材待提供"
             />
-            <span className="hcr-media-tag">教学情境 · 托管</span>
+            <span className="hcr-media-tag">托管场景</span>
           </div>
           <figcaption className="hcr-media-caption">
             <span className="hcr-media-line" aria-hidden />

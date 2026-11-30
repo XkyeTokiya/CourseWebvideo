@@ -1,154 +1,130 @@
-import type { ChapterStepProps } from "../../../src/runtime/types";
+import type { CSSProperties } from "react";
+import type { ChapterStepProps } from "../../../../../src/shared/presentation-runtime/registry/types";
 import "./ScaleLayers.css";
-import m002 from "./assets/m002.png";
+import m002 from "./assets/M002.png";
 
-// A006 · S-A006(单持续 base-scene,image-with-insight-rail)。
-// narration step → semantic state(见 outline 视觉步组):
-// media-anchored / flow-layered / chain-linked / value-and-support。
-const stateByStep = [
-  "media-anchored",
-  "flow-layered",
-  "chain-linked",
-  "value-and-support",
+const STATE_BY_STEP = ["media-anchored", "flow-layered", "chain-linked", "value-and-support"] as const;
+type ScaleState = (typeof STATE_BY_STEP)[number];
+
+const FLOW = ["生产", "加工", "运输", "检测", "服务", "回收"] as const;
+const DIRECTIONS = [
+  "消费品质量追溯",
+  "数字医疗",
+  "绿色低碳",
+  "安全生产",
+  "城市治理",
+  "产业集群",
+] as const;
+const SUPPORT = ["基础设施", "技术产品", "数据流通", "安全保障"] as const;
+
+const RAIL_ITEMS = [
+  {
+    no: "01",
+    title: "服务可用 → 业务贯通",
+    desc: "标识进入生产、加工、运输、检测、服务、回收等环节，同一个身份沿流程持续发挥作用。",
+  },
+  {
+    no: "02",
+    title: "企业接入 → 产业链协同",
+    desc: "关键企业带动上下游接入，让设计、生产、物流、服务围绕同一个标识衔接。",
+  },
+  {
+    no: "03",
+    title: "调用规模 → 应用价值",
+    desc: "不能只看调用规模，还要看应用能不能持续产生价值。",
+  },
 ] as const;
 
-type SceneState = (typeof stateByStep)[number];
+export default function ScaleLayers({ step }: ChapterStepProps) {
+  const state: ScaleState = STATE_BY_STEP[step] ?? STATE_BY_STEP.at(-1)!;
+  const activeCount = Math.min(STATE_BY_STEP.indexOf(state), 3);
 
-// 三层洞察短条:标题为 S037–S039 guidance 的箭头对;
-// 明细行来自对应 beat 原句词组;第三层方向词用台账 S039 术语。
-const FLOW_STEPS = ["生产", "加工", "运输", "检测", "服务", "回收"] as const;
-const VALUE_DIRS =
-  "消费品质量追溯 · 数字医疗 · 绿色低碳 · 安全管理 · 城市数字化 · 产业集群";
-const SUPPORT_ITEMS = ["基础设施", "技术产品", "数据流通", "安全保障"] as const;
-
-// 第二层明细:关键企业带动上下游,围绕同一标识衔接(S038 + beat 3)。
-function ChainSketch() {
   return (
-    <svg
-      className="sl-chain"
-      viewBox="0 0 300 96"
-      role="img"
-      aria-label="关键企业带动上下游协同示意"
-    >
-      <line x1="34" y1="48" x2="112" y2="48" stroke="var(--theme-structural)" strokeWidth="3" />
-      <line x1="188" y1="48" x2="266" y2="48" stroke="var(--theme-structural)" strokeWidth="3" />
-      <circle cx="30" cy="48" r="15" fill="var(--surface-3)" stroke="var(--theme-structural)" strokeWidth="3" />
-      <circle cx="150" cy="48" r="21" fill="var(--theme-process-surface)" stroke="var(--theme-process)" strokeWidth="4" />
-      <circle cx="150" cy="48" r="7" fill="var(--theme-process)" />
-      <circle cx="270" cy="48" r="15" fill="var(--surface-3)" stroke="var(--theme-structural)" strokeWidth="3" />
-      <line x1="150" y1="20" x2="150" y2="8" stroke="var(--theme-dashed-line)" strokeWidth="2" strokeDasharray="4 4" />
-      <line x1="150" y1="76" x2="150" y2="88" stroke="var(--theme-dashed-line)" strokeWidth="2" strokeDasharray="4 4" />
-      <circle cx="150" cy="6" r="4" fill="var(--theme-dashed-line)" />
-      <circle cx="150" cy="90" r="4" fill="var(--theme-dashed-line)" />
-    </svg>
-  );
-}
+    <div className="sl-scene scene-pad" data-state={state}>
+      <header className="sl-head">
+        <h1 className="sl-title">规模应用的三层变化</h1>
+      </header>
 
-function ScaleLayersScene({ state }: { state: SceneState }) {
-  return (
-    <div className="scene sl" data-state={state}>
-      <div className="scene-pad sl-pad">
-        <header className="sl-head">
-          <h1 className="sl-headline">规模应用的三层变化</h1>
-          <hr className="rule" />
-        </header>
+      <div className="sl-main">
+        <figure className="sl-media card">
+          <div className="sl-photo">
+            <img src={m002} alt="生产与物流环节协同现场占位图（M002，现场照片待提供）" />
+            <span className="sl-ph-tag">现场图占位 · 待提供</span>
+          </div>
+          <figcaption className="sl-cap">
+            <p className="sl-cap-main">生产与物流环节协同现场</p>
+            <p className="sl-cap-note">三层递进的现场环境锚点</p>
+          </figcaption>
+        </figure>
 
-        <div className="sl-main">
-          <figure className="sl-media">
-            <div className="sl-photo">
-              <img
-                className="sl-photo-image"
-                src={m002}
-                alt="生产与物流协同现场"
-              />
-              <p className="sl-photo-plate">生产与物流协同现场</p>
-            </div>
-          </figure>
+        <div className="sl-rail">
+          {RAIL_ITEMS.map((item, index) => {
+            const on = index < activeCount;
+            return (
+              <article
+                className="sl-item card"
+                key={item.no}
+                data-on={on}
+                data-current={on && index === activeCount - 1}
+                style={{ "--sl-i": String(index) } as CSSProperties}
+              >
+                <header className="sl-item-head">
+                  <span className="sl-no">{item.no}</span>
+                  <p className="sl-item-title">{item.title}</p>
+                </header>
+                <p className="sl-item-desc">{item.desc}</p>
 
-          <div className="sl-rail">
-            <div className="sl-item sl-r1">
-              <div className="sl-ghost" aria-hidden>
-                <span>01</span>
-              </div>
-              <div className="sl-body card">
-                <p className="sl-title">
-                  <span className="sl-no">01</span>
-                  服务可用 <span className="sl-arrow">→</span> 业务贯通
-                </p>
-                <div className="sl-detail">
-                  <div className="sl-detail-in">
-                    <p className="sl-detail-text">
-                      标识进入实际环节，同一个身份沿流程持续发挥作用
-                    </p>
-                    <p className="sl-flow">
-                      {FLOW_STEPS.map((step, i) => (
-                        <span key={step}>
-                          {step}
-                          {i < FLOW_STEPS.length - 1 ? (
-                            <span className="sl-flow-arrow"> → </span>
-                          ) : null}
-                        </span>
-                      ))}
-                    </p>
+                {index === 0 && (
+                  <div className="sl-flow">
+                    {FLOW.map((word, flowIndex) => (
+                      <span className="sl-flow-step" key={word}>
+                        {word}
+                        {flowIndex < FLOW.length - 1 && (
+                          <i className="sl-flow-arrow" aria-hidden>
+                            →
+                          </i>
+                        )}
+                      </span>
+                    ))}
                   </div>
-                </div>
-              </div>
-            </div>
+                )}
 
-            <div className="sl-item sl-r2">
-              <div className="sl-ghost" aria-hidden>
-                <span>02</span>
-              </div>
-              <div className="sl-body card">
-                <p className="sl-title">
-                  <span className="sl-no">02</span>
-                  企业接入 <span className="sl-arrow">→</span> 产业链协同
-                </p>
-                <div className="sl-detail">
-                  <div className="sl-detail-in">
-                    <p className="sl-detail-text">
-                      关键企业带动上下游接入，围绕同一个标识衔接
-                    </p>
-                    <ChainSketch />
+                {index === 1 && (
+                  <div className="sl-chain">
+                    <span className="sl-chain-node">上游</span>
+                    <span className="sl-chain-link" aria-hidden />
+                    <span className="sl-chain-node is-core">关键企业</span>
+                    <span className="sl-chain-link" aria-hidden />
+                    <span className="sl-chain-node">下游</span>
+                    <span className="sl-chain-tag">同一标识衔接</span>
                   </div>
-                </div>
-              </div>
-            </div>
+                )}
 
-            <div className="sl-item sl-r3">
-              <div className="sl-ghost" aria-hidden>
-                <span>03</span>
-              </div>
-              <div className="sl-body card">
-                <p className="sl-title">
-                  <span className="sl-no">03</span>
-                  调用规模 <span className="sl-arrow">→</span> 应用价值
-                </p>
-                <div className="sl-detail">
-                  <div className="sl-detail-in">
-                    <p className="sl-detail-text sl-dirs">{VALUE_DIRS}</p>
-                    <p className="sl-dirs-note">计划关注方向，持续产生应用价值</p>
+                {index === 2 && (
+                  <div className="sl-directions">
+                    {DIRECTIONS.map((direction) => (
+                      <span className="sl-direction" key={direction}>
+                        {direction}
+                      </span>
+                    ))}
                   </div>
-                </div>
-              </div>
-            </div>
+                )}
+              </article>
+            );
+          })}
 
-            <div className="sl-support">
-              <span className="sl-support-cap">支撑同步增强</span>
-              <ul className="sl-support-list">
-                {SUPPORT_ITEMS.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </div>
+          <div className="sl-support" aria-hidden={state !== "value-and-support"}>
+            <span className="sl-support-label">支撑持续增强</span>
+            <span className="sl-support-items">
+              {SUPPORT.map((item) => (
+                <span className="sl-support-item" key={item}>
+                  {item}
+                </span>
+              ))}
+            </span>
           </div>
         </div>
       </div>
     </div>
   );
-}
-
-export function ScaleLayers({ step }: ChapterStepProps) {
-  const state = stateByStep[step] ?? stateByStep[stateByStep.length - 1];
-  return <ScaleLayersScene state={state} />;
 }

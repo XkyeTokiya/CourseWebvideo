@@ -29,7 +29,7 @@
 | A011 | S-A011 — 标题「三个角色，各管一段」居上，回扣问题卡起手，三张角色卡（通信模组 / 工业互联网终端 / 工业ID）等权展开，共同规律条收拢，底部核心判断条落地。 | parallel-cards-with-takeaway | 7 | ~74s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~20s）
 
 <!-- CHAPTER:A001:BEGIN tx=6b8abdae7a7e2049 -->
 ## 1. a001 — 数据归属从哪来（3 steps · ~39s）

@@ -36,10 +36,10 @@ export default function A001Chapter({ step }: ChapterStepProps) {
       <div className="a1-body">
         <figure className="a1-media">
           <div className="a1-photo">
-            <img src={m001} alt="企业现场教学情境占位图" />
+            <img src={m001} alt="企业现场占位图" />
           </div>
           <figcaption className="a1-media-cap">
-            <span>M001 · 教学情境占位图</span>
+            <span>M001 · 占位图</span>
             <span>最终图待提供</span>
           </figcaption>
         </figure>

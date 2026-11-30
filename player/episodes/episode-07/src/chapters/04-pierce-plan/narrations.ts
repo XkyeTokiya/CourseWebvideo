@@ -1,5 +1,4 @@
-// 口播权威:inputs/episode-07-a-page.json 的 A004 nx。
-// 四条 narration 与 outline/bindings 的 A004-V01..V04 一一对应,逐字原样复制。
+// A004 逐 Beat 复制 script.md；长度 4 = 章节可达 step 数。
 export const narrations = [
   "随后，十二部门印发《工业互联网标识解析体系“贯通”行动计划（2024—2026年）》。",
   "这份计划把关注点从“节点建了多少”推进到制造业和经济社会重点领域如何应用：支撑企业数字化转型，打通产业链供应链，促进不同类型企业融通。",

@@ -47,7 +47,6 @@ export default function OpenLoopLineChapter({ step }: ChapterStepProps) {
             <span className="ol-cap-desc">已联网产线 · 异常仍依赖人工发现</span>
           </figcaption>
           <div className="ol-mask" data-on={closed}>
-            <span className="ol-mask-kicker">本页收束</span>
             <p className="ol-mask-text">
               传出信息，<strong>不等于形成闭环</strong>
             </p>

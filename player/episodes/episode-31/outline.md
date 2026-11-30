@@ -28,7 +28,7 @@
 | A010 | S-A010 — 开场现场图片缩为右侧语境块，左侧一条总结竖栏自上而下排出分工与收束，标题压在栏顶 | image-with-summary-rail | 4 | ~53s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~19s）
 
 <!-- CHAPTER:A001:BEGIN tx=ad3786cb688af72b -->
 ## 1. a001 — 一次查询，谁替它跑完全程（3 steps · ~29s）

@@ -35,7 +35,7 @@
 | M003 | A004 | 教材工艺前后码面状态对比原图（图 4-4） | textbook_original | 待提供，页面用教材原图 placeholder 卡占位 |
 | M004 | A006 | 现场污损与划伤识别载体特写 | photorealistic_ai | 待提供，页面用 16:9 placeholder 卡占位 |
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~18s）
 
 封面无口播，不计入正文 narration beat 统计。内容来自 `src/data/cover.json`（共享库 `episodes/_shared/covers/episode-35-cover.json` 原样复制）：主标题"标识载体选型"，lede 与 chips（载体选型/工艺环境约束/识读验证）由封面组件显式映射。封面固定 15 秒后推进。
 

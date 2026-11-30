@@ -27,7 +27,7 @@
 | A009 | S-A009 — 设备收束图居左，右侧总结轨道分三段向下推进、末端落到最终判断的收束构图 | image-with-summary-rail | 4 | ~40s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~18s）
 
 <!-- CHAPTER:A001:BEGIN tx=ad2a8edc88519971 -->
 ## 1. a001 — 设备流转与两端分工（3 steps · ~55s）

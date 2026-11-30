@@ -27,7 +27,7 @@
 | A009 | S-A009 — 企业节点现场媒体、读图注释与底部结论层的持续构图 | image-with-reading-notes | 4 | ~28s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~18s）
 
 <!-- CHAPTER:A001:BEGIN tx=5e0370f335b7955d -->
 ## 1. a001 — 企业节点的三件事（3 steps · ~23s）

@@ -30,7 +30,7 @@
 | A012 | S-A012 — 总结页：标题区在上方，左侧开场维修记录单回归作回扣锚点，右侧两条轨道自上而下承接"四概念各归其位 → 四问归位规律"，构成"回收情境 → 导出规律"的收束页 | image-with-insight-rail | 3 | ~40s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~20s）
 
 <!-- CHAPTER:A001:BEGIN tx=d6864e8059d740b4 -->
 ## 1. a001 — 标题与开场问题（3 steps · ~43s）

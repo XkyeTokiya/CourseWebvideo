@@ -11,11 +11,16 @@ import {
   resumePhase1,
   statusPhase1,
 } from "../courseplay-phase1.mjs";
+import {
+  computeCoverTiming,
+  narratedCoverHeading,
+  SILENT_COVER_HEADING,
+} from "../cover-narration.mjs";
 
 const sourceRoot = path.resolve(".");
 const episodeId = "episode-07";
 
-async function fixture({ script = "legacy", outline = "legacy" } = {}) {
+async function fixture({ script = "legacy", outline = "legacy", coverNarration } = {}) {
   const fixtureRoot = path.join(sourceRoot, ".tmp", "tool-tests");
   await mkdir(fixtureRoot, { recursive: true });
   const root = await mkdtemp(path.join(fixtureRoot, "courseplay-phase1-min-"));
@@ -29,6 +34,9 @@ async function fixture({ script = "legacy", outline = "legacy" } = {}) {
     await writeFile(path.join(root, "templates", "episode", name), template);
     if ((name === "script.md" ? script : outline) === "legacy") await writeFile(path.join(episodeDir, name), template);
   }
+  const coverInput = path.join(episodeDir, "inputs", "approved-cover-narration.txt");
+  await rm(coverInput, { force: true });
+  if (coverNarration !== undefined) await writeFile(coverInput, coverNarration);
   if (script === "conflict") await writeFile(path.join(episodeDir, "script.md"), "# Hand-authored script\n");
   if (outline === "conflict") await writeFile(path.join(episodeDir, "outline.md"), "# Hand-authored outline\n");
   const aPage = JSON.parse(await readFile(path.join(episodeDir, "inputs", `${episodeId}-a-page.json`), "utf8"));
@@ -100,6 +108,7 @@ test("full preflight uses the three content sources, not validation report files
   const result = await preflightPhase1({ root: ctx.root, episodeId });
   assert.equal(result.pages.length, 7);
   assert.equal(result.approvedText.trim(), ctx.aPage.pages.map((page) => page.nx).join("").trim());
+  assert.equal(result.coverNarration, null, "legacy instances keep the silent cover");
 });
 
 test("init migrates both legacy templates into deterministic formal shells", async (t) => {
@@ -108,7 +117,9 @@ test("init migrates both legacy templates into deterministic formal shells", asy
   assert.equal(result.phase, "compiling");
   assert.equal(result.next.includes("A001"), true);
   assert.match(await readFile(path.join(ctx.episodeDir, "script.md"), "utf8"), /CHAPTER:A007:BEGIN tx=pending/u);
-  assert.match(await readFile(path.join(ctx.episodeDir, "outline.md"), "utf8"), /GLOBAL:materials:BEGIN/u);
+  const outline = await readFile(path.join(ctx.episodeDir, "outline.md"), "utf8");
+  assert.match(outline, /GLOBAL:materials:BEGIN/u);
+  assert.ok(outline.includes(SILENT_COVER_HEADING), "legacy cover keeps the silent 15s heading");
   await assert.rejects(readFile(path.join(ctx.root, ".tmp", "player-phase1", "state.json")), { code: "ENOENT" });
 });
 
@@ -206,4 +217,46 @@ test("full preflight rejects source loss and page-order drift", async (t) => {
   const roughPath = path.join(reordered.episodeDir, "inputs", `${episodeId}-visual-rough.md`);
   await writeFile(roughPath, (await readFile(roughPath, "utf8")).replace("## A002｜", "## A999｜"));
   await expectCode(() => preflightPhase1({ root: reordered.root, episodeId }), "PHASE1_PAGE_SEQUENCE");
+});
+
+const narratedCoverText = "工厂里早就有了控制系统，为什么还要提出工业互联网？这一期从单点信息化的局限讲起，看清它要解决的是人、机器和数据之间的跨环节连接。";
+
+test("preflight exposes a structurally valid optional cover narration with its timing", async (t) => {
+  const ctx = await fixture({ coverNarration: `${narratedCoverText}\n` }); t.after(ctx.cleanup);
+  const result = await preflightPhase1({ root: ctx.root, episodeId });
+  assert.equal(result.coverNarration.text, narratedCoverText);
+  assert.deepEqual(result.coverNarration.timing, computeCoverTiming(narratedCoverText));
+  assert.equal(result.coverNarration.timing.target_seconds, 15);
+});
+
+test("init writes a narrated 1-step cover heading without cover chapter markers", async (t) => {
+  const ctx = await fixture({ coverNarration: `${narratedCoverText}\n` }); t.after(ctx.cleanup);
+  const preflight = await preflightPhase1({ root: ctx.root, episodeId });
+  await initPhase1({ root: ctx.root, episodeId });
+  const outline = await readFile(path.join(ctx.episodeDir, "outline.md"), "utf8");
+  assert.ok(outline.includes(narratedCoverHeading(preflight.coverNarration.timing.target_seconds)));
+  assert.ok(!outline.includes(SILENT_COVER_HEADING));
+  const chapterMarkers = [...outline.matchAll(/<!-- CHAPTER:(A\d{3}):BEGIN/gu)].map((match) => match[1]);
+  assert.deepEqual(chapterMarkers, ctx.aPage.pages.map((page) => page.a_id), "cover must not become a chapter marker");
+  const script = await readFile(path.join(ctx.episodeDir, "script.md"), "utf8");
+  assert.deepEqual([...script.matchAll(/<!-- CHAPTER:(A\d{3}):BEGIN/gu)].map((match) => match[1]), chapterMarkers);
+});
+
+test("malformed optional cover narration fails preflight and init with a dedicated code", async (t) => {
+  for (const coverNarration of ["", "第一段。\n\n第二段。\n", "---\n正文\n", "<!-- CHAPTER:A001:BEGIN -->\n正文\n"]) {
+    const ctx = await fixture({ coverNarration }); t.after(ctx.cleanup);
+    await expectCode(() => preflightPhase1({ root: ctx.root, episodeId }), "PHASE1_COVER_NARRATION_INVALID");
+    await expectCode(() => initPhase1({ root: ctx.root, episodeId }), "PHASE1_COVER_NARRATION_INVALID");
+  }
+});
+
+test("finalize keeps the cover out of body step and duration statistics", async (t) => {
+  const ctx = await fixture({ coverNarration: `${narratedCoverText}\n` }); t.after(ctx.cleanup);
+  await submitAll(ctx);
+  await finalizePhase1({ root: ctx.root, episodeId });
+  const outline = await readFile(path.join(ctx.episodeDir, "outline.md"), "utf8");
+  assert.ok(outline.includes(narratedCoverHeading(computeCoverTiming(narratedCoverText).target_seconds)));
+  // 7 个正文 step、每步 ~10s：封面口播不进入 Narration beats 与正文时长。
+  assert.match(outline, /\*\*Narration beats\*\*：7/u);
+  assert.match(outline, /\*\*正文时长\*\*：约 1 分 10 秒/u);
 });

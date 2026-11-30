@@ -6,7 +6,7 @@ description: 把文章或口播稿制作成player/ 子项目内的 Web Video Stu
 # Web Video Presentation
 
 把一篇文章或口播稿，一步步做成可录屏的"伪装成视频的网页"，可选合成
-口播音频。产出物 = player/ 子项目内的 Web Video Studio 中的一个 `episodes/<episode-id>/` 实例 + 按章节切分的可选音频。每期默认包含一个独立封面章节：封面固定展示 15 秒，封面主标题与副标题独立于口播稿设计。
+口播音频。产出物 = player/ 子项目内的 Web Video Studio 中的一个 `episodes/<episode-id>/` 实例 + 按章节切分的可选音频。每期默认包含一个独立封面章节：封面默认静默 15 秒；存在已批准封面口播时改为 1 个口播 step。封面主标题与副标题独立于口播稿设计。
 
 ## 适用场景
 
@@ -171,7 +171,11 @@ Courseplay preflight 的“正式且已批准”只有一种口径，以下条�
   `courseplay-visual-rough/v4`、`document_kind: production`、`status: approved`；
 - 两份正文的 `episode_id` 一致，A-page 页序唯一且每页 `nx` 非空，rough 的
   `source_a_page` 与当前文件名和文件内容摘要一致；
-- 声明 `approved_text` 时，所有 `nx` 顺序拼接与批准文件一致。
+- 声明 `approved_text` 时，所有 `nx` 顺序拼接与批准文件一致；
+- 可选封面口播 `approved-cover-narration.txt` 只在存在时消费：必须为 UTF-8
+  单自然段，去掉首尾空白后不含换行、空行、`---`、HTML 注释、Markdown 标题或
+  `【】` 标记；缺失即 legacy 静默封面。封面口播不属于 A-page v6，也不影响正文
+  `nx` 校验。
 
 任一条件失败均停止 Phase 1 并报告具体文件和字段；不得读取历史 episode、过程目录
 或“等价输入”补齐。上游 validation report 可以作为审计证据保留，但不是
@@ -218,6 +222,10 @@ Courseplay-bound mode 直接读取正式 A-page JSON，按 `pages[]` 顺序和
 属于同一次提交，不表示审查结论。若文件仍等于 `episode:new` 原始模板，runner
 允许迁移；其他既有内容 fail-fast，不覆盖。恢复点直接从两份正式文件计算，不另建
 状态文件或工作块目录。
+
+存在 `inputs/approved-cover-narration.txt` 时，runner 把上面的封面行生成为
+`## 0. cover — 封面（1 step · ~<T>s）`；`T` 按 cover-narration/v1 的 timing_model
+由文本估算。封面行不属于任何 `CHAPTER` 边界，不增加正文 step、A-page 或时长统计。
 
 ### 1.3 按章节纵切编译
 
@@ -288,7 +296,7 @@ Beat/step 和稳定引用完整、全局派生内容可生成。它不计算 art
 `script.md` 或完整 `outline.md`。普通项目只有章节边界本身错误时，才调整受影响
 模块；Courseplay 章节结构以正式 A-page 为准。
 
-**默认封面规则**：每期自动生成 `00-cover` 封面章节，只有 1 个 silent step，Auto 模式固定保留 `15000ms` 后推进；手动模式仍可点击或按键推进。封面不计入正文口播节拍，不进入 TTS。
+**默认封面规则**：每期自动生成 `00-cover` 封面章节。默认只有 1 个 silent step，Auto 模式固定保留 `15000ms` 后推进；手动模式仍可点击或按键推进。已发布 `inputs/approved-cover-narration.txt` 时，用 `pnpm cover:narration -- --episode <episode-id>` 接入为 1 个封面口播 step：文本逐字来自该已批准输入（不由本 Skill 或下游创作），`outline.md` 封面行写 `1 step · ~<T>s`，并移除 `entry.tsx` 封面章节的 `stepDurationsMs`。此时封面按音频推进；无音频时按文本长度估时回退。封面（无论静默或口播）不计入正文口播节拍，不进入 A-page timing；其音频在 Checkpoint Audio 批准后与其他章节一起合成。
 
 封面内容落在实例内的 `src/data/cover.json`。`episodes/_shared/covers/` 是可选的封面内容库：
 存在匹配文件时可以复用，也可以使用用户提供、当前实例已有或根据当前项目编写的
@@ -411,6 +419,7 @@ A-page 是否保持一个持续视觉框架。不要把 narration beat 数称为
 
 ```powershell
 pnpm episode:new -- --id <episode-id> --title "<标题>" --theme <主题-id>
+pnpm cover:narration -- --episode <episode-id> [--check]
 pnpm dev
 ```
 
@@ -421,8 +430,11 @@ pnpm dev
 实例创建器默认生成 `00-cover`、作为结构占位的 `src/data/cover.json` 和
 `src/entry.tsx`。可按当前项目需要编辑占位 JSON，或从可选的 `episodes/_shared/covers/`
 内容库复用匹配封面；封面内容准备不作为章节推进门禁。
-封面组件显式映射内容字段并忽略 `style`；封面保持 `narrations = [""]` 与
-`stepDurationsMs = [15000]`。实现首章后将 `project.json.status` 更新为
+封面组件显式映射内容字段并忽略 `style`；无已发布封面口播时封面保持
+`narrations = [""]` 与 `stepDurationsMs = [15000]`。若实例目录已带
+`inputs/approved-cover-narration.txt`，`episode:new` 会在创建后自动接入封面口播；
+否则在 inputs 发布后用 `pnpm cover:narration -- --episode <episode-id>` 接入
+（`--check` 只校验，不写文件）。实现首章后将 `project.json.status` 更新为
 `in-progress`，Studio 即可预览。
 
 **Courseplay 单章交接包**：默认不生成。明确需要为主线程或 subagent 压缩、隔离当前章节上下文时，可以执行：
@@ -635,9 +647,9 @@ Part 0 —— **写章节时回那里查**，下面只是索引。
 | # | 原则 | 一句话 |
 |---|---|---|
 | 1 | 16:9 固定舞台 | 内容 1920×1080 + transform scale，没有响应式 |
-| 2 | 全局 step 计数器 | 正文章节是 step 的纯函数；封面是唯一允许由 Auto fallback 固定保留时长的 silent step |
+| 2 | 全局 step 计数器 | 正文章节是 step 的纯函数；封面在无已发布口播时是唯一允许由 Auto fallback 固定保留时长的 silent step，有封面口播时由文本/音频驱动 |
 | 3 | 当前焦点独占舞台 | 一个视觉场景可承载多个连续 step；step 可以切换场景，也可以只推进同一场景状态 |
-| 4 | 口播节拍 = step | 正文一节拍 = 一 step = 一聚焦想法，但不自动等于新 scene；封面为独立 silent step |
+| 4 | 口播节拍 = step | 正文一节拍 = 一 step = 一聚焦想法，但不自动等于新 scene；封面是独立 step（默认 silent，有已发布封面口播时 1 个口播 step） |
 | 5 | 隐藏的边角控件 | 进度条 / 翻页器默认 opacity 0 |
 | 6 | 舞台无 chrome | 没有 header / footer / 页码 / 品牌条 |
 | 7 | **内容驱动动画** | 先找内在动作，找不到才入场动画兜底；持续微动慎用 |

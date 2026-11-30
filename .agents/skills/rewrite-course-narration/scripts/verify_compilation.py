@@ -27,13 +27,23 @@ def _trim_blank_edge_lines(text: str) -> str:
     return "\n".join(lines)
 
 
-def canonicalize_stage1_output(text: str) -> str:
-    """把 Stage 1 输出规范化为批准母版：剥离三节标题、统一 LF、去首尾空行、保留内部文本。"""
+HEADINGS_LEGACY = ("【视频标题】", "【开场导入】", "【正文讲解】")
+HEADINGS_WITH_COVER = ("【视频标题】", "【封面口播】", "【开场导入】", "【正文讲解】")
+
+
+def split_stage1_output(text: str) -> dict[str, str | None]:
+    """把 Stage 1 输出拆成 title / cover / body 三部分。
+
+    支持带【封面口播】的四节格式与旧三节格式。四节时 body = 开场导入 + 正文讲解，
+    cover = 封面口播；三节时 cover 为 None。统一 LF、去除各节首尾空行，保留内部文本。
+    封面口播的字段与验收规则见 cover-narration-v1-author-contract.md。
+    """
     normalized = text.replace("\r\n", "\n").replace("\r", "\n")
     if any(line.strip() == "---" for line in normalized.split("\n")):
         raise ValueError("STEP_SEPARATOR_FORBIDDEN")
 
-    headings = ("【视频标题】", "【开场导入】", "【正文讲解】")
+    with_cover = "【封面口播】" in normalized
+    headings = HEADINGS_WITH_COVER if with_cover else HEADINGS_LEGACY
     positions: list[int] = []
     for heading in headings:
         if normalized.count(heading) != 1:
@@ -42,13 +52,26 @@ def canonicalize_stage1_output(text: str) -> str:
     if positions != sorted(positions):
         raise ValueError("HEADING_ORDER_INVALID")
 
-    opening_start = positions[1] + len(headings[1])
-    body_start = positions[2] + len(headings[2])
-    opening = _trim_blank_edge_lines(normalized[opening_start : positions[2]])
+    title = _trim_blank_edge_lines(normalized[positions[0] + len(headings[0]) : positions[1]])
+    if with_cover:
+        cover = _trim_blank_edge_lines(normalized[positions[1] + len(headings[1]) : positions[2]])
+        opening = _trim_blank_edge_lines(normalized[positions[2] + len(headings[2]) : positions[3]])
+        body_start = positions[3] + len(headings[3])
+        if not cover:
+            raise ValueError("COVER_SECTION_EMPTY")
+    else:
+        cover = None
+        opening = _trim_blank_edge_lines(normalized[positions[1] + len(headings[1]) : positions[2]])
+        body_start = positions[2] + len(headings[2])
     body = _trim_blank_edge_lines(normalized[body_start:])
     if not opening or not body:
         raise ValueError("SPOKEN_SECTION_EMPTY")
-    return f"{opening}\n\n{body}"
+    return {"title": title or None, "cover": cover, "body": f"{opening}\n\n{body}"}
+
+
+def canonicalize_stage1_output(text: str) -> str:
+    """向后兼容入口：只返回正文批准稿；需要封面口播时使用 split_stage1_output。"""
+    return split_stage1_output(text)["body"]
 
 
 def _sha256(path: Path) -> str:

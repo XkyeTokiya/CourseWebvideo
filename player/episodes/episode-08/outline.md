@@ -30,7 +30,7 @@
 | A012 | S-A012 — 分工步骤序列、共同规律步骤组与底部结论条构成的收束构图 | linear-steps-with-takeaway | 3 | ~45s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~20s）
 
 <!-- CHAPTER:A001:BEGIN tx=374009c089020c84 -->
 ## 1. onsite-question — 现场与问题（4 steps · ~41s）

@@ -29,7 +29,7 @@
 | A011 | S-A011 — 开场情境图持续，右侧三条总结带依次补齐，最后交给全屏最终判断 | image-with-summary-rail | 5 | ~57s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~19s）
 
 <!-- CHAPTER:A001:BEGIN tx=9910ef97dabaa551 -->
 ## 1. a001 — 岔路口上的企业（3 steps · ~30s）

@@ -29,7 +29,7 @@
 | A011 | S-A011 — 三层收束页：开场物品作为共同锚点持续在页，三层分工组并列落位，组合线承载"合在一起"的构成判断，范围边界栏收束全片结论 | common-anchor-association-groups | 4 | ~39s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~18s）
 
 <!-- CHAPTER:A001:BEGIN tx=93511d8590fb3791 -->
 ## 1. 01-opening-records — 开场与跨环节记录（4 steps · ~27s）

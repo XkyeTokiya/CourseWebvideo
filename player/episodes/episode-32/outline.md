@@ -27,7 +27,7 @@
 | A009 | S-A009 — 左侧检修现场图像作为回收锚点，右侧三栏摘要轨；图像持续，五环与三要素按序回收，判断带在末拍成形。 | image-with-summary-rail | 2 | ~33s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~16s）
 
 <!-- CHAPTER:A001:BEGIN tx=05a37b55c6568412 -->
 ## 1. a001 — 编码与可用结果的区别（3 steps · ~42s）

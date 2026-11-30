@@ -27,7 +27,7 @@
 | A009 | S-A009 — 公共服务语境图居左、右侧三段总结轨道向下推进、末端落到核心判断的收束构图 | image-with-summary-rail | 3 | ~36s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~19s）
 
 <!-- CHAPTER:A001:BEGIN tx=83398fc8c5ab8a84 -->
 ## 1. a001 — 承上启下的位置（4 steps · ~55s）

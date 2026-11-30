@@ -1,376 +1,614 @@
-/* ── 01-site-question · S-A001 issue-cards-with-image ──
-   主构图:左媒体(scene+image) | 右问题卡区 | 底部判断收束区。
-   四个 semantic state:scene-established / questions-raised /
-   judgment-formed / focus-shifted。基础态 = 各槽位最终可见态,
-   隐藏规则只挂在 [data-state] 下,保证可逆。 */
+/* site-question · A001 能解析，还不等于业务在用（~60s · 4 steps）
+   recipe: issue-cards-with-image
+   mechanism: premise-to-question — 产线扫码情境持续在场，右侧两个追问卡成立后
+   视觉重心转移，末段在底部收束区完成判断与评价重心演示。
+   prefix: sq- */
 
-.sq-pad {
-  gap: 24px;
+.sq-scene {
+  gap: 0;
 }
 
-/* ── 标题区(持续元素) ── */
+
+/* ── 标题区 ─────────────────────────────────────────────── */
+
 .sq-head {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  flex-shrink: 0;
+  height: 72px;
+  flex: none;
 }
-.sq-headline {
+
+.sq-title {
   margin: 0;
   font-family: var(--font-display-cn);
-  font-size: 62px;
+  font-size: 64px;
   font-weight: 900;
-  line-height: 1.15;
-  letter-spacing: 0.01em;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
   color: var(--theme-structural);
+  animation: sq-title-in 620ms var(--ease-soft) both;
 }
 
-/* ── 主区:左媒体 + 右问题卡 ── */
+/* ── 主区：左媒体 + 右追问卡 ─────────────────────────────── */
+
 .sq-main {
-  flex: 1;
+  flex: none;
+  margin-top: 22px;
+  height: 572px;
+  display: grid;
+  grid-template-columns: 850px 1fr;
+  gap: 44px;
   min-height: 0;
-  display: flex;
-  gap: 40px;
 }
 
 .sq-media {
   margin: 0;
-  width: 640px;
-  flex-shrink: 0;
   display: flex;
   flex-direction: column;
-  gap: 20px;
-  transition: opacity 0.55s ease, filter 0.55s ease;
+  overflow: hidden;
+  transition: opacity var(--dur-slow) var(--ease-soft),
+    filter var(--dur-slow) var(--ease-soft);
 }
+
 .sq-photo {
   position: relative;
+  flex: none;
+  animation: sq-photo-in 720ms var(--ease-soft) 100ms both;
+}
+
+.sq-photo img {
+  display: block;
   width: 100%;
   aspect-ratio: 16 / 9;
-  background: var(--surface-3);
-  border: 3px solid var(--theme-structural);
-  overflow: hidden;
+  object-fit: cover;
 }
-.sq-photo-image {
+
+/* 扫码取景框 + 扫描光束：把"扫码查身份"演成一次可见动作 */
+.sq-scan {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-}
-.sq-photo-plate {
-  position: absolute;
-  left: 18px;
-  bottom: 16px;
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 19px;
-  font-weight: 500;
-  color: var(--text);
-  background: var(--theme-paper);
-  border: 2px solid var(--theme-structural);
-  border-radius: 8px;
-  padding: 7px 14px;
-  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+  pointer-events: none;
 }
 
-.sq-scene {
+.sq-bracket {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  animation: sq-bracket-draw 760ms var(--ease-soft) 360ms forwards;
+}
+
+.sq-bracket:nth-child(2) {
+  animation-delay: 440ms;
+}
+
+.sq-bracket:nth-child(3) {
+  animation-delay: 520ms;
+}
+
+.sq-bracket:nth-child(4) {
+  animation-delay: 600ms;
+}
+
+.sq-beam {
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 18%;
+  height: 3px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--accent),
+    var(--accent),
+    transparent
+  );
+  box-shadow: 0 0 20px var(--accent-glow);
+  opacity: 0;
+  pointer-events: none;
+  animation: sq-sweep 2500ms var(--ease-soft) 260ms 2 both;
+}
+
+.sq-ph-tag {
+  position: absolute;
+  left: 20px;
+  bottom: 18px;
+  padding: 5px 13px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: var(--text-mute);
+  background: var(--surface-2);
+  border: 1px dashed var(--theme-warning);
+}
+
+.sq-cap {
+  flex: 1;
+  min-height: 0;
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  justify-content: center;
+  gap: 6px;
+  padding: 13px 22px 12px;
+  border-top: var(--rule-w) dashed var(--theme-dashed-line);
+  background: var(--surface-2);
+  animation: sq-cap-in 620ms var(--ease-soft) 300ms both;
 }
-.sq-scene-text {
+
+.sq-cap-main {
   margin: 0;
   font-size: 25px;
-  line-height: 1.6;
+  font-weight: 700;
+  line-height: 1.35;
   color: var(--text-2);
-  font-weight: 500;
 }
-.sq-scene-note {
+
+.sq-cap-note {
   margin: 0;
   font-family: var(--font-mono);
   font-size: 19px;
-  line-height: 1.55;
-  color: var(--text-mute);
-  border-left: 4px solid var(--theme-warning);
-  padding-left: 14px;
+  line-height: 1.35;
+  letter-spacing: 0.01em;
+  color: var(--text-faint);
 }
 
-/* 扫描亮线:仅 step 1 播放一次,结束态 = 基础停驻态 */
-.sq-scanline {
-  opacity: 0.3;
-  transform: translateX(146px);
-}
-[data-state="scene-established"] .sq-scanline {
-  animation: sq-scan 1.7s ease-in-out 0.9s 1 both;
-}
-@keyframes sq-scan {
-  0% {
-    opacity: 0;
-    transform: translateX(0);
-  }
-  18% {
-    opacity: 0.9;
-  }
-  82% {
-    opacity: 0.9;
-  }
-  100% {
-    opacity: 0.3;
-    transform: translateX(146px);
-  }
-}
+/* ── 追问卡 ─────────────────────────────────────────────── */
 
-/* ── 问题卡区(ghost 槽与内容卡同位 cross-fade) ── */
 .sq-questions {
-  flex: 1;
-  min-width: 0;
   display: flex;
   flex-direction: column;
-  gap: 28px;
-  justify-content: center;
-  transition: opacity 0.55s ease;
+  gap: 18px;
+  min-height: 0;
 }
+
 .sq-qcard {
   position: relative;
   flex: 1;
-  max-height: 252px;
-}
-.sq-qghost,
-.sq-qbody {
-  position: absolute;
-  inset: 0;
-  border-radius: var(--r-card);
-}
-.sq-qghost {
-  border: 2px dashed var(--theme-dashed-line);
-  display: grid;
-  place-items: center;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-}
-.sq-qghost span {
-  font-family: var(--font-mono);
-  font-size: 88px;
-  font-weight: 700;
-  color: var(--text-faint);
-  opacity: 0.45;
-}
-.sq-qbody {
-  padding: 30px 42px;
+  min-height: 0;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 16px;
-  overflow: hidden;
-  opacity: 1;
-  transform: translateY(0);
-  transition: opacity 0.5s ease 0.12s, transform 0.5s ease 0.12s;
-}
-.sq-qtag {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 21px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--theme-process);
-  display: flex;
-  align-items: center;
   gap: 12px;
+  padding: 26px 36px;
+  overflow: hidden;
+  border: 2px dashed var(--theme-dashed-line);
+  border-radius: var(--r-card);
+  background: var(--surface-3);
+  box-shadow: none;
+  opacity: 0.8;
+  transition: border-color 560ms var(--ease-soft),
+    background 560ms var(--ease-soft), box-shadow 560ms var(--ease-soft),
+    opacity var(--dur-slow) var(--ease-soft), filter var(--dur-slow) var(--ease-soft);
 }
-.sq-qtag::before {
-  content: "";
-  width: 12px;
-  height: 12px;
-  background: var(--theme-process);
-  flex-shrink: 0;
+
+.sq-qbody {
+  position: relative;
+  z-index: 2;
+  max-width: 560px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 480ms var(--ease-soft),
+    transform 480ms var(--ease-soft);
 }
-.sq-qtext {
+
+.sq-qlist {
   margin: 0;
-  font-family: var(--font-display-cn);
-  font-size: 40px;
-  font-weight: 800;
-  line-height: 1.3;
-  color: var(--text);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--theme-process);
 }
+
+.sq-qlist-item {
+  display: inline-flex;
+  align-items: baseline;
+}
+
+.sq-dotsep {
+  margin: 0 12px;
+  font-style: normal;
+  font-weight: 400;
+  color: var(--rule);
+}
+
+.sq-ask {
+  margin: 0;
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1.24;
+  color: var(--theme-structural);
+}
+
 .sq-qmark {
   position: absolute;
   right: 26px;
-  top: 50%;
-  transform: translateY(-50%);
-  font-family: var(--font-mono);
-  font-size: 110px;
-  font-weight: 700;
-  color: var(--theme-structural);
-  opacity: 0.1;
+  bottom: 16px;
+  width: 132px;
+  height: 165px;
+  color: var(--theme-warning);
+  opacity: 0;
   pointer-events: none;
 }
-/* step 2 内两问随口播先后进入:第二卡内容略晚 cross-fade */
-.sq-qcard + .sq-qcard .sq-qbody {
-  transition-delay: 0.26s, 0.26s;
+
+.sq-qmark path {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 11;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
 }
 
-[data-state="scene-established"] .sq-qbody {
+.sq-qmark circle {
+  fill: currentColor;
+  stroke: none;
   opacity: 0;
-  transform: translateY(18px);
 }
-[data-state="scene-established"] .sq-qghost {
+
+/* 追问卡成立（step 2 起保持） */
+.sq-scene:not([data-state="scene-established"]) .sq-qcard {
+  border-color: var(--theme-structural);
+  border-style: solid;
+  background: var(--surface-2);
+  box-shadow: var(--card-shadow);
   opacity: 1;
 }
-/* step 2:前提画面弱化为持续背景 */
-[data-state="questions-raised"] .sq-media {
-  opacity: 0.82;
-}
-[data-state="focus-shifted"] .sq-media,
-[data-state="focus-shifted"] .sq-questions {
-  opacity: 0.55;
+
+.sq-scene:not([data-state="scene-established"]) .sq-qbody {
+  opacity: 1;
+  transform: none;
 }
 
-/* ── 底部判断收束区(自首拍预留整槽,零回流) ── */
-.sq-takeaway {
-  flex-shrink: 0;
-  height: 216px;
-  border-top: var(--rule-w) dashed var(--rule);
-  padding-top: 26px;
+.sq-scene:not([data-state="scene-established"]) .sq-qcard:nth-child(1) .sq-qbody {
+  transition-delay: 140ms;
+}
+
+.sq-scene:not([data-state="scene-established"]) .sq-qcard:nth-child(2) .sq-qbody {
+  transition-delay: 260ms;
+}
+
+.sq-scene:not([data-state="scene-established"]) .sq-qmark {
+  opacity: 0.16;
+}
+
+.sq-scene:not([data-state="scene-established"]) .sq-qmark path {
+  animation: sq-qmark-draw 820ms var(--ease-soft) 360ms forwards;
+}
+
+.sq-scene:not([data-state="scene-established"]) .sq-qmark circle {
+  animation: sq-qmark-dot 320ms var(--ease-soft) 1020ms forwards;
+}
+
+/* 追问卡侧的重心变化：情境弱化，追问成为前景 */
+.sq-scene[data-state="questions-raised"] .sq-media,
+.sq-scene[data-state="judgment-formed"] .sq-media {
+  opacity: 0.62;
+  filter: grayscale(0.35);
+}
+
+.sq-scene[data-state="focus-shifted"] .sq-media {
+  opacity: 0.5;
+  filter: grayscale(0.55);
+}
+
+.sq-scene[data-state="focus-shifted"] .sq-qcard {
+  opacity: 0.58;
+  filter: grayscale(0.25);
+}
+
+/* ── 底部收束区：判断条 + 两阶段 + 评价重心 ──────────────── */
+
+.sq-close {
+  flex: none;
+  margin-top: 20px;
+  height: 226px;
   display: flex;
-  align-items: stretch;
-  gap: 36px;
+  gap: 0;
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 420ms var(--ease-soft),
+    transform 420ms var(--ease-soft), gap 760ms var(--ease-soft);
 }
 
-.sq-plate {
-  width: 600px;
-  flex-shrink: 0;
+.sq-scene[data-state="judgment-formed"] .sq-close,
+.sq-scene[data-state="focus-shifted"] .sq-close {
+  opacity: 1;
+  transform: none;
+}
+
+.sq-scene[data-state="judgment-formed"] .sq-close {
+  transition-delay: 120ms;
+}
+
+.sq-scene[data-state="focus-shifted"] .sq-close {
+  gap: 24px;
+}
+
+.sq-verdict {
+  flex: 1 1 0;
+  min-width: 0;
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 20px;
+  padding: 0 56px;
   background: var(--theme-structural);
-  color: var(--theme-paper);
-  font-family: var(--font-display-cn);
-  font-size: 47px;
-  font-weight: 900;
-  letter-spacing: 0.04em;
-  border-radius: 12px;
-  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
-  opacity: 1;
-  transform: translateY(0) scale(1);
-  transition: opacity 0.45s ease, transform 0.45s ease;
-}
-.sq-neq {
-  font-family: var(--font-mono);
-  font-size: 56px;
-  font-weight: 700;
-  color: var(--theme-warning);
-}
-[data-state="scene-established"] .sq-plate,
-[data-state="questions-raised"] .sq-plate {
-  opacity: 0;
-  transform: translateY(16px) scale(0.97);
+  color: var(--surface-2);
+  border-radius: var(--r-card);
+  box-shadow: var(--card-shadow);
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 900ms var(--ease-expo),
+    flex-grow 760ms var(--ease-soft), flex-basis 760ms var(--ease-soft),
+    padding 760ms var(--ease-soft);
 }
 
-/* step 4:收束区补足两阶段定位与重心移动演示 */
-.sq-shift {
-  flex: 1;
-  min-width: 0;
-  display: flex;
-  align-items: stretch;
-  gap: 30px;
-  opacity: 0;
-  transform: translateX(26px);
-  transition: opacity 0.55s ease 0.15s, transform 0.55s ease 0.15s;
+.sq-scene[data-state="judgment-formed"] .sq-verdict,
+.sq-scene[data-state="focus-shifted"] .sq-verdict {
+  clip-path: inset(0 0 0 0);
 }
-[data-state="focus-shifted"] .sq-shift {
+
+.sq-scene[data-state="focus-shifted"] .sq-verdict {
+  flex: 0 0 620px;
+  padding: 0 40px;
+}
+
+.sq-verdict-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 76px;
+  font-weight: 900;
+  line-height: 1.1;
+  white-space: nowrap;
+  color: var(--surface-2);
+  transition: font-size 760ms var(--ease-soft);
+}
+
+.sq-scene[data-state="focus-shifted"] .sq-verdict-text {
+  font-size: 50px;
+}
+
+.sq-verdict-text em {
+  font-style: normal;
+  color: var(--theme-warning);
+  margin: 0 0.06em;
+}
+
+.sq-stages {
+  flex: 0 0 0;
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  opacity: 0;
+  transition: flex-grow 760ms var(--ease-soft),
+    opacity 420ms var(--ease-soft);
+}
+
+.sq-scene[data-state="focus-shifted"] .sq-stages {
+  flex: 1 1 0;
   opacity: 1;
-  transform: translateX(0);
+  transition-delay: 0ms, 320ms;
 }
 
 .sq-phases {
-  flex: 1;
-  min-width: 0;
   display: flex;
-  gap: 22px;
-}
-.sq-phase {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: 10px;
-  background: var(--surface-2);
-  border: 2px solid var(--rule);
-  border-left: 6px solid var(--theme-structural);
-  border-radius: 10px;
-  padding: 14px 24px;
-}
-.sq-phase.is-app {
-  border-left-color: var(--theme-process);
-}
-.sq-phase-name {
-  margin: 0;
-  font-family: var(--font-display-cn);
-  font-size: 24px;
-  font-weight: 800;
-  color: var(--text);
-}
-.sq-phase-items {
-  margin: 0;
-  font-size: 22px;
-  line-height: 1.45;
-  color: var(--text-2);
-  font-weight: 500;
+  gap: 16px;
+  height: 136px;
 }
 
-.sq-meter {
-  width: 430px;
-  flex-shrink: 0;
+.sq-phase {
+  flex: 1;
+  min-width: 0;
+  padding: 15px 22px 14px;
   display: flex;
   flex-direction: column;
   justify-content: center;
-  gap: 16px;
+  gap: 7px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 420ms var(--ease-soft),
+    transform 420ms var(--ease-soft);
 }
-.sq-meter-cap {
-  margin: 0;
-  font-size: 20px;
-  line-height: 1.5;
-  color: var(--text-mute);
-  font-weight: 500;
-}
-.sq-track {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-}
-.sq-node {
+
+.sq-phase-tag {
   font-family: var(--font-mono);
-  font-size: 22px;
-  font-weight: 700;
-  color: var(--text-mute);
-  transition: color 0.4s ease;
-}
-.sq-node-end {
-  transition-delay: 1.35s;
-}
-[data-state="focus-shifted"] .sq-node-end {
+  font-size: 20px;
+  letter-spacing: 0.14em;
   color: var(--theme-process);
 }
-.sq-line {
+
+.sq-phase[data-tone="build"] .sq-phase-tag {
+  color: var(--theme-structural);
+}
+
+.sq-phase-body {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--text);
+}
+
+.sq-scene[data-state="focus-shifted"] .sq-phase {
+  opacity: 1;
+  transform: none;
+}
+
+.sq-scene[data-state="focus-shifted"] .sq-phase:nth-child(1) {
+  transition-delay: 380ms;
+}
+
+.sq-scene[data-state="focus-shifted"] .sq-phase:nth-child(2) {
+  transition-delay: 500ms;
+}
+
+.sq-shift {
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  opacity: 0;
+  transition: opacity 380ms var(--ease-soft);
+}
+
+.sq-scene[data-state="focus-shifted"] .sq-shift {
+  opacity: 1;
+  transition-delay: 640ms;
+}
+
+.sq-shift-label {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.sq-shift-from {
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--text-mute);
+}
+
+.sq-shift-to {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--theme-process);
+}
+
+.sq-shift-line {
   position: relative;
   flex: 1;
   height: 3px;
-  background: var(--rule);
+  background: var(--theme-dashed-line);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 900ms var(--ease-quart);
 }
-.sq-marker {
+
+.sq-shift-line::after {
+  content: "";
+  position: absolute;
+  right: -3px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  border-top: 3px solid var(--theme-process);
+  border-right: 3px solid var(--theme-process);
+  transform: translateY(-50%) rotate(45deg);
+}
+
+.sq-shift-dot {
   position: absolute;
   top: 50%;
   left: 0;
-  width: 19px;
-  height: 19px;
+  width: 15px;
+  height: 15px;
   border-radius: 50%;
-  background: var(--theme-structural);
-  border: 3px solid var(--theme-paper);
-  box-shadow: 3px 4px 0 var(--theme-offset-shadow);
+  background: var(--theme-process);
+  box-shadow: 0 0 0 6px var(--accent-soft);
   transform: translate(-50%, -50%);
-  transition: left 1.15s cubic-bezier(0.3, 0.7, 0.2, 1) 0.5s;
 }
-[data-state="focus-shifted"] .sq-marker {
-  left: 100%;
+
+.sq-scene[data-state="focus-shifted"] .sq-shift-line {
+  transform: scaleX(1);
+  transition-delay: 760ms;
+}
+
+.sq-scene[data-state="focus-shifted"] .sq-shift-dot {
+  animation: sq-travel 1400ms var(--ease-soft) 900ms both;
+}
+
+/* ── keyframes ──────────────────────────────────────────── */
+
+@keyframes sq-title-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sq-photo-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sq-cap-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sq-bracket-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sq-sweep {
+  0% {
+    top: 18%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  44% {
+    top: 74%;
+    opacity: 1;
+  }
+  50% {
+    top: 74%;
+    opacity: 0;
+  }
+  100% {
+    top: 18%;
+    opacity: 0;
+  }
+}
+
+@keyframes sq-qmark-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes sq-qmark-dot {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes sq-travel {
+  from {
+    left: 0;
+  }
+  to {
+    left: 100%;
+  }
 }

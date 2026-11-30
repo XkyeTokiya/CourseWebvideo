@@ -31,7 +31,7 @@
 | A013 | S-A013 — 共同锚点与关联分组：有限附着区域作共同锚点持续在场，关联项分组围合，边界区收束全片工作方式 | common-anchor-association-groups | 6 | ~36s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~17s）
 
 <!-- CHAPTER:A001:BEGIN tx=3aafa8b661fa2e95 -->
 ## 1. a001-opening-limited-space — 片头与开场问题（5 steps · ~39s）

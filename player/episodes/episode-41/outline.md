@@ -28,7 +28,7 @@
 | A010 | S-A010 — 回扣开场工业现场图与三条总结带构成的持续收束构图，末步切换到低成本全屏强调页。 | image-with-summary-rail | 5 | ~56s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~18s）
 
 <!-- CHAPTER:A001:BEGIN tx=c24fda31b28c5dca -->
 ## 1. a001 — 设备与数据上路（4 steps · ~52s）

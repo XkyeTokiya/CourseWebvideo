@@ -27,7 +27,7 @@
 | A009 | S-A009 — 左侧企业节点运营语境图与右侧阅读顺序、要点区、底部结论条组成的持续收束构图；图像全程不卸载。 | image-with-reading-notes | 4 | ~58s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~13s）
 
 <!-- CHAPTER:A001:BEGIN tx=464caa75dce5197b -->
 ## 1. a001 — 申请前的三个问题（3 steps · ~37s）

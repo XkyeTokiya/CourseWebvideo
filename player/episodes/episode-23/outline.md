@@ -29,7 +29,7 @@
 | A011 | S-A011 — 总结页：标题区在上方，回扣带让四条产品记录重新汇聚到同一批产品之下，两条件标注补上理解与边界的分工，底部判断条收束核心判断"合适主体、约定条件、合适数据"，构成"回收情境 → 条件 → 判断"的收束页 | layered-bands-with-side-notes | 3 | ~43s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~19s）
 
 <!-- CHAPTER:A001:BEGIN tx=68179f604643108b -->
 ## 1. a001 — 标题与开场问题（2 steps · ~35s）

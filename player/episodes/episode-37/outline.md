@@ -30,7 +30,7 @@
 | A012 | S-A012 — 回扣开场的工业现场图像，右侧总结带按三项顺序补入，末项收束到载体层 | image-with-summary-rail | 3 | ~57s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~19s）
 
 <!-- CHAPTER:A001:BEGIN tx=ffe200ba0c18306c -->
 ## 1. a001 — 这个终端到底是谁（3 steps · ~54s）

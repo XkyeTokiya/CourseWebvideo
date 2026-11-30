@@ -30,7 +30,7 @@
 | A012 | S-A012 — 左侧总结轨先收检查链、再收角色分工，右侧场景图回到任务落点；底部全宽判断条收束唯一依据 | image-with-summary-rail | 3 | ~40s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~19s）
 
 <!-- CHAPTER:A001:BEGIN tx=e86dbd479bbc9f11 -->
 ## 1. a001 — 用 Apifox 调试标识数据模板接口（3 steps · ~30s）

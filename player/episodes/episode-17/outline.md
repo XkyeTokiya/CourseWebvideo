@@ -31,7 +31,7 @@
 | A013 | S-A013 — 机制收束页：分工说明沿线性步骤区逐行落位，支撑区承载"路径不同、可扩展"的说明，核心判断区收拢全片结论 | linear-steps-with-takeaway | 3 | ~55s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~19s）
 
 <!-- CHAPTER:A001:BEGIN tx=93d062b43eadcb2f -->
 ## 1. 01-opening-question — 开场问题（1 step · ~5s）

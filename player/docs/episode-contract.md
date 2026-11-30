@@ -13,8 +13,10 @@ episodes/<id>/
 ├── outline.md
 ├── inputs/
 │   ├── approved-spoken-text.txt       # Courseplay 声明 approved_text 时必有
+│   ├── approved-cover-narration.txt   # 可选：已批准封面口播；缺失=静默 15 秒封面
 │   ├── <episode-id>-a-page.json       # Courseplay 正式输入
-│   └── <episode-id>-visual-rough.md    # Courseplay 正式输入
+│   ├── <episode-id>-visual-rough.md   # Courseplay 正式输入
+│   └── *-validation.json              # 上游治理证据，不是 Phase 1 运行依赖
 ├── .handoffs/<Axxx>.json               # Courseplay 按需生成，Git 忽略
 ├── audio-segments.json
 ├── media/audio/<chapter>/<step>.mp3
@@ -58,6 +60,22 @@ episodes/<id>/
 - `ready`：声明章节全部完成并通过检查。
 
 `theme` 必须对应 `.agents/skills/web-video-presentation/themes/<id>/theme.json + tokens.css`。Studio 构建时发现全部完整主题，播放时只注入当前实例选定的 token。
+
+## 封面口播来源
+
+封面页是第 0 页，播放器章节 id 为 `cover`（目录 `src/chapters/00-cover/`）。封面口播是
+独立正式输入，不属于 A-page v6，不写入 `pages[].nx`，不计入正文 timing 或 narration
+beat。没有 `inputs/approved-cover-narration.txt` 的旧实例保持 15 秒静默封面。
+
+存在该文件时，用 `pnpm cover:narration -- --episode <episode-id>` 接入：
+
+- `src/chapters/00-cover/narrations.ts` 逐字写入已批准文本，数组长度为 1；
+- `outline.md` 封面行变为 `## 0. cover — 封面（1 step · ~<T>s）`；
+- `src/entry.tsx` 封面章节对象移除 `stepDurationsMs: [15000]`，改由音频或文本估时驱动。
+
+`--check` 只校验同步状态，不修改文件。下游只消费已发布文本，不创作、改写或拆分；
+文本规则、批准与验证见上游 `cover-narration-v1` 作者契约。`audio:extract` 会为封面
+生成 `chapter: "cover"`、`step: 1` 的分段，TTS 在 Checkpoint Audio 批准后进行。
 
 `src/entry.tsx` 继续使用旧播放器契约：
 

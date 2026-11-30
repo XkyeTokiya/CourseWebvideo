@@ -28,7 +28,7 @@
 | A010 | S-A010 — 总结收束页：标题区在上方，开场设备图持续作回扣锚点，"局部记录"三源卡、"汇集处理"带与末行判断沿汇总导轨自上而下落位，构成"局部 → 汇集处理 → 集合界定"的收束页 | image-with-summary-rail | 3 | ~36s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~18s）
 
 <!-- CHAPTER:A001:BEGIN tx=a5ae47e295726c1f -->
 ## 1. opening-question — 标题与开场问题（4 steps · ~60s）

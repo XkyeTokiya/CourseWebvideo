@@ -23,7 +23,7 @@
 | A007 | `image-with-reading-notes` | 读图（R005/R006/R007） | `persistent-media-reading` | 教材原图 + 读图注解 + 要点区 | 读图焦点从传统侧移向新方向 | `M003` | A006 的对照区让位于原图读图 |
 | A008 | `parallel-cards-with-takeaway` | 并列价值 + 汇聚收束（R008/R009） | `equal-weight-accumulation` | 两张价值卡 + takeaway 收束区 | takeaway 区承载回扣与最终判断 | none | A007 的读图区改为价值卡 + 收束区 |
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~16s）
 
 封面无口播，不计入正文 narration beat 统计。内容来自 `src/data/cover.json`（共享库 `episodes/_shared/covers/episode-04-cover.json` 原样复制）：主标题"数字化转型"，lede 与 chips（连接/数据/智能）由封面组件显式映射。封面固定 15 秒后推进。
 

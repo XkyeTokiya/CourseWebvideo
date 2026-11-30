@@ -30,7 +30,7 @@
 | A012 | S-A012 — 总结收束页：标题区在上方，发动机收束图持续作回扣落点，两条回收导轨依次落位"三要素职责"与"属性/事件"，末段规律条收束为共同理解的对象画像，构成"回到对象 → 分工回收 → 规律收束"的总结页 | image-with-insight-rail | 3 | ~24s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~19s）
 
 <!-- CHAPTER:A001:BEGIN tx=4fa670c988889967 -->
 ## 1. a001 — 标题与开场问题（3 steps · ~22s）

@@ -28,7 +28,7 @@
 | A010 | S-A010 — 回扣开场的建设现场图与四个编号读图项组成的持续收束构图；底部判断条承接四层证据汇成的结论。 | image-with-reading-notes | 3 | ~34s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~19s）
 
 <!-- CHAPTER:A001:BEGIN tx=3ada60beeb8c4cb5 -->
 ## 1. a001 — 上线验收的四个问题（3 steps · ~34s）

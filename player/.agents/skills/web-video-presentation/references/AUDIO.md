@@ -6,7 +6,12 @@
 episodes/<episode-id>/media/audio/<chapter-id>/<step>.mp3
 ```
 
-`narrations.ts` 仍是 step 数与口播文本的唯一真相源。空字符串表示 silent step，不合成音频；封面由 `stepDurationsMs: [15000]` 固定保留 15 秒。
+`narrations.ts` 仍是 step 数与口播文本的唯一真相源。空字符串表示 silent step，不合成音频。
+
+封面页（章节目录 `00-cover`，标准实例注册 id 为 `cover`）有两种状态：
+
+- 旧实例 / 未发布封面口播：`narrations = [""]`，由 `stepDurationsMs: [15000]` 固定保留 15 秒，不产生音频；
+- 已发布 `inputs/approved-cover-narration.txt`：`pnpm cover:narration -- --episode <id>` 把文本逐字写入 `narrations`（长度 1）并移除 `stepDurationsMs`。此时封面是普通口播 step，随 `audio:extract` 生成 `chapter: "cover"`、`step: 1` 分段并参与合成。
 
 ## 标准流程
 
@@ -30,7 +35,9 @@ episodes/<episode-id>/audio-segments.json
 ]
 ```
 
-用户确认文本和切分后，再进行合成。
+用户确认文本和切分后，再进行合成。已接入封面口播的实例，`audio-segments.json` 会多出
+`{ "chapter": "cover", "step": 1, "text": "...", "audio": "cover/1.mp3" }`；旧实例没有
+封面分段。
 
 ## Provider
 
@@ -139,8 +146,10 @@ pnpm run build
 | Audio | `?audio=1` 或按 `M` | 进入 step 自动播放，手动推进 |
 | Auto | `?auto=1` 或继续按 `M` | 播完 + 200ms 后自动推进 |
 
-Auto 首次按 Space 或点击 gate 解锁；首次 Space 只启动播放，不推进当前 step，
-因此封面会按 `stepDurationsMs` 完整停留。生产构建通过 Vite 资源映射加载 `episodes/*/media/audio/**/*.mp3`；缺失音频继续按 `max(1500ms, 字数 × 250ms)` 回退。
+Auto 首次按 Space 或点击 gate 解锁；首次 Space 只启动播放，不推进当前 step。旧实例的
+静默封面会按 `stepDurationsMs: [15000]` 完整停留 15 秒；已接入封面口播的实例和其他
+口播 step 一样按音频播完 + 200ms 推进，无音频时按文本估时回退。生产构建通过 Vite
+资源映射加载 `episodes/*/media/audio/**/*.mp3`；缺失音频继续按 `max(1500ms, 字数 × 250ms)` 回退。
 
 ## 故障处理
 

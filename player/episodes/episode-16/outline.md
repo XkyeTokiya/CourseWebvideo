@@ -31,7 +31,7 @@
 | A013 | S-A013 — 收束回扣页：标题与左右分栏持续承载机制收束与共同规律，底部统一结论条汇合为稳定身份入口 | split-compare-with-thesis | 5 | ~58s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~18s）
 
 <!-- CHAPTER:A001:BEGIN tx=e67ba91834ea2fb1 -->
 ## 1. 01-opening-question — 开场提问（6 steps · ~42s）

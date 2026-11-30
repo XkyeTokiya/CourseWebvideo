@@ -8,10 +8,12 @@ from pathlib import Path
 
 FORMAL_NAMES = (
     "approved-spoken-text.txt",
+    "approved-cover-narration.txt",
     "{episode}-a-page.json",
     "{episode}-a-page-validation.json",
     "{episode}-visual-rough.md",
     "{episode}-visual-rough-validation.json",
+    "{episode}-cover-narration-validation.json",
 )
 
 

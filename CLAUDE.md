@@ -16,7 +16,7 @@
 
 | 任务 | 必读入口 |
 | --- | --- |
-| 连续口播、批准口播、A-page v6 | `.agents/skills/rewrite-course-narration/SKILL.md` |
+| 连续口播、封面口播、批准口播、A-page v6 | `.agents/skills/rewrite-course-narration/SKILL.md` |
 | Visual rough v4、视觉结构 | `.agents/skills/design-course-visual-rough/SKILL.md` |
 | Stage 1 口播润色 | `.agents/skills/polish-stage1-narration/SKILL.md` |
 | 中文表达自然度 | `.agents/skills/humanizer-zh/SKILL.md` |
@@ -40,8 +40,8 @@ narration-pipeline/episodes/（冻结任务包）
 ```
 
 - 任务包是只读事实源。下游只消费已发布的正式内容，不从任务包、过程文件或历史归档补齐语义，也不反向修复任务包。
-- 批准连续口播、批准 visual rough、Checkpoint Plan、第 1 章完整版本验收、Checkpoint Audio 均由用户放行，不能由机器验证替代。已取得且仍适用于当前内容的批准无需重复请求。
-- `inputs/` 包含三份正式内容及对应最终验证报告；报告是治理证据，不是章节创作素材或 Phase 1 运行依赖。具体发布清单由上游 CLAUDE 定义。
+- 批准连续口播（含封面口播）、批准 visual rough、Checkpoint Plan、第 1 章完整版本验收、Checkpoint Audio 均由用户放行，不能由机器验证替代。已取得且仍适用于当前内容的批准无需重复请求。
+- `inputs/` 包含四份正式内容及对应最终验证报告：正文批准口播、封面口播、A-page v6、visual rough v4；报告是治理证据，不是章节创作素材或 Phase 1 运行依赖。具体发布清单由上游 CLAUDE 定义。封面口播是独立正式输入，不进入 A-page 的 `nx`；没有该文件的旧实例保持静默封面兼容。
 - 输入缺失、批准不一致或契约冲突时，报告具体文件和问题，在解决前不推进依赖该输入的阶段。
 
 ## 文件与输出位置

@@ -28,7 +28,7 @@
 | A010 | S-A010 — 五环闭环链先在上方成环，再压缩为四问卡，最终观察面由全屏强调页落下的持续闭环构图 | parallel-cards-with-takeaway | 5 | ~70s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~16s）
 
 <!-- CHAPTER:A001:BEGIN tx=3f2c2dc1433e0c23 -->
 ## 1. a001 — 建成之后的运营问题（3 steps · ~29s）

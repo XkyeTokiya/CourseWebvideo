@@ -8,7 +8,7 @@
 |---|---|
 | 看可选主题、简介、适用场景、气质和预览色 | `pnpm themes:list`；结构化数据用 `pnpm --silent themes:list -- --json`。命令实时读取现有主题，排除 `selectable: false`、缺文件或元数据无法读取的目录；它不完整验证元数据字段，详细 token 与主题制作见 [主题契约](../.agents/skills/web-video-presentation/references/THEMES.md) |
 | 看当前期主题、状态与进度 | `episodes/<id>/project.json`；主题的实际颜色和字体在 `.agents/skills/web-video-presentation/themes/<theme>/tokens.css` |
-| 查 Courseplay 正式内容 | `episodes/<id>/inputs/` 内的批准口播、A-page、visual rough；缺失或不一致时报告，不能从历史材料猜补 |
+| 查 Courseplay 正式内容 | `episodes/<id>/inputs/` 内的正文批准口播、封面口播、A-page、visual rough 及验证报告；缺失或不一致时报告，不能从历史材料猜补 |
 | 写或恢复 Phase 1 | [runner 使用说明](courseplay-phase1-runner.md)、[outline 格式](../.agents/skills/web-video-presentation/references/OUTLINE-FORMAT.md)；下面有候选格式速查 |
 | 实现和检查当前章 | 当前 A 的正式输入与 outline 章节块，或按需生成的 handoff；[章节创作与自检](../.agents/skills/web-video-presentation/references/CHAPTER-CRAFT.md)、[Courseplay 绑定规则](../.agents/skills/web-video-presentation/references/COURSEPLAY-BOUND-MODE.md)、[状态与关系机制](../.agents/skills/web-video-presentation/references/COURSEPLAY-STATE-MECHANISMS.md) |
 | 截图核对章节状态 | 按 [Player 截图规范](../CLAUDE.md#修改与验证)批量采集并拼合成可读总览图；修复后按影响范围批量复验 |
@@ -29,17 +29,18 @@
 | `inputs/<id>-a-page.json` | Courseplay Phase 1 前必有；v6、`document_kind: production`，episode 与目录一致；页面 ID 唯一、顺序明确、各 `nx` 非空；页面指导与护栏满足创作需要。 | `pnpm courseplay:phase1 -- preflight --episode <id>` 检查版本、页序、来源一致性等；指导是否足够需按作者契约判断。 |
 | `inputs/<id>-visual-rough.md` | Courseplay Phase 1 前必有；v4、production/approved，与 A-page episode、页序、源文件名及 SHA-256 一致；页面配方、关系和媒体需求可供下游使用。 | 同一 preflight 检查结构和来源；媒体资格和创作表达仍需人工核对。 |
 | `inputs/<approved_text>` | A-page 声明 `approved_text` 时必有，通常为 `approved-spoken-text.txt`；是用户批准的连续口播。 | preflight 将各 `nx` 按页序拼接并在忽略空白后与文件比较；须保留文字、标点和顺序。 |
-| `inputs/*-validation.json` | 上游随正式产物发布的最终验证报告，是治理证据，不是创作素材。 | 按[上游发布约定](../../narration-pipeline/CLAUDE.md)核对；这些报告不是 Phase 1 runner 的运行依赖。 |
+| `inputs/approved-cover-narration.txt` | 可选正式输入；用户批准封面口播并随正文一并放行后由上游发布。UTF-8、单自然段、无 `---`/marker，内容与长度已由上游验证器证明。缺失表示旧实例，封面保持静默 15 秒。 | `pnpm cover:narration -- --episode <id> --check` 校验结构、三处状态与估时；下游只消费，不创作或改写文本。 |
+| `inputs/*-validation.json` | 上游随正式产物发布的最终验证报告，是治理证据，不是创作素材。 | 按[上游发布约定](../../narration-pipeline/CLAUDE.md)核对；这些报告（含 `<id>-cover-narration-validation.json`）不是 Phase 1 runner 的运行依赖。 |
 | `article.md` | 普通项目提供原文时按需保留；Courseplay 不以它替代正式 inputs。 | 对照原文，画面使用可追溯细节，不编造事实。 |
 | `script.md` | Phase 1 正式口播计划；每个 A 一章，Beat 按批准 `nx` 语义切分，顺序拼接后除空白外与 `nx` 一致；由 runner 管理。 | 逐章 `commit-chapter`、最后 `finalize`；对照下方候选格式。标题与分隔线不是口播。 |
 | `outline.md` | Phase 1 正式视觉计划；A 页序、章节、Beat/step 一致，章节说明主构图、关系、槽位、状态变化、素材和场景例外；全局区由 runner 派生。 | `commit-chapter` 和 `finalize` 检查页序、step 数、引用及内容对事务；作者另按 [outline 最小审查](../.agents/skills/web-video-presentation/references/OUTLINE-FORMAT.md) 检查语义、媒体和相邻画面。通过不代表视觉质量或用户批准。 |
 | `.handoffs/<Axxx>.json` | 仅按需生成的单章派生缓存，不提交；输入或当前章计划变化后应重新生成，再用作该章上下文。 | `pnpm courseplay:handoff -- --episode <id> --a-page <Axxx>`；它检查作者契约列出的输入和引用，**不读取或验证 `narrations.ts`**。失败按其错误索引局部处理。 |
-| `src/entry.tsx` | 可播放实例必有；导出 `id`、`title`、按播放顺序排列的 `CHAPTERS`，逐章绑定组件与 narrations，封面按 1 个静默 step、15 秒注册。 | 人工核对注册顺序、chapter ID、组件与 narration 对应关系；构建并在浏览器验证前进、回退、跳转和刷新恢复。`episode:check` 只检查入口是否存在，不检查这些内容。 |
-| `src/data/cover.json`、`src/chapters/00-cover/*` | 默认封面包含当前期内容；组件映射 `course`、`module`、`task`、`point`、`lede`、`chips`，忽略 `style`；`narrations = [""]`、`stepDurationsMs = [15000]`。 | 对照当前期内容预览；无 `subtitle` 时使用 `lede`。共享内容库是可选来源，默认模板是可编辑占位，不代表内容已验收。 |
+| `src/entry.tsx` | 可播放实例必有；导出 `id`、`title`、按播放顺序排列的 `CHAPTERS`，逐章绑定组件与 narrations。封面默认按 1 个静默 step、15 秒注册；已发布封面口播的实例封面改为 1 个口播 step，且不再设置 `stepDurationsMs`。 | 人工核对注册顺序、chapter ID、组件与 narration 对应关系；`pnpm cover:narration -- --episode <id> --check` 核对封面注册；构建并在浏览器验证前进、回退、跳转和刷新恢复。`episode:check` 只检查入口是否存在，不检查这些内容。 |
+| `src/data/cover.json`、`src/chapters/00-cover/*` | 默认封面包含当前期内容；组件映射 `course`、`module`、`task`、`point`、`lede`、`chips`，忽略 `style`。旧实例封面为 `narrations = [""]`、`stepDurationsMs = [15000]`；有已发布封面口播时为 `narrations = [批准文本]`（长度为 1）且无 `stepDurationsMs`。 | 对照当前期内容预览；无 `subtitle` 时使用 `lede`。共享内容库是可选来源，默认模板是可编辑占位，不代表内容已验收。封面口播文本与三处状态由 `pnpm cover:narration -- --episode <id> --check` 核对。 |
 | `src/chapters/<NN>-<id>/<Chapter>.tsx` 与样式 | 每章完整实现 outline 的构图、step/state、关系、受保护内容与素材；颜色和字体使用主题 token，章节样式隔离；无未经确认的场景例外。 | 按章节创作自检在浏览器检查实际渲染、关键状态和终态；`exact` 须在实际画面完整可见。检查截断、遮挡与关键关系；构建成功不等于视觉验收。 |
-| 每章 `narrations.ts` | Phase 2 必有静态字符串数组；Courseplay 逐项复制当前 `script.md` Beat，数组长度等于组件可到达 step 数。空字符串表示静默 step。 | 直接逐项比对 script Beat、outline step、组件可达状态；音频阶段再核对提取结果。handoff 不代替这个检查。 |
+| 每章 `narrations.ts` | Phase 2 必有静态字符串数组；Courseplay 正文章节逐项复制当前 `script.md` Beat，数组长度等于组件可到达 step 数。空字符串表示静默 step。`00-cover` 例外：默认 `[""]`，有已发布封面口播时由 `cover:narration` 逐字写入为长度 1 的数组。 | 直接逐项比对 script Beat、outline step、组件可达状态；封面用 `pnpm cover:narration -- --episode <id> --check` 核对；音频阶段再核对提取结果。handoff 不代替这个检查。 |
 | `src/chapters/<NN>-<id>/assets/*` | 需要媒体时提供相应素材或明确标记 placeholder；素材 ID、角色和来源符合 rough/outline，要求教材原图时不得用重绘或 AI 图冒充。 | 实际预览并核对清单和来源；告知用户未就位素材。占位图复制入章节 assets，不能跨目录链接本地素材库。 |
-| `audio-segments.json` | 仅在音频提取适用时由工具生成；每条非静默 narration 的章、1 起始 step、原文和音频相对路径必须正确。 | `pnpm audio:extract -- --episode <id>` 会**覆盖**该文件；提取后核对文本和数量，并特别核对 `chapter` 与 `CHAPTERS[].id` 一致。任务阶段明确排除音频提取时，直接对照文本，不运行该命令。 |
+| `audio-segments.json` | 仅在音频提取适用时由工具生成；每条非静默 narration 的章、1 起始 step、原文和音频相对路径必须正确。已接入封面口播的实例会多出 `chapter: "cover"`、`step: 1` 的封面分段；旧实例封面静默、不产生该分段。 | `pnpm audio:extract -- --episode <id>` 会**覆盖**该文件；提取后核对文本和数量，并特别核对 `chapter` 与 `CHAPTERS[].id` 一致（标准实例封面注册 id 为 `cover`）。任务阶段明确排除音频提取时，直接对照文本，不运行该命令。 |
 | `media/audio/<chapter>/<step>.mp3` | 仅在用户通过 Checkpoint Audio、确认分段及同意合成后需要；每个非静默 step 的音频路径和内容与 narration 一致。 | 对照 `audio-segments.json` 与 `CHAPTERS[].id`，实际播放/抽听并检查缺段；未合成应明确报告，不能以自动模式的无音频回退冒充已有音频。 |
 | `dist/` 和 `dist/manifests/assets.json` | 需要完整构建/交付时由 `pnpm build` 生成；媒体归属、大小及 SHA-256 通过构建审计。 | `pnpm build` 已包含 episode 检查、类型检查和 build:inspect；构建检查不能证明播放、音画同步或人工验收。`dist/` 不提交 Git。 |
 | 录屏与成片 | 仅在任务包含录制或后期时需要；写入任务指定交付目录，未指定时先放本期 work 目录并说明位置。 | 按[录屏流程](../.agents/skills/web-video-presentation/references/RECORDING.md)检查起始状态、画面、音频和时序，并实际回看成品。 |
@@ -89,8 +90,14 @@ Outline 候选（两拍示意）：
 
 根据实际 rough 在章节内补齐媒体 ID、角色和就位状态；需要省略可见标题或提议额外复杂场景时按绑定规则写理由。候选的章节序号从 1 起；heading 须有实际 step 数和以秒为单位的估时，例如 `（2 steps · ~24s）`，不能把 handoff canonical example 的 `（2 steps · canonical）` 当作 Phase 1 候选标题。
 
+Phase 1 候选只覆盖 A-page 正文章节；封面不在候选里：`init` 会按可选
+`inputs/approved-cover-narration.txt` 直接生成封面口播行，缺失时写
+`## 0. cover — 封面（1 silent step · fixed 15s）`。`narrations.ts` / `src/entry.tsx`
+的封面接入不经过 runner，由 `pnpm cover:narration` 完成。
+
 | 报错 | 先核对 |
 |---|---|
+| `PHASE1_COVER_NARRATION_INVALID` | 可选封面口播是否 UTF-8 单自然段；去掉首尾空白后是否仍含换行、空行、`---`、`<!--`、`## ` / `# ` 或开头 `【`。 |
 | `PHASE1_PAGE_SEQUENCE` | 标题序号、标题格式、A-page 映射及正式页序；script 标题使用 `## A001 · 标题`。 |
 | `PHASE1_NX_MISMATCH` | 去掉标题和独占行的 `---` 后，非空 Beat 顺序拼接与当前 `nx` 是否除空白外完全一致。 |
 | `PHASE1_BEAT_STEP_MISMATCH` | heading 的 step 数、从 1 连续编号的表格行数、script Beat 数是否一致。 |

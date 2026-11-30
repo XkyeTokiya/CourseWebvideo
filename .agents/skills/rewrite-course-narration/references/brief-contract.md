@@ -107,6 +107,15 @@ Brief 提炼完成后，人工确认四点：
 
 Brief 可携带一个 `narration_equivalent` 长度范围（如 6–8 分钟课堂 1350–1550 单位）。范围由人依据课时设定，不从旧口播长度或原 B 时长推导。
 
+## 封面口播义务
+
+Stage 1 的四节输出中，`【封面口播】` 与正文共用同一个 Brief，但不属于 `learner_content_obligations`，也不参与正文覆盖与长度门禁。
+
+- 事实来源：任务包 `Basic Information`、`Episode Positioning`，以及 Brief 的 `episode_identity`（course/module/title/positioning）与 `narrative_strategy`。
+- 内容职责：定位、主题与可选进入引导；不复述正文开场，不预告相邻主题。
+- 不使用 Brief 未确认的信息；定位信息不足以支撑封面口播时，报告上游冲突，不补写未确认内容。
+- 封面口播的时长、格式与验收规则见 [封面口播 v1 作者契约卡](cover-narration-v1-author-contract.md)，不在 Brief 中定义。
+
 ## 验证边界
 
 机械验证只证明字段形状与无可辨识旧标识；不证明口播自然度或去标识是否保留每条事实义务，这两项必须人工判断。

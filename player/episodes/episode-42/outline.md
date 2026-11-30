@@ -33,7 +33,7 @@
 | A015 | S-A015 — 分层带：上方行业模式带、侧注判断依据、底部模块主线带 | layered-bands-with-side-notes | 3 | ~38s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~17s）
 
 <!-- CHAPTER:A001:BEGIN tx=2a2e6fe2197b0074 -->
 ## 1. a001 — 载体的能力与适用边界（2 steps · ~24s）

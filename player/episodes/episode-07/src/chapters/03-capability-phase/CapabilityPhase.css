@@ -1,228 +1,402 @@
-/* ── 03-capability-phase · S-A003 evidence-cards-with-provenance-boundary ──
-   主构图:顶部来源证据带 | 下方“一条线”链条 —— 起步建设(节点)
-   → 线段 → 能力增强卡 → 线段 → 行业推广卡。
-   机制 evidence-anchored-continuity:证据带建立权威样态,方向卡为线上的
-   阶段主体,连续线在卡行内自左向右展开。基础态 = 最终可见态,
-   隐藏规则只挂 [data-state];线与节点首拍即在 DOM 占位,零回流。 */
+/* capability-phase · A003 2021—2023：能力增强（~22s · 3 steps）
+   recipe: evidence-cards-with-provenance-boundary
+   mechanism: evidence-anchored-continuity — 已核验来源带持续在场，
+   阶段方向卡补齐后，底部用三段阶段线把连续性展开。
+   prefix: cp- */
 
-.cp-pad {
-  gap: 20px;
+.cp-scene {
+  gap: 0;
 }
 
-/* ── 标题区 ── */
+.cp-top {
+  flex: none;
+  transition: opacity 520ms var(--ease-soft);
+}
+
+.cp-scene[data-state="continuity-drawn"] .cp-top {
+  opacity: 0.8;
+}
+
+/* ── 标题 ───────────────────────────────────────────────── */
+
 .cp-head {
+  height: 72px;
+}
+
+.cp-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--theme-structural);
+  animation: cp-title-in 600ms var(--ease-soft) both;
+}
+
+/* ── 来源证据带 ─────────────────────────────────────────── */
+
+.cp-band {
+  margin-top: 22px;
+  height: 170px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 40px;
+  padding: 0 42px;
+  overflow: hidden;
+  position: relative;
+  animation: cp-band-in 660ms var(--ease-soft) 120ms both;
+}
+
+.cp-band::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 8px;
+  background: var(--theme-process);
+  transform: scaleY(0);
+  transform-origin: top center;
+  animation: cp-accent-grow 620ms var(--ease-quart) 420ms forwards;
+}
+
+.cp-band-main {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.cp-kicker {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.cp-square {
+  width: 12px;
+  height: 12px;
+  background: var(--theme-process);
+}
+
+.cp-band-title {
+  margin: 0;
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--theme-structural);
+  animation: cp-fade-up 540ms var(--ease-soft) 320ms both;
+}
+
+.cp-band-meta {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 23px;
+  letter-spacing: 0.03em;
+  color: var(--text-2);
+  animation: cp-fade-up 540ms var(--ease-soft) 440ms both;
+}
+
+/* ── 阶段方向卡 ─────────────────────────────────────────── */
+
+.cp-cards {
+  margin-top: 24px;
+  height: 400px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.cp-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 40px 44px;
+  border: 2px dashed var(--theme-dashed-line);
+  background: var(--surface-3);
+  box-shadow: none;
+  opacity: 0.82;
+  transition: border-color 560ms var(--ease-soft),
+    background 560ms var(--ease-soft), box-shadow 560ms var(--ease-soft),
+    opacity 560ms var(--ease-soft);
+}
+
+.cp-scene:not([data-state="anchor-established"]) .cp-card {
+  border-color: var(--theme-structural);
+  border-style: solid;
+  background: var(--surface-2);
+  box-shadow: var(--card-shadow);
+  opacity: 1;
+}
+
+.cp-card-body {
   display: flex;
   flex-direction: column;
   gap: 18px;
-  flex-shrink: 0;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 480ms var(--ease-soft),
+    transform 480ms var(--ease-soft);
 }
-.cp-headline {
+
+.cp-scene:not([data-state="anchor-established"]) .cp-card-body {
+  opacity: 1;
+  transform: none;
+}
+
+.cp-scene:not([data-state="anchor-established"]) .cp-card:nth-child(2) .cp-card-body {
+  transition-delay: 200ms;
+}
+
+.cp-card-title {
   margin: 0;
-  font-family: var(--font-display-cn);
-  font-size: 62px;
+  font-size: 60px;
   font-weight: 900;
   line-height: 1.15;
-  letter-spacing: 0.01em;
   color: var(--theme-structural);
 }
 
-/* ── 顶部来源证据带(已核验来源样态) ── */
-.cp-band {
-  flex-shrink: 0;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 36px;
-  padding: 26px 44px;
-}
-.cp-band-text {
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  min-width: 0;
-}
-.cp-doc {
+.cp-card-desc {
   margin: 0;
-  font-family: var(--font-display-cn);
-  font-size: 34px;
-  font-weight: 800;
-  line-height: 1.35;
-  color: var(--text);
-}
-.cp-doc-no {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 22px;
-  font-weight: 500;
+  font-size: 26px;
+  line-height: 1.6;
   color: var(--text-2);
-}
-.cp-stamp {
-  flex-shrink: 0;
-  font-family: var(--font-mono);
-  font-size: 23px;
-  font-weight: 700;
-  letter-spacing: 0.28em;
-  color: var(--theme-process);
-  border: 3px solid var(--theme-process);
-  border-radius: 8px;
-  padding: 13px 20px 13px 24px;
-  background: var(--theme-process-surface);
-  transform: rotate(-5deg);
-  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
 }
 
-/* ── 主区:连续线链条(起点节点 → 卡 → 卡) ── */
-.cp-flow {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  align-items: stretch;
-}
-.cp-origin {
-  width: 240px;
-  flex-shrink: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  opacity: 0;
-  transition: opacity 0.45s ease;
-}
-.cp-dot {
-  width: 16px;
-  height: 16px;
-  border-radius: 50%;
-  background: var(--theme-structural);
-  border: 3px solid var(--theme-paper);
-  box-shadow: 3px 4px 0 var(--theme-offset-shadow);
-  flex-shrink: 0;
-}
-.cp-origin-label {
-  font-family: var(--font-display-cn);
-  font-size: 30px;
-  font-weight: 800;
-  color: var(--text-2);
-  white-space: nowrap;
-}
-.cp-seg {
+.cp-card-track {
   position: relative;
-  align-self: center;
-  flex: 0 0 84px;
-  height: 3px;
-  margin: 0 6px;
-  background: var(--theme-process);
+  margin-top: 14px;
+  height: 18px;
+  border-top: 3px solid var(--theme-process);
   transform: scaleX(0);
   transform-origin: left center;
+  transition: transform 760ms var(--ease-quart);
 }
-.cp-seg::after {
+
+.cp-card-track::after {
   content: "";
   position: absolute;
-  right: -3px;
-  top: 50%;
+  right: -2px;
+  top: -10px;
   width: 12px;
   height: 12px;
   border-top: 3px solid var(--theme-process);
   border-right: 3px solid var(--theme-process);
-  transform: translateY(-50%) rotate(45deg);
+  transform: rotate(45deg);
 }
 
-/* ── 方向卡:线上阶段,等权、全高、一致骨架 ── */
-.cp-card {
-  position: relative;
-  flex: 1;
-  min-width: 0;
-}
-.cp-ghost,
-.cp-body {
+.cp-card-dot {
   position: absolute;
-  inset: 0;
-  border-radius: var(--r-card);
+  top: -8px;
+  right: 0;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--theme-process);
+  box-shadow: 0 0 0 5px var(--accent-soft);
 }
-.cp-ghost {
-  border: 2px dashed var(--theme-dashed-line);
-  opacity: 0;
-  transition: opacity 0.4s ease;
+
+.cp-scene:not([data-state="anchor-established"]) .cp-card-track {
+  transform: scaleX(1);
+  transition-delay: 420ms;
 }
-.cp-body {
-  padding: 34px 46px 30px;
+
+.cp-scene:not([data-state="anchor-established"]) .cp-card:nth-child(2) .cp-card-track {
+  transition-delay: 620ms;
+}
+
+/* ── 底部阶段连续性 ─────────────────────────────────────── */
+
+.cp-flow {
+  margin-top: 22px;
+  height: 170px;
   display: flex;
-  flex-direction: column;
+  align-items: center;
+  gap: 30px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 420ms var(--ease-soft),
+    transform 420ms var(--ease-soft);
+}
+
+.cp-scene[data-state="continuity-drawn"] .cp-flow {
   opacity: 1;
-  transform: translateY(0);
-  transition: opacity 0.5s ease 0.12s, transform 0.5s ease 0.12s;
+  transform: none;
 }
-.cp-card + .cp-card .cp-body {
-  transition-delay: 0.26s, 0.26s;
-}
-.cp-tag {
+
+.cp-flow-label {
   margin: 0;
-  flex-shrink: 0;
+  flex: none;
   font-family: var(--font-mono);
   font-size: 21px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--theme-process);
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.cp-nodes {
+  flex: 1;
+  min-width: 0;
   display: flex;
   align-items: center;
-  gap: 12px;
 }
-.cp-tag::before {
+
+.cp-node-group {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+}
+
+.cp-node-group:last-child {
+  flex: none;
+}
+
+.cp-node {
+  flex: none;
+  min-width: 190px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  padding: 0 26px;
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  border: 2px solid var(--theme-structural);
+  background: var(--surface-2);
+  color: var(--theme-structural);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 420ms var(--ease-soft),
+    transform 420ms var(--ease-soft);
+}
+
+.cp-node[data-tone="past"] {
+  border-style: dashed;
+  border-color: var(--theme-dashed-line);
+  background: transparent;
+  color: var(--text-mute);
+}
+
+.cp-node[data-tone="now"]:first-of-type,
+.cp-node[data-tone="now"] {
+  border-color: var(--theme-structural);
+}
+
+.cp-node-group:first-child .cp-node {
+  border-color: var(--theme-dashed-line);
+  border-style: dashed;
+  color: var(--text-mute);
+}
+
+.cp-node-group:nth-child(2) .cp-node {
+  background: var(--theme-structural);
+  border-color: var(--theme-structural);
+  color: var(--surface-2);
+}
+
+.cp-node-group:nth-child(3) .cp-node {
+  border-color: var(--theme-process);
+  background: var(--theme-process-surface);
+  color: var(--theme-process);
+}
+
+.cp-scene[data-state="continuity-drawn"] .cp-node {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(160ms + var(--cp-i) * 180ms);
+}
+
+.cp-link {
+  position: relative;
+  flex: 1;
+  min-width: 40px;
+  height: 0;
+  margin: 0 18px;
+  border-top: 3px solid var(--theme-dashed-line);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 560ms var(--ease-quart);
+}
+
+.cp-link::after {
   content: "";
+  position: absolute;
+  right: -1px;
+  top: -8px;
+  width: 10px;
+  height: 10px;
+  border-top: 3px solid var(--theme-process);
+  border-right: 3px solid var(--theme-process);
+  transform: rotate(45deg);
+  opacity: 0;
+}
+
+.cp-link-dot {
+  position: absolute;
+  right: 0;
+  top: -7px;
   width: 12px;
   height: 12px;
+  border-radius: 50%;
   background: var(--theme-process);
-  flex-shrink: 0;
-}
-.cp-word-slot {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  align-items: center;
-}
-.cp-word {
-  margin: 0;
-  font-family: var(--font-display-cn);
-  font-size: 58px;
-  font-weight: 900;
-  line-height: 1.2;
-  color: var(--text);
-}
-.cp-body .rule {
-  flex-shrink: 0;
-}
-.cp-sub {
-  margin: 20px 0 0;
-  font-size: 25px;
-  line-height: 1.6;
-  color: var(--text-2);
-  font-weight: 500;
-}
-
-[data-state="anchor-established"] .cp-body {
   opacity: 0;
-  transform: translateY(18px);
-}
-[data-state="anchor-established"] .cp-ghost {
-  opacity: 1;
 }
 
-/* step 2:两卡先后补齐,完成后等权;step 3:起点现身,连续线自左向右展开
-   flow 内 span 序:seg(1) seg(2) */
-[data-state="continuity-drawn"] .cp-origin {
+.cp-scene[data-state="continuity-drawn"] .cp-link {
+  transform: scaleX(1);
+  transition-delay: 520ms;
+}
+
+.cp-scene[data-state="continuity-drawn"] .cp-link::after,
+.cp-scene[data-state="continuity-drawn"] .cp-link-dot {
   opacity: 1;
+  transition: opacity 300ms var(--ease-soft) 980ms;
 }
-[data-state="continuity-drawn"] .cp-seg {
-  animation: cp-draw 0.45s ease-out both;
-}
-[data-state="continuity-drawn"] .cp-seg:nth-of-type(2) {
-  animation-delay: 0.35s;
-}
-@keyframes cp-draw {
+
+/* ── keyframes ──────────────────────────────────────────── */
+
+@keyframes cp-title-in {
   from {
-    transform: scaleX(0);
+    opacity: 0;
+    transform: translateY(14px);
   }
   to {
-    transform: scaleX(1);
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cp-band-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cp-accent-grow {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes cp-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }

@@ -28,7 +28,7 @@
 | A010 | S-A010 — 匿名评审复盘现场图常驻；右侧六问取证框架先立空位再逐项落位，底部判断标准条与最终结论条依次收束 | image-with-insight-rail | 4 | ~50s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~16s）
 
 <!-- CHAPTER:A001:BEGIN tx=0d04b38c270f48ec -->
 ## 1. a001 — 安全评审的第一问（3 steps · ~41s）
