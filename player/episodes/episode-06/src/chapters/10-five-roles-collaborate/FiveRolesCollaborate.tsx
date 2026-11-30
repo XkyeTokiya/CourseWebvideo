@@ -156,9 +156,7 @@ export default function FiveRolesCollaborate({ step }: ChapterStepProps) {
               className="fr-slot"
               style={{ "--fr-b": String(i) } as CSSProperties}
             >
-              <div className="fr-ghost" aria-hidden>
-                <span className="fr-ghost-tag">待落位</span>
-              </div>
+              <div className="fr-ghost" aria-hidden />
               <section
                 className={`fr-band card${band.querySide ? " fr-band-query" : ""}`}
               >

@@ -1,0 +1,230 @@
+/* a015 · goods-recap · common-anchor-association-groups
+   mechanism: anchor-and-context — 回扣货物锚点，三段职责按阅读顺序归位，收束到闭合链路
+   prefix: rc- */
+
+.rc-scene {
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+.rc-head {
+  animation: rc-head-in 600ms var(--ease-soft) 80ms backwards;
+}
+
+.rc-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+}
+
+/* ── 开头货物回扣锚点 ─────────────────────────────────── */
+
+.rc-anchor {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 22px 30px;
+  background: var(--theme-cool-surface);
+  border: 2px dashed var(--rule);
+  animation: rc-anchor-in 640ms var(--ease-soft) 140ms backwards;
+}
+
+.rc-goods {
+  flex: none;
+  width: 250px;
+  height: 140px;
+}
+
+.rc-goods-deck {
+  stroke: var(--theme-structural);
+  stroke-width: 5;
+}
+
+.rc-goods-wheel {
+  fill: var(--theme-structural);
+}
+
+.rc-goods-box {
+  fill: var(--surface-2);
+  stroke: var(--theme-structural);
+  stroke-width: 3;
+}
+
+.rc-goods-brace {
+  stroke: var(--theme-process);
+  stroke-width: 2;
+  opacity: 0.65;
+}
+
+.rc-anchor-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.rc-anchor-tag {
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.rc-anchor-text {
+  margin: 0;
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--theme-structural);
+}
+
+.rc-anchor-rule {
+  width: 120px;
+  height: 6px;
+  background: var(--theme-process);
+}
+
+/* ── 三段职责 ─────────────────────────────────────────── */
+
+.rc-roles {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 54px 1fr 54px 1fr;
+  align-items: stretch;
+  gap: 0;
+}
+
+.rc-role-slot {
+  display: contents;
+}
+
+.rc-role {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 24px 24px;
+  background: transparent;
+  border: 2px dashed var(--theme-dashed-line);
+  transition: background 620ms var(--ease-soft), border-color 620ms var(--ease-soft),
+    box-shadow 620ms var(--ease-soft);
+}
+
+.rc-role.is-on {
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  border-top: 6px solid var(--theme-process);
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+}
+
+.rc-role.is-on .rc-role-index {
+  color: var(--theme-process);
+}
+
+.rc-role-tag,
+.rc-role-text {
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 520ms var(--ease-soft), transform 520ms var(--ease-soft);
+}
+
+.rc-role.is-on .rc-role-tag,
+.rc-role.is-on .rc-role-text {
+  opacity: 1;
+  transform: none;
+}
+
+.rc-role-index {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--text-mute);
+}
+
+.rc-role-tag {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1.24;
+  color: var(--theme-structural);
+}
+
+.rc-role-text {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.42;
+  color: var(--text);
+}
+
+.rc-role-arrow {
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 34px;
+  color: var(--theme-process);
+}
+
+/* ── 底部闭合收束 ─────────────────────────────────────── */
+
+.rc-close {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 18px 30px;
+  background: var(--surface-2);
+  border-left: 8px solid var(--theme-process);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 620ms var(--ease-soft), transform 620ms var(--ease-soft);
+}
+
+.rc-close.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.rc-close-tag {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.rc-close-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--theme-structural);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes rc-head-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rc-anchor-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

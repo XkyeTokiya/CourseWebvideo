@@ -1,0 +1,321 @@
+/* A005 · 校验的三个重点 — condition-key-goal
+   mechanism: cumulative-assembly — 条件区、关键区、目标区沿同一条校验轨
+   自上而下逐层建立并保留；右侧证物板为每一处校验提供可辨认的图形锚点。prefix: cv- */
+
+.cv-scene {
+  justify-content: flex-start;
+  gap: 18px;
+}
+
+/* ── 顶部标题 ───────────────────────────────────────────── */
+
+.cv-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.cv-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+  animation: cv-rise 620ms var(--ease-soft) backwards;
+}
+
+.cv-title {
+  margin: 10px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 76px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: var(--theme-structural);
+  animation: cv-rise 700ms var(--ease-expo) 70ms backwards;
+}
+
+.cv-title em {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+.cv-head-note {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.08em;
+  color: var(--text-mute);
+  white-space: nowrap;
+  animation: cv-rise 620ms var(--ease-soft) 140ms backwards;
+}
+
+.cv-head-rule {
+  flex: none;
+}
+
+/* ── 校验轨与三个站点 ───────────────────────────────────── */
+
+.cv-main {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.cv-rail {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 88px;
+  height: 608px;
+  pointer-events: none;
+}
+
+.cv-rail::before {
+  content: "";
+  position: absolute;
+  left: 44px;
+  top: 56px;
+  bottom: 56px;
+  border-left: 2px dashed var(--theme-dashed-line);
+}
+
+.cv-rail-fill {
+  position: absolute;
+  left: 43px;
+  top: 85px;
+  width: 4px;
+  height: 0;
+  background: var(--theme-process);
+  transition: height 700ms var(--ease-expo);
+}
+
+.cv-phase-1 .cv-rail-fill {
+  height: 194px;
+}
+
+.cv-phase-2 .cv-rail-fill {
+  height: 413px;
+}
+
+.cv-stations {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  width: 100%;
+}
+
+.cv-station {
+  height: 170px;
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr) 300px;
+  column-gap: 30px;
+  align-items: center;
+}
+
+.cv-station--2 {
+  height: 220px;
+}
+
+.cv-station + .cv-station {
+  margin-top: 24px;
+}
+
+.cv-rail-cell {
+  display: flex;
+  align-items: center;
+  padding-left: 16px;
+}
+
+.cv-node {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  font-size: 20px;
+  color: var(--text-mute);
+  background: var(--surface-2);
+  border: 2px solid var(--rule);
+  transition: background var(--dur-base) var(--ease-soft),
+    border-color var(--dur-base) var(--ease-soft),
+    color var(--dur-base) var(--ease-soft);
+}
+
+.cv-station.is-open .cv-node {
+  color: var(--surface-2);
+  background: var(--theme-process);
+  border-color: var(--theme-process);
+  animation: cv-pop 520ms var(--ease-overshoot);
+}
+
+.cv-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.cv-station:not(.is-open) .cv-body::before {
+  content: "";
+  width: 100%;
+  max-width: 560px;
+  border-top: 2px dashed var(--theme-dashed-line);
+}
+
+.cv-zone,
+.cv-heading,
+.cv-detail {
+  opacity: 0;
+}
+
+.cv-zone {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.2em;
+  color: var(--theme-process);
+}
+
+.cv-heading {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--theme-structural);
+}
+
+.cv-detail {
+  margin: 0;
+  max-width: 1270px;
+  font-size: 27px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.cv-station--2 .cv-detail {
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--theme-structural);
+}
+
+.cv-station.is-open .cv-zone {
+  opacity: 1;
+  animation: cv-rise 520ms var(--ease-soft) 60ms backwards;
+}
+
+.cv-station.is-open .cv-heading {
+  opacity: 1;
+  animation: cv-rise 560ms var(--ease-soft) 120ms backwards;
+}
+
+.cv-station.is-open .cv-detail {
+  opacity: 1;
+  animation: cv-rise 600ms var(--ease-soft) 200ms backwards;
+}
+
+/* ── 右侧证物板 ─────────────────────────────────────────── */
+
+.cv-figure {
+  width: 300px;
+  height: 150px;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--theme-dashed-line);
+  border-radius: var(--r-card);
+  background: transparent;
+  opacity: 0.5;
+  transition: opacity var(--dur-slow) var(--ease-soft),
+    background var(--dur-slow) var(--ease-soft),
+    border-color var(--dur-slow) var(--ease-soft);
+}
+
+.cv-station.is-open .cv-figure {
+  opacity: 1;
+  background: var(--theme-process-surface);
+  border-color: var(--theme-process);
+  animation: cv-figure-in 600ms var(--ease-soft);
+}
+
+.cv-glyph {
+  width: 96px;
+  height: 96px;
+  opacity: 0;
+}
+
+.cv-station.is-open .cv-glyph {
+  opacity: 1;
+  transition: opacity 500ms var(--ease-soft) 180ms;
+}
+
+.cv-gs {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.cv-station.is-open .cv-gs {
+  animation: cv-draw 700ms var(--ease-expo) 260ms forwards;
+}
+
+.cv-gf {
+  fill: var(--theme-process);
+  opacity: 0;
+  transition: opacity 400ms var(--ease-soft);
+}
+
+.cv-station.is-open .cv-gf {
+  opacity: 0.9;
+  transition-delay: 520ms;
+}
+
+/* ── keyframes ──────────────────────────────────────────── */
+
+@keyframes cv-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cv-pop {
+  0% {
+    transform: scale(0.86);
+  }
+  60% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes cv-figure-in {
+  from {
+    transform: translateY(8px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes cv-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}

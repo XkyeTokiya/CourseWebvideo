@@ -1,0 +1,394 @@
+/* 01-a001 · A001 time-anchor-opening
+   mechanism: premise-to-question — 编码批次前提退居次要，焦点转向四问，底部收束
+   prefix: a1- */
+
+.a1-scene {
+  justify-content: flex-start;
+}
+
+/* ── 标题与起点锚 ──────────────────────────────────────── */
+
+.a1-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 56px;
+  padding-bottom: 24px;
+  border-bottom: var(--bw-2) dashed var(--rule);
+}
+
+.a1-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 70px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+  animation: a1-rise 640ms var(--ease-expo) backwards;
+}
+
+.a1-title em {
+  font-style: normal;
+  color: var(--theme-structural);
+  border-bottom: 4px dashed var(--theme-warning);
+  padding-bottom: 3px;
+  transition: color 520ms var(--ease-soft), border-color 520ms var(--ease-soft);
+}
+
+.a1-scene.is-questions .a1-title em {
+  color: var(--theme-warning);
+  border-bottom-color: var(--theme-warning);
+}
+
+.a1-anchor {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 22px;
+  background: var(--theme-paper);
+  border: var(--bw-2) solid var(--theme-structural);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+  animation: a1-rise 520ms var(--ease-overshoot) 120ms backwards;
+}
+
+.a1-anchor-badge {
+  padding: 9px 11px;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+  background: var(--theme-process-surface);
+  border: 2px solid var(--theme-process);
+}
+
+.a1-anchor-body {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.a1-anchor-main {
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--theme-structural);
+}
+
+.a1-anchor-sub {
+  font-size: 21px;
+  color: var(--text-mute);
+}
+
+/* ── 主区 ──────────────────────────────────────────────── */
+
+.a1-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 760px 1fr;
+  gap: 64px;
+  padding-top: 32px;
+}
+
+.a1-media {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: opacity 700ms var(--ease-soft), filter 700ms var(--ease-soft);
+}
+
+.a1-photo {
+  position: relative;
+  height: 560px;
+  overflow: hidden;
+  background: var(--theme-paper);
+  border: var(--bw-2) solid var(--theme-structural);
+  box-shadow: var(--card-shadow);
+  animation: a1-rise 620ms var(--ease-expo) 160ms backwards;
+}
+
+.a1-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.a1-media-cap {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  color: var(--text-mute);
+}
+
+.a1-media-cap span:last-child {
+  color: var(--text-faint);
+}
+
+.a1-scene.is-questions .a1-media {
+  opacity: 0.5;
+  filter: grayscale(0.4);
+}
+
+/* ── 前提与问题区 ──────────────────────────────────────── */
+
+.a1-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.a1-premise {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  padding-bottom: 14px;
+  border-bottom: var(--bw-2) dashed var(--rule);
+}
+
+.a1-premise-label {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.a1-premise-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--theme-structural);
+}
+
+.a1-stage {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin-top: 22px;
+}
+
+/* ── 第 1 步：一批编码标签 ─────────────────────────────── */
+
+.a1-batch {
+  position: absolute;
+  inset: 0 0 72px 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-template-rows: repeat(3, 118px);
+  gap: 16px;
+  align-content: center;
+  transition: opacity 460ms var(--ease-soft), transform 460ms var(--ease-soft);
+}
+
+.a1-batch.is-off {
+  opacity: 0;
+  transform: translateY(-10px);
+  pointer-events: none;
+}
+
+.a1-tag {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: var(--theme-paper);
+  border: var(--bw-2) solid var(--theme-structural);
+  border-radius: 10px;
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+  animation: a1-tag-in 460ms var(--ease-overshoot) backwards;
+  animation-delay: calc(220ms + var(--a1-i) * 55ms);
+}
+
+.a1-tag::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 10px;
+  background: var(--theme-structural);
+}
+
+.a1-tag-line {
+  position: absolute;
+  left: 18px;
+  right: 46px;
+  top: 56px;
+  height: 3px;
+  background: var(--rule);
+}
+
+.a1-tag-mark {
+  position: absolute;
+  right: 14px;
+  top: 50px;
+  width: 18px;
+  height: 18px;
+  border: 2px dashed var(--theme-process);
+}
+
+.a1-assumption {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 8px;
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text-2);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+  animation: a1-rise 520ms var(--ease-soft) 980ms backwards;
+}
+
+.a1-assumption::before {
+  content: "↳";
+  margin-right: 14px;
+  color: var(--theme-warning);
+}
+
+.a1-assumption.is-off {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+/* ── 第 2 步：四个未解问题 ─────────────────────────────── */
+
+.a1-questions {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+
+.a1-qrow {
+  display: grid;
+  grid-template-columns: 72px 1fr 44px;
+  gap: 24px;
+  align-items: center;
+  padding: 22px 0 22px 22px;
+  border-left: 3px solid transparent;
+  border-bottom: var(--bw-2) dashed var(--rule);
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 560ms var(--ease-soft), transform 560ms var(--ease-soft),
+    border-color 560ms var(--ease-soft);
+}
+
+.a1-scene.is-questions .a1-qrow {
+  opacity: 1;
+  transform: none;
+  border-left-color: var(--theme-warning);
+  transition-delay: var(--a1-at);
+}
+
+.a1-qidx {
+  font-size: 40px;
+  line-height: 1;
+  color: var(--theme-warning);
+}
+
+.a1-qbody {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.a1-qkey {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.a1-qtext {
+  font-family: var(--font-display-cn);
+  font-size: 35px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--theme-structural);
+}
+
+.a1-qmark {
+  justify-self: end;
+  width: 26px;
+  height: 26px;
+  border: 3px dashed var(--theme-warning);
+  border-radius: 50%;
+  opacity: 0.8;
+}
+
+/* ── 收束判断 ──────────────────────────────────────────── */
+
+.a1-verdict {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin-top: 26px;
+  padding: 18px 34px;
+  background: var(--theme-structural);
+  color: var(--theme-paper);
+  box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 520ms var(--ease-soft), transform 520ms var(--ease-soft);
+}
+
+.a1-scene.is-questions .a1-verdict {
+  opacity: 1;
+  transform: none;
+  transition-delay: 17800ms;
+}
+
+.a1-verdict-mark {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  line-height: 1;
+  color: var(--theme-warning);
+}
+
+.a1-verdict-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 50px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.a1-verdict-text em {
+  font-style: normal;
+  color: var(--theme-warning);
+}
+
+/* ── 动效 ──────────────────────────────────────────────── */
+
+@keyframes a1-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a1-tag-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

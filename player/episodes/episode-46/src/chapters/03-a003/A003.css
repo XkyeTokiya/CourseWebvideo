@@ -1,0 +1,505 @@
+/* a003 · 网络：安全域、边界与检测防护
+   mechanism: stacked-defense-layers — 左右双卡保持，边界卡叠加监测条，底部设备带承接手段
+   base-scene: zone-card | boundary-card | device-band
+   prefix: nw- */
+
+.nw-scene {
+  justify-content: flex-start;
+}
+
+/* ── 顶部层级标记 ─────────────────────────────────────── */
+
+.nw-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  animation: nw-head-in 560ms var(--ease-soft) 60ms backwards;
+}
+
+.nw-layer-tab {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 18px 8px 12px;
+  background: var(--theme-structural);
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+}
+
+.nw-layer-num {
+  font-size: 34px;
+  line-height: 1;
+  color: var(--theme-paper);
+}
+
+.nw-layer-word {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  color: var(--theme-paper);
+}
+
+.nw-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 46px;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  color: var(--theme-structural);
+}
+
+/* ── 双卡主区 ─────────────────────────────────────────── */
+
+.nw-main {
+  flex: 1;
+  min-height: 0;
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: 0.95fr 1.05fr;
+  gap: 40px;
+  align-items: stretch;
+}
+
+.nw-card {
+  position: relative;
+  min-height: 0;
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-2);
+  border: 3px solid var(--theme-structural);
+  box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+  animation: nw-card-in 640ms var(--ease-soft) 120ms backwards;
+}
+
+.nw-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nw-card-idx {
+  width: 34px;
+  height: 34px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--theme-process);
+  color: var(--theme-paper);
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.nw-card-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+/* ── 安全域卡 ─────────────────────────────────────────── */
+
+.nw-zone-def {
+  margin: 14px 0 0;
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.nw-zone-grid {
+  flex: 1;
+  min-height: 0;
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.nw-zone-cell {
+  position: relative;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background: var(--theme-cool-surface);
+  border: 2px dashed var(--rule);
+  animation: nw-zone-in 540ms var(--ease-overshoot) backwards;
+  animation-delay: calc(360ms + var(--nw-i) * 140ms);
+}
+
+.nw-zone-label {
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.nw-zone-tag {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+}
+
+.nw-zone-mark {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 10px;
+  height: 10px;
+  background: var(--theme-process);
+}
+
+.nw-zone-foot {
+  margin: 16px 0 0;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+/* ── 边界卡 ───────────────────────────────────────────── */
+
+.nw-boundary::before {
+  content: "";
+  position: absolute;
+  inset: 18px;
+  border: 2px dashed var(--rule);
+  opacity: 1;
+  transition: opacity 320ms var(--ease-soft);
+}
+
+.nw-scene.is-boundary .nw-boundary::before {
+  opacity: 0;
+}
+
+.nw-boundary-content {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.nw-scene.is-boundary .nw-boundary-content {
+  visibility: visible;
+  opacity: 1;
+  animation: nw-rise-in 560ms var(--ease-soft) 80ms backwards;
+}
+
+.nw-boundary-def {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.nw-wall {
+  flex: 1;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  background: var(--theme-warning-surface);
+  border: 2px solid var(--theme-warning);
+}
+
+.nw-wall-side {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--theme-warning);
+}
+
+.nw-wall-barrier {
+  flex: 1;
+  align-self: stretch;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+}
+
+.nw-wall-barrier i {
+  display: block;
+  width: 9px;
+  height: 100%;
+  background: repeating-linear-gradient(
+    180deg,
+    var(--theme-structural) 0 10px,
+    transparent 10px 18px
+  );
+}
+
+.nw-wall-gate {
+  margin: -8px 0 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--theme-warning);
+}
+
+/* ── 监测防护条（step 3 叠加） ────────────────────────── */
+
+.nw-monitor {
+  margin-top: 0;
+  padding: 14px 16px 12px;
+  background: var(--theme-process-surface);
+  border: 2px solid var(--theme-process);
+  visibility: hidden;
+  opacity: 0;
+}
+
+.nw-scene.is-monitor .nw-monitor {
+  visibility: visible;
+  opacity: 1;
+  animation: nw-rise-in 560ms var(--ease-soft) 100ms backwards;
+}
+
+.nw-monitor-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.nw-monitor-label {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--theme-process);
+}
+
+.nw-monitor-rule {
+  flex: 1;
+  height: 0;
+  border-top: 2px dashed var(--rule);
+}
+
+.nw-monitor-grid {
+  margin-top: 10px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.nw-monitor-cell {
+  padding: 8px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-process);
+}
+
+.nw-scene.is-monitor .nw-monitor-cell {
+  animation: nw-cell-in 440ms var(--ease-overshoot) backwards;
+  animation-delay: calc(360ms + var(--nw-i) * 120ms);
+}
+
+.nw-monitor-glyph {
+  display: flex;
+  color: var(--theme-process);
+}
+
+.nw-monitor-glyph svg {
+  width: 34px;
+  height: 34px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nw-monitor-name {
+  font-size: 19px;
+  font-weight: 800;
+  text-align: center;
+  line-height: 1.2;
+  color: var(--theme-structural);
+}
+
+.nw-monitor-note {
+  margin: 10px 0 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: var(--text-mute);
+}
+
+/* ── 底部设备带（step 4 / step 5） ────────────────────── */
+
+.nw-devices {
+  flex: none;
+  margin-top: 22px;
+  min-height: 176px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.nw-scene.is-devices .nw-devices {
+  visibility: visible;
+  opacity: 1;
+}
+
+.nw-device {
+  position: relative;
+  min-height: 176px;
+  padding: 16px 18px 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+}
+
+.nw-scene.is-devices .nw-device {
+  animation: nw-device-in 520ms var(--ease-overshoot) backwards;
+  animation-delay: calc(120ms + var(--nw-i) * 110ms);
+}
+
+.nw-device-idx {
+  position: absolute;
+  top: 14px;
+  right: 16px;
+  font-size: 22px;
+  color: var(--theme-process);
+}
+
+.nw-device-glyph {
+  display: flex;
+  color: var(--theme-process);
+}
+
+.nw-device-glyph svg {
+  width: 92px;
+  height: 44px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nw-device-name {
+  font-family: var(--font-display-cn);
+  font-size: 29px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.nw-device-role {
+  visibility: hidden;
+  opacity: 0;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-2);
+}
+
+.nw-scene.is-roles .nw-device-role {
+  visibility: visible;
+  opacity: 1;
+  animation: nw-role-in 460ms var(--ease-soft) backwards;
+  animation-delay: calc(160ms + var(--nw-i) * 110ms);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes nw-head-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes nw-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes nw-zone-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes nw-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes nw-cell-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes nw-device-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes nw-role-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,230 @@
+/* A009 · 能力不是节点 — issue-cards-with-image
+   mechanism: cumulative-assembly — 问题卡在同一区域逐张补齐“不是节点 /
+   不替代数据库 / 不生成数据”，末卡把能力贴回保护内容与确认身份两类职责；
+   不画中心数据库或接口箭头。
+   prefix: cap- */
+
+.cap-scene {
+  justify-content: flex-start;
+  gap: 24px;
+}
+
+/* ── 顶部 ─────────────────────────────────────────────── */
+
+.cap-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.cap-head-main {
+  min-width: 0;
+}
+
+.cap-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  color: var(--theme-process);
+}
+
+.cap-title {
+  margin: 12px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 68px;
+  font-weight: 900;
+  line-height: 1.12;
+  color: var(--theme-structural);
+}
+
+.cap-head-side {
+  flex: none;
+  padding-top: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: right;
+}
+
+.cap-head-tag {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.06em;
+  color: var(--text-2);
+}
+
+.cap-head-note {
+  margin: 0;
+  font-size: 20px;
+  color: var(--text-mute);
+}
+
+/* ── 主体：问题卡组 + 现场图 ──────────────────────────── */
+
+.cap-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 620px;
+  gap: 50px;
+  align-items: center;
+}
+
+.cap-left {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cap-left-head {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.cap-left-kicker {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.12em;
+  color: var(--theme-process);
+}
+
+.cap-left-text {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.cap-issues {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.cap-issue {
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cap-issue-head,
+.cap-attach-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.cap-issue-idx,
+.cap-attach-idx {
+  font-size: 20px;
+  color: var(--theme-process);
+}
+
+.cap-issue-mark {
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--theme-danger);
+}
+
+.cap-issue-text {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 900;
+  line-height: 1.35;
+  color: var(--theme-structural);
+}
+
+.cap-attach {
+  grid-column: span 2;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--theme-process-surface);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity var(--dur-slow) var(--ease-soft),
+    transform var(--dur-slow) var(--ease-soft);
+}
+
+.is-attached .cap-attach {
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
+}
+
+.cap-attach-mark {
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--theme-process);
+}
+
+.cap-attach-title {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.cap-chips {
+  display: flex;
+  gap: 12px;
+}
+
+.cap-chips span {
+  padding: 4px 14px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  color: var(--theme-process);
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-process);
+}
+
+/* ── 现场图 ───────────────────────────────────────────── */
+
+.cap-media {
+  margin: 0;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cap-media-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.cap-media-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.cap-media-badge {
+  flex: none;
+  padding: 4px 12px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  color: var(--theme-warning);
+  background: var(--theme-warning-surface);
+  border: 2px solid var(--theme-warning);
+}
+
+.cap-media-note {
+  font-size: 19px;
+  color: var(--text-mute);
+}

@@ -1,0 +1,354 @@
+/* a006 · A006 split-compare-with-thesis
+   mechanism: compare-and-thesis — 关联职责与身份凭证类比左右对照，底部结论条收束边界
+   prefix: a6- */
+
+.a6-scene {
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.a6-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.a6-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--theme-warning);
+  animation: a6-fade-in 460ms var(--ease-soft) backwards;
+}
+
+.a6-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1.08;
+  color: var(--theme-structural);
+  animation: a6-title-in 540ms var(--ease-soft) 90ms backwards;
+}
+
+.a6-title em {
+  font-style: normal;
+  color: var(--theme-warning);
+}
+
+.a6-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 40px;
+}
+
+.a6-left {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 26px;
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  animation: a6-fade-in 560ms var(--ease-soft) 140ms backwards;
+}
+
+.a6-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.a6-panel-tag {
+  padding: 3px 14px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.12em;
+  color: var(--theme-process);
+  border: 2px solid var(--theme-process);
+}
+
+.a6-panel-note {
+  font-family: var(--font-mono);
+  font-size: 21px;
+  color: var(--text-mute);
+}
+
+.a6-linkup {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 0 34px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 28px;
+}
+
+.a6-linkup::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 16%;
+  bottom: 16%;
+  border-left: 2px dashed var(--theme-process);
+  animation: a6-line-grow 620ms var(--ease-soft) 280ms backwards;
+}
+
+.a6-link-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 14px 20px;
+  background: var(--theme-cool-surface);
+  border: 2px solid var(--theme-structural);
+  animation: a6-node-in 480ms var(--ease-overshoot) backwards;
+  animation-delay: calc(220ms + var(--a6-i) * 140ms);
+}
+
+.a6-link-label {
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.a6-link-dot {
+  position: absolute;
+  left: -29px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  background: var(--theme-process);
+}
+
+.a6-left-note {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  color: var(--text-mute);
+}
+
+/* ── 右栏：身份凭证类比 ─────────────────────────────── */
+
+.a6-right {
+  display: flex;
+}
+
+.a6-ghost {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 3px dashed var(--rule);
+  animation: a6-fade-in 520ms var(--ease-soft) 240ms backwards;
+}
+
+.a6-ghost-tag {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  color: var(--theme-warning);
+}
+
+.a6-ghost-text {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  letter-spacing: 0.18em;
+  color: var(--text-faint);
+}
+
+.a6-passport {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 26px 30px;
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  animation: a6-card-in 540ms var(--ease-overshoot) 120ms backwards;
+}
+
+.a6-passport-kicker {
+  align-self: flex-start;
+  padding: 3px 14px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.12em;
+  color: var(--theme-process);
+  border: 2px solid var(--theme-process);
+}
+
+.a6-passport-title {
+  font-family: var(--font-display-cn);
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.28;
+  color: var(--theme-structural);
+}
+
+.a6-passport-rows {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-top: 2px dashed var(--rule);
+  border-bottom: 2px dashed var(--rule);
+}
+
+.a6-passport-rows span {
+  height: 8px;
+  width: 62%;
+  background: var(--theme-cool-surface);
+  border: 2px solid var(--rule);
+  animation: a6-fade-in 420ms var(--ease-soft) backwards;
+}
+
+.a6-passport-rows span:nth-child(2) {
+  width: 44%;
+  animation-delay: 160ms;
+}
+
+.a6-passport-rows span:nth-child(3) {
+  width: 72%;
+  animation-delay: 300ms;
+}
+
+.a6-passport-note {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  color: var(--text-mute);
+}
+
+/* ── 底部结论条 ─────────────────────────────────────── */
+
+.a6-thesis {
+  height: 120px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 0 24px;
+  border-top: 3px solid var(--theme-structural);
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 440ms var(--ease-soft),
+    transform 440ms var(--ease-soft);
+}
+
+.a6-thesis.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.a6-thesis-tag {
+  flex: none;
+  padding: 4px 14px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.12em;
+  color: var(--theme-warning);
+  border: 2px solid var(--theme-warning);
+}
+
+.a6-thesis-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.a6-thesis-text em {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+.a6-thesis-vs {
+  margin-left: auto;
+  font-family: var(--font-display-en);
+  font-size: 46px;
+  color: var(--theme-warning);
+}
+
+.a6-thesis-warehouse {
+  padding: 6px 16px;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  color: var(--text-mute);
+  border: 2px dashed var(--rule);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.a6-thesis.is-on .a6-thesis-warehouse {
+  animation: a6-fade-in 440ms var(--ease-soft) 260ms backwards;
+}
+
+/* ── keyframes ───────────────────────────────────────── */
+
+@keyframes a6-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a6-title-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a6-node-in {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a6-line-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes a6-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,341 @@
+/* A009 · 四个维度并排看
+   prefix: dsc- (dimension scan)
+   mechanism: dimension-scan — 固定四维比较框架，自建与托管在中心维度轴
+   两侧同行对照，按资源、承载、管理逐维推进，D4 边界条收束。 */
+
+.dsc-scene {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow: hidden;
+}
+
+/* ── 标题 ─────────────────────────────────────────────── */
+
+.dsc-kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+  animation: dsc-rise 600ms var(--ease-soft) 80ms backwards;
+}
+
+.dsc-kicker-mark {
+  width: 14px;
+  height: 14px;
+  background: var(--theme-process);
+  box-shadow: 4px 4px 0 var(--theme-offset-shadow);
+}
+
+.dsc-title {
+  margin: 14px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+  animation: dsc-rise 680ms var(--ease-soft) 140ms backwards;
+}
+
+/* ── 比较看板 ─────────────────────────────────────────── */
+
+.dsc-board {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 34px 20px;
+  background: var(--surface-2);
+  border: 2px solid var(--rule);
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+  animation: dsc-board-in 660ms var(--ease-soft) 220ms backwards;
+}
+
+.dsc-modes {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px minmax(0, 1fr);
+  align-items: end;
+  padding-bottom: 14px;
+  border-bottom: 3px solid var(--theme-structural);
+}
+
+.dsc-mode {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dsc-mode.is-self,
+.dsc-mode.is-host {
+  justify-content: center;
+}
+
+.dsc-mode h2 {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--theme-structural);
+}
+
+.dsc-mode-mark {
+  width: 12px;
+  height: 12px;
+  flex: 0 0 auto;
+}
+
+.dsc-mode.is-self .dsc-mode-mark {
+  background: var(--theme-structural);
+}
+
+.dsc-mode.is-host .dsc-mode-mark {
+  background: var(--theme-process);
+}
+
+.dsc-axis {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-align: center;
+  color: var(--text-mute);
+}
+
+/* ── 三行维度 ─────────────────────────────────────────── */
+
+.dsc-rows {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.dsc-spine {
+  position: absolute;
+  left: 50%;
+  top: 10px;
+  bottom: 10px;
+  border-left: 2px dashed var(--rule);
+}
+
+.dsc-row {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 260px minmax(0, 1fr);
+  align-items: center;
+}
+
+.dsc-row + .dsc-row {
+  border-top: 2px dashed var(--rule);
+}
+
+/* 两侧对照 */
+
+.dsc-cell {
+  position: relative;
+  min-width: 0;
+}
+
+.dsc-cell.is-self,
+.dsc-cell.is-host {
+  padding: 0 40px;
+  text-align: center;
+}
+
+.dsc-cell-ghost {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--text-faint);
+  opacity: 0.55;
+  transition: opacity 360ms var(--ease-soft);
+}
+
+.dsc-row[data-row="D1"] .dsc-cell-ghost,
+.dsc-scene.is-d2 .dsc-row[data-row="D2"] .dsc-cell-ghost,
+.dsc-scene.is-d3 .dsc-row[data-row="D3"] .dsc-cell-ghost {
+  opacity: 0;
+}
+
+.dsc-cell p {
+  margin: 0;
+  font-size: 31px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--theme-structural);
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 480ms var(--ease-soft),
+    transform 480ms var(--ease-soft);
+}
+
+.dsc-row[data-row="D1"] .dsc-cell p {
+  opacity: 1;
+  transform: none;
+  animation: dsc-cell-in 540ms var(--ease-soft) 320ms backwards;
+}
+
+.dsc-scene.is-d2 .dsc-row[data-row="D2"] .dsc-cell p,
+.dsc-scene.is-d3 .dsc-row[data-row="D3"] .dsc-cell p {
+  opacity: 1;
+  transform: none;
+}
+
+.dsc-scene.is-d2 .dsc-row[data-row="D2"] .dsc-cell.is-host p {
+  transition-delay: 100ms;
+}
+
+.dsc-scene.is-d3 .dsc-row[data-row="D3"] .dsc-cell.is-host p {
+  transition-delay: 100ms;
+}
+
+/* 中心维度轴 */
+
+.dsc-dim {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 12px 0;
+  background: var(--surface-2);
+}
+
+.dsc-dim-idx {
+  display: inline-grid;
+  place-items: center;
+  min-width: 48px;
+  height: 32px;
+  padding: 0 6px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  color: var(--theme-process);
+  background: var(--surface-2);
+  border: 2px solid var(--theme-process);
+}
+
+.dsc-dim-label {
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--theme-structural);
+  text-align: center;
+  white-space: nowrap;
+}
+
+/* ── D4 边界条 ────────────────────────────────────────── */
+
+.dsc-boundary {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 10px;
+  padding: 14px 22px;
+  border: 2px dashed var(--rule);
+  opacity: 0.5;
+  transition:
+    opacity 480ms var(--ease-soft),
+    background-color 480ms var(--ease-soft),
+    border-color 480ms var(--ease-soft);
+}
+
+.dsc-scene.is-d3 .dsc-boundary {
+  opacity: 1;
+  background: var(--theme-warning-surface);
+  border-color: var(--theme-warning);
+}
+
+.dsc-boundary-tag {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+}
+
+.dsc-boundary-idx {
+  padding: 2px 8px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 800;
+  line-height: 1.2;
+  color: var(--theme-warning);
+  border: 2px solid var(--theme-warning);
+}
+
+.dsc-boundary-name {
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--theme-warning);
+}
+
+.dsc-boundary-text {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--text-2);
+  opacity: 0;
+  transition: opacity 480ms var(--ease-soft) 120ms;
+}
+
+.dsc-scene.is-d3 .dsc-boundary-text {
+  opacity: 1;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes dsc-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dsc-board-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dsc-cell-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

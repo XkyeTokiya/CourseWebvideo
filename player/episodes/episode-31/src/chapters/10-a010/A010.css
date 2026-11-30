@@ -1,0 +1,236 @@
+/* a010 · A-page A010 — image-with-summary-rail
+   mechanism: ordered-progression — 总结栏按「分工 → 规律 → 收束」推进，图片全程在位；
+   规律一拍切到低成本强调页，回落时只承接收束
+   prefix: ap- */
+
+.ap-scene {
+  justify-content: flex-start;
+}
+
+.ap-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 960px 1fr;
+  grid-template-rows: 1fr;
+  gap: 56px;
+  align-items: center;
+}
+
+/* ── 总结栏 ───────────────────────────────────────────── */
+
+.ap-head {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  margin-bottom: 34px;
+}
+
+.ap-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 46px;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  color: var(--theme-structural);
+  animation: ap-rise 560ms var(--ease-quart) backwards;
+}
+
+.ap-scene .ap-rule {
+  flex: 1;
+  border-top: 3px dashed var(--theme-dashed-line);
+  transform-origin: left;
+  animation: ap-wipe 700ms var(--ease-quart) 180ms backwards;
+}
+
+.ap-rail {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 34px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ap-rail::before {
+  content: "";
+  position: absolute;
+  left: 7px;
+  top: 20px;
+  bottom: 26px;
+  border-left: 2px dashed var(--theme-dashed-line);
+}
+
+.ap-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 58px 200px 1fr;
+  align-items: center;
+  gap: 16px;
+  min-height: 128px;
+  padding: 16px 20px;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  border-radius: 8px;
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+  animation: ap-rise 520ms var(--ease-quart) backwards;
+}
+
+.ap-row:nth-child(1) {
+  animation-delay: 240ms;
+}
+
+.ap-row:nth-child(2) {
+  animation-delay: 360ms;
+}
+
+.ap-row:nth-child(3),
+.ap-row:nth-child(4),
+.ap-row:nth-child(5) {
+  opacity: 0;
+  animation: none;
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-quart),
+    background-color 420ms var(--ease-soft);
+}
+
+.ap-row.is-on {
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
+}
+
+.ap-row:nth-child(3).is-on {
+  transition-delay: 160ms;
+}
+
+.ap-row:nth-child(4).is-on {
+  transition-delay: 420ms;
+}
+
+.ap-row-end {
+  border-style: dashed;
+  background: transparent;
+  box-shadow: none;
+}
+
+.ap-row-end.is-on {
+  border-style: solid;
+  background: var(--theme-process-surface);
+  border-color: var(--theme-process);
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+  transition-delay: 300ms;
+}
+
+.ap-no {
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.06em;
+  color: var(--theme-process);
+}
+
+.ap-who {
+  font-family: var(--font-body);
+  font-size: 25px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.ap-what {
+  font-family: var(--font-body);
+  font-size: 23px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+/* ── 右侧语境图 ───────────────────────────────────────── */
+
+.ap-media {
+  margin: 0;
+  width: 100%;
+  align-self: center;
+}
+
+.ap-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border: 3px solid var(--theme-structural);
+  border-radius: var(--r-card);
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+  animation: ap-media-in 720ms var(--ease-quart) 120ms backwards;
+}
+
+/* ── 强调页（K-A010-01） ──────────────────────────────── */
+
+.ap-accent {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 34px;
+  padding: 0 170px;
+  background: var(--theme-structural);
+}
+
+.ap-accent-kicker {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  letter-spacing: 0.2em;
+  color: var(--theme-warning);
+  animation: ap-rise 480ms var(--ease-quart) 80ms backwards;
+}
+
+.ap-accent-law {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 58px;
+  font-weight: 900;
+  line-height: 1.52;
+  color: var(--surface-2);
+  animation: ap-rise 620ms var(--ease-quart) 200ms backwards;
+}
+
+.ap-accent-sub {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 34px;
+  font-weight: 700;
+  color: var(--theme-cool-surface);
+  animation: ap-rise 560ms var(--ease-quart) 520ms backwards;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes ap-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ap-wipe {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes ap-media-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) scale(0.994);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

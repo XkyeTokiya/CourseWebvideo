@@ -1,0 +1,238 @@
+/* a009 · data-handed-over · split-compare-with-thesis
+   mechanism: compare-and-reweight — 左栏数据交接与右栏完整识别对照，底部结论收束结果来源
+   prefix: dl- */
+
+.dl-scene {
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+.dl-head {
+  animation: dl-head-in 600ms var(--ease-soft) 80ms backwards;
+}
+
+.dl-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 60px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+}
+
+/* ── 左右对照 ─────────────────────────────────────────── */
+
+.dl-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 620px minmax(0, 1fr);
+  gap: 52px;
+  align-items: center;
+}
+
+.dl-side-tag {
+  display: inline-block;
+  padding: 4px 14px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.16em;
+  color: var(--theme-structural);
+  border: 2px solid var(--theme-structural);
+}
+
+.dl-side-tag.is-process {
+  color: var(--theme-process);
+  border-color: var(--theme-process);
+}
+
+/* ── 左栏：数据交接链 ─────────────────────────────────── */
+
+.dl-left {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  animation: dl-side-in 620ms var(--ease-soft) 140ms backwards;
+}
+
+.dl-chain {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 4px;
+}
+
+.dl-step {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 18px 22px;
+  background: var(--surface-2);
+  border-left: 5px solid var(--theme-process);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+}
+
+.dl-step-index {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--theme-process);
+}
+
+.dl-step-text {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--theme-structural);
+}
+
+.dl-arrow {
+  align-self: center;
+  font-family: var(--font-mono);
+  font-size: 30px;
+  line-height: 1;
+  color: var(--theme-dashed-line);
+}
+
+/* ── 右栏：四要素与完整识别 ───────────────────────────── */
+
+.dl-right {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 640ms var(--ease-soft), transform 640ms var(--ease-soft);
+}
+
+.dl-right.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.dl-elements {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+.dl-element {
+  padding: 18px 16px;
+  text-align: center;
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--theme-structural);
+  background: var(--theme-process-surface);
+  border: 2px solid var(--theme-process);
+}
+
+.dl-bracket {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.dl-bracket-line {
+  width: 62%;
+  height: 2px;
+  background: var(--theme-dashed-line);
+  position: relative;
+}
+
+.dl-bracket-line::before,
+.dl-bracket-line::after {
+  content: "";
+  position: absolute;
+  top: -8px;
+  width: 2px;
+  height: 10px;
+  background: var(--theme-dashed-line);
+}
+
+.dl-bracket-line::before {
+  left: 0;
+}
+
+.dl-bracket-line::after {
+  right: 0;
+}
+
+.dl-bracket-label {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.1em;
+  color: var(--theme-process);
+}
+
+/* ── 底部结论条 ───────────────────────────────────────── */
+
+.dl-thesis {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 18px 30px;
+  background: var(--surface-2);
+  border-left: 8px solid var(--theme-process);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 620ms var(--ease-soft), transform 620ms var(--ease-soft);
+}
+
+.dl-thesis.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.dl-thesis-tag {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.dl-thesis-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--theme-structural);
+}
+
+/* ── 结论落位后右栏弱化 ────────────────────────────────── */
+
+.dl-phase-2 .dl-right {
+  opacity: 0.5;
+  filter: grayscale(0.35);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes dl-head-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dl-side-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

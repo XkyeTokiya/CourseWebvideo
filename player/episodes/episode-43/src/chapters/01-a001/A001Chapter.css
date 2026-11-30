@@ -1,0 +1,511 @@
+/* a001 · time-anchor-opening
+   mechanism: premise-to-question — 会议锚点与惯常争论先建立，随后让位给两条待拍板事项，
+   最后用“两条线被搅乱”的纠缠图形收束风险与本期任务。
+   prefix: a1- */
+
+.a1-scene {
+  justify-content: flex-start;
+  gap: 24px;
+}
+
+/* ── 时间锚：行业第一次开会 ─────────────────────────────── */
+
+.a1-anchor {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  animation: a1-rise 520ms var(--ease-soft) backwards;
+}
+
+.a1-anchor-mark {
+  width: 10px;
+  height: 10px;
+  flex: none;
+}
+
+.a1-anchor-title {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  color: var(--text);
+}
+
+.a1-anchor-rule {
+  flex: 1;
+  height: 0;
+  border-top: 2px dashed var(--theme-dashed-line);
+}
+
+/* ── 主区：会议情境图 + 右侧口播焦点 ───────────────────── */
+
+.a1-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 760px 1fr;
+  gap: 54px;
+  align-items: stretch;
+}
+
+.a1-media {
+  width: 760px;
+  margin: 0;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.a1-photo-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--theme-paper);
+  border: 3px solid var(--theme-structural);
+  box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+  animation: a1-media-in 620ms var(--ease-soft) 120ms backwards;
+}
+
+.a1-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.a1-photo-flag {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  padding: 5px 14px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.1em;
+  color: var(--theme-warning);
+  background: var(--theme-warning-surface);
+  border: 2px solid var(--theme-warning);
+}
+
+.a1-media-cap {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.02em;
+  color: var(--text-mute);
+}
+
+/* ── 右栏：标题位 + 内容位 ─────────────────────────────── */
+
+.a1-right {
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.a1-title {
+  position: relative;
+  flex: none;
+  height: 192px;
+}
+
+.a1-title-block {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+}
+
+.a1-title-block.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.a1-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.a1-hq {
+  margin: 14px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.a1-hj {
+  margin: 14px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 82px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.a1-content {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+/* ── 第一拍：会上最先冒出来的三个话头 ───────────────────── */
+
+.a1-debate {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 280ms var(--ease-soft);
+}
+
+.a1-debate.is-on {
+  opacity: 1;
+}
+
+.a1-notes {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.a1-note {
+  position: absolute;
+  padding: 18px 26px;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  opacity: 0;
+  transform: rotate(var(--a1-rot, 0deg));
+}
+
+.a1-note:nth-child(1) {
+  left: 0;
+  top: 22px;
+  width: 46%;
+  --a1-rot: -1.6deg;
+}
+
+.a1-note:nth-child(2) {
+  right: 0;
+  top: 138px;
+  width: 50%;
+  --a1-rot: 1.3deg;
+}
+
+.a1-note:nth-child(3) {
+  left: 6%;
+  top: 256px;
+  width: 48%;
+  --a1-rot: -0.8deg;
+}
+
+.a1-debate.is-on .a1-note {
+  animation: a1-note-in 540ms var(--ease-overshoot) both;
+  animation-delay: calc(180ms + var(--a1-i) * 140ms);
+}
+
+.a1-note-no {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  letter-spacing: 0.1em;
+  color: var(--theme-process);
+}
+
+.a1-note-word {
+  font-family: var(--font-display-cn);
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.a1-debate-cap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  margin: 0;
+  font-size: 26px;
+  color: var(--text-mute);
+}
+
+/* ── 第二拍：两条待拍板事项（等权并列） ─────────────────── */
+
+.a1-decisions {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  opacity: 0;
+  transition: opacity 320ms var(--ease-soft);
+}
+
+.a1-decisions.is-on {
+  opacity: 1;
+}
+
+.a1-rail {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-size: 24px;
+  color: var(--text-mute);
+}
+
+.a1-rail-tag {
+  padding: 3px 10px;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+  border: 1px solid var(--rule);
+}
+
+.a1-cards {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.a1-card {
+  padding: 26px 30px 28px;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+}
+
+.a1-decisions.is-on .a1-card {
+  animation: a1-card-in 560ms var(--ease-overshoot) both;
+  animation-delay: calc(180ms + var(--a1-i) * 130ms);
+}
+
+.a1-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.a1-card-no {
+  font-family: var(--font-mono);
+  font-size: 58px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--theme-process);
+}
+
+.a1-card-tag {
+  padding: 3px 10px;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+  border: 1px solid var(--rule);
+}
+
+.a1-card-title {
+  margin: auto 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+.a1-card-note {
+  margin: 14px 0 auto;
+  padding-top: 16px;
+  font-size: 26px;
+  line-height: 1.5;
+  text-wrap: balance;
+  color: var(--text-2);
+  border-top: 1px solid var(--rule);
+}
+
+/* ── 第三拍：不先分开的后果与本期任务 ───────────────────── */
+
+.a1-risk-slot {
+  flex: none;
+  height: 162px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 10px;
+  opacity: 0;
+  transition: opacity 320ms var(--ease-soft);
+}
+
+.a1-risk-slot.is-on {
+  opacity: 1;
+}
+
+.a1-risk {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 14px 24px;
+  background: var(--theme-warning-surface);
+  border: 2px solid var(--theme-warning);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+}
+
+.a1-risk-slot.is-on .a1-risk {
+  animation: a1-risk-in 520ms var(--ease-overshoot) 80ms both;
+}
+
+.a1-risk-label {
+  margin: 0;
+  flex: none;
+  padding-right: 24px;
+  border-right: 2px solid var(--theme-warning);
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.1em;
+  color: var(--theme-warning);
+}
+
+.a1-risk-text {
+  flex: 1;
+  margin: 0;
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.a1-risk-text em {
+  font-style: normal;
+  color: var(--theme-warning);
+}
+
+.a1-tangle {
+  flex: none;
+  width: 232px;
+  height: 78px;
+}
+
+.a1-strand {
+  fill: none;
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-dasharray: 380;
+  stroke-dashoffset: 380;
+}
+
+.a1-strand-a {
+  stroke: var(--theme-structural);
+}
+
+.a1-strand-b {
+  stroke: var(--theme-warning);
+}
+
+.a1-risk-slot.is-on .a1-strand-a {
+  animation: a1-draw 760ms var(--ease-soft) 260ms both;
+}
+
+.a1-risk-slot.is-on .a1-strand-b {
+  animation: a1-draw 760ms var(--ease-soft) 380ms both;
+}
+
+.a1-promise {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--theme-process);
+}
+
+.a1-promise-rule {
+  width: 58px;
+  height: 0;
+  border-top: 3px solid var(--theme-process);
+}
+
+.a1-risk-slot.is-on .a1-promise {
+  animation: a1-rise 460ms var(--ease-soft) 760ms both;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a1-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a1-media-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a1-note-in {
+  from {
+    opacity: 0;
+    transform: translateY(26px) rotate(var(--a1-rot, 0deg));
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotate(var(--a1-rot, 0deg));
+  }
+}
+
+@keyframes a1-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a1-risk-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a1-draw {
+  from {
+    stroke-dashoffset: 380;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

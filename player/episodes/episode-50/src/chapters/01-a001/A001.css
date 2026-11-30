@@ -1,0 +1,479 @@
+/* A001 · 岔路口上的企业
+   prefix: fa- (fork-anchor)
+   mechanism: anchor-and-context — 企业决策锚点持续，两条路径向两侧展开，
+   掂量句与最终问题在收束层出现；同一 SceneFrame 承载三个 semantic state。 */
+
+.fa-scene {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) 162px;
+  row-gap: 22px;
+  overflow: hidden;
+}
+
+/* ── 顶部：标题与情境图 ───────────────────────────────── */
+
+.fa-top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 540px;
+  gap: 60px;
+  align-items: start;
+  transition:
+    opacity 620ms var(--ease-soft),
+    filter 620ms var(--ease-soft);
+}
+
+.fa-head {
+  padding-top: 4px;
+  min-width: 0;
+}
+
+.fa-kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+  animation: fa-rise 620ms var(--ease-soft) 80ms backwards;
+}
+
+.fa-kicker-mark {
+  width: 14px;
+  height: 14px;
+  background: var(--theme-process);
+  box-shadow: 4px 4px 0 var(--theme-offset-shadow);
+}
+
+.fa-title {
+  margin: 18px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 94px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+}
+
+.fa-title span {
+  display: block;
+  animation: fa-rise 680ms var(--ease-soft) backwards;
+}
+
+.fa-title span:nth-child(2) {
+  animation-delay: 140ms;
+}
+
+.fa-title em {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+.fa-media {
+  width: 540px;
+  margin: 0;
+  justify-self: end;
+  transform: rotate(-0.8deg);
+  transform-origin: 50% 0;
+  animation: fa-pin 780ms var(--ease-overshoot) 200ms backwards;
+}
+
+.fa-media-frame {
+  position: relative;
+  height: 304px;
+  overflow: hidden;
+  background: var(--theme-paper);
+}
+
+.fa-media-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.fa-media-tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--theme-warning);
+  background: var(--theme-warning-surface);
+  border: 2px solid var(--theme-warning);
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+}
+
+.fa-media-caption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  color: var(--text-mute);
+}
+
+.fa-media-line {
+  width: 28px;
+  height: 3px;
+  background: var(--theme-process);
+}
+
+/* ── 中段：企业锚点 + 分叉 + 两条路径 ─────────────────── */
+
+.fa-fork {
+  display: grid;
+  grid-template-columns: 392px 190px minmax(0, 1fr);
+  min-height: 0;
+  align-items: stretch;
+  transition:
+    opacity 620ms var(--ease-soft),
+    filter 620ms var(--ease-soft);
+}
+
+.fa-origin {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding: 26px 30px;
+  background: var(--theme-paper);
+  border: 3px solid var(--theme-structural);
+  box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+  animation: fa-rise 680ms var(--ease-soft) 360ms backwards;
+}
+
+.fa-origin-badge {
+  font-size: 46px;
+  line-height: 1;
+  color: var(--theme-process);
+}
+
+.fa-origin-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+}
+
+.fa-origin-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--theme-structural);
+}
+
+.fa-branch {
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  overflow: visible;
+}
+
+.fa-branch-trunk,
+.fa-branch-line {
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: fa-draw 820ms var(--ease-soft) 420ms forwards;
+}
+
+.fa-branch-line.is-self {
+  animation-delay: 560ms;
+}
+
+.fa-branch-line.is-host {
+  animation-delay: 680ms;
+}
+
+.fa-branch-node {
+  fill: var(--theme-process);
+  opacity: 0;
+  animation: fa-node-in 360ms var(--ease-overshoot) 1240ms forwards;
+}
+
+.fa-paths {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 22px;
+  min-height: 0;
+  padding-left: 8px;
+}
+
+.fa-path.card {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.fa-path {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 190px minmax(0, 1fr);
+  align-items: center;
+  gap: 26px;
+  padding: 18px 30px 18px 36px;
+  overflow: hidden;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+  transition:
+    background-color 520ms var(--ease-soft),
+    border-color 520ms var(--ease-soft),
+    box-shadow 520ms var(--ease-soft);
+  animation: fa-path-in 640ms var(--ease-overshoot) backwards;
+}
+
+.fa-path[data-path="self"] {
+  animation-delay: 760ms;
+}
+
+.fa-path[data-path="host"] {
+  animation-delay: 900ms;
+}
+
+.fa-path::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 10px;
+  background: var(--theme-process);
+  opacity: 0;
+  transition: opacity 520ms var(--ease-soft);
+}
+
+.fa-scene.is-weighed .fa-path.card {
+  background: var(--surface-2);
+  border-color: var(--rule);
+  box-shadow: var(--card-shadow);
+}
+
+.fa-scene.is-weighed .fa-path::before {
+  opacity: 1;
+}
+
+.fa-path-label {
+  justify-self: start;
+  display: inline-block;
+  padding: 14px 24px;
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+  transition:
+    background-color 520ms var(--ease-soft),
+    border-color 520ms var(--ease-soft),
+    box-shadow 520ms var(--ease-soft),
+    padding 520ms var(--ease-soft);
+}
+
+.fa-scene.is-weighed .fa-path-label {
+  padding: 0;
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+
+.fa-path-label h2 {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 58px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--theme-structural);
+}
+
+.fa-path-body {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.fa-path-lead {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--theme-structural);
+}
+
+.fa-path-detail {
+  margin: 0;
+  font-size: 27px;
+  line-height: 1.3;
+  color: var(--text-mute);
+}
+
+.fa-path-lead,
+.fa-path-detail {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 460ms var(--ease-soft),
+    transform 460ms var(--ease-soft);
+}
+
+.fa-scene.is-weighed .fa-path-lead,
+.fa-scene.is-weighed .fa-path-detail {
+  opacity: 1;
+  transform: none;
+}
+
+.fa-scene.is-weighed .fa-path[data-path="self"] .fa-path-lead {
+  transition-delay: 60ms;
+}
+
+.fa-scene.is-weighed .fa-path[data-path="self"] .fa-path-detail {
+  transition-delay: 140ms;
+}
+
+.fa-scene.is-weighed .fa-path[data-path="host"] .fa-path-lead {
+  transition-delay: 220ms;
+}
+
+.fa-scene.is-weighed .fa-path[data-path="host"] .fa-path-detail {
+  transition-delay: 300ms;
+}
+
+/* ── 收束层：掂量与最终问题 ───────────────────────────── */
+
+.fa-turn {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 8px;
+  padding-top: 20px;
+  opacity: 0;
+  transform: translateY(22px);
+  transition:
+    opacity 600ms var(--ease-soft),
+    transform 600ms var(--ease-soft);
+}
+
+.fa-turn::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  border-top: 2px dashed var(--rule);
+}
+
+.fa-turn-context {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-mute);
+}
+
+.fa-turn-mark {
+  width: 10px;
+  height: 10px;
+  background: var(--theme-warning);
+}
+
+.fa-turn-question {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 78px;
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--theme-structural);
+}
+
+.fa-turn-question em {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+.fa-scene.is-final .fa-turn {
+  opacity: 1;
+  transform: none;
+}
+
+.fa-scene.is-final .fa-top,
+.fa-scene.is-final .fa-fork {
+  opacity: 0.52;
+  filter: saturate(0.72);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes fa-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fa-pin {
+  from {
+    opacity: 0;
+    transform: translateY(-14px) rotate(-2.4deg);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-0.8deg);
+  }
+}
+
+@keyframes fa-path-in {
+  from {
+    opacity: 0;
+    transform: translateX(30px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fa-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes fa-node-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+    transform-origin: 88px 180px;
+  }
+  to {
+    opacity: 1;
+    transform: none;
+    transform-origin: 88px 180px;
+  }
+}

@@ -39,7 +39,7 @@ export default function PerceptionModelLayersChapter({ step }: ChapterStepProps)
       </header>
 
       <div className="pm-boundary">
-        <span className="pm-boundary-label">三个相互衔接的层次 · 本页先建立前两层</span>
+        <span className="pm-boundary-label">三个相互衔接的层次</span>
         <span className="pm-layer-cells" aria-hidden="true">
           <span className={`pm-cell${idx >= 0 ? " is-on" : ""}`}>1</span>
           <span className={`pm-cell${closed ? " is-on" : ""}`}>2</span>

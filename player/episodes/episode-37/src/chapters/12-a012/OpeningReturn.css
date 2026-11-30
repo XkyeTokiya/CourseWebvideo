@@ -1,0 +1,293 @@
+/* a012 · connections-callback → carrier-positioned → boundaries-settled
+   mechanism: callback-and-settle — 回扣开场图像，总结带补入两种连接方式与 UICC 定位，末项收束
+   prefix: or- */
+
+.or-scene {
+  gap: 20px;
+}
+
+.or-header {
+  padding-bottom: 12px;
+  border-bottom: 2px dashed var(--rule);
+  animation: or-rise 600ms var(--ease-quart) 80ms backwards;
+}
+
+.or-kicker {
+  margin: 0 0 4px;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.or-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 50px;
+  font-weight: 900;
+  line-height: 1.14;
+  color: var(--theme-structural);
+}
+
+/* ── 回扣横幅 ──────────────────────────────────────────── */
+
+.or-banner {
+  position: relative;
+  flex: 0 0 340px;
+  margin: 0;
+  overflow: hidden;
+  background: var(--theme-cool-surface);
+  animation: or-banner-in 720ms var(--ease-quart) 140ms backwards;
+}
+
+.or-banner img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.or-banner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, var(--theme-cool-surface) 2%, transparent 58%);
+  pointer-events: none;
+}
+
+.or-banner-tag {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  z-index: 2;
+  padding: 5px 12px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  color: var(--theme-warning);
+  background: var(--theme-warning-surface);
+  border: 1.5px solid var(--theme-warning);
+}
+
+.or-banner-copy {
+  position: absolute;
+  left: 22px;
+  bottom: 20px;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 22px;
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+}
+
+.or-banner-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  color: var(--text-mute);
+}
+
+.or-banner-question {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.or-banner-tagline {
+  position: absolute;
+  right: 24px;
+  bottom: 26px;
+  z-index: 2;
+  margin: 0;
+  padding: 10px 18px;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--theme-paper);
+  background: var(--theme-structural);
+  border-left: 6px solid var(--theme-process);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 200ms var(--ease-soft), transform 200ms var(--ease-soft);
+}
+
+/* ── 三项总结带 ────────────────────────────────────────── */
+
+.or-rails {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1.15fr;
+  gap: 20px;
+}
+
+.or-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 22px 24px;
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+}
+
+.or-rail-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.or-rail-no {
+  font-size: 26px;
+  color: var(--theme-process);
+}
+
+.or-rail-name {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.or-rail-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.or-rail-list li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  font-size: 21px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.or-mode {
+  flex: 0 0 auto;
+  padding: 3px 10px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  color: var(--theme-structural);
+  background: var(--theme-cool-surface);
+  border: 1.5px solid var(--rule);
+}
+
+.or-mode.is-active {
+  color: var(--theme-process);
+  background: var(--theme-process-surface);
+  border-color: var(--theme-process);
+}
+
+/* 第三项：UICC */
+
+.or-rail-uicc {
+  border-style: dashed;
+  opacity: 0.4;
+  transition: opacity 520ms var(--ease-soft), border-color 520ms var(--ease-soft);
+}
+
+.or-uicc-line {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--theme-structural);
+  opacity: 0;
+  transition: opacity 200ms var(--ease-soft);
+}
+
+.or-uicc-duty {
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.5;
+  color: var(--text-2);
+  opacity: 0;
+  transition: opacity 200ms var(--ease-soft);
+}
+
+.or-boundaries {
+  margin-top: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.or-boundary {
+  padding: 5px 12px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: var(--theme-warning);
+  background: var(--theme-warning-surface);
+  border: 1.5px solid var(--theme-warning);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 200ms var(--ease-soft), transform 200ms var(--ease-soft);
+}
+
+/* ── 状态推进 ──────────────────────────────────────────── */
+
+.or-scene.is-carrier-positioned .or-rail-uicc,
+.or-scene.is-boundaries-settled .or-rail-uicc {
+  opacity: 1;
+  border-style: solid;
+}
+
+.or-scene.is-carrier-positioned .or-uicc-line,
+.or-scene.is-boundaries-settled .or-uicc-line,
+.or-scene.is-carrier-positioned .or-uicc-duty,
+.or-scene.is-boundaries-settled .or-uicc-duty {
+  opacity: 1;
+  transition: opacity 520ms var(--ease-quart) 140ms;
+}
+
+.or-scene.is-boundaries-settled .or-boundary {
+  opacity: 1;
+  transform: none;
+  transition: opacity 480ms var(--ease-quart), transform 480ms var(--ease-quart);
+  transition-delay: calc(120ms + var(--or-i) * 110ms);
+}
+
+.or-scene.is-boundaries-settled .or-banner-tagline {
+  opacity: 1;
+  transform: none;
+  transition: opacity 560ms var(--ease-quart) 260ms, transform 560ms var(--ease-quart) 260ms;
+}
+
+.or-scene.is-boundaries-settled .or-rail:not(.or-rail-uicc) {
+  opacity: 0.72;
+  transition: opacity 480ms var(--ease-soft);
+}
+
+/* ── keyframes ─────────────────────────────────────────── */
+
+@keyframes or-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes or-banner-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.992);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,490 @@
+/* a005 · 框架与对象信息
+   A005 / S-A005 · 左右两栏对照 + 底部来源与形成条
+   mechanism: compare-and-reweight — 左栏框架与右栏对象持续对照，
+   底部依次补充来源、扩展与形成关系
+   prefix: fw- */
+
+.fw-scene {
+  justify-content: flex-start;
+  gap: 22px;
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+/* ── 标题区 ──────────────────────────────────────────── */
+
+.fw-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: fw-fade-in 520ms var(--ease-soft) 40ms backwards;
+}
+
+.fw-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.fw-head h1 {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 60px;
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--theme-structural);
+}
+
+/* ── 左右两栏对照 ────────────────────────────────────── */
+
+.fw-compare {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 34px;
+}
+
+.fw-panel {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 28px;
+}
+
+.fw-panel--meta {
+  animation: fw-panel-in 560ms var(--ease-soft) 120ms backwards;
+}
+
+.fw-panel--master {
+  animation: fw-panel-in 560ms var(--ease-soft) 240ms backwards;
+}
+
+.fw-panel-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.fw-panel-name {
+  font-family: var(--font-display-cn);
+  font-size: 31px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+}
+
+.fw-panel-tag {
+  padding: 2px 10px;
+  border: 2px solid var(--theme-process);
+  background: var(--theme-process-surface);
+  color: var(--theme-process);
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.08em;
+}
+
+.fw-panel-tag.is-warm {
+  border-color: var(--theme-warning);
+  background: var(--theme-warning-surface);
+  color: var(--theme-warning);
+}
+
+.fw-panel-note {
+  margin: 12px 0 0;
+  font-size: 21px;
+  color: var(--text-2);
+}
+
+/* 左栏：元数据框架 */
+
+.fw-framework {
+  flex: 1;
+  min-height: 0;
+  margin-top: 14px;
+  padding: 16px 18px;
+  border: 2px dashed var(--theme-structural);
+  border-radius: 8px;
+  background: var(--theme-cool-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fw-framework-label {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.fw-dims {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.fw-dim {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  border: 2px dashed var(--rule);
+  border-radius: 6px;
+  background: var(--surface-2);
+  animation: fw-dim-in 460ms var(--ease-overshoot) calc(360ms + var(--fw-i) * 140ms) backwards;
+}
+
+.fw-dim i {
+  font-family: var(--font-mono);
+  font-style: normal;
+  font-size: 17px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+}
+
+.fw-dim b {
+  font-size: 22px;
+  color: var(--theme-process);
+}
+
+/* 右栏：主数据对象 */
+
+.fw-object {
+  flex: 1;
+  min-height: 0;
+  margin-top: 14px;
+  padding: 16px 18px;
+  border: 2px solid var(--theme-structural);
+  border-radius: 8px;
+  background: var(--surface-2);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.fw-object-label {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.14em;
+  color: var(--theme-warning);
+}
+
+.fw-attrs {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+.fw-attr {
+  height: 46px;
+  background: var(--theme-process-surface);
+  border-left: 6px solid var(--theme-process);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: fw-attr-in 520ms var(--ease-soft) calc(420ms + var(--fw-i) * 150ms) forwards;
+}
+
+.fw-attr:nth-child(2) {
+  width: 84%;
+}
+
+.fw-attr:nth-child(3) {
+  width: 92%;
+}
+
+.fw-stamp {
+  position: absolute;
+  right: 30px;
+  bottom: 62px;
+  padding: 6px 16px;
+  border: 3px solid var(--theme-process);
+  background: var(--theme-process-surface);
+  color: var(--theme-process);
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  transform: rotate(-7deg);
+  box-shadow: 3px 4px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  pointer-events: none;
+}
+
+[data-state="object-data-formed"] .fw-stamp {
+  animation: fw-stamp 520ms var(--ease-overshoot) 180ms both;
+}
+
+/* ── 底部：来源 / 扩展 / 形成 ────────────────────────── */
+
+.fw-bottom {
+  position: relative;
+  margin-top: 18px;
+  padding-top: 16px;
+  border-top: 2px dashed var(--rule);
+  min-height: 232px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.fw-ghost {
+  position: absolute;
+  top: 14px;
+  left: 2px;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+  opacity: 1;
+  transition: opacity 300ms var(--ease-soft);
+}
+
+[data-state="source-and-extension"] .fw-ghost,
+[data-state="object-data-formed"] .fw-ghost {
+  opacity: 0;
+}
+
+.fw-source {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 460ms var(--ease-soft), transform 460ms var(--ease-soft);
+  transition-delay: 100ms;
+}
+
+[data-state="source-and-extension"] .fw-source,
+[data-state="object-data-formed"] .fw-source {
+  opacity: 1;
+  transform: none;
+}
+
+.fw-bottom-label {
+  flex: none;
+  width: 132px;
+  padding-top: 12px;
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.fw-track {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 1fr 40px 1fr 40px 1fr;
+  align-items: center;
+  gap: 2px;
+}
+
+.fw-node {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  border: 2px solid var(--theme-structural);
+  background: var(--surface-2);
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 380ms var(--ease-soft), transform 380ms var(--ease-soft);
+  transition-delay: calc(240ms + var(--fw-i) * 180ms);
+}
+
+[data-state="source-and-extension"] .fw-node,
+[data-state="object-data-formed"] .fw-node {
+  opacity: 1;
+  transform: none;
+}
+
+.fw-node b {
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 900;
+  letter-spacing: -0.01em;
+  color: var(--theme-structural);
+}
+
+.fw-node span {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  color: var(--text-2);
+}
+
+.fw-arrow {
+  position: relative;
+  height: 2px;
+}
+
+.fw-arrow::before {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 4px;
+  top: 0;
+  border-top: 2px dashed var(--rule);
+  transform: scaleX(0.12);
+  transform-origin: left;
+  transition: transform 420ms var(--ease-soft);
+  transition-delay: 560ms;
+}
+
+.fw-arrow::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: -5px;
+  width: 9px;
+  height: 9px;
+  border-top: 2px solid var(--theme-process);
+  border-right: 2px solid var(--theme-process);
+  transform: rotate(45deg);
+  opacity: 0;
+  transition: opacity 240ms var(--ease-soft) 820ms;
+}
+
+[data-state="source-and-extension"] .fw-arrow::before,
+[data-state="object-data-formed"] .fw-arrow::before {
+  transform: scaleX(1);
+}
+
+[data-state="source-and-extension"] .fw-arrow::after,
+[data-state="object-data-formed"] .fw-arrow::after {
+  opacity: 1;
+}
+
+.fw-extend {
+  flex: none;
+  width: 292px;
+  padding: 8px 12px;
+  border: 2px solid var(--theme-warning);
+  background: var(--theme-warning-surface);
+  color: var(--theme-warning);
+  font-size: 17px;
+  line-height: 1.4;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 380ms var(--ease-soft), transform 380ms var(--ease-soft);
+  transition-delay: 700ms;
+}
+
+[data-state="source-and-extension"] .fw-extend,
+[data-state="object-data-formed"] .fw-extend {
+  opacity: 1;
+  transform: none;
+}
+
+/* 形成路径 */
+
+.fw-form {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 12px;
+  border-top: 2px dashed var(--rule);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 440ms var(--ease-soft), transform 440ms var(--ease-soft);
+}
+
+[data-state="object-data-formed"] .fw-form {
+  opacity: 1;
+  transform: none;
+}
+
+.fw-form .fw-bottom-label {
+  padding-top: 0;
+}
+
+.fw-form-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--theme-structural);
+}
+
+.fw-form-result {
+  margin: 0 0 0 auto;
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--theme-process);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes fw-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fw-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fw-dim-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fw-attr-in {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes fw-stamp {
+  0% {
+    opacity: 0;
+    transform: rotate(-16deg) scale(1.7);
+  }
+  62% {
+    opacity: 1;
+    transform: rotate(-7deg) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-7deg) scale(1);
+  }
+}

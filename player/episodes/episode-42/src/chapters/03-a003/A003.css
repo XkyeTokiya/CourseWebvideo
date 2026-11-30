@@ -1,0 +1,356 @@
+/* a003 · 维度一：对象类型
+   mechanism: compare-and-reweight — 左栏对象清单稳定，右栏决定关系随判断落位
+   prefix: ob- */
+
+.ob-scene {
+  gap: 30px;
+}
+
+/* ── 标题区 ───────────────────────────────────────────── */
+
+.ob-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ob-head-text {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.ob-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  animation: ob-fade 520ms var(--ease-soft) backwards;
+}
+
+.ob-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  animation: ob-fade 620ms var(--ease-soft) 80ms backwards;
+}
+
+.ob-sub {
+  margin: 0;
+  font-size: 30px;
+  color: var(--text-2);
+  animation: ob-fade 620ms var(--ease-soft) 160ms backwards;
+}
+
+.ob-head-rule {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ob-head-rule span {
+  width: 96px;
+  height: 4px;
+  background: var(--accent);
+}
+
+.ob-head-rule::after {
+  content: "";
+  flex: 1;
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+}
+
+/* ── 主区：对象清单 → 决定 → 结果 ─────────────────────── */
+
+.ob-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 150px 620px;
+  gap: 26px;
+  align-items: stretch;
+}
+
+.ob-panel-label {
+  margin: 0 0 14px;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+/* 左栏对象清单 */
+.ob-left {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.ob-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 22px;
+}
+
+.ob-tile {
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: var(--surface-2);
+  border: 2px solid var(--rule);
+  animation: ob-pop 520ms var(--ease-overshoot) backwards;
+  animation-delay: calc(320ms + var(--ob-i) * 120ms);
+}
+
+.ob-tile-name {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  font-weight: 900;
+  color: var(--text);
+}
+
+.ob-glyph {
+  display: block;
+  width: 158px;
+  height: 118px;
+  overflow: visible;
+}
+
+.ob-glyph-sm {
+  display: block;
+  width: 96px;
+  height: 96px;
+  flex: none;
+  overflow: visible;
+}
+
+/* glyph 线条 */
+.ob-struct {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ob-soft {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.ob-soft-fill {
+  fill: var(--surface-3);
+  stroke: var(--rule);
+  stroke-width: 2;
+}
+
+.ob-accent-stroke {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.ob-accent-fill {
+  fill: var(--accent);
+}
+
+.ob-needle {
+  transform-box: fill-box;
+  transform-origin: 0% 100%;
+  animation: ob-sweep 760ms var(--ease-soft) 780ms backwards;
+}
+
+/* 中栏：决定 */
+.ob-link {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+}
+
+.ob-arrow {
+  display: block;
+  width: 150px;
+  height: 60px;
+  overflow: visible;
+}
+
+.ob-arrow-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.ob-arrow-head {
+  fill: var(--accent);
+  opacity: 0;
+}
+
+.ob-link-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 34px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+  opacity: 0;
+}
+
+/* 右栏结果 */
+.ob-right {
+  position: relative;
+  padding: 22px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  border: 2px dashed var(--rule);
+  transition: border-color 460ms var(--ease-soft);
+}
+
+.ob-right-q {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 180px;
+  font-weight: 700;
+  color: var(--text-faint);
+  opacity: 0.14;
+  pointer-events: none;
+  transition: opacity 320ms var(--ease-soft);
+}
+
+.ob-main.is-on .ob-right-q {
+  opacity: 0;
+}
+
+.ob-right .ob-panel-label,
+.ob-effect {
+  opacity: 0;
+  transition: opacity 460ms var(--ease-soft);
+}
+
+.ob-effect {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 18px 20px;
+  background: var(--surface-2);
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+}
+
+.ob-effect p {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.ob-effect em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+/* 决定态 */
+.ob-main.is-on .ob-right {
+  border-style: solid;
+}
+
+.ob-main.is-on .ob-right .ob-panel-label {
+  opacity: 1;
+  transition-delay: 80ms;
+}
+
+.ob-main.is-on .ob-effect {
+  opacity: 1;
+}
+
+.ob-main.is-on .ob-effect:nth-of-type(1) {
+  transition-delay: 160ms;
+}
+
+.ob-main.is-on .ob-effect:nth-of-type(2) {
+  transition-delay: 300ms;
+}
+
+.ob-main.is-on .ob-link-label {
+  opacity: 1;
+  transition: opacity 460ms var(--ease-soft) 120ms;
+}
+
+.ob-main.is-on .ob-arrow-line {
+  animation: ob-draw 520ms var(--ease-soft) forwards;
+}
+
+.ob-main.is-on .ob-arrow-head {
+  opacity: 1;
+  transition: opacity 360ms var(--ease-soft) 420ms;
+}
+
+.ob-main.is-on .ob-effect {
+  transition: opacity 460ms var(--ease-soft);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes ob-fade {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ob-pop {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ob-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ob-sweep {
+  from {
+    transform: rotate(-30deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}

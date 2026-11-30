@@ -1,0 +1,325 @@
+/* a003 · signal-anchor-built · common-anchor-association-groups
+   mechanism: anchor-and-context — 中央无线电讯号锚点不动，关联组与范围说明向锚点归附
+   prefix: rf- */
+
+.rf-scene {
+  justify-content: flex-start;
+  gap: 18px;
+}
+
+.rf-head {
+  animation: rf-head-in 600ms var(--ease-soft) 80ms backwards;
+}
+
+.rf-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 66px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+}
+
+.rf-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+}
+
+/* ── 上方关联组：识别对象 + 读写 ───────────────────────── */
+
+.rf-groups {
+  width: 1120px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
+  transition: opacity 620ms var(--ease-soft), filter 620ms var(--ease-soft);
+}
+
+.rf-card {
+  padding: 22px 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface-2);
+  border: 2px solid var(--rule);
+  animation: rf-card-in 640ms var(--ease-soft) 160ms backwards;
+}
+
+.rf-card:nth-child(2) {
+  animation-delay: 320ms;
+}
+
+.rf-card-tag {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.rf-card-title {
+  margin: 0;
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--theme-structural);
+}
+
+.rf-card-note {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.3;
+  color: var(--text-2);
+}
+
+/* ── 关联导线 ──────────────────────────────────────────── */
+
+.rf-links {
+  width: 1120px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.rf-link {
+  position: relative;
+  justify-self: center;
+  width: 2px;
+  height: 38px;
+  background-image: repeating-linear-gradient(
+    180deg,
+    var(--theme-dashed-line) 0 8px,
+    transparent 8px 16px
+  );
+}
+
+.rf-link-fill {
+  position: absolute;
+  inset: 0;
+  background: var(--theme-process);
+  transform: scaleY(0);
+  transform-origin: top;
+  animation: rf-link-draw 620ms var(--ease-soft) 720ms forwards;
+}
+
+/* ── 中央锚点：无线电讯号 ─────────────────────────────── */
+
+.rf-anchor {
+  position: relative;
+  width: 1200px;
+  height: 176px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  overflow: hidden;
+  background: var(--theme-structural);
+  box-shadow: 10px 11px 0 var(--theme-offset-shadow);
+  transition: box-shadow 620ms var(--ease-soft);
+}
+
+.rf-anchor-tag {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.22em;
+  color: var(--theme-process-surface);
+}
+
+.rf-anchor-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  color: var(--surface);
+}
+
+.rf-anchor-dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.rf-dot {
+  position: absolute;
+  top: calc(18% + (var(--rf-i) * 5.1%));
+  left: calc(4% + (var(--rf-i) * 6.6%));
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--theme-process);
+  opacity: 0;
+  animation: rf-drift 5.6s linear infinite;
+  animation-delay: calc(var(--rf-i) * -0.4s);
+}
+
+/* ── 范围说明：两种接触被排除 ─────────────────────────── */
+
+.rf-scope {
+  width: 1120px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 16px 26px;
+  background: var(--theme-warning-surface);
+  border: 2px dashed var(--theme-warning);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 600ms var(--ease-soft), transform 600ms var(--ease-soft),
+    filter 600ms var(--ease-soft);
+}
+
+.rf-scope.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.rf-scope-tag {
+  flex: none;
+  padding: 4px 12px;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--theme-warning);
+  border: 2px solid var(--theme-warning);
+}
+
+.rf-scope-items {
+  display: flex;
+  gap: 14px;
+}
+
+.rf-scope-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 2px solid var(--theme-warning);
+}
+
+.rf-scope-x {
+  font-family: var(--font-mono);
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--theme-danger);
+}
+
+.rf-scope-note {
+  margin: 0 0 0 auto;
+  font-size: 24px;
+  color: var(--text-2);
+}
+
+/* ── 底部收束句 ───────────────────────────────────────── */
+
+.rf-judgment {
+  width: 1200px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 18px 30px;
+  background: var(--surface-2);
+  border-left: 8px solid var(--theme-process);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 620ms var(--ease-soft), transform 620ms var(--ease-soft);
+}
+
+.rf-judgment.is-on {
+  opacity: 1;
+  transform: none;
+  transition-delay: 200ms;
+}
+
+.rf-judgment-mark {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.rf-judgment-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--theme-structural);
+}
+
+/* ── 收束：锚点成为唯一承载 ───────────────────────────── */
+
+.rf-phase-2 .rf-groups {
+  opacity: 0.42;
+  filter: grayscale(0.4);
+}
+
+.rf-phase-2 .rf-scope {
+  opacity: 0.34;
+  filter: grayscale(0.4);
+}
+
+.rf-phase-2 .rf-anchor {
+  box-shadow: 10px 11px 0 var(--theme-offset-shadow),
+    0 0 0 5px var(--theme-process);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes rf-head-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rf-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rf-link-draw {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes rf-drift {
+  0% {
+    transform: translateX(-46px);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.85;
+  }
+  82% {
+    opacity: 0.85;
+  }
+  100% {
+    transform: translateX(46px);
+    opacity: 0;
+  }
+}

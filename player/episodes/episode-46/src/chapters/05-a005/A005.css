@@ -1,0 +1,674 @@
+/* a005 · 数据：全生命周期控制面
+   mechanism: ordered-progression — 生命周期轨道自左向右推进，托管是备份的延伸
+   base-scene: classify-stage | protect-stage | destroy-stage | hosting-extension
+   prefix: dl- */
+
+.dl-scene {
+  justify-content: flex-start;
+}
+
+/* ── 顶部层级标记 ─────────────────────────────────────── */
+
+.dl-head {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  animation: dl-head-in 560ms var(--ease-soft) 60ms backwards;
+}
+
+.dl-layer {
+  flex: none;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--theme-process);
+}
+
+.dl-layer-num {
+  font-size: 32px;
+  line-height: 1;
+  color: var(--theme-process);
+}
+
+.dl-title {
+  margin: 0;
+  flex: none;
+  font-family: var(--font-display-cn);
+  font-size: 46px;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  color: var(--theme-structural);
+}
+
+.dl-head-rule {
+  flex: 1;
+  height: 0;
+  border-top: 2px dashed var(--rule);
+  transform: translateY(-8px);
+}
+
+.dl-head-note {
+  flex: none;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+}
+
+/* ── 生命周期轨道 ─────────────────────────────────────── */
+
+.dl-body {
+  flex: 1;
+  min-height: 0;
+  margin-top: 18px;
+  display: flex;
+  flex-direction: column;
+}
+
+.dl-rail-row {
+  position: relative;
+  flex: none;
+  height: 96px;
+  margin-bottom: 12px;
+}
+
+.dl-rail-line,
+.dl-progress {
+  position: absolute;
+  left: 0;
+  top: 28px;
+  height: 4px;
+}
+
+.dl-rail-line {
+  right: 0;
+  background: var(--rule);
+}
+
+.dl-progress {
+  width: var(--dl-progress, 16.7%);
+  background: var(--theme-process);
+  transition: width 780ms var(--ease-soft);
+}
+
+.dl-stations {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.dl-station {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.dl-node {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+  border: 3px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-mute);
+  transition:
+    background 420ms var(--ease-soft),
+    border-color 420ms var(--ease-soft),
+    color 420ms var(--ease-soft);
+}
+
+.dl-station.is-current .dl-node {
+  border-color: var(--theme-process);
+  color: var(--theme-process);
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+}
+
+.dl-station.is-past .dl-node {
+  background: var(--theme-process);
+  border-color: var(--theme-process);
+  color: var(--theme-paper);
+}
+
+.dl-stage-name {
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--theme-structural);
+  animation: dl-name-in 480ms var(--ease-overshoot) 120ms backwards;
+}
+
+.dl-station.is-upcoming .dl-node {
+  border-style: dashed;
+}
+
+/* ── 三阶段卡片 ───────────────────────────────────────── */
+
+.dl-cards {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.dl-card {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 18px 20px;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+  transition:
+    opacity 480ms var(--ease-soft),
+    filter 480ms var(--ease-soft);
+  animation: dl-card-in 620ms var(--ease-soft) 140ms backwards;
+}
+
+.dl-card.is-past {
+  opacity: 0.82;
+  filter: saturate(0.78);
+}
+
+.dl-card.is-empty::after {
+  content: "";
+  position: absolute;
+  inset: 16px;
+  border: 2px dashed var(--rule);
+}
+
+.dl-card.is-empty .dl-card-body {
+  visibility: hidden;
+  opacity: 0;
+}
+
+.dl-card-body {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dl-scene.is-protect .dl-card-protect .dl-card-body,
+.dl-scene.is-destroy .dl-card-destroy .dl-card-body {
+  animation: dl-body-in 520ms var(--ease-soft) backwards;
+}
+
+.dl-card-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.dl-card-idx {
+  width: 30px;
+  height: 30px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--theme-process);
+  color: var(--theme-paper);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.dl-card-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.dl-card-lead {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+.dl-card-note {
+  margin: 0;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 2px dashed var(--rule);
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--text-mute);
+}
+
+/* ── 分级分类视觉 ─────────────────────────────────────── */
+
+.dl-classify {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 2px 1fr;
+  gap: 14px;
+  align-items: stretch;
+}
+
+.dl-classify-divider {
+  background: repeating-linear-gradient(
+    180deg,
+    var(--theme-structural) 0 8px,
+    transparent 8px 15px
+  );
+  opacity: 0.35;
+}
+
+.dl-classify-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dl-sheet {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  padding: 10px 12px;
+  background: var(--theme-cool-surface);
+  border: 2px solid var(--rule);
+  animation: dl-sheet-in 480ms var(--ease-overshoot) backwards;
+}
+
+.dl-classify-group:nth-child(3) .dl-sheet {
+  animation-delay: 180ms;
+}
+
+.dl-sheet.is-muted {
+  opacity: 0.55;
+}
+
+.dl-sheet i {
+  display: block;
+  height: 7px;
+  background: var(--theme-structural);
+  opacity: 0.55;
+}
+
+.dl-sheet i:nth-child(1) {
+  width: 68%;
+}
+
+.dl-sheet i:nth-child(2) {
+  width: 88%;
+}
+
+.dl-sheet i:nth-child(3) {
+  width: 52%;
+}
+
+/* ── 保护视觉 ─────────────────────────────────────────── */
+
+.dl-protect {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+.dl-data-row {
+  display: flex;
+  gap: 8px;
+}
+
+.dl-data-row i {
+  flex: 1;
+  height: 42px;
+  background: var(--theme-cool-surface);
+  border: 2px solid var(--rule);
+}
+
+.dl-mask {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--theme-warning-surface);
+  border: 2px solid var(--theme-warning);
+}
+
+.dl-mask-label {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--theme-warning);
+}
+
+.dl-mask-blocks {
+  flex: 1;
+  display: flex;
+  gap: 8px;
+}
+
+.dl-mask-blocks i {
+  flex: 1;
+  height: 34px;
+  background: repeating-linear-gradient(
+    135deg,
+    var(--theme-warning-surface) 0 6px,
+    var(--theme-warning) 6px 8px
+  );
+  border: 2px solid var(--theme-warning);
+  opacity: 0.75;
+}
+
+.dl-lock {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.dl-lock-body {
+  position: relative;
+  width: 34px;
+  height: 26px;
+  background: var(--theme-process-surface);
+  border: 2px solid var(--theme-process);
+}
+
+.dl-lock-body::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: -14px;
+  width: 18px;
+  height: 14px;
+  border: 2px solid var(--theme-process);
+  border-bottom: 0;
+  border-radius: 10px 10px 0 0;
+}
+
+.dl-integrity {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--theme-structural);
+}
+
+.dl-integrity-check {
+  position: relative;
+  width: 26px;
+  height: 26px;
+  flex: none;
+  border: 2px solid var(--theme-process);
+  background: var(--theme-process-surface);
+}
+
+.dl-integrity-check::after {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 4px;
+  width: 12px;
+  height: 6px;
+  border-left: 2px solid var(--theme-process);
+  border-bottom: 2px solid var(--theme-process);
+  transform: rotate(-45deg);
+}
+
+/* ── 备份与销毁视觉 ───────────────────────────────────── */
+
+.dl-backup {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+  background: var(--theme-cool-surface);
+  border: 2px solid var(--rule);
+}
+
+.dl-cylinder {
+  flex: 1;
+  height: 70px;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--theme-structural);
+  border-radius: 50% / 16%;
+  background: var(--surface-2);
+  font-family: var(--font-display-cn);
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.dl-cylinder.is-backup {
+  background: var(--theme-process-surface);
+  border-color: var(--theme-process);
+  color: var(--theme-process);
+}
+
+.dl-arrows {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--theme-process);
+  line-height: 1;
+}
+
+.dl-arrow.is-right::before {
+  content: "→";
+}
+
+.dl-arrow.is-left::before {
+  content: "←";
+}
+
+.dl-destroy {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px;
+  background: var(--theme-warning-surface);
+  border: 2px solid var(--theme-warning);
+}
+
+.dl-destroy-sheet {
+  position: relative;
+  width: 46px;
+  height: 58px;
+  flex: none;
+  border: 2px solid var(--theme-warning);
+  background: var(--surface-2);
+}
+
+.dl-destroy-sheet i {
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  height: 2px;
+  background: var(--theme-warning);
+  opacity: 0.7;
+}
+
+.dl-destroy-sheet i:nth-child(1) {
+  top: 14px;
+  transform: rotate(-8deg);
+}
+
+.dl-destroy-sheet i:nth-child(2) {
+  top: 27px;
+  transform: rotate(6deg);
+}
+
+.dl-destroy-sheet i:nth-child(3) {
+  top: 40px;
+  transform: rotate(-5deg);
+}
+
+.dl-destroy-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+/* ── 托管延伸条（step 4） ─────────────────────────────── */
+
+.dl-extension {
+  position: relative;
+  flex: none;
+  height: 132px;
+  margin-top: 16px;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.dl-scene.is-hosting .dl-extension {
+  visibility: visible;
+  opacity: 1;
+  animation: dl-rise-in 560ms var(--ease-soft) 80ms backwards;
+}
+
+.dl-branch {
+  position: absolute;
+  top: -16px;
+  left: 83.3%;
+  height: 30px;
+  border-left: 3px dashed var(--theme-process);
+  opacity: 0;
+}
+
+.dl-scene.is-hosting .dl-branch {
+  opacity: 1;
+}
+
+.dl-hosting {
+  height: 100%;
+  padding: 16px 22px;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  background: var(--theme-process-surface);
+  border: 2px solid var(--theme-process);
+  border-left: 6px solid var(--theme-process);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+}
+
+.dl-hosting-label {
+  flex: none;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--theme-process);
+}
+
+.dl-hosting-main {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.dl-hosting-note {
+  margin: 0;
+  margin-left: auto;
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-2);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes dl-head-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dl-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dl-body-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dl-name-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dl-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dl-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

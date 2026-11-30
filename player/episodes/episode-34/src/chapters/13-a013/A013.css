@@ -1,0 +1,230 @@
+/* a013 · cost-interference-band · layered-bands-with-side-notes
+   mechanism: layered-bands — 横向文字带逐层叠加，右侧验证说明与底部判断同步收束
+   prefix: cr- */
+
+.cr-scene {
+  justify-content: flex-start;
+  gap: 18px;
+}
+
+.cr-head {
+  animation: cr-head-in 600ms var(--ease-soft) 80ms backwards;
+}
+
+.cr-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 58px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+}
+
+/* ── 主区：文字带 + 右侧验证栏 ─────────────────────────── */
+
+.cr-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 34px;
+}
+
+.cr-bands {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+}
+
+.cr-band {
+  padding: 22px 28px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface-2);
+  border-left: 6px solid var(--theme-structural);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  animation: cr-band-in 640ms var(--ease-soft) 160ms backwards;
+}
+
+.cr-band-tag {
+  align-self: flex-start;
+  padding: 3px 12px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.14em;
+  color: var(--theme-structural);
+  border: 2px solid var(--theme-structural);
+}
+
+.cr-band-tag--second {
+  margin-top: 8px;
+  color: var(--theme-warning);
+  border-color: var(--theme-warning);
+}
+
+.cr-band-text {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.38;
+  color: var(--theme-structural);
+}
+
+.cr-band--security {
+  animation: none;
+  border-left-color: var(--theme-warning);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 620ms var(--ease-soft), transform 620ms var(--ease-soft);
+}
+
+.cr-band--security.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.cr-band--security .cr-band-tag {
+  color: var(--theme-warning);
+  border-color: var(--theme-warning);
+}
+
+.cr-band--boundary {
+  animation: none;
+  background: var(--theme-warning-surface);
+  border-left-color: var(--theme-danger);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 620ms var(--ease-soft), transform 620ms var(--ease-soft);
+}
+
+.cr-band--boundary.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.cr-band--boundary .cr-band-tag {
+  color: var(--theme-danger);
+  border-color: var(--theme-danger);
+}
+
+.cr-band-exact {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.32;
+  color: var(--theme-danger);
+}
+
+.cr-band-note {
+  margin: 0;
+  font-size: 25px;
+  line-height: 1.42;
+  color: var(--text-2);
+}
+
+/* ── 右侧方案验证栏 ───────────────────────────────────── */
+
+.cr-side {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 26px 26px 28px;
+  background: var(--theme-cool-surface);
+  border: 2px dashed var(--theme-structural);
+  opacity: 0;
+  transform: translateX(16px);
+  transition: opacity 640ms var(--ease-soft), transform 640ms var(--ease-soft);
+}
+
+.cr-side.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.cr-side-tag {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.18em;
+  color: var(--theme-structural);
+}
+
+.cr-side-text {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.4;
+  color: var(--theme-structural);
+}
+
+.cr-side-line {
+  width: 100%;
+  height: 7px;
+  margin-top: auto;
+  background: var(--theme-process);
+}
+
+/* ── 底部收束判断 ─────────────────────────────────────── */
+
+.cr-judgment {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 18px 30px;
+  background: var(--surface-2);
+  border-left: 8px solid var(--theme-process);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 620ms var(--ease-soft), transform 620ms var(--ease-soft);
+}
+
+.cr-judgment.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.cr-judgment-tag {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.cr-judgment-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--theme-structural);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes cr-head-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cr-band-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

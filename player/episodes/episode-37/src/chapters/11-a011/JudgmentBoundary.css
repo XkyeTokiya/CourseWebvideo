@@ -1,0 +1,349 @@
+/* a011 · test-question-posed → outcomes-separated → boundaries-listed
+   mechanism: decision-key-boundary — 条件问句 → 两类结果 → 三条边界，逐段收束
+   prefix: jb- */
+
+.jb-scene {
+  gap: 22px;
+}
+
+.jb-header {
+  padding-bottom: 14px;
+  border-bottom: 2px dashed var(--rule);
+  animation: jb-rise 600ms var(--ease-quart) 80ms backwards;
+}
+
+.jb-kicker {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.jb-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 1.14;
+  color: var(--theme-structural);
+}
+
+.jb-flow {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── 条件：判别问句 ────────────────────────────────────── */
+
+.jb-question {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 26px 34px;
+  background: var(--theme-paper);
+  border: 3px solid var(--theme-structural);
+  box-shadow: 9px 10px 0 var(--theme-offset-shadow);
+  animation: jb-rise 640ms var(--ease-quart) 140ms backwards;
+}
+
+.jb-question-mark {
+  flex: 0 0 auto;
+  width: 92px;
+  height: 92px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display-en);
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--theme-warning);
+  border: 3px solid var(--theme-warning);
+  background: var(--theme-warning-surface);
+}
+
+.jb-question-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.jb-question-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.18em;
+  color: var(--text-mute);
+}
+
+.jb-question-text {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.48;
+  color: var(--theme-structural);
+}
+
+/* ── 关键：两类结果 ────────────────────────────────────── */
+
+.jb-branch {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  padding-top: 58px;
+}
+
+.jb-branch-rail {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 58px;
+  opacity: 0.5;
+}
+
+.jb-branch-stem {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  height: 34px;
+  width: 0;
+  border-left: 2px dashed var(--rule);
+}
+
+.jb-branch-arm {
+  position: absolute;
+  top: 34px;
+  width: 25%;
+  height: 0;
+  border-top: 2px dashed var(--rule);
+}
+
+.jb-branch-arm.is-left {
+  left: 25%;
+}
+
+.jb-branch-arm.is-right {
+  right: 25%;
+}
+
+.jb-branch-arm::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  width: 0;
+  height: 24px;
+  border-left: 2px dashed var(--rule);
+}
+
+.jb-branch-arm.is-left::after {
+  left: 0;
+}
+
+.jb-branch-arm.is-right::after {
+  right: 0;
+}
+
+.jb-outcomes {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px;
+  padding-bottom: 44px;
+}
+
+.jb-outcome {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 24px 30px;
+  background: transparent;
+  border: 2px dashed var(--rule);
+  transition: background 520ms var(--ease-soft), border-color 520ms var(--ease-soft);
+}
+
+.jb-outcome-label {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.jb-outcome-verdict {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--theme-structural);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 200ms var(--ease-soft), transform 200ms var(--ease-soft);
+}
+
+.jb-outcome-note {
+  margin: 0;
+  max-width: 560px;
+  font-size: 21px;
+  line-height: 1.5;
+  color: var(--text-2);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 200ms var(--ease-soft), transform 200ms var(--ease-soft);
+}
+
+.jb-branch-note {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 4px;
+  margin: 0;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.08em;
+  color: var(--text-mute);
+  opacity: 0;
+  transition: opacity 200ms var(--ease-soft);
+}
+
+/* ── 目标：三条边界 ────────────────────────────────────── */
+
+.jb-boundaries {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 20px;
+  max-height: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-height 660ms var(--ease-quart), opacity 520ms var(--ease-soft) 80ms;
+}
+
+.jb-boundary {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 24px;
+  background: var(--theme-paper);
+  border: 2px solid var(--rule);
+  border-top: 8px solid var(--theme-structural);
+}
+
+.jb-boundary.is-warning {
+  border-top-color: var(--theme-warning);
+  background: var(--theme-warning-surface);
+}
+
+.jb-boundary-no {
+  font-size: 26px;
+  color: var(--theme-process);
+}
+
+.jb-boundary-name {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.jb-boundary-line {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+/* ── 状态推进 ──────────────────────────────────────────── */
+
+.jb-scene.is-outcomes-separated .jb-outcome,
+.jb-scene.is-boundaries-listed .jb-outcome {
+  border-style: solid;
+  border-color: var(--theme-structural);
+  background: var(--theme-paper);
+}
+
+.jb-scene.is-outcomes-separated .jb-outcome.is-yes,
+.jb-scene.is-boundaries-listed .jb-outcome.is-yes {
+  border-color: var(--theme-process);
+  background: var(--theme-process-surface);
+}
+
+.jb-scene.is-outcomes-separated .jb-outcome-label,
+.jb-scene.is-boundaries-listed .jb-outcome-label {
+  color: var(--theme-process);
+}
+
+.jb-scene.is-outcomes-separated .jb-outcome.is-no .jb-outcome-label,
+.jb-scene.is-boundaries-listed .jb-outcome.is-no .jb-outcome-label {
+  color: var(--theme-structural);
+}
+
+.jb-scene.is-outcomes-separated .jb-outcome-verdict,
+.jb-scene.is-boundaries-listed .jb-outcome-verdict,
+.jb-scene.is-outcomes-separated .jb-outcome-note,
+.jb-scene.is-boundaries-listed .jb-outcome-note {
+  opacity: 1;
+  transform: none;
+  transition: opacity 560ms var(--ease-quart), transform 560ms var(--ease-quart);
+}
+
+.jb-scene.is-outcomes-separated .jb-outcome.is-yes .jb-outcome-verdict,
+.jb-scene.is-boundaries-listed .jb-outcome.is-yes .jb-outcome-verdict,
+.jb-scene.is-outcomes-separated .jb-outcome.is-yes .jb-outcome-note,
+.jb-scene.is-boundaries-listed .jb-outcome.is-yes .jb-outcome-note {
+  transition-delay: 140ms;
+}
+
+.jb-scene.is-outcomes-separated .jb-outcome.is-no .jb-outcome-verdict,
+.jb-scene.is-boundaries-listed .jb-outcome.is-no .jb-outcome-verdict,
+.jb-scene.is-outcomes-separated .jb-outcome.is-no .jb-outcome-note,
+.jb-scene.is-boundaries-listed .jb-outcome.is-no .jb-outcome-note {
+  transition-delay: 240ms;
+}
+
+.jb-scene.is-outcomes-separated .jb-branch-note,
+.jb-scene.is-boundaries-listed .jb-branch-note {
+  opacity: 1;
+  transition: opacity 520ms var(--ease-soft) 420ms;
+}
+
+.jb-scene.is-outcomes-separated .jb-branch-rail,
+.jb-scene.is-boundaries-listed .jb-branch-rail {
+  opacity: 1;
+}
+
+.jb-scene.is-boundaries-listed .jb-boundaries {
+  max-height: 280px;
+  opacity: 1;
+  transition: max-height 660ms var(--ease-quart), opacity 520ms var(--ease-soft) 200ms;
+}
+
+.jb-scene.is-boundaries-listed .jb-question,
+.jb-scene.is-boundaries-listed .jb-branch {
+  opacity: 0.78;
+  transition: opacity 480ms var(--ease-soft);
+}
+
+/* ── keyframes ─────────────────────────────────────────── */
+
+@keyframes jb-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

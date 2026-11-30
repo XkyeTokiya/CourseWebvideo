@@ -1,0 +1,317 @@
+/* request-response · A005 · layered-bands-with-side-notes
+   mechanism: roundtrip-then-roles — 请求卡、处理节点、响应卡自上而下建立往返方向，
+   信号点下行两次；右侧注记在第二拍回收各层职责，末拍补响应边界。
+   prefix: rt- */
+
+.rt-scene {
+  gap: 22px;
+}
+
+.rt-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 1.12;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  animation: rt-rise 560ms var(--ease-soft) 60ms backwards;
+}
+
+.rt-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 520px;
+  gap: 36px;
+  align-items: center;
+}
+
+/* ── 往返带 ──────────────────────────────────────────── */
+
+.rt-band {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.rt-req,
+.rt-resp {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 26px 34px;
+  border: 3px solid var(--text);
+  border-radius: 16px;
+  background: var(--surface-2);
+  box-shadow: 9px 10px 0 var(--theme-offset-shadow);
+}
+
+.rt-req {
+  height: 190px;
+  animation: rt-rise 620ms var(--ease-soft) 120ms backwards;
+}
+
+.rt-resp {
+  height: 170px;
+  justify-content: center;
+  animation: rt-rise 620ms var(--ease-soft) 1150ms backwards;
+}
+
+.rt-band-head {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: 0.26em;
+  color: var(--text-mute);
+}
+
+.rt-parts {
+  flex: 1;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.rt-part {
+  flex: 1;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--rule);
+  border-radius: 8px;
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--text);
+  opacity: 0;
+  animation: rt-part-in 400ms var(--ease-soft)
+    calc(200ms + var(--rt-i) * 150ms) both;
+}
+
+.rt-arrow {
+  position: relative;
+  height: 56px;
+  display: flex;
+  justify-content: center;
+}
+
+.rt-arrow svg {
+  width: 24px;
+  height: 56px;
+  overflow: visible;
+}
+
+.rt-arrow-line {
+  stroke: var(--rule);
+  stroke-width: 2.5;
+}
+
+.rt-arrow-head {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rt-dot {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 12px;
+  height: 12px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 4px var(--accent-soft);
+  opacity: 0;
+}
+
+.rt-dot-in {
+  animation: rt-travel 900ms var(--ease-soft) 650ms both;
+}
+
+.rt-dot-out {
+  animation: rt-travel 900ms var(--ease-soft) 1100ms both;
+}
+
+.rt-node {
+  position: relative;
+  height: 140px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  border-radius: 14px;
+  background: var(--text);
+  box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+}
+
+.rt-node-name {
+  font-family: var(--font-display-cn);
+  font-size: 46px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-indent: 0.1em;
+  color: var(--surface);
+}
+
+.rt-node-sub {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.12em;
+  color: var(--rule);
+}
+
+.rt-node::after {
+  content: "";
+  animation: rt-ping 900ms var(--ease-soft) 900ms backwards;
+  position: absolute;
+  inset: -6px;
+  border: 2px solid var(--accent);
+  border-radius: 18px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.rt-resp-line {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+/* ── 侧注 ────────────────────────────────────────────── */
+
+.rt-notes {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.rt-role-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rt-role {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  padding: 13px 0;
+  border-bottom: 2px dashed var(--rule);
+  opacity: 0;
+  transform: translateX(-14px);
+  transition: opacity 380ms var(--ease-soft), transform 380ms var(--ease-soft);
+}
+
+.rt-role-key {
+  flex: 0 0 96px;
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.rt-role-value {
+  font-family: var(--font-display-cn);
+  font-size: 23px;
+  font-weight: 500;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.rt-scene[data-state="roles-recap-settled"] .rt-role,
+.rt-scene[data-state="response-boundary"] .rt-role {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(200ms + var(--rt-i) * 130ms);
+}
+
+.rt-boundary {
+  margin: 0;
+  padding: 20px 24px;
+  border: 2px dashed var(--accent);
+  border-radius: 12px;
+  background: var(--accent-soft);
+  font-family: var(--font-display-cn);
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.7;
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+}
+
+.rt-boundary strong {
+  font-weight: 900;
+  color: var(--accent);
+}
+
+.rt-scene[data-state="response-boundary"] .rt-boundary {
+  opacity: 1;
+  transform: none;
+  transition-delay: 150ms;
+}
+
+/* ── keyframes ───────────────────────────────────────── */
+
+@keyframes rt-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rt-part-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rt-travel {
+  0% {
+    opacity: 0;
+    transform: translateY(0) scale(0.6);
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(44px) scale(1);
+  }
+}
+
+@keyframes rt-ping {
+  0% {
+    opacity: 0.8;
+    transform: scale(0.97);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}

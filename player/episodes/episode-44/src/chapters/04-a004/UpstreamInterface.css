@@ -1,0 +1,494 @@
+/* 04-a004 · image-with-insight-rail
+   mechanism: persistent-media-reading — 国家顶级节点侧现场图持续在场，
+   三条阅读项沿同一侧栏自上而下展开：先定位上行一侧，再列四项动作，最后收束责任关系。
+   prefix: a4- */
+
+.a4-scene {
+  gap: 18px;
+}
+
+/* ── 标题区 ───────────────────────────────────────────── */
+
+.a4-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.a4-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+  animation: a4-fade-in 520ms var(--ease-soft) backwards;
+}
+
+.a4-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: 0.01em;
+  color: var(--theme-structural);
+  animation: a4-fade-in 560ms var(--ease-soft) 80ms backwards;
+}
+
+.a4-title em {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+.a4-sub {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 28px;
+  letter-spacing: 0.03em;
+  color: var(--text-2);
+  animation: a4-fade-in 560ms var(--ease-soft) 160ms backwards;
+}
+
+/* ── 主区：现场图 + 三条阅读项 ────────────────────────── */
+
+.a4-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 620px minmax(0, 1fr);
+  gap: 50px;
+}
+
+.a4-side {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.a4-media {
+  margin: 0;
+  overflow: hidden;
+  border: 3px solid var(--theme-structural);
+  border-radius: var(--r-card);
+  background: var(--surface-2);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  animation: a4-fade-in 560ms var(--ease-soft) 220ms backwards;
+}
+
+.a4-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.a4-media figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  background: var(--surface-3);
+}
+
+.a4-media-id {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.04em;
+  color: var(--text-2);
+}
+
+.a4-media-note {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.04em;
+  color: var(--theme-warning);
+}
+
+/* ── 左侧：上行方向小图 ───────────────────────────────── */
+
+.a4-uplink {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding: 14px 20px;
+  border: 3px dashed var(--rule);
+  border-radius: var(--r-card);
+}
+
+.a4-uplink-kicker {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+}
+
+.a4-uplink-node {
+  padding: 8px 22px;
+  border: 3px solid var(--theme-structural);
+  border-radius: 8px;
+  background: var(--surface-2);
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.a4-uplink-node.is-top {
+  border-color: var(--theme-process);
+  background: var(--theme-process-surface);
+  color: var(--theme-process);
+}
+
+.a4-uplink-arrow {
+  width: 60px;
+  height: 92px;
+  overflow: visible;
+}
+
+.a4-uplink-arrow path {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.a4-uplink-arrow path:first-child {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: a4-draw 760ms var(--ease-soft) 600ms forwards;
+}
+
+.a4-uplink-note {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  color: var(--text-mute);
+}
+
+/* ── 右侧：三条阅读项 ─────────────────────────────────── */
+
+.a4-rails {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.a4-rail {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 16px 24px;
+  border: 3px dashed var(--rule);
+  border-radius: var(--r-card);
+  transition: border-color 420ms var(--ease-soft), background 420ms var(--ease-soft);
+}
+
+.a4-rail.is-on {
+  border-style: solid;
+  border-color: var(--theme-structural);
+  background: var(--surface-2);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  animation: a4-rail-in 480ms var(--ease-soft) backwards;
+}
+
+.a4-rail-roles {
+  flex: 0 0 196px;
+}
+
+.a4-rail-actions {
+  flex: 1;
+}
+
+.a4-rail-responsibility {
+  flex: 0 0 176px;
+}
+
+.a4-rail-responsibility.is-on {
+  background: var(--theme-process-surface);
+}
+
+.a4-rail-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.a4-rail-kicker {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+}
+
+.a4-rail-tag {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.08em;
+  color: var(--text-faint);
+}
+
+.a4-rail.is-on .a4-rail-tag {
+  color: var(--theme-process);
+}
+
+.a4-pending {
+  margin: auto 0;
+  text-align: center;
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text-faint);
+}
+
+/* 阅读项一：四类角色 */
+
+.a4-roles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.a4-role {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  min-height: 84px;
+  padding: 10px 16px;
+  border: 2px dashed var(--rule);
+  animation: a4-role-in 440ms var(--ease-overshoot) both;
+  animation-delay: calc(var(--a4-i) * 90ms);
+}
+
+.a4-role.is-up {
+  border-style: solid;
+  border-color: var(--theme-process);
+  background: var(--theme-process-surface);
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+}
+
+.a4-role-name {
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--theme-structural);
+}
+
+.a4-role.is-up .a4-role-name {
+  color: var(--theme-process);
+}
+
+.a4-role-mark {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  color: var(--theme-process);
+}
+
+/* 阅读项二：四项动作 */
+
+.a4-actions {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 46px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  flex: 1;
+  min-height: 0;
+}
+
+.a4-actions::before {
+  content: "";
+  position: absolute;
+  left: 19px;
+  top: 12px;
+  bottom: 12px;
+  border-left: 2.5px dashed var(--theme-process);
+  animation: a4-line-in 620ms var(--ease-soft) 120ms backwards;
+}
+
+.a4-action {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  min-height: 58px;
+  animation: a4-action-in 440ms var(--ease-soft) both;
+  animation-delay: calc(120ms + var(--a4-i) * 110ms);
+}
+
+.a4-action-no {
+  position: absolute;
+  left: -46px;
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 2.5px solid var(--theme-structural);
+  border-radius: 50%;
+  background: var(--surface-2);
+  font-size: 21px;
+  color: var(--theme-structural);
+}
+
+.a4-action-copy {
+  min-width: 0;
+}
+
+.a4-action-label {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.a4-action-note {
+  margin: 2px 0 0;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.02em;
+  color: var(--text-mute);
+}
+
+/* 阅读项三：责任关系收束 */
+
+.a4-responsibility {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+}
+
+.a4-exact {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.42;
+  color: var(--theme-structural);
+  animation: a4-copy-in 460ms var(--ease-soft) 80ms backwards;
+}
+
+.a4-stamp {
+  flex: none;
+  padding: 8px 18px;
+  border: 3.5px solid var(--theme-process);
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--theme-process);
+  transform: rotate(-4deg);
+  animation: a4-stamp-in 460ms var(--ease-overshoot) 260ms both;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a4-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a4-rail-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a4-role-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a4-action-in {
+  from {
+    opacity: 0;
+    transform: translateX(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a4-line-in {
+  from {
+    transform: scaleY(0);
+    transform-origin: top;
+    opacity: 0;
+  }
+  to {
+    transform: scaleY(1);
+    transform-origin: top;
+    opacity: 1;
+  }
+}
+
+@keyframes a4-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a4-stamp-in {
+  from {
+    opacity: 0;
+    transform: rotate(-4deg) scale(1.8);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-4deg) scale(1);
+  }
+}
+
+@keyframes a4-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

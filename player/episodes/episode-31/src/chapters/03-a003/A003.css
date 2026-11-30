@@ -1,0 +1,348 @@
+/* a003 · A-page A003 — parallel-cards-with-takeaway
+   mechanism: branch-and-clarify — 角色名册固定在上，缓存卡内部保持命中/未命中两支，
+   权重只在「这趟路走不走」之间切换，takeaway 只承接澄清
+   prefix: ar- */
+
+.ar-scene {
+  justify-content: flex-start;
+}
+
+.ar-head {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.ar-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 62px;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  color: var(--theme-structural);
+  animation: ar-rise 560ms var(--ease-quart) backwards;
+}
+
+.ar-scene .ar-rule {
+  flex: 1;
+  border-top: 3px dashed var(--theme-dashed-line);
+  transform-origin: left;
+  animation: ar-wipe 700ms var(--ease-quart) 180ms backwards;
+}
+
+/* ── 角色名册（持续元素） ─────────────────────────────── */
+
+.ar-roster {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 0 4px;
+  margin-top: 34px;
+}
+
+.ar-roster-label {
+  font-family: var(--font-body);
+  font-size: 26px;
+  color: var(--text-mute);
+  padding-bottom: 3px;
+}
+
+.ar-stop {
+  position: relative;
+  padding-top: 32px;
+  font-family: var(--font-body);
+  font-size: 34px;
+  line-height: 1.2;
+  color: var(--theme-structural);
+  animation: ar-stop-in 520ms var(--ease-overshoot) calc(160ms + var(--i) * 150ms) backwards;
+}
+
+.ar-stop::before {
+  content: attr(data-no);
+  position: absolute;
+  left: 2px;
+  top: 0;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.1em;
+  color: var(--theme-process);
+}
+
+.ar-stop-name {
+  font-weight: 900;
+}
+
+.ar-sep {
+  margin-left: 2px;
+  color: var(--text-mute);
+  font-weight: 400;
+}
+
+/* ── 缓存分叉 ─────────────────────────────────────────── */
+
+.ar-fork {
+  position: relative;
+  width: 1700px;
+  height: 400px;
+  margin: 40px 0 auto;
+  flex: none;
+}
+
+.ar-wires {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.ar-wire {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 520ms var(--ease-quart);
+}
+
+.ar-wire-hit,
+.ar-wire-hit2 {
+  stroke: var(--theme-process);
+}
+
+.ar-wire-hit2 {
+  transition-delay: 320ms;
+}
+
+.ar-wire-miss,
+.ar-wire-miss2 {
+  stroke: var(--theme-structural);
+}
+
+.ar-wire.is-on {
+  stroke-dashoffset: 0;
+}
+
+.ar-arrowhead {
+  opacity: 0;
+  transition: opacity 260ms linear;
+}
+
+.ar-arrowhead-hit {
+  fill: var(--theme-process);
+}
+
+.ar-arrowhead-miss {
+  fill: var(--theme-structural);
+}
+
+.ar-arrowhead.is-on {
+  opacity: 1;
+  transition-delay: 420ms;
+}
+
+.ar-cache {
+  position: absolute;
+  left: 0;
+  top: 128px;
+  width: 300px;
+  height: 144px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  background: var(--surface-2);
+  border: 3px solid var(--theme-structural);
+  border-radius: var(--r-card);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: opacity 420ms var(--ease-soft), transform 460ms var(--ease-soft),
+    border-style 200ms linear;
+}
+
+.ar-cache.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.ar-cache.is-copy {
+  border-style: dashed;
+}
+
+.ar-cache-glyph {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 78px;
+}
+
+.ar-cache-glyph i {
+  display: block;
+  height: 9px;
+  background: var(--theme-structural);
+  border-radius: 2px;
+}
+
+.ar-cache-name {
+  font-family: var(--font-body);
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.ar-cache-stamp {
+  position: absolute;
+  right: -26px;
+  top: -26px;
+  padding: 4px 14px;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  letter-spacing: 0.12em;
+  color: var(--theme-warning);
+  background: var(--surface-2);
+  border: 3px solid var(--theme-warning);
+  transform: rotate(-10deg);
+  opacity: 0;
+  transition: opacity 360ms var(--ease-soft);
+}
+
+.ar-cache.is-copy .ar-cache-stamp {
+  opacity: 1;
+  transition-delay: 260ms;
+}
+
+.ar-chip {
+  position: absolute;
+  height: 62px;
+  display: inline-flex;
+  align-items: center;
+  padding: 0 26px;
+  font-family: var(--font-body);
+  font-size: 27px;
+  font-weight: 800;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  border-radius: 8px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 380ms var(--ease-soft), transform 400ms var(--ease-soft);
+}
+
+.ar-chip.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.ar-chip.is-dim {
+  opacity: 0.34;
+}
+
+.ar-chip-hit-a {
+  left: 402px;
+  top: 61px;
+  width: 360px;
+  color: var(--text-2);
+}
+
+.ar-chip-hit-b {
+  left: 820px;
+  top: 61px;
+  width: 400px;
+  color: var(--theme-process);
+  border-color: var(--theme-process);
+  background: var(--theme-process-surface);
+}
+
+.ar-chip-miss-a {
+  left: 402px;
+  top: 277px;
+  width: 360px;
+  color: var(--text-2);
+}
+
+.ar-chip-miss-b {
+  left: 820px;
+  top: 277px;
+  width: 520px;
+  color: var(--theme-structural);
+  background: var(--theme-cool-surface);
+}
+
+.ar-fadeout {
+  position: absolute;
+  left: 1350px;
+  top: 307px;
+  width: 330px;
+  height: 3px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--theme-structural) 0 12px,
+    transparent 12px 24px
+  );
+  -webkit-mask-image: linear-gradient(to right, var(--theme-structural), transparent);
+  mask-image: linear-gradient(to right, var(--theme-structural), transparent);
+  opacity: 0;
+  transition: opacity 420ms linear;
+}
+
+.ar-fadeout.is-on {
+  opacity: 0.75;
+  transition-delay: 240ms;
+}
+
+/* ── 澄清条 ───────────────────────────────────────────── */
+
+.ar-takeaway {
+  margin-top: auto;
+  padding: 22px 32px;
+  font-family: var(--font-body);
+  font-size: 28px;
+  color: var(--theme-structural);
+  background: var(--theme-warning-surface);
+  border: 2px dashed var(--theme-warning);
+  border-radius: 10px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+}
+
+.ar-takeaway.is-on {
+  opacity: 1;
+  transform: none;
+  transition-delay: 280ms;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes ar-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ar-wipe {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes ar-stop-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,374 @@
+/* a009 · capability-encapsulated → application-deployed → carrier-role-completed
+   mechanism: ordered-progression — 封装 → 部署 → 承载与通信三步顺序推进，前步成为后步前提
+   prefix: ap- */
+
+.ap-scene {
+  gap: 22px;
+}
+
+.ap-header {
+  padding-bottom: 14px;
+  border-bottom: 2px dashed var(--rule);
+  animation: ap-rise 600ms var(--ease-quart) 80ms backwards;
+}
+
+.ap-kicker {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.ap-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 1.14;
+  color: var(--theme-structural);
+}
+
+.ap-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 0.95fr 1fr;
+  gap: 52px;
+}
+
+/* ── 三步轨道 ──────────────────────────────────────────── */
+
+.ap-track {
+  position: relative;
+  margin: 0;
+  padding: 0 0 0 44px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.ap-track::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 34px;
+  bottom: 34px;
+  width: 0;
+  border-left: 2px dashed var(--theme-dashed-line);
+}
+
+.ap-station {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 24px 26px;
+  background: var(--theme-paper);
+  border: 2px solid var(--rule);
+  transition: border-color 480ms var(--ease-soft), background 480ms var(--ease-soft),
+    box-shadow 480ms var(--ease-soft), opacity 480ms var(--ease-soft);
+}
+
+.ap-station::before {
+  content: "";
+  position: absolute;
+  left: -34px;
+  top: 36px;
+  width: 12px;
+  height: 12px;
+  margin-left: -1px;
+  border: 2px solid var(--theme-structural);
+  border-radius: 50%;
+  background: var(--theme-paper);
+}
+
+.ap-station.is-upcoming {
+  opacity: 0.46;
+  border-style: dashed;
+}
+
+.ap-station.is-active {
+  border-color: var(--theme-process);
+  background: var(--theme-process-surface);
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+}
+
+.ap-station.is-past {
+  opacity: 0.72;
+  border-color: var(--theme-structural);
+}
+
+.ap-station.is-past::before {
+  background: var(--theme-structural);
+}
+
+.ap-station.is-active::before {
+  border-color: var(--theme-process);
+  background: var(--theme-process);
+}
+
+.ap-station.is-active::after {
+  content: "";
+  position: absolute;
+  left: -30px;
+  top: 42px;
+  width: 22px;
+  height: 2px;
+  background: var(--theme-process);
+}
+
+.ap-station-no {
+  flex: 0 0 auto;
+  font-size: 30px;
+  color: var(--theme-process);
+}
+
+.ap-station-body {
+  min-width: 0;
+}
+
+.ap-station-name {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.ap-station-desc {
+  margin: 8px 0 0;
+  font-size: 21px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+/* ── 卡应用区示意 ──────────────────────────────────────── */
+
+.ap-stage {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.ap-card {
+  position: relative;
+  flex: 0 0 auto;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 28px;
+  background: var(--theme-paper);
+  border: 3px solid var(--theme-structural);
+  box-shadow: 9px 10px 0 var(--theme-offset-shadow);
+  animation: ap-card-in 700ms var(--ease-quart) 150ms backwards;
+  transition: border-color 520ms var(--ease-soft), background 520ms var(--ease-soft);
+}
+
+.ap-card.is-deployed {
+  border-color: var(--theme-process);
+}
+
+.ap-card-label {
+  align-self: flex-start;
+  padding: 4px 12px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  color: var(--theme-paper);
+  background: var(--theme-structural);
+}
+
+.ap-card-chip {
+  position: absolute;
+  top: 24px;
+  right: 28px;
+  width: 54px;
+  height: 42px;
+  border: 2px solid var(--theme-process);
+  background: var(--theme-process-surface);
+}
+
+.ap-card-chip::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1.5px dashed var(--theme-process);
+}
+
+.ap-app-zone {
+  flex: 1;
+  min-height: 0;
+  margin-top: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 20px 22px;
+  background: var(--theme-cool-surface);
+  border: 2px dashed var(--rule);
+  transition: border-color 520ms var(--ease-soft), background 520ms var(--ease-soft);
+}
+
+.ap-app-zone-label {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  color: var(--text-mute);
+}
+
+.ap-app-slot {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ap-app-chip {
+  padding: 16px 26px;
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--theme-paper);
+  background: var(--theme-structural);
+  border: 2px solid var(--theme-structural);
+  opacity: 0;
+  transform: translateY(20px) scale(0.92);
+  transition: opacity 200ms var(--ease-soft), transform 200ms var(--ease-soft);
+}
+
+.ap-card-materials {
+  display: flex;
+  gap: 12px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 200ms var(--ease-soft), transform 200ms var(--ease-soft);
+}
+
+.ap-material {
+  padding: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  color: var(--theme-process);
+  background: var(--theme-process-surface);
+  border: 1.5px solid var(--theme-process);
+}
+
+.ap-exact {
+  margin: 0;
+  padding-left: 16px;
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--theme-structural);
+  border-left: 6px solid var(--theme-process);
+  opacity: 0;
+  transition: opacity 480ms var(--ease-soft);
+}
+
+.ap-signal {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  transition: opacity 480ms var(--ease-soft);
+}
+
+.ap-signal-node {
+  padding: 10px 16px;
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--theme-structural);
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+}
+
+.ap-signal-node.is-terminal {
+  color: var(--theme-process);
+  background: var(--theme-process-surface);
+  border-color: var(--theme-process);
+}
+
+.ap-signal-link {
+  position: relative;
+  flex: 1;
+  height: 0;
+  border-top: 2px dashed var(--rule);
+}
+
+.ap-signal-link::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: -6px;
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+  border-left: 8px solid var(--theme-process);
+}
+
+.ap-result {
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.5;
+  color: var(--text-2);
+  opacity: 0;
+  transition: opacity 480ms var(--ease-soft);
+}
+
+/* ── 状态推进 ──────────────────────────────────────────── */
+
+.ap-scene.is-application-deployed .ap-app-chip,
+.ap-scene.is-carrier-role-completed .ap-app-chip {
+  opacity: 1;
+  transform: none;
+  transition: opacity 560ms var(--ease-overshoot) 120ms, transform 560ms var(--ease-overshoot) 120ms;
+}
+
+.ap-scene.is-application-deployed .ap-app-zone,
+.ap-scene.is-carrier-role-completed .ap-app-zone {
+  border-color: var(--theme-process);
+  background: var(--theme-process-surface);
+}
+
+.ap-scene.is-application-deployed .ap-exact,
+.ap-scene.is-carrier-role-completed .ap-exact {
+  opacity: 1;
+}
+
+.ap-scene.is-carrier-role-completed .ap-card-materials {
+  opacity: 1;
+  transform: none;
+  transition: opacity 520ms var(--ease-quart) 220ms, transform 520ms var(--ease-quart) 220ms;
+}
+
+.ap-scene.is-carrier-role-completed .ap-signal,
+.ap-scene.is-carrier-role-completed .ap-result {
+  opacity: 1;
+  transition: opacity 560ms var(--ease-soft) 340ms;
+}
+
+/* ── keyframes ─────────────────────────────────────────── */
+
+@keyframes ap-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ap-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

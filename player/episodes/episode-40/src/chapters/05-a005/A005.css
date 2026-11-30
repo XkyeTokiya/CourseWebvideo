@@ -1,0 +1,416 @@
+/* a005 · A005 image-with-insight-rail
+   mechanism: persistent-media-reading — 载体近景持续在左，右侧关联 → 身份 → 能力沿同一阅读列推进
+   prefix: a5- */
+
+.a5-scene {
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.a5-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.a5-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--theme-warning);
+  animation: a5-fade-in 460ms var(--ease-soft) backwards;
+}
+
+.a5-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1.08;
+  color: var(--theme-structural);
+  animation: a5-title-in 540ms var(--ease-soft) 90ms backwards;
+}
+
+.a5-title em {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+/* ── 主区：左图 + 右阅读列 ───────────────────────────── */
+
+.a5-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 900px minmax(0, 1fr);
+  gap: 40px;
+  align-items: stretch;
+}
+
+.a5-media {
+  margin: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+}
+
+.a5-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 3px solid var(--theme-structural);
+  background: var(--theme-cool-surface);
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+  animation: a5-fade-in 620ms var(--ease-soft) 160ms backwards;
+}
+
+.a5-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.a5-frame-tag,
+.a5-frame-cap {
+  position: absolute;
+  padding: 5px 13px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.08em;
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+}
+
+.a5-frame-tag {
+  top: 16px;
+  left: 16px;
+  color: var(--theme-structural);
+}
+
+.a5-frame-cap {
+  bottom: 16px;
+  left: 16px;
+  color: var(--text-mute);
+  border-color: var(--rule);
+  font-size: 20px;
+}
+
+/* 关联示意条 */
+
+.a5-assoc {
+  display: grid;
+  grid-template-columns: auto auto minmax(80px, 1fr) auto;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 18px;
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+  animation: a5-fade-in 560ms var(--ease-soft) 300ms backwards;
+}
+
+.a5-assoc-tag {
+  padding: 2px 10px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.1em;
+  color: var(--theme-warning);
+  border: 2px solid var(--theme-warning);
+}
+
+.a5-assoc-node {
+  padding: 5px 12px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  color: var(--theme-structural);
+  border: 2px solid var(--theme-structural);
+}
+
+.a5-assoc-node.is-carrier {
+  color: var(--theme-process);
+  border-color: var(--theme-process);
+  background: var(--theme-process-surface);
+}
+
+.a5-assoc-line {
+  position: relative;
+  height: 0;
+  border-top: 2px dashed var(--theme-process);
+  overflow: visible;
+}
+
+.a5-assoc-line i {
+  position: absolute;
+  top: -7px;
+  left: 0;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--theme-process);
+  box-shadow: 0 0 10px var(--accent-glow);
+  animation: a5-travel 2400ms linear infinite;
+}
+
+/* ── 阅读列：关联 → 身份 → 能力 ───────────────────────── */
+
+.a5-rail {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding-left: 40px;
+}
+
+.a5-spine {
+  position: absolute;
+  left: 14px;
+  top: 26px;
+  height: calc(66% - 26px);
+  border-left: 2px dashed var(--rule);
+  transition:
+    height 520ms var(--ease-soft),
+    border-color 420ms var(--ease-soft);
+}
+
+.a5-spine.is-full {
+  height: calc(100% - 52px);
+  border-color: var(--theme-process);
+}
+
+.a5-item {
+  position: relative;
+  flex: 1;
+  display: grid;
+  grid-template-columns: 62px minmax(0, 1fr);
+  align-items: center;
+  gap: 18px;
+  padding: 18px 24px 18px 18px;
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+  animation: a5-item-in 540ms var(--ease-overshoot) backwards;
+}
+
+.a5-item:nth-of-type(1) {
+  animation-delay: 120ms;
+}
+
+.a5-item:nth-of-type(2) {
+  animation-delay: 240ms;
+}
+
+.a5-item:not(.is-on) {
+  flex: 1;
+  background: transparent;
+  border: 2px dashed var(--rule);
+  box-shadow: none;
+  grid-template-columns: 62px minmax(0, 1fr);
+}
+
+.a5-item:not(.is-on) .a5-item-body {
+  display: none;
+}
+
+.a5-item-marker {
+  position: absolute;
+  left: -30px;
+  top: 50%;
+  width: 13px;
+  height: 13px;
+  margin-top: -6px;
+  background: var(--theme-structural);
+}
+
+.a5-item.is-on .a5-item-marker {
+  background: var(--theme-process);
+}
+
+.a5-item-idx {
+  font-size: 36px;
+  line-height: 0.9;
+  color: var(--theme-process);
+  text-align: center;
+}
+
+.a5-item:not(.is-on) .a5-item-idx {
+  color: var(--text-faint);
+}
+
+.a5-item-body {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  min-width: 0;
+}
+
+.a5-item:not(:last-of-type) .a5-item-body {
+  padding-right: 72px;
+}
+
+.a5-item-glyph-wrap {
+  position: absolute;
+  right: 24px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--theme-process);
+  opacity: 0.62;
+}
+
+.a5-item-glyph {
+  display: block;
+  width: 56px;
+  height: 56px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.a5-item-glyph .is-fill {
+  fill: currentColor;
+  stroke: none;
+}
+
+.a5-item:last-of-type .a5-item-body {
+  animation: a5-item-in 480ms var(--ease-soft) backwards;
+}
+
+.a5-item-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.14em;
+  color: var(--theme-warning);
+}
+
+.a5-item-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.32;
+  color: var(--theme-structural);
+}
+
+.a5-item-foot {
+  margin: 2px 0 0;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  color: var(--text-mute);
+}
+
+.a5-item-ghost {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--text-faint);
+}
+
+.a5-caps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.a5-cap {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 5px 14px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  color: var(--theme-structural);
+  background: var(--theme-process-surface);
+  border: 2px solid var(--theme-process);
+  animation: a5-cap-in 440ms var(--ease-overshoot) backwards;
+}
+
+.a5-cap:nth-child(1) {
+  animation-delay: 360ms;
+}
+
+.a5-cap:nth-child(2) {
+  animation-delay: 480ms;
+}
+
+.a5-cap-glyph {
+  display: block;
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ── keyframes ───────────────────────────────────────── */
+
+@keyframes a5-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a5-title-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a5-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a5-cap-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a5-travel {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  85% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 12px);
+    opacity: 0;
+  }
+}

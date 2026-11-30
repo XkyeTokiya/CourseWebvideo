@@ -1,0 +1,449 @@
+/* a008 · 月度报备与报告定位
+   base-scene: 标题 + 左侧报备语境图 + 右侧报备对象条与四类报备行 + 底部报告定位条
+   mechanism: object-to-cards-to-feedback — 对象条先立，四类行逐条展开并对应作用说明，
+   末拍由底部定位条收束为“反馈，不是榜单”
+   prefix: a8- */
+
+.a8-scene {
+  justify-content: flex-start;
+}
+
+/* ── 标题 ─────────────────────────────────────────────── */
+
+.a8-head {
+  animation: a8-rise var(--dur-slow) var(--ease-soft) 40ms backwards;
+}
+
+.a8-kicker {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.18em;
+  color: var(--theme-warning);
+}
+
+.a8-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 60px;
+  line-height: 1.08;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+}
+
+/* ── 主体：语境图 + 报备轨道 ──────────────────────────── */
+
+.a8-main {
+  flex: 1;
+  min-height: 0;
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: 430px minmax(0, 1fr);
+  gap: 34px;
+}
+
+.a8-media {
+  margin: 0;
+  animation: a8-rise var(--dur-slow) var(--ease-soft) 120ms backwards;
+  transition: opacity var(--dur-slow) var(--ease-soft);
+}
+
+.a8-media-frame {
+  position: relative;
+  width: 100%;
+  height: 560px;
+  overflow: hidden;
+  background: var(--surface-3);
+}
+
+.a8-media-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.a8-media-tag {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  padding: 4px 10px;
+  background: var(--theme-paper);
+  border: 1px solid var(--theme-structural);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  color: var(--theme-structural);
+}
+
+.a8-media-cap {
+  margin-top: 10px;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.a8-media-title {
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+.a8-media-note {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+}
+
+.a8-rail {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+/* ── 报备对象条 ───────────────────────────────────────── */
+
+.a8-object {
+  flex: 0 0 78px;
+  height: 78px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  border-bottom: 2px dashed var(--rule);
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.a8-scene:not(.a8-state-exit-established) .a8-object {
+  opacity: 1;
+  transform: none;
+  transition-delay: 80ms;
+}
+
+.a8-object-kicker {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.a8-object-node {
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.a8-object-link {
+  position: relative;
+  flex: 1;
+  height: 56px;
+}
+
+.a8-object-line {
+  position: absolute;
+  left: 0;
+  right: 8px;
+  top: 32px;
+  border-top: 2px dashed var(--theme-structural);
+}
+
+.a8-object-arrow {
+  position: absolute;
+  right: 0;
+  top: 24px;
+  width: 14px;
+  height: 14px;
+  box-sizing: border-box;
+  border-top: 2px solid var(--theme-structural);
+  border-right: 2px solid var(--theme-structural);
+  transform: rotate(45deg);
+}
+
+.a8-object-month {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+/* ── 四类报备行 ───────────────────────────────────────── */
+
+.a8-rows {
+  flex: 1;
+  min-height: 0;
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.a8-row {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 330px minmax(0, 1fr);
+  border: 2px dashed var(--rule);
+  border-radius: var(--r-card);
+  background: transparent;
+  transition:
+    background-color var(--dur-base) var(--ease-soft),
+    border-color var(--dur-base) var(--ease-soft),
+    box-shadow var(--dur-base) var(--ease-soft);
+}
+
+.a8-scene:not(.a8-state-exit-established) .a8-row {
+  border-style: solid;
+  border-color: var(--theme-structural);
+  background: var(--surface-2);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+}
+
+.a8-card {
+  padding: 0 26px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  border-right: 2px dashed var(--rule);
+  opacity: 0;
+  transition: opacity 360ms var(--ease-soft);
+}
+
+.a8-scene:not(.a8-state-exit-established) .a8-card {
+  opacity: 1;
+  transition-delay: calc(140ms + var(--a8-i) * 100ms);
+}
+
+.a8-card-no {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.a8-card-name {
+  font-family: var(--font-display-cn);
+  font-size: 29px;
+  line-height: 1.2;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.a8-note {
+  padding: 0 30px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  opacity: 0;
+  transform: translateY(6px);
+  transition:
+    opacity 360ms var(--ease-soft),
+    transform 360ms var(--ease-soft);
+}
+
+.a8-note-line {
+  flex: 0 0 38px;
+  width: 38px;
+  border-top: 2px dashed var(--theme-process);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 360ms var(--ease-soft);
+}
+
+.a8-note-text {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.35;
+  color: var(--text-2);
+}
+
+.a8-state-sla-meaning-clarified .a8-row--sla .a8-note {
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
+}
+
+.a8-state-sla-meaning-clarified .a8-row--sla .a8-note-line {
+  transform: scaleX(1);
+  transition-delay: 160ms;
+}
+
+.a8-state-four-roles-mapped .a8-note,
+.a8-state-feedback-links .a8-note,
+.a8-state-not-a-scoreboard .a8-note {
+  opacity: 1;
+  transform: none;
+}
+
+.a8-state-four-roles-mapped .a8-note-line,
+.a8-state-feedback-links .a8-note-line,
+.a8-state-not-a-scoreboard .a8-note-line {
+  transform: scaleX(1);
+}
+
+.a8-state-four-roles-mapped .a8-note {
+  transition-delay: calc(100ms + var(--a8-i) * 110ms);
+}
+
+.a8-ghost-no {
+  position: absolute;
+  right: 26px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 60px;
+  color: var(--text-faint);
+  opacity: 0.4;
+  transition: opacity 320ms var(--ease-soft);
+}
+
+.a8-scene:not(.a8-state-exit-established) .a8-ghost-no {
+  opacity: 0;
+}
+
+/* 指标聚焦：仅突出第二行，其余三行保持可见 */
+.a8-scene.a8-state-sla-meaning-clarified .a8-row--sla {
+  border-color: var(--theme-process);
+  background: var(--theme-process-surface);
+  box-shadow: 6px 7px 0 var(--accent-soft);
+}
+
+.a8-scene.a8-state-sla-meaning-clarified .a8-row--sla .a8-card-name {
+  color: var(--theme-process);
+}
+
+/* ── 底部报告定位条 ───────────────────────────────────── */
+
+.a8-final {
+  flex: 0 0 132px;
+  height: 132px;
+  margin-top: 18px;
+  padding: 0 38px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  background: var(--surface-2);
+  border-top: 2px solid var(--theme-structural);
+  border-bottom: 2px solid var(--theme-structural);
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.a8-state-feedback-links .a8-final,
+.a8-state-not-a-scoreboard .a8-final {
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
+}
+
+.a8-final-text {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+}
+
+.a8-final-kicker {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.18em;
+  color: var(--text-mute);
+}
+
+.a8-final-text strong {
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: var(--theme-structural);
+}
+
+.a8-final-verdict {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition:
+    opacity 380ms var(--ease-soft),
+    transform 380ms var(--ease-soft);
+}
+
+.a8-state-not-a-scoreboard .a8-final-verdict {
+  opacity: 1;
+  transform: none;
+  transition-delay: 160ms;
+}
+
+.a8-loop {
+  width: 46px;
+  height: 46px;
+}
+
+.a8-loop-line,
+.a8-loop-head {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.a8-final-good {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  line-height: 1.1;
+  font-weight: 900;
+  color: var(--theme-process);
+}
+
+.a8-final-x {
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  line-height: 1;
+  font-weight: 900;
+  color: var(--theme-warning);
+}
+
+.a8-final-bad {
+  margin: 0;
+  font-size: 28px;
+  line-height: 1.1;
+  color: var(--text-2);
+}
+
+/* ── 末拍：语境图退让 ─────────────────────────────────── */
+
+.a8-state-feedback-links .a8-media,
+.a8-state-not-a-scoreboard .a8-media {
+  opacity: 0.72;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a8-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

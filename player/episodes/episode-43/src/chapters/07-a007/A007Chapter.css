@@ -1,0 +1,495 @@
+/* a007 · split-compare-with-pivot
+   mechanism: pivot-to-second-axis — 左栏保留第一件已答（收束变小），右栏开启
+   第二条轴线（放大、待答转实），底部转折条给出部署模式定义。
+   prefix: a7- */
+
+.a7-scene {
+  gap: 24px;
+}
+
+/* ── 页头 ─────────────────────────────────────────────── */
+
+.a7-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 40px;
+}
+
+.a7-head-text {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+}
+
+.a7-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.a7-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.a7-axis {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 4px;
+}
+
+.a7-axis-no {
+  font-size: 104px;
+  color: var(--text-faint);
+}
+
+.a7-axis-label {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+/* ── 主区：已答回执 · 转折箭头 · 第二件事 ─────────────── */
+
+.a7-main {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 470px 1fr;
+  gap: 96px;
+  align-items: stretch;
+}
+
+.a7-recap {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 30px 32px;
+  background: var(--theme-cool-surface);
+  border: 2px solid var(--rule);
+  border-radius: var(--r-card);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+}
+
+.a7-recap-tag {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.14em;
+  color: var(--text-mute);
+}
+
+.a7-recap-title {
+  margin: auto 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.a7-recap-sub {
+  margin: 0;
+  font-size: 27px;
+  color: var(--text-2);
+}
+
+.a7-done-stamp {
+  margin-top: auto;
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 22px;
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  color: var(--theme-process);
+  background: var(--theme-process-surface);
+  border: 3px solid var(--theme-process);
+  transform: rotate(-3deg);
+}
+
+.a7-check {
+  width: 30px;
+  height: 30px;
+}
+
+.a7-check path {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+
+/* 左→右的转折箭头（第一拍只留槽位，第二拍绘出） */
+
+.a7-link {
+  position: absolute;
+  left: 470px;
+  top: 50%;
+  width: 96px;
+  height: 40px;
+  transform: translateY(-50%);
+  overflow: visible;
+  opacity: 0;
+  transition: opacity 220ms var(--ease-soft);
+}
+
+.a7-link.is-on {
+  opacity: 1;
+  transition-delay: 240ms;
+}
+
+.a7-link-line,
+.a7-link-head {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+
+.a7-link.is-on .a7-link-line,
+.a7-link.is-on .a7-link-head {
+  animation: a7-draw 380ms var(--ease-soft) both;
+}
+
+.a7-link.is-on .a7-link-head {
+  animation-delay: 140ms;
+}
+
+/* 第二件事面板：待答（虚线） → 展开（实线） */
+
+.a7-question {
+  position: relative;
+  min-width: 0;
+  padding: 30px 36px;
+  background: var(--surface-2);
+  border: 2px dashed var(--theme-dashed-line);
+  border-radius: var(--r-card);
+  transition: border-color 320ms var(--ease-soft), box-shadow 320ms var(--ease-soft);
+}
+
+.a7-question.is-on {
+  border-style: solid;
+  border-color: var(--theme-process);
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+  transition-delay: 120ms;
+}
+
+.a7-ghost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  opacity: 1;
+  transition: opacity 220ms var(--ease-soft);
+}
+
+.a7-question.is-on .a7-ghost {
+  opacity: 0;
+}
+
+.a7-ghost-tag {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  letter-spacing: 0.18em;
+  color: var(--text-mute);
+}
+
+.a7-ghost-mark {
+  font-family: var(--font-mono);
+  font-size: 104px;
+  line-height: 1;
+  color: var(--text-faint);
+}
+
+.a7-body {
+  position: relative;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 300ms var(--ease-soft), transform 300ms var(--ease-soft);
+}
+
+.a7-question.is-on .a7-body {
+  opacity: 1;
+  transform: none;
+  transition-delay: 160ms;
+}
+
+.a7-body-tag {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.a7-rows {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+
+.a7-row {
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 24px 0;
+  border-top: 2px dashed var(--theme-dashed-line);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 360ms var(--ease-soft), transform 360ms var(--ease-soft);
+}
+
+.a7-question.is-on .a7-row:nth-child(1) {
+  opacity: 1;
+  transform: none;
+  transition-delay: 320ms;
+}
+
+.a7-question.is-on .a7-row:nth-child(2) {
+  opacity: 1;
+  transform: none;
+  transition-delay: 440ms;
+}
+
+.a7-row-no {
+  font-family: var(--font-mono);
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--theme-process);
+}
+
+.a7-row-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+/* 由问题指向定义的下行箭头 */
+
+.a7-down {
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 0;
+  height: 24px;
+  border-left: 2px dashed var(--theme-process);
+  transform: scaleY(0);
+  transform-origin: top;
+  transition: transform 240ms var(--ease-soft);
+}
+
+.a7-down::after {
+  content: "";
+  position: absolute;
+  bottom: -2px;
+  left: -6px;
+  border-left: 6px solid transparent;
+  border-right: 6px solid transparent;
+  border-top: 8px solid var(--theme-process);
+}
+
+.a7-down.is-on {
+  transform: scaleY(1);
+  transition-delay: 640ms;
+}
+
+/* ── 底部转折条：部署模式定义 ─────────────────────────── */
+
+.a7-pivot-wrap {
+  position: relative;
+  flex: none;
+  height: 180px;
+}
+
+.a7-pivot-ghost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--theme-dashed-line);
+  font-family: var(--font-mono);
+  font-size: 24px;
+  letter-spacing: 0.14em;
+  color: var(--text-mute);
+  opacity: 1;
+  transition: opacity 240ms var(--ease-soft);
+}
+
+.a7-pivot-wrap.is-on .a7-pivot-ghost {
+  opacity: 0;
+}
+
+.a7-pivot {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 20px 34px;
+  background: var(--theme-process-surface);
+  border: 2px solid var(--theme-process);
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+}
+
+.a7-pivot.is-on {
+  opacity: 1;
+  transform: none;
+  transition-delay: 420ms;
+}
+
+.a7-pivot-tag {
+  flex: none;
+  padding: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 23px;
+  letter-spacing: 0.12em;
+  color: var(--theme-process);
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-process);
+}
+
+.a7-pivot-lead {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 35px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.a7-pivot-arrow {
+  flex: none;
+  width: 84px;
+  height: 24px;
+  overflow: visible;
+}
+
+.a7-pivot-line,
+.a7-pivot-head {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+
+.a7-pivot.is-on .a7-pivot-line,
+.a7-pivot.is-on .a7-pivot-head {
+  animation: a7-draw 360ms var(--ease-soft) both;
+}
+
+.a7-pivot.is-on .a7-pivot-head {
+  animation-delay: 140ms;
+}
+
+.a7-pivot-verdict {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 35px;
+  font-weight: 900;
+  color: var(--theme-process);
+}
+
+/* ── 第一拍进入顺序 ───────────────────────────────────── */
+
+.a7-scene[data-state="first-axis-answered"] .a7-kicker {
+  animation: a7-rise 480ms var(--ease-soft) 40ms backwards;
+}
+
+.a7-scene[data-state="first-axis-answered"] .a7-title {
+  animation: a7-rise 560ms var(--ease-soft) backwards;
+}
+
+.a7-scene[data-state="first-axis-answered"] .a7-axis {
+  animation: a7-rise 520ms var(--ease-soft) 140ms backwards;
+}
+
+.a7-scene[data-state="first-axis-answered"] .a7-recap {
+  animation: a7-rise 540ms var(--ease-soft) 180ms backwards;
+}
+
+.a7-scene[data-state="first-axis-answered"] .a7-done-stamp {
+  animation: a7-stamp 520ms var(--ease-overshoot) 520ms backwards;
+}
+
+.a7-scene[data-state="first-axis-answered"] .a7-check path {
+  animation: a7-draw 420ms var(--ease-soft) 760ms both;
+}
+
+.a7-scene[data-state="first-axis-answered"] .a7-question {
+  animation: a7-rise 540ms var(--ease-soft) 260ms backwards;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a7-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a7-stamp {
+  from {
+    opacity: 0;
+    transform: rotate(-3deg) scale(1.18);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-3deg) scale(1);
+  }
+}
+
+@keyframes a7-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

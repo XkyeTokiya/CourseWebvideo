@@ -135,9 +135,14 @@ Courseplay 使用正式 A-page JSON 的 `pages[]` 顺序和 `pages[].a_id` 确�
 <!-- GLOBAL:materials:END -->
 ```
 
+存在 `inputs/approved-cover-narration.txt` 时，封面行由 runner 生成为
+`## 0. cover — 封面（1 step · ~<T>s）`（`T` 按 cover-narration/v1 timing_model
+从已批准文本估算）；没有该文件时保持上面的 `1 silent step · fixed 15s`。封面行
+不属于任何 `CHAPTER` 边界，也不增加正文 step、A-page 或时长统计。
+
 初始化不得生成 chapter title、step 数、base-scene、页面配方、核心判断、结构
-指纹、关系机制、semantic state、信息池或媒体判断。相同 A-page 输入必须生成
-相同外壳。文件已存在时只允许两种自动处理：与仓库旧模板逐字一致的原始占位文件
+指纹、关系机制、semantic state、信息池或媒体判断。相同 A-page + 可选封面口播
+输入必须生成相同外壳。文件已存在时只允许两种自动处理：与仓库旧模板逐字一致的原始占位文件
 可迁移为新外壳；带当前 chapter/global 边界的格式进入恢复。其他既有内容必须返回
 `PHASE1_ARTIFACT_CONFLICT`，不得覆盖。普通项目在内容
 章节确定后创建同格式的最小外壳。
@@ -171,8 +176,11 @@ pending/ready/stale 状态；章节重提后 runner 清空其派生内容，`fin
 ## 0. cover — 封面（1 silent step · fixed 15s）
 ```
 
-封面无口播，不进入正文 narration beat 统计。封面内容来自实例的
-`src/data/cover.json`。`episodes/_shared/covers/` 封面内容库是可选来源；也可以使用用户提供、
+旧实例封面无口播；已发布 `inputs/approved-cover-narration.txt` 后由
+`pnpm cover:narration -- --episode <episode-id>` 接入为 1 个口播 step，封面行写
+`## 0. cover — 封面（1 step · ~<T>s）`（`T` 为该口播的估时）。封面口播是独立正式
+输入，不由 outline 作者创作或改写。无论静默或口播，封面都不进入正文 narration
+beat / A-page / 时长统计。封面屏幕内容来自实例的 `src/data/cover.json`。`episodes/_shared/covers/` 封面内容库是可选来源；也可以使用用户提供、
 当前实例已有或根据当前项目编写的内容，库文件缺失或内容不同不阻止制作。
 `episode:new` 默认 JSON 是可编辑的结构占位。组件显式映射
 `course`、`module`、`task`、`point`、`lede`、`chips` 并忽略 `style`。如果源
@@ -234,7 +242,7 @@ Courseplay 在 metadata 后、正文章节前必须加入整集视觉调度表�
 | `<chapter-id>` | 小写拉丁字母、数字和连字符；用于 React key、章节目录和音频目录 |
 | `<章节标题>` | 给人看的中文标题，不直接进入 React 代码 |
 | `<S>` | 本章 narration step 数；在当前契约下与对应口播 beat 数一致 |
-| `~<T>s` | 本章口播估时；封面使用 `fixed 15s`，不计入正文总时长 |
+| `~<T>s` | 本章口播估时；封面无口播时使用 `fixed 15s`，有已发布封面口播时写该口播的 `~<T>s`；封面不计入正文总时长 |
 
 章节标题中的时长括号支持 ASCII `(...)` 与中文全角 `（...）` 两种排版，二者不改变
 章节语义。不要为了迎合括号样式改写口播或其他内容。

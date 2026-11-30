@@ -52,7 +52,7 @@ export default function A008Chapter({ step }: ChapterStepProps) {
             </span>
           </div>
           <figcaption className="ua-figure-caption">
-            教材图 1-14 原图 · M003 · 待提供（不得 AI 重绘）
+            教材图 1-14 原图 · M003 · 待提供
           </figcaption>
         </figure>
 

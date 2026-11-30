@@ -1,0 +1,345 @@
+/* four-standard · A002 · parallel-cards-with-takeaway
+   mechanism: four-sources-converge — 四问等权建立，末拍汇到“说得清”并收束。
+   prefix: fc- */
+
+.fc-scene { gap: 24px; }
+
+.fc-head { display: flex; flex-direction: column; gap: 14px; }
+
+.fc-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 1.16;
+  color: var(--text);
+  animation: fc-rise 520ms var(--ease-soft) backwards;
+}
+
+.fc-title em { font-style: normal; color: var(--accent); }
+
+.fc-rule { transform-origin: left center; animation: fc-grow 560ms var(--ease-soft) 140ms backwards; }
+
+/* ── 误区条：发送 ≠ 完成 ───────────────────────────────── */
+
+.fc-myth {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 10px 0 14px;
+  border-bottom: 2px dashed var(--rule);
+  transition: opacity 360ms var(--ease-soft);
+  animation: fc-fade 480ms var(--ease-soft) 180ms backwards;
+}
+
+.fc-scene[data-state="standard-complete"] .fc-myth { opacity: 0.42; }
+
+.fc-myth-cap {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.fc-send {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 128px;
+  height: 50px;
+  background: var(--surface-2);
+  border: 2px solid var(--text);
+  border-radius: 8px;
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.fc-send-cursor {
+  position: absolute;
+  right: -12px;
+  bottom: -10px;
+  width: 0;
+  height: 0;
+  border-top: 13px solid var(--text);
+  border-right: 9px solid transparent;
+  transform: rotate(-18deg);
+}
+
+.fc-neq {
+  font-family: var(--font-display-en);
+  font-size: 40px;
+  line-height: 1;
+  color: var(--theme-danger);
+}
+
+.fc-done {
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--text-2);
+}
+
+.fc-myth-strike {
+  position: absolute;
+  left: 118px;
+  top: 32px;
+  width: 132px;
+  height: 5px;
+  border-radius: 3px;
+  background: var(--theme-danger);
+  transform: rotate(-7deg) scaleX(0);
+  transform-origin: left center;
+  transition: transform 420ms var(--ease-soft);
+}
+
+.fc-scene[data-state="click-myth"] .fc-myth-strike,
+.fc-scene[data-state="four-sources"] .fc-myth-strike,
+.fc-scene[data-state="standard-complete"] .fc-myth-strike {
+  transform: rotate(-7deg) scaleX(1);
+  transition-delay: 620ms;
+}
+
+.fc-myth-note {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  color: var(--text-mute);
+}
+
+/* ── 四张来源卡：先空槽，后补齐，末拍打勾 ───────────────── */
+
+.fc-cards {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  grid-auto-rows: 1fr;
+  gap: 20px;
+  min-height: 0;
+}
+
+.fc-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 24px 28px 22px;
+  border-style: dashed;
+  transition: border-color 320ms var(--ease-soft), background 320ms var(--ease-soft);
+}
+
+.fc-scene[data-state="four-sources"] .fc-card,
+.fc-scene[data-state="standard-complete"] .fc-card {
+  border-style: solid;
+  border-color: var(--text);
+  transition-delay: calc(60ms + var(--fc-i) * 100ms);
+}
+
+.fc-index {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.fc-card-key {
+  margin-top: auto;
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 300ms var(--ease-soft), transform 300ms var(--ease-soft);
+}
+
+.fc-card-ask {
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--text-2);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 300ms var(--ease-soft), transform 300ms var(--ease-soft);
+}
+
+.fc-card-foot {
+  margin-top: auto;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  color: var(--text-mute);
+  opacity: 0;
+  transition: opacity 300ms var(--ease-soft);
+}
+
+.fc-scene[data-state="four-sources"] .fc-card-key,
+.fc-scene[data-state="four-sources"] .fc-card-ask,
+.fc-scene[data-state="four-sources"] .fc-card-foot,
+.fc-scene[data-state="standard-complete"] .fc-card-key,
+.fc-scene[data-state="standard-complete"] .fc-card-ask,
+.fc-scene[data-state="standard-complete"] .fc-card-foot {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(140ms + var(--fc-i) * 100ms);
+}
+
+.fc-card-tick {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--accent);
+  font-family: var(--font-body);
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--surface-2);
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.fc-scene[data-state="standard-complete"] .fc-card-tick {
+  animation: fc-tick 360ms var(--ease-overshoot) both;
+  animation-delay: calc(120ms + var(--fc-i) * 90ms);
+}
+
+/* ── 汇合线 + 核对卡 + 判断条 ───────────────────────────── */
+
+.fc-links {
+  width: 100%;
+  height: 58px;
+  flex: none;
+  overflow: visible;
+}
+
+.fc-links path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2;
+  stroke-dasharray: 8 8;
+  stroke-dashoffset: 400;
+}
+
+.fc-scene[data-state="standard-complete"] .fc-links path {
+  animation: fc-draw 780ms var(--ease-soft) forwards;
+  animation-delay: calc(260ms + var(--fc-i, 0) * 0ms);
+}
+
+.fc-check {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 360ms var(--ease-soft), transform 360ms var(--ease-soft);
+}
+
+.fc-check b { font-weight: 900; color: var(--accent); }
+
+.fc-check-seal {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--accent);
+}
+
+.fc-scene[data-state="standard-complete"] .fc-check {
+  opacity: 1;
+  transform: none;
+  transition-delay: 720ms;
+}
+
+.fc-take {
+  margin-top: auto;
+  flex: none;
+  min-height: 94px;
+  padding: 18px 34px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  background: var(--text);
+  border-radius: 10px;
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 400ms var(--ease-soft), transform 400ms var(--ease-soft);
+}
+
+.fc-scene[data-state="standard-complete"] .fc-take {
+  opacity: 1;
+  transform: none;
+  transition-delay: 880ms;
+}
+
+.fc-take-main {
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--surface-2);
+}
+
+.fc-take-side {
+  margin-left: auto;
+  position: relative;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  color: var(--surface-3);
+}
+
+.fc-take-side::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 52%;
+  height: 2px;
+  background: var(--theme-warning);
+}
+
+/* ── keyframes ─────────────────────────────────────────── */
+
+@keyframes fc-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes fc-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fc-grow {
+  from { transform: scaleX(0); }
+  to { transform: none; }
+}
+
+@keyframes fc-tick {
+  from { opacity: 0; transform: scale(0.6); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes fc-draw {
+  to { stroke-dashoffset: 0; }
+}

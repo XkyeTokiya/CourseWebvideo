@@ -1,0 +1,471 @@
+/* a002 · A002 central-question
+   mechanism: premise-to-question — 终端接不住的前提保留，五类角色与两问居中展开，末尾由协作线索收束
+   prefix: a2- */
+
+.a2-scene {
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+/* ── 标题区 ─────────────────────────────────────────── */
+
+.a2-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.a2-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--theme-warning);
+  animation: a2-fade-in 460ms var(--ease-soft) backwards;
+}
+
+.a2-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1.08;
+  color: var(--theme-structural);
+  animation: a2-title-in 540ms var(--ease-soft) 90ms backwards;
+}
+
+.a2-title em {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+/* ── 主区：角色塔 + 侧栏 ─────────────────────────────── */
+
+.a2-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1180px minmax(0, 1fr);
+  gap: 40px;
+  align-items: stretch;
+}
+
+.a2-tower {
+  position: relative;
+  display: flex;
+  min-width: 0;
+}
+
+.a2-roles {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.a2-role {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 0 22px 0 56px;
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 420ms var(--ease-soft),
+    transform 420ms var(--ease-soft);
+}
+
+.a2-role.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.a2-role.is-terminal {
+  background: var(--theme-process-surface);
+  border-color: var(--theme-process);
+}
+
+.a2-role:not(.is-on) {
+  opacity: 1;
+  transform: none;
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--rule);
+}
+
+.a2-role:not(.is-on) .a2-role-mark {
+  background: var(--rule);
+}
+
+.a2-role:not(.is-on) .a2-role-name,
+.a2-role:not(.is-on) .a2-role-tag {
+  opacity: 0;
+}
+
+.a2-role-name,
+.a2-role-q,
+.a2-role-tag {
+  transition: opacity 420ms var(--ease-soft);
+}
+
+.a2-scene.is-clue-converged .a2-role.is-terminal {
+  border-top: 3px dashed var(--theme-warning);
+}
+
+.a2-tower.is-open .a2-role.is-on {
+  animation: a2-band-in 520ms var(--ease-overshoot) backwards;
+  animation-delay: calc(60ms + var(--a2-i) * 110ms);
+}
+
+.a2-role-mark {
+  position: absolute;
+  left: 18px;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  margin-top: -7px;
+  background: var(--theme-structural);
+}
+
+.a2-role.is-terminal .a2-role-mark {
+  background: var(--theme-process);
+}
+
+.a2-role-name {
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--theme-structural);
+  white-space: nowrap;
+}
+
+.a2-role-q,
+.a2-role-tag {
+  margin-left: auto;
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+  border: 2px dashed var(--rule);
+  padding: 2px 12px;
+}
+
+.a2-role-tag {
+  color: var(--theme-process);
+  border-color: var(--theme-process);
+}
+
+/* step 1：未展开的角色位保持虚线待填，数据块持续上浮 */
+
+.a2-packets {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 20%;
+  height: 0;
+  z-index: 2;
+  transition: opacity 420ms var(--ease-soft);
+}
+
+.a2-packets.is-off {
+  opacity: 0;
+}
+
+.a2-packet {
+  position: absolute;
+  bottom: 0;
+  left: calc(32% + var(--a2-p) * 16%);
+  padding: 3px 14px;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  color: var(--theme-structural);
+  background: var(--theme-paper);
+  border: 2px solid var(--rule);
+  animation: a2-packet-rise 3000ms var(--ease-soft) infinite;
+  animation-delay: calc(var(--a2-p) * 500ms);
+}
+
+/* step 3：分开安排由终端层上边线提示 */
+
+/* ── 右侧栏：前提 → 两问 ─────────────────────────────── */
+
+.a2-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.a2-premise {
+  padding: 22px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition:
+    opacity 460ms var(--ease-soft),
+    filter 460ms var(--ease-soft);
+}
+
+.a2-premise.is-weak {
+  opacity: 0.42;
+  filter: saturate(0.6);
+}
+
+.a2-premise-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.14em;
+  color: var(--theme-warning);
+}
+
+.a2-premise-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1.34;
+  color: var(--theme-structural);
+}
+
+.a2-premise-text em {
+  font-style: normal;
+  color: var(--theme-warning);
+}
+
+.a2-needs {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.a2-needs li {
+  padding: 3px 12px;
+  font-size: 21px;
+  color: var(--theme-structural);
+  border: 2px dashed var(--rule);
+}
+
+.a2-premise-foot {
+  margin: 0;
+  font-size: 21px;
+  color: var(--text-mute);
+}
+
+.a2-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.a2-question {
+  padding: 18px 22px;
+  display: grid;
+  grid-template-columns: 60px 1fr;
+  grid-template-rows: auto auto;
+  gap: 4px 12px;
+  align-content: center;
+}
+
+.a2-questions:not(.is-on) .a2-question {
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--rule);
+  box-shadow: none;
+}
+
+.a2-questions:not(.is-on) .a2-question > * {
+  opacity: 0;
+}
+
+.a2-questions.is-on .a2-question {
+  animation: a2-question-in 500ms var(--ease-overshoot) backwards;
+}
+
+.a2-questions.is-on .a2-question:nth-child(1) {
+  animation-delay: 120ms;
+}
+
+.a2-questions.is-on .a2-question:nth-child(2) {
+  animation-delay: 300ms;
+}
+
+.a2-question-id {
+  grid-row: 1 / 3;
+  align-self: center;
+  font-size: 34px;
+  color: var(--theme-process);
+}
+
+.a2-question-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--theme-structural);
+}
+
+.a2-question-sub {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  color: var(--text-mute);
+}
+
+/* ── 底部线索条 ─────────────────────────────────────── */
+
+.a2-clue {
+  position: relative;
+  height: 112px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 24px;
+  border-top: 3px solid var(--theme-structural);
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 460ms var(--ease-soft),
+    transform 460ms var(--ease-soft);
+}
+
+.a2-clue.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.a2-clue-tag {
+  flex: none;
+  padding: 4px 14px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.12em;
+  color: var(--theme-process);
+  border: 2px solid var(--theme-process);
+}
+
+.a2-clue-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--theme-structural);
+}
+
+.a2-clue-text em {
+  position: relative;
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+.a2-clue-text em::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -4px;
+  height: 4px;
+  background: var(--theme-process);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.a2-clue.is-on .a2-clue-text em::after {
+  animation: a2-underline 520ms var(--ease-soft) 420ms forwards;
+}
+
+.a2-clue-note {
+  margin-left: auto;
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  color: var(--text-mute);
+}
+
+/* ── keyframes ───────────────────────────────────────── */
+
+@keyframes a2-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a2-title-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a2-band-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a2-packet-rise {
+  0% {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  12% {
+    opacity: 1;
+  }
+  72% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-320px);
+  }
+}
+
+@keyframes a2-question-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a2-underline {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

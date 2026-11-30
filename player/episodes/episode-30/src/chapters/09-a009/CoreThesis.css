@@ -1,0 +1,171 @@
+/* a009 · core-thesis
+   recipe: image-with-summary-rail — 接入场景图持续在位，右侧总结轨逐条累加
+   mechanism: cumulative-assembly — 回收条目沿轨道累加，核心判断在第三步压出
+   prefix: th- */
+
+.th-scene {
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+.th-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.th-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 60px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--theme-structural);
+  animation: th-rise 560ms var(--ease-soft) backwards;
+}
+
+.th-lead {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 700;
+  color: var(--text-2);
+  animation: th-rise 560ms var(--ease-soft) 80ms backwards;
+}
+
+.th-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 900px 760px;
+  gap: 40px;
+}
+
+.th-media {
+  margin: 0;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: th-fade 620ms var(--ease-soft) 120ms backwards;
+}
+
+.th-media img {
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--theme-structural);
+}
+
+.th-media figcaption {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.08em;
+  color: var(--text-faint);
+}
+
+/* ── 总结轨 ───────────────────────────────────────────── */
+
+.th-rail {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 34px;
+  position: relative;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.th-rail::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 46px;
+  bottom: 46px;
+  border-left: 2px dashed var(--theme-dashed-line);
+}
+
+.th-item {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 13px 0;
+}
+
+.th-item::before {
+  content: "";
+  position: absolute;
+  left: -34px;
+  top: 21px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--theme-dashed-line);
+  background: var(--surface);
+  transition: background 480ms var(--ease-soft),
+    border-color 480ms var(--ease-soft);
+}
+
+.th-item.is-on::before {
+  border-color: var(--theme-process);
+  background: var(--theme-process);
+}
+
+.th-idx {
+  flex: none;
+  width: 42px;
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--text-faint);
+  opacity: 0;
+  transition: opacity 420ms var(--ease-soft);
+}
+
+.th-text {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--text-2);
+  opacity: 0;
+  transform: translateX(8px);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+}
+
+.th-item.is-on .th-idx,
+.th-item.is-on .th-text {
+  opacity: 1;
+  transform: none;
+}
+
+.th-item.is-core .th-text {
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.th-item.is-core.is-on {
+  margin: 2px 0;
+  padding: 14px 16px;
+  background: var(--theme-process-surface);
+}
+
+@keyframes th-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes th-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

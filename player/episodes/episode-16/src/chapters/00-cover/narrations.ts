@@ -1,1 +1,1 @@
-export const narrations = [""];
+export const narrations = ["对象的信息散在不同地方，一串标识怎么既说清归谁管，又指到相关信息？Handle 用前缀标出管理范围，用后缀区分内部对象，再靠解析让这整串标识指向各处保存的信息。"];

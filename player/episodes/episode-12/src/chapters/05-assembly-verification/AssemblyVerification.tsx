@@ -36,7 +36,6 @@ export default function AssemblyVerification({ step }: ChapterStepProps) {
               <p className="av-capture-title serif-cn">实时采集</p>
               <p className="av-capture-sub">每一件待装零件的信息</p>
               <div className="av-readout">
-                <div className="av-readout-empty mono">待补</div>
                 <div className="av-readout-live" aria-hidden="true">
                   <span className="av-bar av-bar-1" />
                   <span className="av-bar av-bar-2" />

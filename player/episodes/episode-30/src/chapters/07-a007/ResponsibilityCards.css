@@ -1,0 +1,286 @@
+/* a007 · responsibility-cards
+   recipe: parallel-cards-self-contained — 托管卡与自建卡并排，底部指向配置卡收边
+   mechanism: compare-and-reweight — 两卡长期并排，讲哪条路径就把权重压到哪张卡
+   prefix: sh- */
+
+.sh-scene {
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+.sh-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.sh-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 60px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--theme-structural);
+  animation: sh-rise 560ms var(--ease-soft) backwards;
+}
+
+.sh-lead {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 700;
+  color: var(--text-2);
+  animation: sh-rise 560ms var(--ease-soft) 80ms backwards;
+}
+
+/* ── 两张对照卡 ───────────────────────────────────────── */
+
+.sh-cards {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+}
+
+.sh-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 34px 40px;
+  transition: opacity 620ms var(--ease-soft), background 620ms var(--ease-soft),
+    border-color 620ms var(--ease-soft), box-shadow 620ms var(--ease-soft);
+}
+
+.sh-card.is-self {
+  align-self: start;
+  height: 52%;
+  overflow: hidden;
+  background: var(--surface-3);
+  border-color: transparent;
+  box-shadow: none;
+  opacity: 0.68;
+  transition: opacity 620ms var(--ease-soft), height 700ms var(--ease-soft),
+    background 620ms var(--ease-soft), border-color 620ms var(--ease-soft),
+    box-shadow 620ms var(--ease-soft);
+}
+
+.sh-scene.is-selfbuilt .sh-card.is-self {
+  height: 100%;
+  background: var(--surface-2);
+  border-color: var(--rule);
+  box-shadow: var(--card-shadow);
+  opacity: 1;
+}
+
+.sh-scene.is-selfbuilt .sh-card.is-host {
+  opacity: 0.66;
+}
+
+.sh-kicker {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.24em;
+  color: var(--theme-process);
+}
+
+.sh-card-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--theme-structural);
+}
+
+.sh-desc {
+  margin: 0;
+  font-size: 27px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+/* ── 托管卡内的责任拆分 ───────────────────────────────── */
+
+.sh-flow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 0;
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-mute);
+  border-top: 2px dashed var(--theme-dashed-line);
+  border-bottom: 2px dashed var(--theme-dashed-line);
+}
+
+.sh-flow i {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+.sh-split {
+  margin-top: auto;
+  padding-top: 20px;
+  border-top: 2px dashed var(--theme-dashed-line);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 520ms var(--ease-soft), transform 520ms var(--ease-soft);
+}
+
+.sh-scene.is-split .sh-split {
+  opacity: 1;
+  transform: none;
+}
+
+.sh-split-row {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+}
+
+.sh-split-label {
+  flex: none;
+  width: 130px;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.14em;
+  color: var(--text-faint);
+}
+
+.sh-split-value {
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.sh-split-value.is-strong {
+  color: var(--theme-process);
+}
+
+.sh-split-note {
+  margin: 4px 0 0;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+/* ── 自建卡内容 ───────────────────────────────────────── */
+
+.sh-body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 520ms var(--ease-soft), transform 520ms var(--ease-soft);
+}
+
+.sh-scene.is-selfbuilt .sh-body {
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
+}
+
+.sh-duties {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  padding-top: 18px;
+  border-top: 2px dashed var(--theme-dashed-line);
+}
+
+.sh-duties-label {
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.14em;
+  color: var(--text-faint);
+}
+
+.sh-duty {
+  padding: 8px 18px;
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--theme-structural);
+  border: 2px solid var(--theme-structural);
+  background: var(--surface);
+}
+
+.sh-selfnote {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 800;
+  color: var(--theme-process);
+}
+
+/* ── 底部指向配置卡 ───────────────────────────────────── */
+
+.sh-pointer {
+  min-height: 190px;
+  padding: 26px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 520ms var(--ease-soft), transform 520ms var(--ease-soft);
+}
+
+.sh-scene.is-pointer .sh-pointer {
+  opacity: 1;
+  transform: none;
+}
+
+.sh-pointer-main {
+  display: flex;
+  align-items: baseline;
+  gap: 22px;
+}
+
+.sh-pointer-kicker {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.2em;
+  color: var(--theme-process);
+}
+
+.sh-pointer-text {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--theme-structural);
+}
+
+.sh-pointer-note {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--theme-warning);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 480ms var(--ease-soft), transform 480ms var(--ease-soft);
+}
+
+.sh-scene.is-bounded .sh-pointer-note {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes sh-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

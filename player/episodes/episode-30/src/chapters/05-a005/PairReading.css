@@ -1,0 +1,199 @@
+/* a005 · pair-reading
+   recipe: image-with-reading-notes — 教材图占位持续在位，右侧逐对指认
+   mechanism: persistent-media-reading — 媒体不卸载，指认焦点在右侧逐对迁移
+   prefix: ip- */
+
+.ip-scene {
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+.ip-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ip-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 60px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--theme-structural);
+  animation: ip-rise 560ms var(--ease-soft) backwards;
+}
+
+.ip-lead {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-2);
+  animation: ip-rise 560ms var(--ease-soft) 80ms backwards;
+}
+
+.ip-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1000px 640px;
+  gap: 60px;
+}
+
+/* ── 教材图占位 ───────────────────────────────────────── */
+
+.ip-media {
+  margin: 0;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: ip-fade 620ms var(--ease-soft) 120ms backwards;
+}
+
+.ip-media img {
+  width: 100%;
+  height: auto;
+  border: 2px solid var(--theme-structural);
+}
+
+.ip-media figcaption {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.08em;
+  color: var(--text-faint);
+}
+
+/* ── 右侧逐对指认 ─────────────────────────────────────── */
+
+.ip-rail {
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ip-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.24em;
+  color: var(--theme-process);
+}
+
+.ip-pairs {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ip-pair {
+  opacity: 0;
+  animation: ip-pair-in 520ms var(--ease-overshoot) both;
+  animation-delay: calc(200ms + var(--ip-i) * 150ms);
+}
+
+.ip-pair-line {
+  display: flex;
+  align-items: center;
+}
+
+.ip-chip {
+  flex: none;
+  width: 108px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--theme-structural);
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+}
+
+.ip-link {
+  flex: 1;
+  max-width: 220px;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--theme-dashed-line) 0 10px,
+    transparent 10px 18px
+  );
+}
+
+.ip-pair-cap {
+  margin: 10px 0 0;
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--text-mute);
+}
+
+/* ── 边界提示 ─────────────────────────────────────────── */
+
+.ip-note {
+  margin-top: 6px;
+  padding-top: 18px;
+  border-top: 2px dashed var(--theme-dashed-line);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 520ms var(--ease-soft), transform 520ms var(--ease-soft);
+}
+
+.ip-scene.is-bounded .ip-note {
+  opacity: 1;
+  transform: none;
+  transition-delay: 260ms;
+}
+
+.ip-note p {
+  margin: 0;
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.ip-note p:first-child {
+  margin-bottom: 8px;
+  color: var(--theme-structural);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes ip-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ip-pair-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ip-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

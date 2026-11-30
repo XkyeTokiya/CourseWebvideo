@@ -31,7 +31,7 @@
 
 相邻页配方两两不同；无相邻页仅替换文字复用同一主构图的情况。
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~18s）
 
 - 无口播 silent step；Auto 模式固定 15 秒后推进，手动模式可点击或按键推进；不计入正文 narration beat、base-scene 或 A-page 统计。
 - 正式内容已从共享库 `episodes/_shared/covers/episode-09-cover.json` 原样复制到 `src/data/cover.json`；`point.title` 为主标题，无 `subtitle` 时以 `lede` 作副标题说明，组件显式映射 `course / module / task / point / lede / chips` 并忽略 `style`。

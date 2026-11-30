@@ -1,0 +1,710 @@
+/* A001 · 数据归属从哪来
+   base scene: 左侧现场采集语境 + 右侧「采集 → 归属缺口 → 身份锚点」阅读阶梯
+   mechanism: contrast-to-anchor — 采集与归属缺口同排对照，第三拍把重心交给身份锚点
+   prefix: da- */
+
+.da-scene {
+  justify-content: flex-start;
+  gap: 24px;
+}
+
+/* ── 标题与辅助句 ─────────────────────────────────────── */
+
+.da-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.da-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1.16;
+  color: var(--theme-structural);
+  animation: da-title-in 720ms var(--ease-expo) 60ms backwards;
+}
+
+.da-title em {
+  position: relative;
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+.da-title em::after {
+  content: "";
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: -4px;
+  height: 6px;
+  background: var(--theme-process);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: da-underline 640ms var(--ease-quart) 560ms forwards;
+}
+
+.da-support {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.4;
+  color: var(--text-2);
+  animation: da-rise 560ms var(--ease-soft) 300ms backwards;
+}
+
+/* ── 主区：左图 / 右阶梯 ──────────────────────────────── */
+
+.da-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 700px minmax(0, 1fr);
+  gap: 56px;
+  align-items: stretch;
+}
+
+/* ── 左侧：现场图 + 采集数据托盘 ──────────────────────── */
+
+.da-media {
+  margin: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  transition: opacity 620ms var(--ease-soft), filter 620ms var(--ease-soft);
+  animation: da-media-in 680ms var(--ease-quart) 140ms backwards;
+}
+
+.da-photo {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 12px;
+  background: var(--surface-2);
+  border: 3px solid var(--theme-structural);
+  box-shadow: var(--card-shadow);
+  overflow: hidden;
+}
+
+.da-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.da-photo-tag {
+  position: absolute;
+  right: 24px;
+  bottom: 24px;
+  padding: 6px 16px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  color: var(--theme-warning);
+  background: var(--theme-warning-surface);
+  border: 2px solid var(--theme-warning);
+}
+
+.da-media-cap {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 20px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  color: var(--text-mute);
+}
+
+.da-cap-main {
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+.da-cap-sub {
+  letter-spacing: 0.14em;
+}
+
+.da-tray {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 15px 22px;
+  border: 2px dashed var(--theme-dashed-line);
+  background: var(--surface-3);
+}
+
+.da-tray-label {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+}
+
+.da-chips {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  gap: 14px;
+}
+
+.da-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 20px;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--theme-structural);
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+  animation: da-chip-in 520ms var(--ease-overshoot) calc(600ms + var(--i) * 140ms) backwards;
+}
+
+.da-chip-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--theme-process);
+}
+
+/* ── 右侧：阅读阶梯 ───────────────────────────────────── */
+
+.da-ladder {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.da-row {
+  flex: 1.2;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.da-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 26px;
+  background: var(--surface-2);
+  border: 3px solid var(--theme-structural);
+  box-shadow: var(--card-shadow);
+}
+
+.da-card-idx {
+  font-size: 34px;
+  line-height: 1;
+  color: var(--theme-process);
+}
+
+.da-kicker {
+  margin: 10px 0 0;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.18em;
+  color: var(--text-mute);
+}
+
+.da-kicker.is-warning {
+  color: var(--theme-warning);
+}
+
+.da-kicker.is-anchor {
+  color: var(--theme-process);
+}
+
+/* 采集动作卡 */
+
+.da-collect {
+  transition: opacity 620ms var(--ease-soft), filter 620ms var(--ease-soft);
+  animation: da-card-in 620ms var(--ease-quart) 280ms backwards;
+}
+
+.da-collect-title {
+  margin: 14px 0 0;
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--theme-structural);
+}
+
+.da-collect-sub {
+  margin: 10px 0 0;
+  max-width: 290px;
+  font-size: 22px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.da-sensor {
+  position: absolute;
+  right: 10px;
+  bottom: 8px;
+  width: 116px;
+  height: 93px;
+}
+
+.da-sensor-box {
+  fill: var(--theme-process-surface);
+  stroke: var(--theme-structural);
+  stroke-width: 3;
+}
+
+.da-sensor-stem {
+  stroke: var(--theme-structural);
+  stroke-width: 3;
+}
+
+.da-sensor-dot {
+  fill: var(--theme-process);
+}
+
+.da-sensor-wave {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 3;
+  stroke-dasharray: 80;
+  stroke-dashoffset: 80;
+  animation: da-wave 900ms var(--ease-soft) calc(900ms + var(--i) * 160ms) forwards;
+}
+
+.da-sensor-floor {
+  stroke: var(--theme-structural);
+  stroke-width: 2;
+  opacity: 0.25;
+}
+
+/* 归属缺口卡（第一拍为待填槽位，第二拍填入内容，与采集卡同排对照） */
+
+.da-gap {
+  border-style: dashed;
+  border-color: var(--theme-dashed-line);
+  background-color: var(--surface-2);
+  box-shadow: none;
+  transition: border-color 520ms var(--ease-soft),
+    background-color 520ms var(--ease-soft), box-shadow 520ms var(--ease-soft),
+    opacity 620ms var(--ease-soft), filter 620ms var(--ease-soft);
+}
+
+.da-gap:not(.is-on) {
+  opacity: 0.62;
+}
+
+.da-gap.is-on {
+  border-color: var(--theme-warning);
+  background-color: var(--theme-warning-surface);
+  box-shadow: var(--card-shadow);
+  transition-delay: 160ms;
+}
+
+.da-gap-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 500ms var(--ease-soft), transform 500ms var(--ease-soft);
+}
+
+.da-gap.is-on .da-gap-body {
+  opacity: 1;
+  transform: none;
+  transition-delay: 300ms;
+}
+
+.da-gap-q {
+  margin: 14px 0 0;
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.24;
+  color: var(--theme-structural);
+}
+
+.da-slot {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 16px;
+}
+
+.da-slot-key {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+}
+
+.da-slot-blank {
+  flex: 1;
+  height: 0;
+  border-top: 3px dashed var(--theme-warning);
+}
+
+.da-slot-mark {
+  font-family: var(--font-display-en);
+  font-size: 32px;
+  font-style: italic;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--theme-warning);
+  opacity: 0;
+}
+
+.da-gap.is-on .da-slot-mark {
+  animation: da-q-in 520ms var(--ease-overshoot) 700ms both;
+}
+
+.da-gap-sub {
+  margin: 8px 0 0;
+  font-size: 22px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+/* 弱化：第三拍起，采集与归属卡退为前提 */
+
+.da-collect.is-weak {
+  opacity: 0.42;
+  filter: grayscale(0.35);
+}
+
+.da-gap.is-weak {
+  opacity: 0.42;
+  filter: grayscale(0.35);
+}
+
+.da-scene[data-state="identity-anchor"] .da-media {
+  opacity: 0.66;
+  filter: grayscale(0.25);
+}
+
+/* 连接段：归属问题引向身份锚点 */
+
+.da-bridge {
+  flex: none;
+  height: 34px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0;
+  opacity: 0;
+  transition: opacity 320ms var(--ease-soft);
+}
+
+.da-scene[data-state="identity-anchor"] .da-bridge {
+  opacity: 1;
+  transition-delay: 120ms;
+}
+
+.da-bridge-line {
+  width: 0;
+  height: 22px;
+  border-left: 3px dashed var(--theme-process);
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform 420ms var(--ease-quart);
+}
+
+.da-scene[data-state="identity-anchor"] .da-bridge-line {
+  transform: scaleY(1);
+}
+
+.da-bridge-node {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--theme-process);
+  box-shadow: 0 0 0 5px var(--accent-soft);
+}
+
+/* 身份锚点卡（第一、二拍为待填槽位，第三拍填入结论） */
+
+.da-anchor {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  border-style: dashed;
+  border-color: var(--theme-dashed-line);
+  background-color: var(--surface-2);
+  box-shadow: none;
+  opacity: 0.55;
+  transition: border-color 560ms var(--ease-soft),
+    background-color 560ms var(--ease-soft), box-shadow 560ms var(--ease-soft),
+    opacity 560ms var(--ease-soft);
+}
+
+.da-anchor.is-on {
+  opacity: 1;
+}
+
+.da-anchor.is-on {
+  border-color: var(--theme-structural);
+  background-color: var(--theme-process-surface);
+  box-shadow: var(--card-shadow);
+  transition-delay: 200ms;
+}
+
+.da-gap:not(.is-on) .da-card-idx,
+.da-anchor:not(.is-on) .da-card-idx {
+  color: var(--text-faint);
+  opacity: 0.62;
+}
+
+.da-anchor-copy {
+  position: relative;
+  z-index: 2;
+  max-width: 660px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 480ms var(--ease-soft), transform 480ms var(--ease-soft);
+}
+
+.da-anchor.is-on .da-anchor-copy {
+  opacity: 1;
+  transform: none;
+  transition-delay: 620ms;
+}
+
+.da-def {
+  margin: 8px 0 0;
+  font-size: 48px;
+  font-weight: 900;
+  line-height: 1.14;
+  color: var(--theme-structural);
+}
+
+.da-anchor.is-on .da-def {
+  animation: da-def-in 760ms var(--ease-quart) 820ms backwards;
+}
+
+.da-anchor-glyph {
+  position: absolute;
+  top: 50%;
+  right: 16px;
+  width: 184px;
+  height: 184px;
+  transform: translateY(-50%);
+  opacity: 0;
+  transition: opacity 420ms var(--ease-soft);
+}
+
+.da-anchor.is-on .da-anchor-glyph {
+  opacity: 1;
+  transition-delay: 760ms;
+}
+
+.da-anchor-ring {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 3;
+  stroke-dasharray: 340;
+  stroke-dashoffset: 340;
+}
+
+.da-anchor.is-on .da-anchor-ring {
+  animation: da-ring 900ms var(--ease-soft) 760ms forwards;
+}
+
+.da-anchor-ring-inner {
+  fill: var(--theme-process-surface);
+  stroke: var(--theme-structural);
+  stroke-width: 2;
+}
+
+.da-anchor-cross {
+  stroke: var(--theme-structural);
+  stroke-width: 2;
+  opacity: 0.3;
+}
+
+.da-anchor-core {
+  fill: var(--theme-process);
+}
+
+.da-anchor-spoke {
+  stroke: var(--theme-process);
+  stroke-width: 2;
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+}
+
+.da-anchor.is-on .da-anchor-spoke {
+  animation: da-spoke 520ms var(--ease-soft) calc(1040ms + var(--i) * 180ms) forwards;
+}
+
+.da-anchor-sat {
+  fill: var(--surface-2);
+  stroke: var(--theme-process);
+  stroke-width: 3;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.da-anchor.is-on .da-anchor-sat {
+  animation: da-sat 460ms var(--ease-overshoot) calc(1120ms + var(--i) * 180ms) forwards;
+}
+
+/* ── 底部判断区（第三拍落定） ─────────────────────────── */
+
+.da-takeaway {
+  flex: none;
+  min-height: 84px;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 620ms var(--ease-soft), transform 620ms var(--ease-soft);
+}
+
+.da-takeaway.is-on {
+  opacity: 1;
+  transform: none;
+  transition-delay: 1500ms;
+}
+
+.da-takeaway-rule {
+  flex: none;
+  width: 8px;
+  height: 58px;
+  background: var(--theme-process);
+}
+
+.da-takeaway-text {
+  margin: 0;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--theme-structural);
+}
+
+.da-takeaway-text em {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes da-title-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes da-underline {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes da-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes da-media-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes da-chip-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.72);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes da-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes da-wave {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes da-q-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes da-def-in {
+  from {
+    opacity: 0;
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes da-ring {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes da-spoke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes da-sat {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

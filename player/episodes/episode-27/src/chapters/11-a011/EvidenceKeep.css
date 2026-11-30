@@ -1,0 +1,293 @@
+/* evidence-keep · A011 · image-with-insight-rail
+   mechanism: redact-and-archive — 脱敏清单先落位，再补追溯上下文与复核依据。
+   prefix: ev- */
+
+.ev-scene { gap: 24px; }
+
+.ev-head { display: flex; flex-direction: column; gap: 14px; }
+
+.ev-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 1.16;
+  color: var(--text);
+  animation: ev-rise 520ms var(--ease-soft) backwards;
+}
+
+.ev-title em { font-style: normal; color: var(--accent); }
+
+.ev-rule { transform-origin: left center; animation: ev-grow 560ms var(--ease-soft) 140ms backwards; }
+
+.ev-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 600px minmax(0, 1fr);
+  gap: 56px;
+}
+
+.ev-photo {
+  margin: 0;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 3px solid var(--text);
+  border-radius: 12px;
+  box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+  animation: ev-rise 620ms var(--ease-soft) 160ms backwards;
+}
+
+.ev-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.ev-photo-cap {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 9px 16px 10px;
+  border-top: 2px dashed var(--rule);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  color: var(--text-2);
+}
+
+.ev-rail {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 24px;
+}
+
+.ev-card {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 28px 34px 26px;
+}
+
+.ev-context {
+  flex: none;
+}
+
+.ev-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+
+/* ── 脱敏件 ─────────────────────────────────────────── */
+
+.ev-redact {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+}
+
+.ev-doc {
+  position: relative;
+  flex: none;
+  width: 150px;
+  height: 168px;
+  padding: 22px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: var(--surface-2);
+  border: 2px solid var(--text);
+  border-radius: 8px;
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+  overflow: hidden;
+}
+
+.ev-doc i {
+  display: block;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--rule);
+}
+
+.ev-doc i:nth-child(1) { width: 84%; }
+.ev-doc i:nth-child(2) { width: 64%; }
+.ev-doc i:nth-child(3) { width: 92%; }
+.ev-doc i:nth-child(4) { width: 52%; }
+.ev-doc i:nth-child(5) { width: 72%; }
+
+.ev-doc b {
+  position: absolute;
+  left: 14px;
+  right: 14px;
+  top: 50%;
+  height: 4px;
+  background: var(--theme-danger);
+  transform: rotate(-24deg);
+}
+
+.ev-exact {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.68;
+  color: var(--text);
+}
+
+.ev-exact strong {
+  font-weight: 800;
+  color: var(--theme-danger);
+  text-decoration: line-through;
+  text-decoration-thickness: 2px;
+}
+
+.ev-foot {
+  margin: 20px 0 0;
+  padding-top: 14px;
+  border-top: 2px dashed var(--rule);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.04em;
+  color: var(--text-mute);
+}
+
+/* ── 上下文与复核依据 ───────────────────────────────── */
+
+.ev-context {
+  border-style: dashed;
+}
+
+.ev-tags {
+  margin-top: 16px;
+  display: flex;
+  gap: 12px;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 320ms var(--ease-soft), transform 320ms var(--ease-soft);
+}
+
+.ev-scene[data-state="archive-context-attached"] .ev-tags,
+.ev-scene[data-state="reproducible-basis"] .ev-tags {
+  opacity: 1;
+  transform: none;
+  transition-delay: 100ms;
+}
+
+.ev-tag {
+  flex: 1;
+  padding: 10px 12px;
+  background: var(--surface-3);
+  border: 2px solid var(--rule);
+  border-radius: 6px;
+  text-align: center;
+  font-family: var(--font-display-cn);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.ev-basis {
+  margin-top: 22px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding-top: 18px;
+  border-top: 2px dashed var(--rule);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 340ms var(--ease-soft), transform 340ms var(--ease-soft);
+}
+
+.ev-scene[data-state="reproducible-basis"] .ev-basis {
+  opacity: 1;
+  transform: none;
+  transition-delay: 140ms;
+}
+
+.ev-shot {
+  position: relative;
+  flex: none;
+  width: 118px;
+  height: 84px;
+  padding: 14px 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--surface-3);
+  border: 2px solid var(--rule);
+  border-radius: 6px;
+}
+
+.ev-shot-bar {
+  display: block;
+  width: 70%;
+  height: 7px;
+  background: var(--rule);
+}
+
+.ev-shot-bar--short { width: 46%; }
+
+.ev-shot b {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  top: 50%;
+  height: 3px;
+  background: var(--theme-danger);
+  transform: rotate(-18deg);
+}
+
+.ev-basis-text { min-width: 0; }
+
+.ev-basis-line {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text);
+}
+
+.ev-basis-line strong { color: var(--accent); font-weight: 900; }
+
+.ev-basis-sub {
+  margin: 6px 0 0;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.06em;
+  color: var(--text-mute);
+}
+
+/* 第二条轨道的内容门控 */
+
+.ev-context .ev-kicker {
+  opacity: 0;
+  transition: opacity 300ms var(--ease-soft);
+}
+
+.ev-scene[data-state="archive-context-attached"] .ev-context .ev-kicker,
+.ev-scene[data-state="reproducible-basis"] .ev-context .ev-kicker {
+  opacity: 1;
+}
+
+@keyframes ev-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes ev-grow {
+  from { transform: scaleX(0); }
+  to { transform: none; }
+}

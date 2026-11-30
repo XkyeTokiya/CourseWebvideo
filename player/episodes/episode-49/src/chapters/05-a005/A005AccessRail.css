@@ -1,0 +1,248 @@
+/* chapter 05-a005 · access-rail
+   recipe: image-with-insight-rail — 办公语境媒体持续，洞察轨道两条并列项随后补入集成考虑
+   mechanism: equal-weight-accumulation — 数据权限与文件处理等权并列，第三条以完整阅读项补入
+   prefix: pr- */
+
+.pr-scene {
+  justify-content: flex-start;
+}
+
+/* ── 标题 ───────────────────────────────────────────── */
+
+.pr-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 18px;
+  animation: pr-rise 620ms var(--ease-soft) 60ms backwards;
+}
+
+.pr-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.pr-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--theme-structural);
+}
+
+/* ── 主区：洞察轨道 + 媒体 ──────────────────────────── */
+
+.pr-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 940px 680px;
+  gap: 80px;
+  align-items: center;
+}
+
+.pr-rail {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 52px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.pr-rail::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  top: 12px;
+  bottom: 12px;
+  width: 2px;
+  background: var(--theme-structural);
+  opacity: 0.45;
+}
+
+.pr-item {
+  position: relative;
+  height: 150px;
+  padding: 20px 26px;
+  display: grid;
+  grid-template-columns: 56px 62px 1fr;
+  gap: 18px;
+  align-items: center;
+  animation: pr-rise 620ms var(--ease-soft) backwards;
+  animation-delay: calc(140ms + var(--pr-i, 0) * 120ms);
+}
+
+.pr-item::before {
+  content: "";
+  position: absolute;
+  left: -34px;
+  top: 50%;
+  width: 34px;
+  height: 2px;
+  background-image: linear-gradient(
+    90deg,
+    var(--theme-dashed-line) 0 6px,
+    transparent 6px 12px
+  );
+  background-size: 12px 2px;
+  background-repeat: repeat-x;
+}
+
+.pr-idx {
+  font-size: 32px;
+  line-height: 1;
+  color: var(--theme-process);
+}
+
+.pr-icon {
+  display: grid;
+  place-items: center;
+}
+
+.pr-glyph {
+  width: 56px;
+  height: 56px;
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.pr-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.pr-name {
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--theme-structural);
+}
+
+.pr-desc {
+  font-size: 24px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+/* ── 第三条：集成考虑（空槽 → 完整阅读项） ────────────── */
+
+.pr-integration {
+  height: 190px;
+  border: 3px dashed var(--theme-dashed-line);
+  background: var(--surface-3);
+  box-shadow: none;
+  transition: border-color 460ms var(--ease-soft),
+    background 460ms var(--ease-soft), box-shadow 460ms var(--ease-soft);
+}
+
+.pr-integration::before {
+  background-image: none;
+  background: var(--theme-dashed-line);
+}
+
+.pr-ghost-plus {
+  position: absolute;
+  right: 34px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--font-mono);
+  font-size: 48px;
+  line-height: 1;
+  color: var(--text-faint);
+  opacity: 0.6;
+  transition: opacity 320ms var(--ease-soft);
+}
+
+.pr-integration > .pr-idx,
+.pr-integration > .pr-icon,
+.pr-integration > .pr-copy {
+  opacity: 0;
+  transition: opacity 420ms var(--ease-soft);
+}
+
+.pr-scene.is-listed .pr-integration {
+  border: 3px solid var(--theme-structural);
+  background: var(--surface-2);
+  box-shadow: var(--card-shadow);
+}
+
+.pr-scene.is-listed .pr-integration::before {
+  background: var(--theme-process);
+}
+
+.pr-scene.is-listed .pr-ghost-plus {
+  opacity: 0;
+}
+
+.pr-scene.is-listed .pr-integration > .pr-idx,
+.pr-scene.is-listed .pr-integration > .pr-icon,
+.pr-scene.is-listed .pr-integration > .pr-copy {
+  opacity: 1;
+}
+
+.pr-scene.is-listed .pr-integration > .pr-copy {
+  transition-delay: 160ms;
+}
+
+.pr-integration .pr-desc {
+  max-width: 640px;
+}
+
+/* ── 媒体：持续阅读与占位说明 ───────────────────────── */
+
+.pr-media {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: pr-rise 680ms var(--ease-soft) 220ms backwards;
+}
+
+.pr-media-head {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+}
+
+.pr-media img {
+  width: 100%;
+  height: 600px;
+  object-fit: cover;
+  border: 3px solid var(--theme-structural);
+  box-shadow: 10px 12px 0 var(--theme-offset-shadow);
+  background: var(--theme-cool-surface);
+}
+
+.pr-media figcaption {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.04em;
+  color: var(--text-faint);
+}
+
+/* ── keyframes ───────────────────────────────────────── */
+
+@keyframes pr-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

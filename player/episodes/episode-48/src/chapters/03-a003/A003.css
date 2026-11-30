@@ -1,0 +1,547 @@
+/* a003 · 身份记录的上行与维护
+   A003 / S-A003 · 维护要求卡组 → 两种节奏 → 审核上行接力
+   mechanism: staged-relay — 卡片组保持原位，节奏卡与接力条依次补充，
+   焦点沿“要求→节奏→上行”推进；右侧语境图持续在场
+   prefix: rz- */
+
+.rz-scene {
+  justify-content: flex-start;
+  gap: 26px;
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+/* ── 标题区 ──────────────────────────────────────────── */
+
+.rz-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: rz-fade-in 520ms var(--ease-soft) 40ms backwards;
+}
+
+.rz-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.rz-head h1 {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--theme-structural);
+}
+
+/* ── 主体 ────────────────────────────────────────────── */
+
+.rz-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 560px;
+  gap: 52px;
+  align-items: start;
+}
+
+.rz-flow {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  column-gap: 26px;
+  min-width: 0;
+}
+
+/* 左侧流程脊：站点 + 进度线 */
+
+.rz-spine {
+  position: relative;
+  height: 664px;
+}
+
+.rz-line {
+  position: absolute;
+  left: 25px;
+  top: 20px;
+  bottom: 20px;
+  border-left: 2px dashed var(--rule);
+}
+
+.rz-line-fill {
+  position: absolute;
+  left: -1px;
+  top: 0;
+  width: 2px;
+  height: 240px;
+  background: var(--theme-process);
+  transition: height 620ms var(--ease-soft);
+}
+
+[data-state="two-rhythms-shown"] .rz-line-fill {
+  height: 442px;
+}
+
+[data-state="relay-to-top"] .rz-line-fill {
+  height: 624px;
+}
+
+.rz-station {
+  position: absolute;
+  left: 0;
+  width: 52px;
+  height: 52px;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--rule);
+  border-radius: 50%;
+  background: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--text-mute);
+  transition: background 420ms var(--ease-soft), border-color 420ms var(--ease-soft),
+    color 420ms var(--ease-soft);
+}
+
+.rz-station--one {
+  top: 0;
+}
+
+.rz-station--two {
+  top: 282px;
+}
+
+.rz-station--three {
+  top: 484px;
+}
+
+[data-state="maintenance-cards-set"] .rz-station--one,
+[data-state="two-rhythms-shown"] .rz-station--one,
+[data-state="relay-to-top"] .rz-station--one {
+  border-style: solid;
+  border-color: var(--theme-process);
+  background: var(--theme-process);
+  color: var(--theme-paper);
+}
+
+[data-state="two-rhythms-shown"] .rz-station--two,
+[data-state="relay-to-top"] .rz-station--two {
+  border-style: solid;
+  border-color: var(--theme-process);
+  background: var(--theme-process);
+  color: var(--theme-paper);
+}
+
+[data-state="relay-to-top"] .rz-station--three {
+  border-style: solid;
+  border-color: var(--theme-process);
+  background: var(--theme-process);
+  color: var(--theme-paper);
+}
+
+/* 三个阶段 */
+
+.rz-stages {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.rz-stage {
+  position: relative;
+  min-width: 0;
+}
+
+.rz-stage--one {
+  height: 260px;
+}
+
+.rz-stage--two {
+  height: 180px;
+}
+
+.rz-stage--three {
+  height: 180px;
+}
+
+.rz-stage--two::before,
+.rz-stage--three::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -11px;
+  border-top: 2px dashed var(--rule);
+}
+
+.rz-ghost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-start;
+  padding: 16px 22px;
+  border: 2px dashed var(--rule);
+  border-radius: 10px;
+  opacity: 1;
+  transition: opacity 320ms var(--ease-soft);
+  pointer-events: none;
+}
+
+.rz-ghost-label {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.14em;
+  color: var(--text-mute);
+}
+
+[data-state="two-rhythms-shown"] .rz-stage--two .rz-ghost,
+[data-state="relay-to-top"] .rz-stage--two .rz-ghost,
+[data-state="relay-to-top"] .rz-stage--three .rz-ghost {
+  opacity: 0;
+}
+
+/* 通用卡片 */
+
+.rz-card {
+  min-width: 0;
+  border: 2px solid var(--theme-structural);
+  border-radius: 10px;
+  background: var(--surface-2);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+  padding: 20px 26px;
+}
+
+.rz-card-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+/* 第一组：维护要求 / 更新内容 */
+
+.rz-issue-cards {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1.12fr 1fr;
+  gap: 20px;
+}
+
+.rz-card--req,
+.rz-card--update {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  animation: rz-card-in 540ms var(--ease-overshoot) 120ms backwards;
+}
+
+.rz-card--update {
+  animation-delay: 300ms;
+}
+
+.rz-req-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 8px;
+}
+
+.rz-req {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-display-cn);
+  font-size: 31px;
+  font-weight: 800;
+  color: var(--theme-structural);
+}
+
+.rz-req i {
+  flex: none;
+  width: 14px;
+  height: 14px;
+  background: var(--theme-process);
+}
+
+.rz-update-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+}
+
+.rz-update-list li {
+  padding: 17px 0;
+  border-top: 2px dashed var(--rule);
+  font-family: var(--font-display-cn);
+  font-size: 29px;
+  font-weight: 800;
+  color: var(--theme-structural);
+}
+
+.rz-update-list li:last-child {
+  border-bottom: 2px dashed var(--rule);
+}
+
+/* 第二组：两种同步节奏（第二拍出现） */
+
+.rz-rhythm-cards {
+  height: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.rz-rhythm {
+  display: grid;
+  grid-template-columns: 64px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 18px;
+  row-gap: 4px;
+  align-content: center;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 440ms var(--ease-soft), transform 440ms var(--ease-soft);
+  transition-delay: calc(140ms + var(--rz-i) * 140ms);
+}
+
+[data-state="two-rhythms-shown"] .rz-rhythm,
+[data-state="relay-to-top"] .rz-rhythm {
+  opacity: 1;
+  transform: none;
+}
+
+.rz-rhythm-icon {
+  grid-row: 1 / span 2;
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  border: 2px solid var(--theme-process);
+  background: var(--theme-process-surface);
+}
+
+.rz-icon {
+  width: 42px;
+  height: 42px;
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.rz-rhythm-title {
+  margin: 0;
+  align-self: end;
+  font-family: var(--font-display-cn);
+  font-size: 31px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+}
+
+.rz-rhythm-sub {
+  margin: 0;
+  align-self: start;
+  font-size: 21px;
+  color: var(--text-2);
+}
+
+/* 第三组：上行接力（第三拍出现） */
+
+.rz-relay {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.rz-relay-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  opacity: 0;
+  transition: opacity 380ms var(--ease-soft);
+}
+
+[data-state="relay-to-top"] .rz-relay-head {
+  opacity: 1;
+  transition-delay: 120ms;
+}
+
+.rz-relay-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.rz-relay-tag {
+  padding: 3px 12px;
+  border: 2px solid var(--theme-warning);
+  background: var(--theme-warning-surface);
+  color: var(--theme-warning);
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.05em;
+}
+
+.rz-relay-track {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 48px 1fr 48px 1.15fr;
+  align-items: center;
+  gap: 2px;
+}
+
+.rz-node {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 10px 14px;
+  border: 2px dashed var(--theme-dashed-line);
+  background: var(--surface-2);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft),
+    border-color 420ms var(--ease-soft), background 420ms var(--ease-soft);
+  transition-delay: calc(180ms + var(--rz-i) * 220ms);
+}
+
+[data-state="relay-to-top"] .rz-node {
+  opacity: 1;
+  transform: none;
+  border-style: solid;
+  border-color: var(--theme-process);
+  background: var(--theme-process-surface);
+}
+
+.rz-node-name {
+  font-family: var(--font-display-cn);
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+}
+
+.rz-node-sub {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  color: var(--text-2);
+}
+
+.rz-arrow {
+  position: relative;
+  height: 2px;
+}
+
+.rz-arrow::before {
+  content: "";
+  position: absolute;
+  left: 4px;
+  right: 6px;
+  top: 0;
+  border-top: 2px dashed var(--rule);
+  transform: scaleX(0.15);
+  transform-origin: left;
+  transition: transform 460ms var(--ease-soft);
+  transition-delay: 520ms;
+}
+
+.rz-arrow::after {
+  content: "";
+  position: absolute;
+  right: 2px;
+  top: -5px;
+  width: 9px;
+  height: 9px;
+  border-top: 2px solid var(--theme-process);
+  border-right: 2px solid var(--theme-process);
+  transform: rotate(45deg);
+  opacity: 0;
+  transition: opacity 260ms var(--ease-soft) 780ms;
+}
+
+[data-state="relay-to-top"] .rz-arrow::before {
+  transform: scaleX(1);
+}
+
+[data-state="relay-to-top"] .rz-arrow::after {
+  opacity: 1;
+}
+
+/* ── 右侧语境图 ──────────────────────────────────────── */
+
+.rz-media {
+  margin: 0;
+  min-width: 0;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-bottom: 28px;
+}
+
+.rz-media-frame {
+  overflow: hidden;
+  padding: 0;
+  animation: rz-card-in 680ms var(--ease-soft) 240ms backwards;
+}
+
+.rz-media-frame img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.rz-media-note {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.08em;
+  color: var(--text-mute);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes rz-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rz-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

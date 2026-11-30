@@ -1,0 +1,263 @@
+/* a012 · image-with-insight-rail — persistent-media-reading
+   镜像构图（图在右，回收条在左）：先回收三要素分工，再回收属性/事件两面画像，末段规律条收束
+   步进动画：回收条依次展开、三个职责逐个升起、两面之间连线自绘
+   prefix: a12- */
+
+.a12-scene {
+  gap: 18px;
+}
+
+.a12-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.a12-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 54px;
+  font-weight: 900;
+  color: var(--text);
+  animation: a12-rise 460ms var(--ease-soft) 40ms backwards;
+}
+
+.a12-title em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.a12-head-rule {
+  transform-origin: left center;
+  animation: a12-grow-x 600ms var(--ease-soft) 200ms backwards;
+}
+
+/* ── 主区：左回收 / 右图 ───────────────────────────────── */
+
+.a12-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 620px;
+  gap: 48px;
+  align-items: stretch;
+}
+
+.a12-rails {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.a12-recap {
+  min-height: 0;
+  padding: 28px 34px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  background: var(--surface-3);
+  border-left: 6px solid var(--rule);
+}
+
+.a12-recap-a {
+  flex: 1;
+  animation: a12-rise 500ms var(--ease-soft) 260ms backwards;
+  border-left-color: var(--text);
+}
+
+.a12-recap-b {
+  flex: 1;
+  background: var(--theme-process-surface);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+}
+
+.a12-recap-b.is-on {
+  opacity: 1;
+  transform: none;
+  border-left-color: var(--accent);
+}
+
+.a12-recap-tag {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 23px;
+  letter-spacing: 0.15em;
+  color: var(--text-mute);
+}
+
+.a12-recap-tag-accent {
+  color: var(--accent);
+}
+
+/* 回收一：三项职责 */
+
+.a12-duty-row {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.a12-duty {
+  padding: 13px 24px;
+  border: 2px solid var(--text);
+  background: var(--surface-2);
+  font-size: 30px;
+  font-weight: 800;
+  color: var(--text);
+  animation: a12-rise 380ms var(--ease-soft) backwards;
+  animation-delay: calc(560ms + var(--a12-i) * 200ms);
+}
+
+.a12-recap-note {
+  margin: 0;
+  font-size: 29px;
+  color: var(--text-2);
+}
+
+/* 回收二：两面画像 */
+
+.a12-face-row {
+  display: flex;
+  align-items: stretch;
+  gap: 22px;
+}
+
+.a12-face {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.a12-face-name {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  font-weight: 900;
+  color: var(--text);
+}
+
+.a12-face-line {
+  margin: 0;
+  font-size: 29px;
+  color: var(--text-2);
+}
+
+.a12-face-link {
+  flex: none;
+  align-self: center;
+  width: 62px;
+  height: 0;
+  border-top: 3px solid var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.a12-recap-b.is-on .a12-face-link {
+  transform: none;
+  transition: transform 420ms var(--ease-soft) 520ms;
+}
+
+/* ── 右侧收束图 ────────────────────────────────────────── */
+
+.a12-media {
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  justify-content: center;
+}
+
+.a12-shot {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 3px solid var(--text);
+  animation: a12-rise 560ms var(--ease-soft) 140ms backwards;
+}
+
+.a12-shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.a12-photo-tag {
+  position: absolute;
+  left: 14px;
+  bottom: 12px;
+  padding: 6px 12px;
+  background: var(--text);
+  color: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.06em;
+}
+
+.a12-media-cap {
+  margin: 0;
+  font-size: 25px;
+  color: var(--text-2);
+}
+
+/* ── 规律收束 ──────────────────────────────────────────── */
+
+.a12-judge {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 32px;
+  background: var(--surface-3);
+  border-left: 7px solid var(--accent);
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+}
+
+.a12-judge.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.a12-judge-mark {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ── keyframes ─────────────────────────────────────────── */
+
+@keyframes a12-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a12-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}

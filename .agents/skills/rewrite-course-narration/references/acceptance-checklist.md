@@ -2,10 +2,11 @@
 
 详细生产规则只有 [A-page v6 作者契约卡](a-page-v6-author-contract.md)；本页只保留发布流程。
 
-1. 确认用户已批准连续稿，且正式 `nx` 来自该批准稿。
+1. 确认用户已批准连续稿（含封面口播），且正式 `nx` 来自该批准稿。
 2. 使用现有 `verify_compilation.py` 黑盒入口，输入批准稿、A-page、冻结任务包和 work trace。
-3. 报告必须通过且 trace 无未解决项；正式报告只发布汇总、完整性哈希、覆盖结果和结构化 failures/errors。
-4. 通过后发布 `approved-spoken-text.txt`、`episode-XX-a-page.json` 和 `episode-XX-a-page-validation.json`；trace 不发布。
+3. 使用 `verify_cover_narration.py` 黑盒入口检查 `approved-cover-narration.txt`，输入正文批准稿、封面 JSON 与任务包。
+4. 两份报告都必须通过且 trace 无未解决项；正式报告只发布汇总、完整性哈希、覆盖结果和结构化 failures/errors。
+5. 通过后发布 `approved-spoken-text.txt`、`approved-cover-narration.txt`、`episode-XX-a-page.json`、`episode-XX-a-page-validation.json` 和 `episode-XX-cover-narration-validation.json`；trace 不发布。
 
 以下命令从仓库根目录执行。
 

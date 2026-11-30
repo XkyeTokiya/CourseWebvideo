@@ -28,9 +28,9 @@ export default function InstallArchive({ step }: ChapterStepProps) {
 
           <div className="ia-band-body">
             <div className="ia-slots" aria-hidden="true">
-              <span className="ia-slot mono">装机记录 · 待补</span>
-              <span className="ia-slot mono">装机记录 · 待补</span>
-              <span className="ia-slot mono">装机记录 · 待补</span>
+              <span className="ia-slot mono" />
+              <span className="ia-slot mono" />
+              <span className="ia-slot mono" />
             </div>
 
             <div className="ia-rows">

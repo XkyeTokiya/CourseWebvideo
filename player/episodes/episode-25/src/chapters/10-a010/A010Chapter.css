@@ -1,0 +1,235 @@
+/* a010 · layered-bands-with-side-notes — cumulative-assembly
+   顶部六维条（六列）→ 下方左“例中约定” / 右“意义”双区
+   步进动画：六维逐个落位（stagger），约定三条依次抬升，意义区末拍展开
+   prefix: a10- */
+
+.a10-scene {
+  gap: 18px;
+  justify-content: space-between;
+}
+
+.a10-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.a10-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 54px;
+  font-weight: 900;
+  color: var(--text);
+  animation: a10-rise 460ms var(--ease-soft) 40ms backwards;
+}
+
+.a10-title em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.a10-head-rule {
+  transform-origin: left center;
+  animation: a10-grow-x 600ms var(--ease-soft) 200ms backwards;
+}
+
+.a10-lead {
+  flex: none;
+  margin: 0;
+  font-size: 27px;
+  letter-spacing: 0.02em;
+  color: var(--text-mute);
+  animation: a10-rise 440ms var(--ease-soft) 300ms backwards;
+}
+
+/* ── 六维条：六列等宽 ──────────────────────────────────── */
+
+.a10-strip {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 14px;
+}
+
+.a10-dim {
+  min-width: 0;
+  min-height: 188px;
+  padding: 28px 26px 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+  background: var(--surface-2);
+  border-top: 6px solid var(--accent);
+  border-right: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  border-left: 1px solid var(--rule);
+  animation: a10-drop 420ms var(--ease-soft) backwards;
+  animation-delay: calc(360ms + var(--a10-i) * 130ms);
+}
+
+.a10-dim-no {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+}
+
+.a10-dim-name {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.22;
+  color: var(--text);
+}
+
+/* ── 下区：约定 + 意义 ─────────────────────────────────── */
+
+.a10-body {
+  flex: none;
+  display: grid;
+  grid-template-columns: 1.05fr 1fr;
+  gap: 30px;
+}
+
+.a10-conventions {
+  min-height: 300px;
+  padding: 30px 38px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  background: var(--surface-3);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+}
+
+.a10-conventions.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.a10-tag {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 23px;
+  letter-spacing: 0.14em;
+  color: var(--text-mute);
+}
+
+.a10-tag-accent {
+  color: var(--accent);
+}
+
+.a10-lines {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+}
+
+.a10-line {
+  margin: 0;
+  padding-left: 24px;
+  border-left: 3px solid var(--rule);
+  font-size: 33px;
+  line-height: 1.45;
+  color: var(--text);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 360ms var(--ease-soft), transform 360ms var(--ease-soft);
+}
+
+.a10-conventions.is-on .a10-line {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(160ms + var(--a10-i) * 240ms);
+  border-left-color: var(--accent);
+}
+
+/* 意义区：末拍展开，横向墨线自左生长 */
+
+.a10-meaning {
+  position: relative;
+  min-height: 300px;
+  padding: 30px 38px 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+  background: var(--theme-process-surface);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+}
+
+.a10-meaning.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.a10-meaning::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 6px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.a10-meaning.is-on::before {
+  transform: none;
+  transition: transform 620ms var(--ease-soft) 220ms;
+}
+
+.a10-meaning-line {
+  margin: 0;
+  font-size: 40px;
+  line-height: 1.44;
+  color: var(--text);
+}
+
+.a10-meaning-line strong {
+  font-weight: 900;
+  color: var(--accent);
+}
+
+/* ── keyframes ─────────────────────────────────────────── */
+
+@keyframes a10-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a10-drop {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a10-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}

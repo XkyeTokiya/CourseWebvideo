@@ -11,6 +11,8 @@
     "episode:new": "node tools/create-episode.mjs",
     "episode:catalog": "node tools/generate-catalog.mjs",
     "episode:check": "node tools/validate-episodes.mjs",
+    "cover:narration": "node tools/apply-cover-narration.mjs",
+    "themes:list": "node tools/list-themes.mjs",
     "courseplay:handoff": "node tools/courseplay-handoff.mjs",
     "courseplay:phase1": "node tools/courseplay-phase1.mjs",
     "audio:extract": "node tools/extract-narrations.mjs",
@@ -20,6 +22,7 @@
     "test:tools": "node --test --test-isolation=none tools/tests/*.test.mjs"
   },
   "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
     "react": "^19.2.8",
     "react-dom": "^19.2.8"
   },

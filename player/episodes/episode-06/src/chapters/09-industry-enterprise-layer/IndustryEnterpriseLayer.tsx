@@ -164,7 +164,6 @@ export default function IndustryEnterpriseLayer({ step }: ChapterStepProps) {
                 <p className="ie-card-line">{spec.line}</p>
               </article>
               <div className="ie-ghost" aria-hidden>
-                <span className="ie-ghost-label">节点卡 · 待落位</span>
                 <div className="ie-ghost-skel">
                   <span className="ie-ghost-bar ie-ghost-bar-name" />
                   {spec.duties.map((d) => (

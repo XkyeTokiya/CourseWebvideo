@@ -1,0 +1,279 @@
+/* chapter 09-a009 · closing-notes
+   recipe: image-with-reading-notes — 现场媒体持续，读图注释按顺序补入，底部结论层收束
+   mechanism: persistent-media-reading — 阅读焦点随注释顺序迁移，末步落到接入条件
+   prefix: rn- */
+
+.rn-scene {
+  justify-content: flex-start;
+}
+
+/* ── 标题 ───────────────────────────────────────────── */
+
+.rn-head {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 22px;
+  animation: rn-rise 620ms var(--ease-soft) 60ms backwards;
+}
+
+.rn-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.rn-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--theme-structural);
+}
+
+/* ── 主区：媒体 + 读图注释 ──────────────────────────── */
+
+.rn-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 720px 900px;
+  gap: 80px;
+  align-items: center;
+}
+
+.rn-media {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: rn-rise 680ms var(--ease-soft) 180ms backwards;
+}
+
+.rn-media-head {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+}
+
+.rn-media img {
+  width: 100%;
+  height: 500px;
+  object-fit: cover;
+  border: 3px solid var(--theme-structural);
+  box-shadow: 10px 12px 0 var(--theme-offset-shadow);
+  background: var(--theme-cool-surface);
+}
+
+.rn-media figcaption {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.04em;
+  color: var(--text-faint);
+}
+
+.rn-notes {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 34px;
+}
+
+/* ── 回扣判断：三件事 ───────────────────────────────── */
+
+.rn-callback {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.rn-label {
+  margin: 0 0 14px;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.rn-chips {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  gap: 18px;
+}
+
+.rn-chip {
+  flex: 1;
+  min-width: 0;
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  animation: rn-rise 620ms var(--ease-soft) backwards;
+  animation-delay: calc(300ms + var(--rn-i) * 120ms);
+}
+
+.rn-chip-name {
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--theme-structural);
+}
+
+.rn-chip-desc {
+  font-size: 19px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+/* ── 读图注释：按顺序迁移焦点 ───────────────────────── */
+
+.rn-reading {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.rn-note {
+  position: relative;
+  display: grid;
+  grid-template-columns: 46px 1fr;
+  gap: 20px;
+  align-items: center;
+  padding: 18px 22px;
+  background: var(--surface-3);
+  border: 2px dashed var(--theme-dashed-line);
+  border-radius: var(--r-card);
+  transition: background 420ms var(--ease-soft),
+    border-color 420ms var(--ease-soft), box-shadow 420ms var(--ease-soft);
+}
+
+.rn-note.is-visible {
+  background: var(--surface-2);
+  border: 2px solid var(--rule);
+}
+
+.rn-note.is-focus {
+  border-color: var(--theme-process);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+}
+
+.rn-note + .rn-note::before {
+  content: "";
+  position: absolute;
+  left: 42px;
+  top: -22px;
+  width: 2px;
+  height: 22px;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    var(--theme-dashed-line) 0 7px,
+    transparent 7px 14px
+  );
+}
+
+.rn-note-idx {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border: 3px dashed var(--theme-dashed-line);
+  border-radius: 50%;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0;
+  color: var(--text-mute);
+  transition: border-color 380ms var(--ease-soft),
+    background 380ms var(--ease-soft), color 380ms var(--ease-soft);
+}
+
+.rn-note.is-visible .rn-note-idx {
+  border: 3px solid var(--theme-dashed-line);
+  color: var(--text-2);
+}
+
+.rn-note.is-focus .rn-note-idx {
+  border: 3px solid var(--theme-process);
+  background: var(--theme-process);
+  color: var(--surface-2);
+}
+
+.rn-note-text {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.45;
+  color: var(--text-2);
+  opacity: 0;
+  transition: opacity 420ms var(--ease-soft), color 380ms var(--ease-soft);
+}
+
+.rn-note.is-visible .rn-note-text {
+  opacity: 1;
+}
+
+.rn-note.is-focus .rn-note-text {
+  color: var(--theme-structural);
+  font-weight: 700;
+}
+
+/* ── 底部结论层：接入核对 ───────────────────────────── */
+
+.rn-takeaway {
+  margin-top: 20px;
+  padding-top: 22px;
+  min-height: 118px;
+  border-top: 3px solid var(--theme-warning);
+  display: flex;
+  align-items: baseline;
+  gap: 28px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 460ms var(--ease-soft), transform 460ms var(--ease-soft);
+}
+
+.rn-scene.is-takeaway .rn-takeaway {
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
+}
+
+.rn-takeaway-label {
+  flex: none;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.16em;
+  color: var(--theme-warning);
+}
+
+.rn-takeaway-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--theme-structural);
+}
+
+/* ── keyframes ───────────────────────────────────────── */
+
+@keyframes rn-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

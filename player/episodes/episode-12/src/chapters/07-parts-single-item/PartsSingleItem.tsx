@@ -69,7 +69,7 @@ export default function PartsSingleItem({ step }: ChapterStepProps) {
             {/* U018 · 流转卡（S032）：单件流转过程可核验，用于避免串货 */}
             <div className="ps-flowcell">
               <div className="ps-slot-empty" aria-hidden="true">
-                <span className="mono">流转卡 · 待补</span>
+                <span className="mono" />
               </div>
               <article className="ps-issue ps-issue-flow card">
                 <span className="ps-issue-tag mono">流转卡</span>

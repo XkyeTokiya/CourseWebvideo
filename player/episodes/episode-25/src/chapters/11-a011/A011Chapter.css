@@ -1,0 +1,298 @@
+/* a011 · common-anchor-association-groups — cumulative-assembly
+   左侧共享锚点 + 右侧三件事连线组；下方两条例证对照；末拍共享描述收束
+   步进动画：三条关联依次落位（节点先亮、文字后进），例证对照自左划过，收束条展开
+   prefix: a11- */
+
+.a11-scene {
+  gap: 18px;
+}
+
+.a11-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.a11-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 54px;
+  font-weight: 900;
+  color: var(--text);
+  animation: a11-rise 460ms var(--ease-soft) 40ms backwards;
+}
+
+.a11-title em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.a11-head-rule {
+  transform-origin: left center;
+  animation: a11-grow-x 600ms var(--ease-soft) 200ms backwards;
+}
+
+/* ── 锚点 + 关联组 ─────────────────────────────────────── */
+
+.a11-main {
+  flex: 1.15;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 560px minmax(0, 1fr);
+  gap: 46px;
+  align-items: stretch;
+}
+
+.a11-anchor {
+  position: relative;
+  min-height: 0;
+  padding: 30px 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  background: var(--text);
+  color: var(--surface-2);
+  animation: a11-rise 520ms var(--ease-soft) 200ms backwards;
+}
+
+.a11-anchor-tag {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.16em;
+  color: var(--rule);
+}
+
+.a11-anchor-line {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 50px;
+  font-weight: 900;
+  line-height: 1.3;
+}
+
+.a11-anchor-line strong {
+  color: var(--theme-process-surface);
+}
+
+.a11-anchor-rule {
+  width: 160px;
+  height: 0;
+  border-top: 4px solid var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: a11-grow-x 620ms var(--ease-soft) 620ms forwards;
+}
+
+.a11-links {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding-left: 34px;
+}
+
+.a11-links::before {
+  content: "";
+  position: absolute;
+  left: 8px;
+  top: 12%;
+  bottom: 12%;
+  border-left: 3px dashed var(--rule);
+}
+
+.a11-link {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 26px 28px;
+  background: var(--surface-2);
+  border-right: 5px solid var(--rule);
+  animation: a11-in 420ms var(--ease-soft) backwards;
+  animation-delay: calc(520ms + var(--a11-i) * 300ms);
+}
+
+.a11-link-node {
+  position: absolute;
+  left: -30px;
+  top: 50%;
+  width: 15px;
+  height: 15px;
+  margin-top: -8px;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  background: var(--surface);
+  animation: a11-pop 320ms var(--ease-overshoot) backwards;
+  animation-delay: calc(420ms + var(--a11-i) * 300ms);
+}
+
+.a11-link-tag {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 29px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  color: var(--accent);
+}
+
+.a11-link-text {
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.a11-links-note {
+  margin: 0;
+  padding-left: 4px;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  line-height: 1.5;
+  letter-spacing: 0.02em;
+  color: var(--text-mute);
+  animation: a11-in 400ms var(--ease-soft) 1400ms backwards;
+}
+
+/* ── 例证对照 ──────────────────────────────────────────── */
+
+.a11-examples {
+  flex: none;
+  display: grid;
+  grid-template-columns: 96px 1fr 1fr;
+  gap: 18px 32px;
+  align-items: center;
+  padding: 24px 32px;
+  background: var(--surface-3);
+  border-left: 6px solid var(--theme-warning);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+}
+
+.a11-examples.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.a11-ex-tag {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 23px;
+  letter-spacing: 0.14em;
+  color: var(--theme-warning);
+}
+
+.a11-ex-line {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.a11-ex-subject {
+  color: var(--text);
+  font-weight: 900;
+}
+
+.a11-ex-target {
+  position: relative;
+  color: var(--text);
+  font-weight: 900;
+}
+
+.a11-examples.is-on .a11-ex-target::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: 54%;
+  height: 4px;
+  background: var(--theme-danger);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: a11-strike 380ms var(--ease-soft) forwards;
+  animation-delay: 520ms;
+}
+
+/* ── 收束条 ────────────────────────────────────────────── */
+
+.a11-conclusion {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 24px 32px;
+  background: var(--theme-process-surface);
+  border-left: 7px solid var(--accent);
+  font-size: 32px;
+  font-weight: 800;
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+}
+
+.a11-conclusion.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.a11-conclusion-mark {
+  flex: none;
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ── keyframes ─────────────────────────────────────────── */
+
+@keyframes a11-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a11-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a11-pop {
+  from {
+    transform: scale(0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes a11-strike {
+  to {
+    transform: none;
+  }
+}
+
+@keyframes a11-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}

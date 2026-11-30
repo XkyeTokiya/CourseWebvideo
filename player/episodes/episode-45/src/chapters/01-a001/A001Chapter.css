@@ -1,0 +1,543 @@
+/* a001 · 建成之后的运营问题
+   base-scene: 标题 / 三条追问 / 四环节运营链 / 右侧现场语境图 / 底部对照条
+   mechanism: questions-to-chain-anchor — 三条追问等权，向下收束为四环节链
+   prefix: a1- */
+
+.a1-scene {
+  justify-content: flex-start;
+}
+
+/* ── 时间锚（持续元素） ───────────────────────────────── */
+
+.a1-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  animation: a1-rise var(--dur-slow) var(--ease-soft) 40ms backwards;
+}
+
+.a1-anchor {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+}
+
+.a1-t0 {
+  font-size: 44px;
+  color: var(--theme-process);
+}
+
+.a1-anchor-name {
+  font-family: var(--font-display-cn);
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--theme-structural);
+}
+
+.a1-live {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.a1-live-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--theme-process);
+  box-shadow: 0 0 0 5px var(--accent-soft);
+}
+
+/* ── 标题区（持续元素） ───────────────────────────────── */
+
+.a1-head {
+  margin-top: 18px;
+  animation: a1-rise var(--dur-slow) var(--ease-soft) 120ms backwards;
+}
+
+.a1-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 88px;
+  line-height: 1.06;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+}
+
+.a1-title em {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+/* ── 主区：左内容 / 右现场语境 ─────────────────────────── */
+
+.a1-main {
+  flex: 1;
+  min-height: 0;
+  margin-top: 24px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 520px;
+  gap: 52px;
+}
+
+.a1-left {
+  position: relative;
+  min-height: 0;
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) 56px 210px;
+}
+
+/* ── 三条追问 ─────────────────────────────────────────── */
+
+.a1-qzone {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-height: 0;
+  transform: translateY(0);
+  transition: transform var(--dur-slow) var(--ease-soft);
+}
+
+.a1-zone-label {
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+  text-transform: uppercase;
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.a1-state-three-questions-equal .a1-qzone .a1-zone-label,
+.a1-state-chain-and-contrast-settled .a1-qzone .a1-zone-label {
+  opacity: 1;
+  transform: none;
+  transition-delay: 60ms;
+}
+
+.a1-zone-label::before {
+  content: "";
+  width: 30px;
+  height: 2px;
+  background: var(--theme-process);
+}
+
+.a1-questions {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 22px;
+}
+
+.a1-qcard {
+  min-height: 0;
+  padding: 24px 26px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.a1-state-three-questions-equal .a1-qcard,
+.a1-state-chain-and-contrast-settled .a1-qcard {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(120ms + var(--a1-i) * 200ms);
+}
+
+.a1-qhead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.a1-qidx {
+  font-size: 34px;
+  color: var(--theme-process);
+}
+
+.a1-qtag {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.18em;
+  color: var(--theme-warning);
+}
+
+.a1-qtext {
+  margin: auto 0;
+  font-family: var(--font-display-cn);
+  font-size: 31px;
+  line-height: 1.45;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+/* ── 上线状态牌（step 1 的主视觉） ─────────────────────── */
+
+.a1-boot {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 36px;
+  animation: a1-rise var(--dur-slow) var(--ease-soft) 200ms backwards;
+  transition:
+    opacity var(--dur-slow) var(--ease-soft),
+    transform var(--dur-slow) var(--ease-soft);
+}
+
+.a1-state-three-questions-equal .a1-boot,
+.a1-state-chain-and-contrast-settled .a1-boot {
+  opacity: 0;
+  transform: translateY(-20px);
+  pointer-events: none;
+}
+
+.a1-boot-mark {
+  position: relative;
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: var(--theme-process);
+  box-shadow: 0 0 0 12px var(--accent-soft);
+}
+
+.a1-boot-mark::after {
+  content: "";
+  position: absolute;
+  inset: -10px;
+  border-radius: 50%;
+  border: 2px solid var(--theme-process);
+  opacity: 0;
+  animation: a1-ring 1.8s var(--ease-soft) 500ms 1 backwards;
+}
+
+.a1-boot-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.a1-boot-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.18em;
+  color: var(--theme-warning);
+}
+
+.a1-boot-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 112px;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+}
+
+.a1-boot-sub {
+  margin: 0;
+  font-size: 31px;
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+/* ── 追问 → 运营链的收束线 ─────────────────────────────── */
+
+.a1-merge {
+  position: relative;
+  min-height: 0;
+}
+
+.a1-merge svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.a1-merge-path {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+  transition: stroke-dashoffset var(--dur-cinematic) var(--ease-quart);
+}
+
+.a1-state-chain-and-contrast-settled .a1-merge-path {
+  stroke-dashoffset: 0;
+  transition-delay: 320ms;
+}
+
+.a1-merge-dot {
+  fill: var(--theme-process);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-soft);
+}
+
+.a1-state-chain-and-contrast-settled .a1-merge-dot {
+  opacity: 1;
+  transition-delay: 900ms;
+}
+
+/* ── 四环节运营链 ─────────────────────────────────────── */
+
+.a1-chain {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  opacity: 0;
+  transform: translateY(20px);
+  transition:
+    opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.a1-state-chain-and-contrast-settled .a1-chain {
+  opacity: 1;
+  transform: none;
+  transition-delay: 420ms;
+}
+
+.a1-chain-track {
+  display: grid;
+  grid-template-columns: 246px minmax(0, 1fr) 246px minmax(0, 1fr) 246px minmax(0, 1fr) 246px;
+  align-items: center;
+  height: 160px;
+}
+
+.a1-chain-node {
+  height: 160px;
+  padding: 20px 24px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.a1-state-chain-and-contrast-settled .a1-chain-node {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(520ms + var(--a1-i) * 110ms);
+}
+
+.a1-chain-idx {
+  font-size: 26px;
+  color: var(--theme-process);
+}
+
+.a1-chain-name {
+  font-family: var(--font-display-cn);
+  font-size: 38px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.a1-chain-link {
+  position: relative;
+  height: 2px;
+  background: var(--theme-process);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 480ms var(--ease-quart);
+}
+
+.a1-state-chain-and-contrast-settled .a1-chain-link {
+  transform: scaleX(1);
+  transition-delay: 460ms;
+}
+
+.a1-chain-link::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: 50%;
+  margin-top: -5px;
+  border-left: 9px solid var(--theme-process);
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+
+.a1-chain-caption {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.14em;
+  color: var(--text-mute);
+}
+
+/* ── 右侧现场语境（持续元素） ─────────────────────────── */
+
+.a1-media {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  animation: a1-rise var(--dur-cinematic) var(--ease-soft) 220ms backwards;
+}
+
+.a1-media-frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.a1-media-frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.a1-media-tag {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  padding: 7px 13px;
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.16em;
+  line-height: 1;
+  color: var(--theme-structural);
+}
+
+.a1-media-cap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 16px;
+}
+
+.a1-media-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--theme-structural);
+}
+
+.a1-media-note {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.14em;
+  color: var(--text-mute);
+}
+
+/* ── 底部对照条（终态判断） ───────────────────────────── */
+
+.a1-contrast {
+  margin-top: 22px;
+  height: 112px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 2px minmax(0, 1fr);
+  align-items: stretch;
+  border: 3px solid var(--theme-structural);
+  border-radius: var(--r-card);
+  overflow: hidden;
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.a1-state-chain-and-contrast-settled .a1-contrast {
+  opacity: 1;
+  transform: none;
+  transition-delay: 820ms;
+}
+
+.a1-contrast-cell {
+  padding: 15px 30px 16px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.a1-contrast-cell--built {
+  background: var(--surface-3);
+}
+
+.a1-contrast-cell--run {
+  background: var(--theme-process-surface);
+}
+
+.a1-contrast-divider {
+  width: 0;
+  justify-self: center;
+  border-left: 2px dashed var(--theme-dashed-line);
+}
+
+.a1-contrast-kicker {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.a1-contrast-claim {
+  font-family: var(--font-display-cn);
+  font-size: 37px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--theme-structural);
+}
+
+.a1-contrast-cell--run .a1-contrast-claim {
+  color: var(--theme-process);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a1-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a1-ring {
+  from {
+    opacity: 0.45;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 0;
+    transform: scale(1.8);
+  }
+}

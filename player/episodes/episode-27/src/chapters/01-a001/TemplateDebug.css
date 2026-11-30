@@ -1,0 +1,702 @@
+/* template-debug · A001 · time-anchor-opening
+   mechanism: premise-to-question — 上一集的请求图纸退为底图，
+   任务以“接口调用 → 标识系统 · 数据模板 +1”落位，末拍把焦点交给问题行。
+   prefix: db- */
+
+.db-scene {
+  gap: 26px;
+}
+
+/* ── 标题：本集任务 ───────────────────────────────────── */
+
+.db-head {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.db-title {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-display-cn);
+  font-size: 58px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.db-title-line {
+  display: block;
+  animation: db-rise 560ms var(--ease-soft) backwards;
+}
+
+.db-title-line + .db-title-line {
+  animation-delay: 90ms;
+}
+
+.db-title em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.db-head-rule {
+  transform-origin: left center;
+  animation: db-grow 640ms var(--ease-soft) 220ms backwards;
+}
+
+/* ── 主区：左 = 图纸/任务板，右 = 调试准备场景图 ───────── */
+
+.db-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 600px;
+  gap: 52px;
+  align-items: stretch;
+  transition: opacity 480ms var(--ease-soft), transform 480ms var(--ease-soft);
+}
+
+.db-board {
+  position: relative;
+  min-width: 0;
+  overflow: hidden;
+  animation: db-rise 620ms var(--ease-soft) 120ms backwards;
+}
+
+.db-board::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--theme-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--theme-grid-line) 1px, transparent 1px);
+  background-size: 48px 48px, 48px 48px;
+  opacity: 0.8;
+  pointer-events: none;
+}
+
+/* 图纸标题栏：随状态从“上一集”切到“本期任务” */
+
+.db-board-bar {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 0 22px 0 26px;
+  background: var(--text);
+}
+
+.db-bar-slot {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 26px;
+}
+
+.db-bar-text {
+  position: absolute;
+  left: 0;
+  top: 0;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.18em;
+  white-space: nowrap;
+  color: var(--surface-2);
+  opacity: 0;
+  transition: opacity 280ms var(--ease-soft);
+}
+
+.db-bar-text.is-on {
+  opacity: 1;
+}
+
+.db-bar-stamp-slot {
+  position: relative;
+  flex: none;
+  width: 64px;
+  height: 28px;
+}
+
+.db-bar-stamp {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border: 2px solid var(--industrial-green-line);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-indent: 0.18em;
+  color: var(--industrial-green-line);
+  transform: rotate(-2.4deg);
+  opacity: 0;
+  transition: opacity 280ms var(--ease-soft);
+}
+
+.db-bar-stamp.is-on {
+  opacity: 1;
+}
+
+/* 两层叠放：图纸是持续底图，任务是后来的落位层 */
+
+.db-blueprint,
+.db-task {
+  position: absolute;
+  inset: 74px 36px 26px;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── 上一集图纸：五段请求结构 + 退为底图 ───────────────── */
+
+.db-blueprint {
+  gap: 14px;
+  opacity: 1;
+  transform: none;
+  transition: opacity 460ms var(--ease-soft), transform 560ms var(--ease-soft);
+}
+
+.db-scene[data-state="task-anchored"] .db-blueprint,
+.db-scene[data-state="question-dominant"] .db-blueprint {
+  opacity: 0.09;
+  transform: scale(0.985);
+}
+
+.db-bp-track {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  padding-top: 44px;
+}
+
+.db-bp-rail {
+  position: absolute;
+  top: 44px;
+  left: 10%;
+  right: 10%;
+  height: 0;
+  border-top: 2px dashed var(--text-2);
+  transform-origin: left center;
+}
+
+.db-bp-rail::after {
+  content: "";
+  position: absolute;
+  right: -2px;
+  top: -7px;
+  width: 12px;
+  height: 12px;
+  border-top: 2px solid var(--text-2);
+  border-right: 2px solid var(--text-2);
+  transform: rotate(45deg);
+}
+
+.db-bp-rail {
+  animation: db-draw 480ms var(--ease-soft) 200ms both;
+}
+
+.db-bp-station {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-width: 0;
+  opacity: 1;
+}
+
+.db-bp-station {
+  animation: db-fade-in 360ms var(--ease-soft) both;
+  animation-delay: calc(420ms + var(--db-i) * 80ms);
+}
+
+.db-bp-drop {
+  flex: none;
+  width: 2px;
+  height: 28px;
+  background: var(--rule);
+}
+
+.db-bp-frame {
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  max-height: 330px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 12px 18px;
+  background: var(--surface-2);
+  border: 2px solid var(--rule);
+  border-radius: 10px;
+}
+
+.db-bp-index {
+  align-self: flex-start;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.db-bp-glyph {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+}
+
+.db-glyph {
+  width: 96px;
+  height: 96px;
+  overflow: visible;
+}
+
+.db-glyph * {
+  fill: none;
+  stroke: var(--text);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.db-glyph path,
+.db-glyph circle,
+.db-glyph rect {
+  stroke-dasharray: 240;
+  stroke-dashoffset: 0;
+  animation: db-draw-stroke 620ms var(--ease-soft) both;
+  animation-delay: calc(620ms + var(--db-i) * 90ms);
+}
+
+.db-bp-label {
+  font-family: var(--font-display-cn);
+  font-size: 29px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  white-space: nowrap;
+  color: var(--text);
+}
+
+.db-bp-foot {
+  flex: none;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.db-bp-foot::before,
+.db-bp-foot::after {
+  content: "";
+  flex: 1;
+  height: 0;
+  border-top: 2px dashed var(--rule);
+}
+
+/* ── 任务层：接口调用 → 标识系统，数据模板 +1 落位 ─────── */
+
+.db-task {
+  justify-content: center;
+  gap: 24px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 420ms var(--ease-soft), transform 460ms var(--ease-soft);
+}
+
+.db-scene[data-state="task-anchored"] .db-task,
+.db-scene[data-state="question-dominant"] .db-task {
+  opacity: 1;
+  transform: none;
+  transition-delay: 80ms;
+}
+
+.db-task-line {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1.24;
+  color: var(--text);
+}
+
+.db-task-line em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.db-route {
+  margin-top: 18px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.db-call {
+  flex: none;
+  width: 220px;
+  padding: 18px 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: var(--text);
+  border-radius: 10px;
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+}
+
+.db-call-cap {
+  font-family: var(--font-display-cn);
+  font-size: 31px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--surface-2);
+}
+
+.db-call-sub {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.18em;
+  color: var(--surface-3);
+}
+
+.db-track {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 120px;
+}
+
+.db-track-line {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  right: 22px;
+  height: 0;
+  border-top: 2px dashed var(--text-2);
+  transform-origin: left center;
+}
+
+.db-track-head {
+  position: absolute;
+  right: 2px;
+  top: calc(50% - 8px);
+  width: 16px;
+  height: 16px;
+  border-top: 2px solid var(--text-2);
+  border-right: 2px solid var(--text-2);
+  transform: rotate(45deg);
+}
+
+.db-track-dot {
+  position: absolute;
+  top: calc(50% - 8px);
+  left: 0;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 5px var(--accent-soft);
+  opacity: 0;
+}
+
+.db-scene[data-state="task-anchored"] .db-track-line,
+.db-scene[data-state="question-dominant"] .db-track-line {
+  animation: db-draw 380ms var(--ease-soft) 280ms both;
+}
+
+.db-scene[data-state="task-anchored"] .db-track-dot,
+.db-scene[data-state="question-dominant"] .db-track-dot {
+  animation: db-travel 560ms var(--ease-soft) 760ms both;
+}
+
+.db-system {
+  flex: none;
+  width: 340px;
+  padding: 18px 22px 20px;
+  background: var(--surface-2);
+  border: 2px solid var(--text);
+  border-radius: 12px;
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+}
+
+.db-system-name {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  color: var(--text);
+}
+
+.db-slot {
+  position: relative;
+  margin-top: 10px;
+  padding: 7px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border: 2px dashed var(--rule);
+  border-radius: 8px;
+}
+
+.db-slot::after {
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border: 2px solid var(--accent);
+  border-radius: 8px;
+  opacity: 0;
+}
+
+.db-scene[data-state="task-anchored"] .db-slot::after,
+.db-scene[data-state="question-dominant"] .db-slot::after {
+  animation: db-fade-in 360ms var(--ease-soft) 1140ms both;
+}
+
+.db-slot-label {
+  font-family: var(--font-display-cn);
+  font-size: 23px;
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+.db-slot-plus {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--accent);
+  opacity: 0;
+  transform: scale(0.7);
+}
+
+.db-scene[data-state="task-anchored"] .db-slot-plus,
+.db-scene[data-state="question-dominant"] .db-slot-plus {
+  animation: db-plus 380ms var(--ease-overshoot) 1180ms both;
+}
+
+/* ── 场景图：调试准备 ────────────────────────────────── */
+
+.db-photo {
+  margin: 0;
+  align-self: center;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 3px solid var(--text);
+  border-radius: 12px;
+  box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+  animation: db-rise 620ms var(--ease-soft) 180ms backwards;
+}
+
+.db-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.db-photo-cap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 16px 11px;
+  border-top: 2px dashed var(--rule);
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.1em;
+  color: var(--text-2);
+}
+
+.db-photo-note {
+  color: var(--text-mute);
+}
+
+/* ── 问题行：前提退后，问题接管舞台 ───────────────────── */
+
+.db-question {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 16px 34px 16px 22px;
+  background: var(--surface-2);
+  border: 3px solid var(--text);
+  border-radius: 12px;
+  box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 460ms var(--ease-soft), transform 460ms var(--ease-soft);
+}
+
+.db-scene[data-state="question-dominant"] .db-question {
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
+}
+
+.db-q-mark {
+  flex: none;
+  width: 60px;
+  font-family: var(--font-display-en);
+  font-size: 86px;
+  font-weight: 700;
+  line-height: 1;
+  text-align: center;
+  color: var(--accent);
+}
+
+.db-q-text {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  font-family: var(--font-display-cn);
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1.26;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.db-q-line {
+  display: block;
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.db-scene[data-state="question-dominant"] .db-q-line {
+  animation: db-rise 460ms var(--ease-soft) both;
+}
+
+.db-scene[data-state="question-dominant"] .db-q-line:nth-child(1) {
+  animation-delay: 220ms;
+}
+
+.db-scene[data-state="question-dominant"] .db-q-line:nth-child(2) {
+  animation-delay: 320ms;
+}
+
+.db-q-text em {
+  position: relative;
+  font-style: normal;
+  color: var(--accent);
+}
+
+.db-q-text em::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -5px;
+  height: 0;
+  border-top: 3px dashed var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.db-scene[data-state="question-dominant"] .db-q-text em::after {
+  animation: db-grow 460ms var(--ease-soft) 780ms both;
+}
+
+.db-scene[data-state="question-dominant"] .db-main {
+  opacity: 0.52;
+  transform: translateY(-4px);
+}
+
+/* ── keyframes ───────────────────────────────────────── */
+
+@keyframes db-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes db-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes db-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes db-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes db-travel {
+  0% {
+    left: 0;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  86% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 16px);
+    opacity: 0;
+  }
+}
+
+@keyframes db-plus {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes db-draw-stroke {
+  from {
+    stroke-dashoffset: 240;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

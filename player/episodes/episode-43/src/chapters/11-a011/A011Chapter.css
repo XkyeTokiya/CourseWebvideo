@@ -1,0 +1,283 @@
+/* a011 · parallel-cards-with-takeaway
+   mechanism: parallel-with-sequence — 决策顺序条固定在上，两组问题卡等权累积，
+   最后由判断条收束“只用于组织判断”。
+   prefix: a11- */
+
+.a11-scene {
+  gap: 22px;
+}
+
+/* ── 页头 ─────────────────────────────────────────────── */
+
+.a11-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.a11-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.a11-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+/* ── 决策顺序条 ───────────────────────────────────────── */
+
+.a11-seq {
+  position: relative;
+  flex: none;
+  height: 132px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.a11-seq-half {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 12px 26px;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+}
+
+.a11-seq-step {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.a11-seq-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.a11-seq-result {
+  font-size: 25px;
+  color: var(--text-mute);
+}
+
+.a11-seq-arrow {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 44px;
+  height: 28px;
+  transform: translate(-50%, -50%);
+  overflow: visible;
+}
+
+.a11-seq-line,
+.a11-seq-head {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+
+/* ── 两组问题卡 ───────────────────────────────────────── */
+
+.a11-groups {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+}
+
+.a11-group {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.a11-group-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.a11-cards {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.a11-card {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  padding: 18px 30px;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  transition: border-color 300ms var(--ease-soft), background-color 300ms var(--ease-soft),
+    box-shadow 300ms var(--ease-soft);
+}
+
+.a11-card:not(.is-on) {
+  background: transparent;
+  border-style: dashed;
+  border-color: var(--theme-dashed-line);
+  box-shadow: none;
+}
+
+.a11-card-no {
+  flex: none;
+  font-size: 34px;
+  color: var(--theme-process);
+  transition: color 260ms var(--ease-soft);
+}
+
+.a11-card:not(.is-on) .a11-card-no {
+  color: var(--text-faint);
+  opacity: 0.55;
+}
+
+.a11-card-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1.28;
+  color: var(--text);
+  opacity: 0;
+}
+
+.a11-card.is-on .a11-card-text {
+  animation: a11-rise 420ms var(--ease-soft) both;
+  animation-delay: calc(120ms + var(--a11-i) * 110ms);
+}
+
+/* ── 判断条 ───────────────────────────────────────────── */
+
+.a11-take {
+  flex: none;
+  height: 102px;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 30px;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  border-left: 8px solid var(--theme-warning);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+}
+
+.a11-take.is-on {
+  opacity: 1;
+  transform: none;
+  transition-delay: 160ms;
+}
+
+.a11-take-mark {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  background: var(--theme-warning);
+}
+
+.a11-take-lead {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.a11-take-lead em {
+  font-style: normal;
+  font-weight: 900;
+  color: var(--theme-process);
+}
+
+.a11-take-note {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  color: var(--text-mute);
+}
+
+/* ── 第一拍进入顺序 ───────────────────────────────────── */
+
+.a11-phase-0 .a11-kicker {
+  animation: a11-rise 480ms var(--ease-soft) 40ms backwards;
+}
+
+.a11-phase-0 .a11-title {
+  animation: a11-rise 560ms var(--ease-soft) backwards;
+}
+
+.a11-phase-0 .a11-seq-half {
+  animation: a11-rise 520ms var(--ease-soft) both;
+}
+
+.a11-phase-0 .a11-seq-half:nth-of-type(1) {
+  animation-delay: 140ms;
+}
+
+.a11-phase-0 .a11-seq-half:nth-of-type(2) {
+  animation-delay: 280ms;
+}
+
+.a11-phase-0 .a11-seq-arrow {
+  animation: a11-fade 360ms var(--ease-soft) 460ms both;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a11-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a11-fade {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) translateX(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translate(-50%, -50%);
+  }
+}

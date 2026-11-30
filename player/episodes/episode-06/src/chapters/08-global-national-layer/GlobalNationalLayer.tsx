@@ -120,9 +120,6 @@ export default function GlobalNationalLayer({ step }: ChapterStepProps) {
 
           {/* 国家层带（下层）—— 拍 2 落位，未落位时为骨架占位 */}
           <section className="gn-band gn-band-national" aria-label="国家层带">
-            <span className="gn-band-ghost-tag" aria-hidden={f.national}>
-              层带 · 待落位
-            </span>
             <div className="gn-band-core" aria-hidden={!f.national}>
               <div className="gn-band-mark" style={{ "--gn-i": "0" } as CSSProperties}>
                 <RegionMark />
@@ -146,9 +143,6 @@ export default function GlobalNationalLayer({ step }: ChapterStepProps) {
 
         {/* 侧栏协同注记 —— 拍 3 落位，未落位时为骨架占位 */}
         <aside className="gn-note" aria-label="协同注记">
-          <span className="gn-note-ghost-tag" aria-hidden={f.note}>
-            协同注记 · 待落位
-          </span>
           <div className="gn-note-core" aria-hidden={!f.note}>
             <p className="gn-note-tag" style={{ "--gn-i": "0" } as CSSProperties}>
               它们解决的是

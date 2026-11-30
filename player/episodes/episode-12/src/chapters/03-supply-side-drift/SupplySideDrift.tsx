@@ -37,9 +37,7 @@ export default function SupplySideDrift({ step }: ChapterStepProps) {
             className="sd-attrib sd-attrib-1 card"
             aria-label="归因一：各家供应商的私有标识"
           >
-            <span className="sd-slot sd-slot-1" aria-hidden="true">
-              归因卡 · 待补
-            </span>
+            <span className="sd-slot sd-slot-1" aria-hidden="true" />
             <div className="sd-supply">
               <header className="sd-attrib-head">
                 <span className="sd-attrib-tag mono">归因 1</span>
@@ -73,9 +71,7 @@ export default function SupplySideDrift({ step }: ChapterStepProps) {
             className="sd-attrib sd-attrib-2 card"
             aria-label="归因二：流转失真与采集出错"
           >
-            <span className="sd-slot sd-slot-2" aria-hidden="true">
-              归因卡 · 待补
-            </span>
+            <span className="sd-slot sd-slot-2" aria-hidden="true" />
             <div className="sd-damage">
               <header className="sd-attrib-head">
                 <span className="sd-attrib-tag mono">归因 2</span>
@@ -134,9 +130,7 @@ export default function SupplySideDrift({ step }: ChapterStepProps) {
             className="sd-attrib sd-attrib-3 card"
             aria-label="归因三：一物多码与一码多物"
           >
-            <span className="sd-slot sd-slot-3" aria-hidden="true">
-              归因卡 · 待补
-            </span>
+            <span className="sd-slot sd-slot-3" aria-hidden="true" />
             <div className="sd-confuse">
               <header className="sd-attrib-head">
                 <span className="sd-attrib-tag mono">归因 3</span>
@@ -159,7 +153,7 @@ export default function SupplySideDrift({ step }: ChapterStepProps) {
                 </div>
               </section>
               <section className="sd-panel sd-panel-b">
-                <span className="sd-subslot" aria-hidden="true">另一半 · 待补</span>
+                <span className="sd-subslot" aria-hidden="true" />
                 <div className="sd-panel-b-inner">
                   <h3 className="sd-panel-title serif-cn">
                     <b>一码多物</b>：对象边界混乱

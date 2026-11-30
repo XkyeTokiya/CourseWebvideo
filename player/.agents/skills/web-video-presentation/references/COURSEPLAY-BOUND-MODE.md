@@ -40,7 +40,10 @@ Courseplay 的 A-page 是一个完整教学判断，不是一个口播瞬间。�
 - 顶层 `approved_text` 如已声明，必须能解析到批准稿文件；它用于整稿交叉核对，
   不替代各页 `nx`，也不构成进入本模式所需的第三种 schema。
 - A-page 顺序、视觉粗设页面顺序、口播语义与媒体资格保持一致。
-- 封面是独立场景，不计入正文 A-page 场景数。
+- 封面是独立场景，不计入正文 A-page 场景数。封面口播来自独立正式输入
+  `episodes/<id>/inputs/approved-cover-narration.txt`（可选）：存在的实例由
+  `pnpm cover:narration -- --episode <id>` 接入为 1 个口播 step，缺失的旧实例
+  保持静默 15 秒封面。封面口播不属于 A-page v6，不写入 `pages[].nx`。
 
 显式调用 handoff 时，按 [handoff v4 作者契约卡](../../../../docs/courseplay-handoff-v4-author-contract.md) 和 [canonical example](../../../../docs/examples/courseplay-handoff-v4/) 准备 script/outline；其中的固定 Markdown 语法只在调用 handoff 时生效。不调用 handoff 时，可直接提供清楚标明 A-page 和 Beat 的等价输入；纯排版差异本身不构成制作停止条件。
 
@@ -49,13 +52,13 @@ Courseplay 的 A-page 是一个完整教学判断，不是一个口播瞬间。�
 Courseplay-bound mode 是通用 outline 格式的增量约束，不是替代格式。除本文件
 新增的 scene / state 字段外，outline 仍必须包含：
 
-- 独立 `00-cover`、通用 metadata、总时长与章节摘要；
+- 独立 `00-cover`（有已发布封面口播时封面行写 `1 step · ~<T>s`，否则 `1 silent step · fixed 15s`）、通用 metadata、总时长与章节摘要；
 - 每章信息池及来源；
 - 末尾按章节整理的素材清单；
 - visual rough 中已有媒体需求的 ID、所属 A-page、媒体角色和就位状态。
 
-素材未就位时标记为待提供或 placeholder，不得省略。封面不进入正文
-A-page、base-scene 或 narration beat 统计。
+素材未就位时标记为待提供或 placeholder，不得省略。封面口播的正文和时长都不进入
+正文 A-page、base-scene、narration beat 或总时长统计。
 
 ## 场景绑定
 

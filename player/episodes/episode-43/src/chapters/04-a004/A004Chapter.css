@@ -1,0 +1,426 @@
+/* a004 · issue-cards-with-image
+   mechanism: cumulative-assembly — 定义与情境先建立，龙头理由、三项资格判断、
+   成立条件在固定结构中逐层组装；资格卡等权并列，最后由判断条收束。
+   prefix: a4- */
+
+.a4-scene {
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+/* ── 页头 ─────────────────────────────────────────────── */
+
+.a4-anchor {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  animation: a4-rise 520ms var(--ease-soft) backwards;
+}
+
+.a4-anchor-mark {
+  width: 10px;
+  height: 10px;
+  flex: none;
+}
+
+.a4-anchor-title {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  color: var(--text);
+}
+
+.a4-anchor-rule {
+  flex: 1;
+  height: 0;
+  border-top: 2px dashed var(--theme-dashed-line);
+}
+
+.a4-anchor-meta {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+}
+
+.a4-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.a4-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.a4-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+/* ── 第一行：定义 + 理由 + 情境图 ─────────────────────── */
+
+.a4-row1 {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 44px;
+  align-items: stretch;
+}
+
+.a4-context {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 26px;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  border-radius: var(--r-card);
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+}
+
+.a4-tag {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.14em;
+  color: var(--text-mute);
+}
+
+.a4-tag-green {
+  color: var(--theme-process);
+}
+
+.a4-def {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.a4-def-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.a4-def-text em {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+.a4-why {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 0;
+  padding-top: 12px;
+  border-top: 1px dashed var(--theme-dashed-line);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 420ms var(--ease-soft) 120ms, transform 420ms var(--ease-soft) 120ms;
+}
+
+.a4-why.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.a4-reason {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.a4-reason-mark {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  margin-top: 11px;
+  background: var(--theme-process);
+}
+
+.a4-reason p {
+  margin: 0;
+  font-size: 26px;
+  line-height: 1.42;
+  color: var(--text-2);
+}
+
+.a4-flow {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 0;
+}
+
+.a4-flow-node {
+  padding: 8px 14px;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  color: var(--text-mute);
+  border: 1px solid var(--rule);
+}
+
+.a4-flow-node.is-wide {
+  color: var(--theme-process);
+  border-color: var(--theme-process);
+  background: var(--theme-process-surface);
+}
+
+.a4-flow-arrow {
+  width: 120px;
+  height: 20px;
+  overflow: visible;
+}
+
+.a4-flow-arrow path {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 140;
+  stroke-dashoffset: 0;
+}
+
+.a4-why.is-on .a4-flow-arrow path {
+  animation: a4-draw 420ms var(--ease-soft) 380ms both;
+}
+
+.a4-media {
+  margin: 0;
+  align-self: center;
+  justify-self: center;
+  width: 640px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.a4-photo-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--theme-paper);
+  border: 3px solid var(--theme-structural);
+  box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+  animation: a4-media-in 620ms var(--ease-soft) 140ms backwards;
+}
+
+.a4-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.a4-photo-flag {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  padding: 5px 14px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.1em;
+  color: var(--theme-warning);
+  background: var(--theme-warning-surface);
+  border: 2px solid var(--theme-warning);
+}
+
+.a4-media-cap {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.02em;
+  color: var(--text-mute);
+}
+
+/* ── 第二行：三项资格判断（等权并列） ─────────────────── */
+
+.a4-criteria {
+  flex: none;
+  height: 172px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  opacity: 0;
+  transition: opacity 380ms var(--ease-soft);
+}
+
+.a4-criteria.is-on {
+  opacity: 1;
+}
+
+.a4-criteria-label {
+  margin: 0;
+  font-size: 23px;
+  color: var(--text-mute);
+}
+
+.a4-criteria-row {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+
+.a4-criteria-card {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 16px 22px;
+  background: var(--theme-paper);
+  border: 2px solid var(--rule);
+  border-radius: var(--r-card);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+  opacity: 0;
+}
+
+.a4-criteria.is-on .a4-criteria-card {
+  animation: a4-card-in 500ms var(--ease-overshoot) both;
+  animation-delay: calc(120ms + var(--a4-i) * 110ms);
+}
+
+.a4-criteria-no {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--theme-process);
+}
+
+.a4-criteria-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--text);
+}
+
+/* ── 第三行：成立条件判断条 ───────────────────────────── */
+
+.a4-take {
+  flex: none;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 10px 24px;
+  background: var(--theme-process-surface);
+  border: 2px solid var(--theme-process);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 440ms var(--ease-soft) 180ms, transform 440ms var(--ease-soft) 180ms;
+}
+
+.a4-take.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.a4-take-mark {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  background: var(--theme-process);
+}
+
+.a4-take-lead {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.a4-take-lead em {
+  font-style: normal;
+  color: var(--theme-process);
+  font-weight: 900;
+}
+
+.a4-take-arrow {
+  font-family: var(--font-display-en);
+  font-size: 30px;
+  color: var(--theme-process);
+}
+
+.a4-take-verdict {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--theme-process);
+}
+
+/* ── 进入顺序 ─────────────────────────────────────────── */
+
+.a4-scene[data-state="definition-context-set"] .a4-context {
+  animation: a4-rise 560ms var(--ease-soft) 60ms backwards;
+}
+
+.a4-why.is-on .a4-reason:nth-of-type(2) {
+  animation: a4-rise 420ms var(--ease-soft) 220ms backwards;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a4-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a4-media-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a4-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a4-draw {
+  from {
+    stroke-dashoffset: 140;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

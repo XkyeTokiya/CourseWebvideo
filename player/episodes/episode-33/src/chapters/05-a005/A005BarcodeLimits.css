@@ -1,0 +1,417 @@
+/* a005 · barcode-limits · layered-bands-with-side-notes
+   mechanism: banded-layering — 三道层带固定，每步只填充当前带；右侧侧注跟随当前层。
+   prefix: a5- */
+
+.a5-scene {
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+.a5-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 30px;
+  animation: a5-head-in 560ms var(--ease-soft) backwards;
+}
+
+.a5-kicker {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.a5-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 60px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+  white-space: nowrap;
+}
+
+.a5-title em {
+  position: relative;
+  font-style: normal;
+  color: var(--theme-structural);
+}
+
+.a5-title em::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 8px;
+  background: var(--theme-process);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: a5-rule-in 760ms var(--ease-expo) 500ms forwards;
+}
+
+.a5-head-tag {
+  flex: none;
+  padding: 9px 14px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.04em;
+  color: var(--theme-warning);
+  background: var(--theme-warning-surface);
+  border: 2px dashed var(--theme-warning);
+  animation: a5-head-in 560ms var(--ease-soft) 160ms backwards;
+}
+
+/* ── 主区：三道层带 + 侧注 ─────────────────────────────── */
+
+.a5-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 40px;
+}
+
+.a5-bands {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.a5-band {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  gap: 18px;
+  padding: 14px 18px;
+  background: var(--surface-3);
+  border: 2px dashed var(--theme-dashed-line);
+  transition: border-color 460ms var(--ease-soft), background 460ms var(--ease-soft);
+}
+
+.a5-band.is-on {
+  background: var(--surface-2);
+  border-style: solid;
+  border-color: var(--theme-structural);
+}
+
+.a5-band-head {
+  flex: none;
+  width: 130px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding-right: 16px;
+  border-right: 2px dashed var(--theme-dashed-line);
+}
+
+.a5-band-index {
+  font-size: 34px;
+  color: var(--theme-process);
+}
+
+.a5-band-label {
+  font-family: var(--font-mono);
+  font-size: 23px;
+  letter-spacing: 0.1em;
+  font-weight: 700;
+  color: var(--theme-structural);
+}
+
+.a5-band-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.a5-item.card {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--surface-2);
+}
+
+.a5-item-icon {
+  flex: none;
+  width: 42px;
+  height: 42px;
+  color: var(--theme-process);
+}
+
+.a5-icon {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.a5-icon-crack {
+  stroke: var(--theme-danger);
+  stroke-width: 2.6;
+}
+
+.a5-icon-slash {
+  stroke: var(--theme-danger);
+  stroke-width: 3;
+}
+
+.a5-item-title {
+  margin: 0;
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--theme-structural);
+}
+
+.a5-item-note {
+  margin: 3px 0 0;
+  font-size: 19px;
+  line-height: 1.3;
+  color: var(--text-2);
+}
+
+/* ── 第二带：适用条件 ──────────────────────────────────── */
+
+.a5-condition.card {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  background: var(--theme-process-surface);
+}
+
+.a5-fit-arrow {
+  flex: none;
+  align-self: center;
+  font-family: var(--font-mono);
+  font-size: 34px;
+  color: var(--theme-process);
+}
+
+.a5-fit-result {
+  flex: none;
+  width: 220px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+  padding: 12px 16px;
+  background: var(--theme-process-surface);
+  border: 2px solid var(--theme-process);
+}
+
+.a5-fit-kicker {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.12em;
+  color: var(--theme-process);
+}
+
+.a5-fit-result p {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+/* ── 第三带：反例 ──────────────────────────────────────── */
+
+.a5-overflow-visual {
+  position: relative;
+  flex: none;
+  width: 260px;
+  height: 100%;
+  min-height: 90px;
+}
+
+.a5-overflow-frame {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 8px;
+  height: 58px;
+  border: 2px dashed var(--theme-warning);
+  background: var(--theme-warning-surface);
+}
+
+.a5-overflow-block {
+  position: absolute;
+  left: 30px;
+  bottom: calc(54px + var(--a5-i) * 26px);
+  width: 180px;
+  height: 22px;
+  background: var(--theme-warning);
+  border: 2px solid var(--theme-structural);
+  opacity: 0.75;
+}
+
+.a5-band--overflow.is-on .a5-overflow-block {
+  animation: a5-block-in 480ms var(--ease-overshoot) calc(160ms + var(--a5-i) * 90ms) backwards;
+}
+
+.a5-overflow-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+}
+
+.a5-overflow-title {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.a5-overflow-note {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.35;
+  color: var(--theme-danger);
+}
+
+/* ── 侧注列 ────────────────────────────────────────────── */
+
+.a5-side {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.a5-side-label {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+}
+
+.a5-side-en {
+  font-size: 17px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.a5-note.card {
+  padding: 22px 22px 20px;
+  background: var(--theme-warning-surface);
+  border: 2px solid var(--theme-warning);
+  animation: a5-note-in 520ms var(--ease-soft) backwards;
+}
+
+.a5-note-index {
+  font-size: 44px;
+  color: var(--theme-warning);
+}
+
+.a5-note-title {
+  margin: 12px 0 0;
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.a5-note-text {
+  margin: 10px 0 0;
+  font-size: 22px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.a5-note-rule {
+  display: block;
+  margin-top: 18px;
+  border-top: 2px dashed var(--theme-warning);
+}
+
+.a5-side-spacer {
+  flex: 1;
+}
+
+/* ── 逐步填充 ──────────────────────────────────────────── */
+
+.a5-band:not(.is-on) .a5-band-body > * {
+  opacity: 0;
+}
+
+.a5-band.is-on .a5-item,
+.a5-band.is-on .a5-condition {
+  animation: a5-strip-in 480ms var(--ease-overshoot) calc(var(--a5-i) * 100ms) backwards;
+}
+
+.a5-band.is-on .a5-fit-result {
+  animation: a5-strip-in 480ms var(--ease-overshoot) 240ms backwards;
+}
+
+.a5-band.is-on .a5-overflow-copy {
+  animation: a5-strip-in 480ms var(--ease-soft) 260ms backwards;
+}
+
+/* ── keyframes ──────────────────────────────────────────── */
+
+@keyframes a5-head-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a5-rule-in {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes a5-strip-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a5-block-in {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 0.75;
+    transform: none;
+  }
+}
+
+@keyframes a5-note-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

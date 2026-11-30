@@ -1,0 +1,352 @@
+/* a003 · linear-steps-to-result — cumulative-assembly
+   全宽定义阶梯：编号 + 块名 + 定义句沿同一条垂线依次成立，末段双栏（分工 | 边界）
+   构图刻意区别于 a001/a002 的“媒体列 + 卡片导轨”：无图片、无卡片外框、无侧栏
+   prefix: a3- */
+
+.a3-scene {
+  gap: 22px;
+}
+
+/* ── 标题区 ─────────────────────────────────────────────── */
+
+.a3-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.a3-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 58px;
+  font-weight: 900;
+  color: var(--text);
+  animation: a3-rise 520ms var(--ease-soft) 40ms backwards;
+}
+
+.a3-title em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.a3-head-rule {
+  transform-origin: left center;
+  animation: a3-grow-x 660ms var(--ease-soft) 240ms backwards;
+}
+
+/* ── 定义阶梯：全宽，靠编号导轨建立先后 ──────────────────── */
+
+.a3-ladder {
+  flex: 1;
+  min-height: 0;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+  padding-left: 148px;
+}
+
+.a3-ladder::before {
+  content: "";
+  position: absolute;
+  left: 48px;
+  top: 26px;
+  bottom: 26px;
+  border-left: 3px dashed var(--rule);
+  transform-origin: top center;
+  animation: a3-grow-y 760ms var(--ease-soft) 120ms backwards;
+}
+
+.a3-def {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 30px;
+  padding: 44px 0;
+}
+
+.a3-def::before {
+  content: "";
+  position: absolute;
+  left: -92px;
+  top: 34px;
+  width: 19px;
+  height: 19px;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  background: var(--surface);
+}
+
+.a3-def-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.a3-abbr {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+}
+
+.a3-abbr-code {
+  font-family: var(--font-mono);
+  font-size: 64px;
+  font-weight: 900;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+}
+
+.a3-abbr-cn {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 800;
+  color: var(--text-2);
+}
+
+.a3-def-line {
+  margin: 0;
+  max-width: 1560px;
+  font-size: 46px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.a3-def-do .a3-def-line {
+  animation: a3-rise 540ms var(--ease-soft) 460ms backwards;
+}
+
+.a3-def-do .a3-abbr {
+  animation: a3-rise 480ms var(--ease-soft) 300ms backwards;
+}
+
+.a3-def-do::before {
+  animation: a3-dot 460ms var(--ease-overshoot) 200ms backwards;
+}
+
+/* 拍 2 才成立的 IDO 块：槽位自首拍预留，不推动上方内容 */
+
+.a3-def-ido {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 480ms var(--ease-soft), transform 480ms var(--ease-soft);
+}
+
+.a3-def-ido::before {
+  top: 34px;
+}
+
+.a3-def-ido.is-on {
+  opacity: 1;
+  transform: none;
+  transition-delay: 180ms;
+}
+
+.a3-def-ido::before {
+  opacity: 0;
+  transition: opacity 360ms var(--ease-soft);
+}
+
+.a3-def-ido.is-on::before {
+  opacity: 1;
+  transition-delay: 520ms;
+}
+
+/* 连接词：竖排小字，承载“进一步”而非箭头 */
+
+.a3-link {
+  position: relative;
+  height: 56px;
+  display: flex;
+  align-items: center;
+}
+
+.a3-link-rail {
+  position: absolute;
+  left: -58px;
+  top: 0;
+  bottom: 0;
+  border-left: 3px dashed var(--rule);
+}
+
+.a3-link-word {
+  margin-left: 4px;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  letter-spacing: 0.3em;
+  color: var(--text-mute);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 380ms var(--ease-soft), transform 380ms var(--ease-soft);
+}
+
+.a3-link.is-on .a3-link-word {
+  opacity: 1;
+  transform: none;
+  transition-delay: 60ms;
+}
+
+/* ── 末段：分工 | 边界，双栏无卡片框 ────────────────────── */
+
+.a3-terminal {
+  flex: none;
+  display: flex;
+  align-items: stretch;
+  gap: 46px;
+  min-height: 150px;
+  padding: 30px 40px 32px 34px;
+  border-left: 8px solid var(--rule);
+  background: var(--surface-3);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 460ms var(--ease-soft), transform 460ms var(--ease-soft);
+}
+
+.a3-terminal.is-on {
+  opacity: 1;
+  transform: none;
+  border-left-color: var(--accent);
+  transition-delay: 120ms;
+}
+
+.a3-part {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.a3-part-role {
+  flex: 1.18;
+}
+
+.a3-part-edge {
+  flex: 1;
+}
+
+.a3-part-tag {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.a3-part-tag-warning {
+  color: var(--theme-warning);
+}
+
+.a3-part-line {
+  margin: 0;
+  font-size: 36px;
+  line-height: 1.44;
+  color: var(--text);
+}
+
+.a3-part-line strong {
+  font-weight: 900;
+  color: var(--accent);
+}
+
+.a3-divider {
+  flex: none;
+  width: 0;
+  border-left: 2px dashed var(--rule);
+}
+
+.a3-edge-line {
+  margin: 0;
+  font-size: 34px;
+  line-height: 1.46;
+  color: var(--text-2);
+}
+
+/* 否定项：划线与降权，仅拍 4 出现 */
+
+.a3-reject {
+  position: relative;
+  color: var(--text-2);
+  white-space: nowrap;
+}
+
+.a3-reject::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: 54%;
+  height: 4px;
+  background: var(--theme-danger);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.a3-part-edge {
+  opacity: 0;
+  transition: opacity 420ms var(--ease-soft);
+}
+
+.a3-part-edge.is-on {
+  opacity: 1;
+  transition-delay: 120ms;
+}
+
+.a3-part-edge.is-on .a3-reject::after {
+  transform: none;
+  transition: transform 420ms var(--ease-soft);
+}
+
+.a3-part-edge.is-on .a3-reject[data-index="0"]::after {
+  transition-delay: 520ms;
+}
+
+.a3-part-edge.is-on .a3-reject[data-index="1"]::after {
+  transition-delay: 800ms;
+}
+
+/* ── keyframes ─────────────────────────────────────────── */
+
+@keyframes a3-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a3-dot {
+  from {
+    opacity: 0;
+    transform: scale(0.45);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a3-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes a3-grow-y {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: none;
+  }
+}

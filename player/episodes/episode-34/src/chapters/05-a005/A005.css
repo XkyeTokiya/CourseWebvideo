@@ -1,0 +1,271 @@
+/* a005 · parts-named · image-with-reading-notes
+   mechanism: persistent-media-reading — 教材图原图位持续在场，读图焦点沿三段注释迁移
+   prefix: cp- */
+
+.cp-scene {
+  justify-content: flex-start;
+  gap: 18px;
+}
+
+.cp-head {
+  animation: cp-head-in 600ms var(--ease-soft) 80ms backwards;
+}
+
+.cp-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 60px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+}
+
+/* ── 主区：教材图原图位 + 三段读图注释 ─────────────────── */
+
+.cp-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 860px minmax(0, 1fr);
+  gap: 46px;
+}
+
+.cp-media {
+  position: relative;
+  margin: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 3px dashed var(--theme-warning);
+  box-shadow: 9px 10px 0 var(--theme-offset-shadow);
+  animation: cp-media-in 720ms var(--ease-soft) 140ms backwards;
+}
+
+.cp-media-img {
+  display: block;
+  width: 100%;
+  flex: 1;
+  min-height: 0;
+  object-fit: cover;
+}
+
+.cp-media-flag {
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  padding: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  color: var(--theme-warning);
+  background: var(--theme-warning-surface);
+  border: 2px solid var(--theme-warning);
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+}
+
+.cp-media-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 22px;
+  background: var(--surface-2);
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+}
+
+.cp-media-note {
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.cp-media-sub {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.08em;
+  color: var(--theme-warning);
+}
+
+/* ── 右栏：垂直读图轨道 ───────────────────────────────── */
+
+.cp-rail {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 22px;
+}
+
+.cp-rail-line {
+  position: absolute;
+  left: 29px;
+  top: 8px;
+  bottom: 8px;
+  width: 2px;
+  background-image: repeating-linear-gradient(
+    180deg,
+    var(--theme-dashed-line) 0 9px,
+    transparent 9px 18px
+  );
+}
+
+.cp-rail-fill {
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 2px;
+  background: var(--theme-process);
+  transition: height 640ms var(--ease-soft);
+}
+
+.cp-note {
+  position: relative;
+  display: grid;
+  grid-template-columns: 60px minmax(0, 1fr);
+  gap: 22px;
+  align-items: start;
+  padding: 18px 22px 20px;
+  background: var(--surface-2);
+  border-left: 4px dashed var(--rule);
+  transition: opacity 560ms var(--ease-soft), filter 560ms var(--ease-soft),
+    border-color 560ms var(--ease-soft), transform 560ms var(--ease-soft);
+}
+
+.cp-note.is-dim {
+  opacity: 0.5;
+  filter: grayscale(0.35);
+}
+
+.cp-note.is-focus {
+  border-left: 6px solid var(--theme-process);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  transform: translateX(6px);
+}
+
+.cp-note-index {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--text-mute);
+  background: var(--surface-3);
+  border: 2px dashed var(--theme-dashed-line);
+  transition: color 520ms var(--ease-soft), background 520ms var(--ease-soft),
+    border-color 520ms var(--ease-soft);
+}
+
+.cp-note.is-revealed .cp-note-index {
+  color: var(--surface);
+  background: var(--theme-structural);
+  border-color: var(--theme-structural);
+}
+
+.cp-note.is-focus .cp-note-index {
+  background: var(--theme-process);
+  border-color: var(--theme-process);
+}
+
+.cp-note-copy {
+  display: grid;
+  min-width: 0;
+}
+
+.cp-note-name,
+.cp-note-text {
+  grid-area: 1 / 1;
+  margin: 0;
+  transition: opacity 460ms var(--ease-soft), transform 460ms var(--ease-soft);
+}
+
+.cp-note-name {
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.cp-note-text {
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.42;
+  color: var(--theme-structural);
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.cp-note.is-revealed .cp-note-name {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.cp-note.is-revealed .cp-note-text {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── 底部链路判断 ─────────────────────────────────────── */
+
+.cp-judgment {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 18px 30px;
+  background: var(--surface-2);
+  border-left: 8px solid var(--theme-process);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 600ms var(--ease-soft), transform 600ms var(--ease-soft);
+}
+
+.cp-judgment.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.cp-judgment-tag {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.cp-judgment-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--theme-structural);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes cp-head-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cp-media-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

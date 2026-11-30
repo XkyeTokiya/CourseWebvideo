@@ -1,0 +1,282 @@
+/* a004 · layered-bands-with-side-notes — cumulative-assembly
+   三条无边框横带（编号 + 要素名 + 角色 + 一问）在左侧依次成立，
+   右侧一栏竖向注记承载“先有身份 → 才谈得上寻址 → 才可能取得描述信息”的路径。
+   构图刻意区别于前两章：无图片、无卡片框、无“媒体列”
+   prefix: a4- */
+
+.a4-scene {
+  gap: 20px;
+}
+
+/* ── 标题区 ─────────────────────────────────────────────── */
+
+.a4-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.a4-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 58px;
+  font-weight: 900;
+  color: var(--text);
+  animation: a4-rise 520ms var(--ease-soft) 40ms backwards;
+}
+
+.a4-title em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+/* 结构陈述：先否掉“堆叠字段”，再给出三个要素（S016 逐字保留） */
+
+.a4-statement {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 0 6px;
+  font-size: 33px;
+  line-height: 1.5;
+  color: var(--text-2);
+  animation: a4-rise 520ms var(--ease-soft) 300ms backwards;
+}
+
+.a4-statement-no {
+  position: relative;
+  color: var(--text-mute);
+}
+
+.a4-statement-no::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 54%;
+  height: 4px;
+  background: var(--theme-danger);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: a4-strike 460ms var(--ease-soft) 900ms forwards;
+}
+
+.a4-statement strong {
+  font-weight: 900;
+  color: var(--text);
+}
+
+/* ── 主区：左横带 / 右竖注 ───────────────────────────────── */
+
+.a4-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 500px;
+  gap: 60px;
+  align-items: stretch;
+}
+
+.a4-bands {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0;
+}
+
+.a4-band {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 34px;
+  padding: 44px 8px 44px 0;
+  border-top: 2px dashed var(--rule);
+  animation: a4-rise 540ms var(--ease-soft) backwards;
+  animation-delay: calc(240ms + var(--a4-i) * 420ms);
+}
+
+.a4-band:last-child {
+  border-bottom: 2px dashed var(--rule);
+}
+
+.a4-band::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: a4-sweep 620ms var(--ease-soft) backwards;
+  animation-delay: calc(360ms + var(--a4-i) * 420ms);
+}
+
+.a4-band-no {
+  flex: none;
+  width: 84px;
+  font-family: var(--font-mono);
+  font-size: 34px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: var(--accent);
+}
+
+.a4-band-main {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 22px;
+}
+
+.a4-band-scene {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 54px;
+  font-weight: 900;
+  color: var(--text);
+}
+
+.a4-band-role {
+  margin: 0;
+  padding: 7px 18px;
+  border: 2px solid var(--rule);
+  border-radius: 6px;
+  font-family: var(--font-mono);
+  font-size: 25px;
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+}
+
+.a4-band-q {
+  margin: 0;
+  flex: none;
+  font-size: 42px;
+  font-weight: 800;
+  color: var(--text-2);
+}
+
+/* ── 右侧竖注：拍 2 才落位，槽位自首拍保留 ───────────────── */
+
+.a4-note {
+  min-height: 0;
+  padding: 34px 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  background: var(--surface-3);
+  border-top: 7px solid var(--accent);
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 460ms var(--ease-soft), transform 460ms var(--ease-soft);
+}
+
+.a4-note.is-on {
+  opacity: 1;
+  transform: none;
+  transition-delay: 140ms;
+}
+
+.a4-note-tag {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 23px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.a4-note-flow {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 10px;
+}
+
+.a4-note-phrase {
+  position: relative;
+  margin: 0;
+  padding-left: 40px;
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1.36;
+  color: var(--text);
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: opacity 380ms var(--ease-soft), transform 380ms var(--ease-soft);
+}
+
+.a4-note-phrase::before {
+  content: "";
+  position: absolute;
+  left: 6px;
+  top: 0.62em;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  border: 3px solid var(--accent);
+  background: var(--surface-3);
+}
+
+.a4-note-phrase + .a4-note-phrase::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: -0.5em;
+  height: 0.9em;
+  border-left: 2px dashed var(--rule);
+}
+
+.a4-note.is-on .a4-note-phrase {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(220ms + var(--a4-i) * 300ms);
+}
+
+.a4-note-foot {
+  margin: 0;
+  padding-top: 18px;
+  border-top: 2px dashed var(--rule);
+  font-size: 27px;
+  line-height: 1.45;
+  color: var(--text-2);
+  opacity: 0;
+  transition: opacity 420ms var(--ease-soft);
+}
+
+.a4-note.is-on .a4-note-foot {
+  opacity: 1;
+  transition-delay: 1200ms;
+}
+
+/* ── keyframes ─────────────────────────────────────────── */
+
+@keyframes a4-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a4-strike {
+  to {
+    transform: none;
+  }
+}
+
+@keyframes a4-sweep {
+  to {
+    transform: none;
+  }
+}

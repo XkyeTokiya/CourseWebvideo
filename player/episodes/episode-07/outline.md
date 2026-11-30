@@ -10,7 +10,7 @@
 > **Custom scenes**：0
 > **Narration beats**：25
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~14s）
 
 封面无口播，不进入正文 A-page、base-scene 或 narration beat 统计，也不进入本次口播单元绑定。
 

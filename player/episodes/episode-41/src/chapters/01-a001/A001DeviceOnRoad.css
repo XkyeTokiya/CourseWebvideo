@@ -1,0 +1,425 @@
+/* A001 · 设备与数据上路 — time-anchor-opening
+   mechanism: anchor-and-context — 现场图与上报链作为持续锚，两类问题并列浮现，
+   语境句再到两个角色收束；不画流程箭头。
+   prefix: dr- */
+
+.dr-scene {
+  justify-content: flex-start;
+  gap: 26px;
+}
+
+/* ── 顶部：标题 + 上报链锚点 ───────────────────────────── */
+
+.dr-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.dr-head-main {
+  min-width: 0;
+}
+
+.dr-kicker {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  color: var(--theme-process);
+}
+
+.dr-t0 {
+  font-size: 40px;
+  letter-spacing: 0;
+  color: var(--theme-process);
+}
+
+.dr-title {
+  margin: 12px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1.12;
+  color: var(--theme-structural);
+  letter-spacing: 0.01em;
+}
+
+.dr-title em {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+.dr-head-side {
+  flex: none;
+  padding-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: right;
+}
+
+.dr-head-tag {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  color: var(--text-2);
+}
+
+.dr-head-note {
+  margin: 0;
+  font-size: 21px;
+  color: var(--text-mute);
+}
+
+/* ── 主区：现场图 + 上报链 ─────────────────────────────── */
+
+.dr-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 620px 1fr;
+  gap: 44px;
+  align-items: center;
+  transition: opacity var(--dur-slow) var(--ease-soft);
+}
+
+.dr-phase-1 .dr-main,
+.dr-phase-2 .dr-main {
+  opacity: 0.7;
+}
+
+.dr-phase-3 .dr-main {
+  opacity: 0.52;
+}
+
+.dr-media {
+  margin: 0;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.dr-media-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.dr-media-caption {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.dr-media-badge {
+  flex: none;
+  padding: 4px 12px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  color: var(--theme-warning);
+  background: var(--theme-warning-surface);
+  border: 2px solid var(--theme-warning);
+}
+
+.dr-media-note {
+  font-size: 19px;
+  color: var(--text-mute);
+}
+
+.dr-chain {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.dr-chain-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dr-chain-kicker {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.dr-chain-sub {
+  margin: 0;
+  font-size: 22px;
+  color: var(--text-mute);
+}
+
+.dr-chain-track {
+  position: relative;
+  margin: 0;
+  padding: 42px 0 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.dr-chain-track::before {
+  content: "";
+  position: absolute;
+  left: 1.5%;
+  right: 1.5%;
+  top: 14px;
+  height: 0;
+  border-top: 2px dashed var(--theme-dashed-line);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: dr-line-grow 900ms var(--ease-expo) 240ms forwards;
+}
+
+.dr-chain-node {
+  position: relative;
+  z-index: 1;
+  padding: 20px 18px 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  animation: dr-node-in 520ms var(--ease-overshoot) backwards;
+  animation-delay: calc(120ms + var(--dr-i) * 140ms);
+}
+
+/* 轨道上的站点：竖线把卡片接到上报链上，圆点标记所在位置 */
+.dr-chain-node::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -28px;
+  width: 2px;
+  height: 28px;
+  background: var(--theme-dashed-line);
+}
+
+.dr-chain-node::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -35px;
+  width: 15px;
+  height: 15px;
+  margin-left: -7.5px;
+  box-sizing: border-box;
+  border-radius: 50%;
+  border: 3px solid var(--theme-structural);
+  background: var(--surface-2);
+}
+
+.dr-chain-node:first-child::after {
+  border-color: var(--theme-process);
+  background: var(--theme-process-surface);
+}
+
+.dr-chain-idx {
+  font-size: 27px;
+  color: var(--theme-process);
+}
+
+.dr-chain-name {
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--theme-structural);
+}
+
+.dr-chain-note {
+  font-size: 19px;
+  color: var(--text-mute);
+}
+
+/* ── 两条问题线 ───────────────────────────────────────── */
+
+.dr-questions {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity var(--dur-slow) var(--ease-soft),
+    transform var(--dur-slow) var(--ease-soft);
+}
+
+.dr-questions.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.dr-phase-3 .dr-questions.is-on {
+  opacity: 0.8;
+}
+
+.dr-question-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 24px;
+}
+
+.dr-question {
+  padding: 20px 28px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.dr-question--content .dr-question-kind {
+  border-color: var(--theme-warning);
+  color: var(--theme-warning);
+}
+
+.dr-question-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.dr-question-id {
+  font-family: var(--font-mono);
+  font-size: 23px;
+  letter-spacing: 0.12em;
+  color: var(--theme-process);
+}
+
+.dr-question-kind {
+  padding: 3px 12px;
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--theme-structural);
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+  opacity: 0;
+  transform: translateX(10px);
+  transition: opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-soft);
+}
+
+.dr-question.is-separated .dr-question-kind {
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
+}
+
+.dr-question-text {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--theme-structural);
+}
+
+.dr-questions-caption {
+  margin: 0;
+  text-align: center;
+  font-size: 20px;
+  letter-spacing: 0.06em;
+  color: var(--text-mute);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-soft);
+}
+
+.dr-questions-caption.is-on {
+  opacity: 1;
+  transition-delay: 240ms;
+}
+
+/* ── 底部：两个角色收束 ───────────────────────────────── */
+
+.dr-roles {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity var(--dur-slow) var(--ease-soft),
+    transform var(--dur-slow) var(--ease-soft);
+}
+
+.dr-roles.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.dr-roles-lead {
+  width: 330px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dr-roles-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.dr-roles-label {
+  margin: 0;
+  font-size: 21px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.dr-roles-row {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.dr-role {
+  padding: 16px 26px;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  background: var(--theme-process-surface);
+}
+
+.dr-role-id {
+  font-size: 34px;
+  color: var(--theme-process);
+}
+
+.dr-role-name {
+  font-size: 27px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes dr-node-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes dr-line-grow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

@@ -1,0 +1,192 @@
+/* a008 · mechanism-thesis
+   recipe: split-compare-with-thesis — 左侧机制链卡与右侧归属判断卡并置
+   mechanism: cumulative-assembly — 链路先完整成立，归属判断再由右卡压出
+   prefix: mh- */
+
+.mh-scene {
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+.mh-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mh-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 60px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--theme-structural);
+  animation: mh-rise 560ms var(--ease-soft) backwards;
+}
+
+.mh-lead {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 700;
+  color: var(--text-2);
+  animation: mh-rise 560ms var(--ease-soft) 80ms backwards;
+}
+
+.mh-split {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1020px 620px;
+  gap: 60px;
+}
+
+/* ── 机制链卡 ─────────────────────────────────────────── */
+
+.mh-chain {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 34px 40px;
+}
+
+.mh-label {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.24em;
+  color: var(--theme-process);
+}
+
+.mh-chain-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.mh-step {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 20px 26px;
+  background: var(--surface);
+  border: 2px solid var(--rule);
+  animation: mh-step-in 520ms var(--ease-soft) backwards;
+}
+
+.mh-step:nth-of-type(2) {
+  animation-delay: 120ms;
+}
+
+.mh-step:nth-of-type(3) {
+  animation-delay: 240ms;
+}
+
+.mh-tag {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.mh-step-text {
+  margin: 0;
+  font-size: 33px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.mh-link {
+  align-self: center;
+  padding: 6px 0;
+  font-family: var(--font-mono);
+  font-size: 26px;
+  color: var(--theme-process);
+}
+
+/* ── 归属判断卡 ───────────────────────────────────────── */
+
+.mh-thesis {
+  align-self: start;
+  height: 52%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 34px 38px;
+  background: var(--surface-3);
+  border-color: transparent;
+  box-shadow: none;
+  opacity: 0.6;
+  transition: opacity 620ms var(--ease-soft), height 700ms var(--ease-soft),
+    background 620ms var(--ease-soft), border-color 620ms var(--ease-soft),
+    box-shadow 620ms var(--ease-soft);
+}
+
+.mh-scene.is-settled .mh-thesis {
+  height: 100%;
+  background: var(--surface-2);
+  border-color: var(--rule);
+  box-shadow: var(--card-shadow);
+  opacity: 1;
+}
+
+.mh-thesis-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 20px;
+}
+
+.mh-thesis-main {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--theme-structural);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 520ms var(--ease-soft), transform 520ms var(--ease-soft);
+}
+
+.mh-thesis-sub {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--theme-process);
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 520ms var(--ease-soft) 140ms,
+    transform 520ms var(--ease-soft) 140ms;
+}
+
+.mh-scene.is-settled .mh-thesis-main,
+.mh-scene.is-settled .mh-thesis-sub {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes mh-rise {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes mh-step-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

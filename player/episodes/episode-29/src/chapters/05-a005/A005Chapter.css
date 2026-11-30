@@ -1,0 +1,249 @@
+/* 05-a005 · A005 image-with-reading-notes
+   mechanism: read-figure-then-layer — 教材图占位持续不动，右侧读图清单先落四项，
+   再补各管什么，最后由底部句把「并列」与「产品」区分开
+   prefix: a5- */
+
+.a5-scene {
+  gap: 24px;
+}
+
+.a5-head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.a5-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--theme-structural);
+  animation: a5-rise 540ms var(--ease-soft) backwards;
+}
+
+.a5-head-rule {
+  animation: a5-fade 520ms var(--ease-soft) 140ms backwards;
+}
+
+.a5-stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 640px;
+  gap: 56px;
+  align-items: center;
+}
+
+/* ── 教材图占位 ───────────────────────────────────────── */
+
+.a5-figure {
+  position: relative;
+  margin: 0;
+  align-self: center;
+  border: 3px solid var(--theme-structural);
+  box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+  background: var(--surface-2);
+  animation: a5-fade 660ms var(--ease-soft) 120ms backwards;
+}
+
+.a5-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.a5-figure-tag {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 10px 18px 11px;
+  background: var(--card-glass-bg);
+  border-top: 2px solid var(--theme-structural);
+}
+
+.a5-tag-label {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.14em;
+  color: var(--theme-warning);
+}
+
+.a5-tag-note {
+  font-size: 17px;
+  color: var(--text-faint);
+}
+
+/* ── 读图清单 ─────────────────────────────────────────── */
+
+.a5-read {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  min-width: 0;
+}
+
+.a5-exact {
+  margin: 0;
+  padding-left: 16px;
+  border-left: 3px solid var(--theme-process);
+  font-size: 23px;
+  line-height: 1.65;
+  color: var(--text-2);
+}
+
+.a5-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.a5-item {
+  display: grid;
+  grid-template-columns: 56px 1fr auto;
+  align-items: baseline;
+  gap: 16px;
+  padding: 16px 4px;
+  border-bottom: 2px dashed var(--theme-dashed-line);
+  animation: a5-row-in 520ms var(--ease-soft) backwards;
+}
+
+.a5-item:nth-child(1) {
+  border-top: 2px solid var(--theme-structural);
+  animation-delay: 200ms;
+}
+
+.a5-item:nth-child(2) {
+  animation-delay: 300ms;
+}
+
+.a5-item:nth-child(3) {
+  animation-delay: 400ms;
+}
+
+.a5-item:nth-child(4) {
+  animation-delay: 500ms;
+}
+
+.a5-idx {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.08em;
+  color: var(--text-mute);
+}
+
+.a5-name {
+  font-family: var(--font-display-cn);
+  font-size: 33px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--theme-structural);
+}
+
+.a5-duty {
+  font-family: var(--font-display-cn);
+  font-size: 25px;
+  font-weight: 700;
+  color: var(--theme-process);
+  opacity: 0;
+  transform: translateX(-8px);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+}
+
+.a5-list.is-layered .a5-duty {
+  opacity: 1;
+  transform: none;
+}
+
+.a5-list.is-layered .a5-item:nth-child(1) .a5-duty {
+  transition-delay: 120ms;
+}
+
+.a5-list.is-layered .a5-item:nth-child(2) .a5-duty {
+  transition-delay: 220ms;
+}
+
+.a5-list.is-layered .a5-item:nth-child(3) .a5-duty {
+  transition-delay: 320ms;
+}
+
+.a5-list.is-layered .a5-item:nth-child(4) .a5-duty {
+  transition-delay: 420ms;
+}
+
+/* ── 读图要点 ─────────────────────────────────────────── */
+
+.a5-boundary {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 14px;
+  border-top: 2px solid var(--theme-structural);
+  opacity: 0;
+  transition: opacity 560ms var(--ease-soft) 240ms;
+}
+
+.a5-boundary[aria-hidden="false"] {
+  opacity: 1;
+}
+
+.a5-boundary-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.a5-boundary-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 25px;
+  font-weight: 700;
+  line-height: 1.45;
+  text-wrap: balance;
+  color: var(--text);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a5-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a5-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes a5-row-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

@@ -1,0 +1,497 @@
+/* a007 · 查询从哪里开始
+   mechanism: ordered-progression — 客户侧三步轨道从解析推进到定位与取数，末端部署边界
+   prefix: a7- */
+
+.a7-scene {
+  gap: 18px;
+}
+
+/* ── 标题 ─────────────────────────────────────────────── */
+
+.a7-head {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 44px;
+}
+
+.a7-title-block {
+  min-width: 0;
+}
+
+.a7-kicker {
+  margin: 0 0 12px;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+  animation: a7-rise 560ms var(--ease-soft) 60ms both;
+}
+
+.a7-kicker-mark {
+  width: 54px;
+  height: 3px;
+  background: var(--theme-process);
+}
+
+.a7-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 60px;
+  line-height: 1.12;
+  font-weight: 900;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+  animation: a7-rise 680ms var(--ease-soft) 140ms both;
+}
+
+.a7-head-mark {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  border: 2px dashed var(--theme-process);
+  background: var(--theme-process-surface);
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  color: var(--theme-process);
+  animation: a7-rise 520ms var(--ease-overshoot) 300ms both;
+}
+
+.a7-head-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--theme-process);
+}
+
+/* ── 主区 ─────────────────────────────────────────────── */
+
+.a7-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.a7-track {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.a7-step {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 24px;
+  overflow: hidden;
+  border: 2px dashed var(--rule);
+  background: var(--surface-2);
+  opacity: 0.38;
+  transition: opacity 420ms var(--ease-soft), border-color 420ms var(--ease-soft),
+    box-shadow 420ms var(--ease-soft);
+  animation: a7-step-in 680ms var(--ease-soft) 220ms both;
+}
+
+.a7-step:nth-child(2) {
+  animation-delay: 320ms;
+}
+
+.a7-step:nth-child(3) {
+  animation-delay: 420ms;
+}
+
+.a7-step.is-active {
+  opacity: 1;
+  border: 2px solid var(--theme-structural);
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+}
+
+.a7-step.is-past {
+  opacity: 0.86;
+  border: 2px solid var(--theme-process);
+}
+
+.a7-step-watermark {
+  position: absolute;
+  right: 14px;
+  bottom: 10px;
+  z-index: 0;
+  font-family: var(--font-mono);
+  font-size: 120px;
+  line-height: 1;
+  font-weight: 900;
+  color: var(--rule);
+  opacity: 0.3;
+  pointer-events: none;
+}
+
+.a7-step-head {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.a7-step-idx {
+  font-size: 28px;
+  color: var(--theme-process);
+}
+
+.a7-step-kicker {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+}
+
+.a7-step-title {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  line-height: 1.18;
+  font-weight: 900;
+  letter-spacing: -0.015em;
+  color: var(--theme-structural);
+}
+
+.a7-step-body {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-size: 19px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+.a7-visual {
+  position: relative;
+  z-index: 1;
+  flex: 1;
+  min-height: 0;
+  margin-top: auto;
+  padding-top: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-top: 2px dashed var(--rule);
+  opacity: 0.22;
+  transition: opacity 460ms var(--ease-soft);
+}
+
+.a7-step.is-active .a7-visual,
+.a7-step.is-past .a7-visual {
+  opacity: 1;
+}
+
+/* ── 01 解析 ─────────────────────────────────────────── */
+
+.a7-parse-visual,
+.a7-shift-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  width: 100%;
+}
+
+.a7-token {
+  position: relative;
+  width: 200px;
+  min-height: 150px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  border: 2px solid var(--theme-structural);
+  background: var(--surface);
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+}
+
+.a7-token-kicker {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--theme-process);
+}
+
+.a7-token-line {
+  width: 64%;
+  height: 8px;
+  background: var(--rule);
+}
+
+.a7-token-line.is-wide {
+  width: 86%;
+}
+
+.a7-token-mark {
+  margin-top: auto;
+  align-self: flex-end;
+  padding: 4px 9px;
+  background: var(--theme-process);
+  color: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.a7-vis-arrow {
+  font-family: var(--font-display-en);
+  font-size: 40px;
+  line-height: 1;
+  color: var(--theme-process);
+}
+
+.a7-data-panel {
+  width: 180px;
+  min-height: 118px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: 2px dashed var(--theme-process);
+  background: var(--theme-process-surface);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--theme-process);
+}
+
+.a7-data-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--theme-process);
+}
+
+/* ── 02 查询方式变化 ──────────────────────────────────── */
+
+.a7-shift-from,
+.a7-shift-to {
+  position: relative;
+  width: 200px;
+  min-height: 150px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  border: 2px solid var(--rule);
+  background: var(--surface-3);
+}
+
+.a7-shift-to {
+  border-color: var(--theme-process);
+  background: var(--theme-process-surface);
+}
+
+.a7-shift-label {
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--theme-structural);
+}
+
+.a7-shift-from .a7-shift-label {
+  color: var(--text-2);
+}
+
+.a7-fake-value {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.a7-strike {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 50%;
+  height: 0;
+  border-top: 3px solid var(--theme-danger);
+  transform: rotate(-10deg);
+}
+
+.a7-target {
+  position: relative;
+  width: 46px;
+  height: 46px;
+  border: 3px solid var(--theme-process);
+  border-radius: 50%;
+  background: var(--surface);
+}
+
+.a7-target::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border-radius: 50%;
+  background: var(--theme-process);
+}
+
+/* ── 03 方案路径 ──────────────────────────────────────── */
+
+.a7-path-visual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  width: 100%;
+}
+
+.a7-path-node {
+  padding: 12px 12px;
+  border: 2px solid var(--theme-structural);
+  background: var(--surface);
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--theme-structural);
+  text-align: center;
+}
+
+.a7-path-node.is-app {
+  border-color: var(--theme-process);
+  background: var(--theme-process-surface);
+  color: var(--theme-process);
+}
+
+.a7-path-node.is-data {
+  border-style: dashed;
+  border-color: var(--theme-process);
+  color: var(--theme-process);
+}
+
+.a7-path-link {
+  font-family: var(--font-display-en);
+  font-size: 24px;
+  color: var(--theme-process);
+}
+
+/* ── 部署边界 ─────────────────────────────────────────── */
+
+.a7-boundary {
+  flex: none;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 14px 24px;
+  border: 2px dashed var(--rule);
+  background: transparent;
+}
+
+.a7-boundary.is-final {
+  border: 2px solid var(--theme-warning);
+  background: var(--theme-warning-surface);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  animation: a7-boundary-in 520ms var(--ease-soft) both;
+}
+
+.a7-boundary-label {
+  flex: none;
+  padding: 7px 13px;
+  background: var(--theme-warning);
+  color: var(--surface-2);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+}
+
+.a7-boundary-label.is-pending {
+  background: var(--surface-3);
+  border: 2px dashed var(--rule);
+  color: var(--text-mute);
+}
+
+.a7-boundary-exact {
+  margin: 0;
+  min-width: 0;
+  font-size: 26px;
+  line-height: 1.3;
+  font-weight: 800;
+  color: var(--theme-structural);
+}
+
+.a7-boundary-note {
+  flex: none;
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  color: var(--text-2);
+}
+
+.a7-boundary-pending {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+
+.a7-boundary-pending-text {
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--text-2);
+}
+
+.a7-boundary-pending-dots {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  letter-spacing: 0.2em;
+  color: var(--rule);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a7-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a7-step-in {
+  from {
+    transform: translateY(14px);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes a7-boundary-in {
+  from {
+    opacity: 0.5;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

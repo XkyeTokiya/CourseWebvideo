@@ -141,7 +141,7 @@ export default function A008ControlShift({ step }: ChapterStepProps) {
           </p>
           <p className="cs-thesis-src">
             <span className="cs-src-tag">来源限定</span>
-            上述结果均为教材所述案例结果
+            上述结果均为案例结果
           </p>
         </div>
       </section>

@@ -1,0 +1,376 @@
+/* chapter 01-a001 · entry-gap
+   recipe: issue-cards-with-image — 现场媒体与“只有入口”的前提在左，
+   三项能力卡在右；问题拍收束为居中判断。
+   mechanism: premise-to-question — 前提与能力组保留并弱化，问题成为唯一焦点
+   prefix: eg- */
+
+.eg-scene {
+  justify-content: flex-start;
+}
+
+/* ── 主网格：现场 / 能力组 ─────────────────────────────── */
+
+.eg-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 820px 1fr;
+  gap: 76px;
+  align-items: center;
+  transition: opacity 720ms var(--ease-soft), filter 720ms var(--ease-soft);
+}
+
+.eg-side {
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+  min-width: 0;
+  animation: eg-rise 720ms var(--ease-soft) 80ms backwards;
+}
+
+.eg-media {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.eg-media img {
+  width: 100%;
+  height: auto;
+  border: 3px solid var(--theme-structural);
+  background: var(--surface-3);
+  box-shadow: 10px 12px 0 var(--theme-offset-shadow);
+}
+
+.eg-media figcaption {
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.04em;
+  color: var(--text-faint);
+}
+
+/* ── 现状前提：只有注册入口 ─────────────────────────────── */
+
+.eg-premise {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 20px 26px;
+}
+
+.eg-premise-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.18em;
+  color: var(--text-faint);
+}
+
+.eg-premise-main {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.eg-premise-stamp {
+  margin-left: auto;
+  flex: none;
+  padding: 6px 16px 8px;
+  border: 3px solid var(--theme-warning);
+  background: var(--theme-warning-surface);
+  color: var(--theme-warning);
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  transform: rotate(-4deg);
+  transition: opacity 560ms var(--ease-soft);
+}
+
+.eg-scene.is-chained .eg-premise-stamp {
+  opacity: 0.4;
+}
+
+/* ── 能力组标题 ───────────────────────────────────────── */
+
+.eg-content {
+  display: flex;
+  flex-direction: column;
+  gap: 42px;
+  min-width: 0;
+  animation: eg-rise 720ms var(--ease-soft) 180ms backwards;
+}
+
+.eg-head {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.eg-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.eg-title {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  font-family: var(--font-display-cn);
+  font-size: 68px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--theme-structural);
+  animation: eg-rise 640ms var(--ease-soft) 220ms backwards;
+}
+
+.eg-title i {
+  font-style: normal;
+  font-family: var(--font-mono);
+  font-size: 38px;
+  color: var(--theme-process);
+}
+
+/* ── 三项能力：ghost 槽 → 能力卡级联 ───────────────────── */
+
+.eg-chain-wrap {
+  position: relative;
+}
+
+.eg-chain {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 30px;
+}
+
+.eg-item {
+  position: relative;
+}
+
+.eg-link {
+  position: absolute;
+  left: 56px;
+  top: -30px;
+  width: 2px;
+  height: 30px;
+  background-image: linear-gradient(
+    to bottom,
+    var(--theme-dashed-line) 0 8px,
+    transparent 8px 14px
+  );
+  background-size: 2px 14px;
+  background-repeat: repeat-y;
+}
+
+.eg-item:first-child .eg-link {
+  display: none;
+}
+
+.eg-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--theme-process);
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform 460ms var(--ease-soft);
+}
+
+.eg-scene.is-chained .eg-link::after {
+  transform: scaleY(1);
+  transition-delay: calc(240ms + var(--eg-i) * 140ms);
+}
+
+.eg-slot {
+  position: relative;
+  height: 158px;
+}
+
+.eg-ghost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 0 34px;
+  border: 3px dashed var(--theme-dashed-line);
+  background: var(--surface-3);
+  transition: opacity 360ms var(--ease-soft);
+}
+
+.eg-ghost-plus {
+  font-family: var(--font-mono);
+  font-size: 50px;
+  line-height: 1;
+  color: var(--text-faint);
+  opacity: 0.5;
+}
+
+.eg-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 24px 32px;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 440ms var(--ease-soft), transform 440ms var(--ease-soft);
+}
+
+.eg-scene.is-chained .eg-ghost {
+  opacity: 0;
+}
+
+.eg-scene.is-chained .eg-card {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(120ms + var(--eg-i) * 140ms);
+}
+
+.eg-card-idx {
+  flex: none;
+  width: 76px;
+  font-size: 50px;
+  line-height: 1;
+  color: var(--theme-process);
+}
+
+.eg-card-copy {
+  min-width: 0;
+}
+
+.eg-card-name {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--theme-structural);
+}
+
+.eg-card-desc {
+  margin: 8px 0 0;
+  font-size: 28px;
+  line-height: 1.35;
+  color: var(--text-2);
+}
+
+/* ── 能力组括号：三项合成一个能力面（R002 包含关系） ───── */
+
+.eg-bracket {
+  position: absolute;
+  top: 0;
+  right: -44px;
+  width: 48px;
+  height: 100%;
+  overflow: visible;
+}
+
+.eg-bracket path {
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 4;
+  stroke-linecap: square;
+  stroke-dasharray: 700;
+  stroke-dashoffset: 700;
+  transition: stroke-dashoffset 900ms var(--ease-soft);
+}
+
+.eg-scene.is-chained .eg-bracket path {
+  stroke-dashoffset: 0;
+  transition-delay: 560ms;
+}
+
+/* ── 问题拍：能力靠什么组织起来 ─────────────────────────── */
+
+.eg-question {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 90px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 640ms var(--ease-soft);
+}
+
+.eg-question-plate {
+  display: flex;
+  align-items: center;
+  gap: 44px;
+  width: 1360px;
+  padding: 54px 64px;
+  background: var(--surface-2);
+  border: 4px solid var(--theme-structural);
+  box-shadow: 16px 18px 0 var(--theme-offset-shadow);
+  transform: translateY(26px);
+  transition: transform 640ms var(--ease-soft);
+}
+
+.eg-scene.is-question .eg-main {
+  opacity: 0.2;
+  filter: grayscale(0.4);
+}
+
+.eg-scene.is-question .eg-question {
+  opacity: 1;
+  transition-delay: 120ms;
+}
+
+.eg-scene.is-question .eg-question-plate {
+  transform: none;
+}
+
+.eg-question-mark {
+  flex: none;
+  width: 170px;
+  font-size: 180px;
+  line-height: 0.75;
+  text-align: center;
+  color: var(--theme-process);
+}
+
+.eg-question-copy {
+  min-width: 0;
+}
+
+.eg-question-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 74px;
+  font-weight: 900;
+  line-height: 1.16;
+  color: var(--theme-structural);
+}
+
+.eg-question-sub {
+  margin: 16px 0 0;
+  font-size: 30px;
+  color: var(--text-2);
+}
+
+/* ── keyframes ───────────────────────────────────────── */
+
+@keyframes eg-rise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

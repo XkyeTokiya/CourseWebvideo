@@ -1,0 +1,217 @@
+/* a007 · smartcard-defined → applications-enumerated → acronyms-expanded
+   mechanism: parallel-card-reading — 四张自足卡片按阅读顺序补入，已出现卡片保持可辨
+   prefix: sc- */
+
+.sc-scene {
+  gap: 22px;
+}
+
+.sc-header {
+  padding-bottom: 14px;
+  border-bottom: 2px dashed var(--rule);
+  animation: sc-rise 600ms var(--ease-quart) 80ms backwards;
+}
+
+.sc-kicker {
+  margin: 0 0 6px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.sc-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 1.14;
+  color: var(--theme-structural);
+}
+
+.sc-row {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.sc-card {
+  position: relative;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 26px 26px 30px;
+  overflow: hidden;
+  background: var(--theme-paper);
+  border: 2px solid var(--rule);
+  opacity: 0.32;
+  transition: opacity 520ms var(--ease-soft), border-color 520ms var(--ease-soft),
+    box-shadow 520ms var(--ease-soft);
+}
+
+.sc-card.is-on {
+  opacity: 1;
+  border-color: var(--theme-structural);
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+  animation: sc-card-in 620ms var(--ease-quart) backwards;
+  animation-delay: calc(120ms + var(--sc-i) * 40ms);
+}
+
+.sc-card-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.sc-card-no {
+  font-size: 28px;
+  color: var(--theme-process);
+}
+
+.sc-card-label {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+}
+
+.sc-glyph {
+  position: absolute;
+  right: 16px;
+  top: 132px;
+  width: 130px;
+  height: 130px;
+  opacity: 0.10;
+}
+
+.sc-stroke {
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 2.2;
+}
+
+.sc-accent {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 2.6;
+}
+
+.sc-card-name {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1.32;
+  color: var(--theme-structural);
+}
+
+.sc-card-body {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.sc-card-body li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 22px;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+.sc-card-body li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 12px;
+  width: 8px;
+  height: 2px;
+  background: var(--theme-process);
+}
+
+.sc-card-summary {
+  margin: auto 0 0;
+  padding: 14px 18px;
+  font-size: 23px;
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--theme-structural);
+  background: var(--theme-process-surface);
+  border-left: 6px solid var(--theme-process);
+}
+
+.sc-card-footer {
+  margin: 0;
+  padding-top: 12px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  line-height: 1.5;
+  letter-spacing: 0.04em;
+  color: var(--theme-process);
+  border-top: 2px dashed var(--rule);
+}
+
+.sc-card-rule {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 8px;
+  background: var(--theme-process);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 200ms var(--ease-soft);
+}
+
+.sc-card.is-on .sc-card-rule {
+  transform: scaleX(1);
+  transition: transform 720ms var(--ease-quart) 320ms;
+}
+
+.sc-card.is-ghost {
+  border-style: dashed;
+  box-shadow: none;
+  background: transparent;
+}
+
+.sc-card.is-ghost .sc-card-name,
+.sc-card.is-ghost .sc-card-body,
+.sc-card.is-ghost .sc-card-summary,
+.sc-card.is-ghost .sc-card-footer {
+  opacity: 0;
+}
+
+.sc-card.is-ghost .sc-card-no,
+.sc-card.is-ghost .sc-card-label,
+.sc-card.is-ghost .sc-glyph {
+  opacity: 0.38;
+}
+
+/* ── keyframes ─────────────────────────────────────────── */
+
+@keyframes sc-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sc-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

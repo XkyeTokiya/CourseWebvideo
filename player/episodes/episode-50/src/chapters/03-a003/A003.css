@@ -1,0 +1,294 @@
+/* A003 · 两个前置条件
+   prefix: cdc- (condition convergence)
+   mechanism: paired-conditions-converge — 左右条件栏并列展开，
+   两个未决问题向下汇合，底部论点条承接同一路径判断。 */
+
+.cdc-scene {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow: hidden;
+}
+
+/* ── 标题 ─────────────────────────────────────────────── */
+
+.cdc-kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+  animation: cdc-rise 600ms var(--ease-soft) 80ms backwards;
+}
+
+.cdc-kicker-mark {
+  width: 14px;
+  height: 14px;
+  background: var(--theme-process);
+  box-shadow: 4px 4px 0 var(--theme-offset-shadow);
+}
+
+.cdc-title {
+  margin: 14px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 84px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+  animation: cdc-rise 680ms var(--ease-soft) 140ms backwards;
+}
+
+.cdc-title em {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+/* ── 两栏条件 ─────────────────────────────────────────── */
+
+.cdc-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cdc-cols {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 48px;
+}
+
+.cdc-col {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  padding: 22px 28px;
+  overflow: hidden;
+  animation: cdc-col-in 640ms var(--ease-overshoot) backwards;
+  transition:
+    opacity 600ms var(--ease-soft),
+    filter 600ms var(--ease-soft);
+}
+
+.cdc-col[data-c="stock"] {
+  animation-delay: 240ms;
+}
+
+.cdc-col[data-c="handover"] {
+  animation-delay: 380ms;
+}
+
+.cdc-col::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  width: 10px;
+  background: var(--theme-process);
+}
+
+.cdc-col-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.cdc-badge {
+  font-size: 38px;
+  line-height: 1;
+  color: var(--theme-process);
+}
+
+
+.cdc-col-name {
+  margin: 12px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--theme-structural);
+}
+
+.cdc-question {
+  max-width: 94%;
+  margin: 12px 0 0;
+  font-size: 31px;
+  font-weight: 700;
+  line-height: 1.42;
+  color: var(--text-2);
+}
+
+.cdc-probe {
+  flex: 1;
+  align-self: center;
+  width: 0;
+  min-height: 12px;
+  margin: 8px 0;
+  border-left: 2px dashed var(--rule);
+}
+
+.cdc-node {
+  align-self: center;
+  display: grid;
+  place-items: center;
+  width: 82px;
+  height: 82px;
+  font-family: var(--font-mono);
+  font-size: 50px;
+  font-weight: 900;
+  color: var(--theme-process);
+  background: var(--theme-paper);
+  border: 2px dashed var(--theme-process);
+  border-radius: 50%;
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+}
+
+/* ── 汇合桥与论点条 ───────────────────────────────────── */
+
+.cdc-bridge {
+  flex: 0 0 54px;
+  min-height: 0;
+}
+
+.cdc-bridge svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.cdc-flow {
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 700ms var(--ease-soft);
+}
+
+.cdc-flow.is-left {
+  transition-delay: 80ms;
+}
+
+.cdc-flow.is-right {
+  transition-delay: 180ms;
+}
+
+.cdc-flow-node {
+  fill: var(--theme-process);
+  opacity: 0;
+  transition: opacity 360ms var(--ease-soft) 720ms;
+}
+
+.cdc-scene.is-converged .cdc-flow {
+  stroke-dashoffset: 0;
+}
+
+.cdc-scene.is-converged .cdc-flow-node {
+  opacity: 1;
+}
+
+.cdc-thesis {
+  position: relative;
+  flex: 0 0 auto;
+  display: flex;
+  gap: 24px;
+  max-height: 0;
+  padding: 0 32px;
+  overflow: hidden;
+  opacity: 0;
+  background: var(--surface-2);
+  transition:
+    max-height 600ms var(--ease-soft),
+    opacity 600ms var(--ease-soft),
+    padding 600ms var(--ease-soft);
+}
+
+.cdc-scene.is-converged .cdc-thesis {
+  max-height: 190px;
+  padding: 22px 32px;
+  opacity: 1;
+}
+
+.cdc-thesis-mark {
+  flex: 0 0 10px;
+  align-self: stretch;
+  background: var(--theme-process);
+}
+
+.cdc-thesis-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.cdc-thesis-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.cdc-thesis-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 900;
+  line-height: 1.38;
+  color: var(--theme-structural);
+}
+
+.cdc-thesis-text em {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+/* ── 汇合态的层级变化 ─────────────────────────────────── */
+
+.cdc-scene.is-converged .cdc-col {
+  opacity: 0.55;
+  filter: saturate(0.72);
+}
+
+.cdc-scene.is-converged .cdc-node {
+  opacity: 0.72;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes cdc-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes cdc-col-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

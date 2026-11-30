@@ -1,0 +1,286 @@
+/* a014 · A014 time-anchor-opening
+   mechanism: anchor-and-recap — 开场场景回扣，分工带按层回看，末端以规律追问收束
+   prefix: a14- */
+
+.a14-scene {
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.a14-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.a14-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--theme-warning);
+  animation: a14-fade-in 460ms var(--ease-soft) backwards;
+}
+
+.a14-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 1.08;
+  color: var(--theme-structural);
+  animation: a14-title-in 540ms var(--ease-soft) 90ms backwards;
+}
+
+.a14-title em {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+.a14-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 820px minmax(0, 1fr);
+  gap: 40px;
+}
+
+.a14-media {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+}
+
+.a14-frame {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 3px solid var(--theme-structural);
+  background: var(--theme-cool-surface);
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+  animation: a14-fade-in 620ms var(--ease-soft) 160ms backwards;
+}
+
+.a14-photo {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.a14-frame-tag,
+.a14-frame-cap {
+  position: absolute;
+  padding: 5px 13px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+}
+
+.a14-frame-tag {
+  top: 16px;
+  left: 16px;
+  color: var(--theme-structural);
+}
+
+.a14-frame-cap {
+  bottom: 16px;
+  left: 16px;
+  color: var(--text-mute);
+  border-color: var(--rule);
+  font-size: 20px;
+}
+
+.a14-startline {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 20px;
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+}
+
+.a14-startline-tag {
+  flex: none;
+  padding: 3px 12px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  color: var(--theme-process);
+  border: 2px solid var(--theme-process);
+}
+
+.a14-startline-text {
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.35;
+  color: var(--theme-structural);
+}
+
+.a14-startline-text em {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+/* ── 右侧：按层回顾 + 规律追问 ────────────────────────── */
+
+.a14-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.a14-ghost {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  border: 3px dashed var(--rule);
+  animation: a14-fade-in 520ms var(--ease-soft) 240ms backwards;
+}
+
+.a14-ghost-tag {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  color: var(--theme-warning);
+}
+
+.a14-ghost-text {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  letter-spacing: 0.16em;
+  color: var(--text-faint);
+}
+
+.a14-ghost-question {
+  margin-top: 10px;
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--text-2);
+}
+
+.a14-division {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.a14-division-item {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 20px;
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+  animation: a14-row-in 420ms var(--ease-soft) backwards;
+}
+
+.a14-division-item:nth-child(1) {
+  animation-delay: 80ms;
+}
+
+.a14-division-item:nth-child(2) {
+  animation-delay: 160ms;
+}
+
+.a14-division-item:nth-child(3) {
+  animation-delay: 240ms;
+}
+
+.a14-division-item:nth-child(4) {
+  animation-delay: 320ms;
+}
+
+.a14-division-item:nth-child(5) {
+  animation-delay: 400ms;
+}
+
+.a14-division-key {
+  flex: none;
+  width: 170px;
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.a14-division-duty {
+  font-size: 23px;
+  line-height: 1.35;
+  color: var(--text-2);
+}
+
+.a14-question {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: var(--theme-warning-surface);
+  border: 2px solid var(--theme-warning);
+}
+
+.a14-question-tag {
+  flex: none;
+  padding: 3px 12px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  color: var(--theme-warning);
+  border: 2px solid var(--theme-warning);
+}
+
+.a14-question-text {
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+@keyframes a14-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a14-title-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a14-row-in {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

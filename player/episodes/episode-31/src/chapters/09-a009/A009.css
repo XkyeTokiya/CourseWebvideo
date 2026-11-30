@@ -1,0 +1,257 @@
+/* a009 · A-page A009 — parallel-cards-with-takeaway
+   mechanism: compare-and-reweight — 两栏空间始终并置，左侧先立起两级地址的共性，
+   右侧在后落企业数据返回并取得区分权重，takeaway 只承载范围边界
+   prefix: ao- */
+
+.ao-scene {
+  justify-content: center;
+}
+
+.ao-head {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+}
+
+.ao-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 58px;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  color: var(--theme-structural);
+  animation: ao-rise 560ms var(--ease-quart) backwards;
+}
+
+.ao-scene .ao-rule {
+  flex: 1;
+  border-top: 3px dashed var(--theme-dashed-line);
+  transform-origin: left;
+  animation: ao-wipe 700ms var(--ease-quart) 180ms backwards;
+}
+
+.ao-body {
+  flex: 0 0 auto;
+  display: grid;
+  grid-template-columns: 760px 120px 760px;
+  grid-template-rows: 1fr;
+  gap: 30px;
+  align-items: start;
+  padding-top: 34px;
+  margin-top: 10px;
+}
+
+/* ── 两栏 ─────────────────────────────────────────────── */
+
+.ao-panel {
+  display: flex;
+  flex-direction: column;
+  align-self: start;
+  gap: 22px;
+  min-width: 0;
+}
+
+.ao-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.ao-row {
+  display: grid;
+  grid-template-columns: 50px 316px 86px 1fr;
+  align-items: center;
+  gap: 10px;
+  min-height: 142px;
+  padding: 24px 26px;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  border-radius: 10px;
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+  animation: ao-rise 560ms var(--ease-quart) backwards;
+}
+
+.ao-row:nth-child(1) {
+  animation-delay: 260ms;
+}
+
+.ao-row:nth-child(2) {
+  animation-delay: 420ms;
+}
+
+.ao-idx {
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.06em;
+  color: var(--theme-process);
+}
+
+.ao-src {
+  font-family: var(--font-body);
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--theme-structural);
+}
+
+.ao-arrow {
+  position: relative;
+  height: 0;
+  border-top: 2px solid var(--theme-structural);
+}
+
+.ao-arrow::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: -6px;
+  border-left: 10px solid var(--theme-structural);
+  border-top: 5px solid transparent;
+  border-bottom: 5px solid transparent;
+}
+
+.ao-out {
+  justify-self: start;
+  padding: 8px 16px;
+  font-family: var(--font-body);
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--text-2);
+  background: var(--theme-cool-surface);
+  border: 2px dashed var(--theme-dashed-line);
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+/* ── 右栏：企业层的数据返回 ───────────────────────────── */
+
+.ao-panel-data {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity 440ms var(--ease-soft), transform 460ms var(--ease-quart);
+}
+
+.ao-panel-data.is-on {
+  opacity: 1;
+  transform: none;
+  transition-delay: 140ms;
+}
+
+.ao-panel-data .ao-row {
+  padding: 30px 26px;
+  min-height: 158px;
+  border-width: 3px;
+  border-color: var(--theme-process);
+  background: var(--theme-process-surface);
+  animation: none;
+}
+
+.ao-arrow-data {
+  border-color: var(--theme-process);
+}
+
+.ao-arrow-data::after {
+  border-left-color: var(--theme-process);
+}
+
+.ao-out-data {
+  color: var(--theme-process);
+  background: var(--surface-2);
+  border: 2px solid var(--theme-process);
+  border-style: solid;
+  font-size: 27px;
+}
+
+/* ── 划界 ─────────────────────────────────────────────── */
+
+.ao-divide {
+  align-self: stretch;
+  justify-self: center;
+  width: 0;
+  margin: 40px 0;
+  border-left: 2px dashed var(--theme-dashed-line);
+  opacity: 0;
+  transform: scaleY(0.3);
+  transition: opacity 380ms linear, transform 480ms var(--ease-quart),
+    border-color 380ms linear, border-style 380ms linear;
+}
+
+.ao-divide.is-on {
+  opacity: 1;
+  transform: none;
+  border-left: 3px solid var(--theme-structural);
+  transition-delay: 120ms;
+}
+
+.ao-panel-label {
+  min-height: 30px;
+  font-family: var(--font-mono);
+  font-size: 23px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 380ms var(--ease-soft), transform 380ms var(--ease-soft);
+}
+
+.ao-panel-label.is-on {
+  opacity: 1;
+  transform: none;
+  transition-delay: 320ms;
+}
+
+.ao-panel-addr .ao-panel-label.is-on {
+  color: var(--text-mute);
+}
+
+.ao-panel-data .ao-panel-label {
+  color: var(--theme-process);
+}
+
+/* ── 范围边界 ─────────────────────────────────────────── */
+
+.ao-takeaway {
+  margin-top: 30px;
+  min-height: 118px;
+  display: flex;
+  align-items: center;
+  padding: 20px 30px;
+  font-family: var(--font-body);
+  font-size: 25px;
+  line-height: 1.55;
+  color: var(--theme-structural);
+  background: var(--theme-warning-surface);
+  border: 2px dashed var(--theme-warning);
+  border-radius: 10px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+}
+
+.ao-takeaway.is-on {
+  opacity: 1;
+  transform: none;
+  transition-delay: 200ms;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes ao-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes ao-wipe {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}

@@ -1,0 +1,511 @@
+/* 06-a006 · image-with-summary-rail
+   mechanism: joined-rail-accumulation — 企业侧现场图持续在场，四条总结项累积：
+   接入 → 运行管理 → 注册通道 → 四类接口收束。
+   prefix: a6- */
+
+.a6-scene {
+  gap: 18px;
+}
+
+/* ── 标题区 ───────────────────────────────────────────── */
+
+.a6-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.a6-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+  animation: a6-fade-in 520ms var(--ease-soft) backwards;
+}
+
+.a6-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: 0.01em;
+  color: var(--theme-structural);
+  animation: a6-fade-in 560ms var(--ease-soft) 80ms backwards;
+}
+
+.a6-sub {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 28px;
+  letter-spacing: 0.03em;
+  color: var(--text-2);
+  animation: a6-fade-in 560ms var(--ease-soft) 160ms backwards;
+}
+
+/* ── 主区：企业节点侧栏 + 2×2 总结卡 ─────────────────── */
+
+.a6-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 560px minmax(0, 1fr);
+  gap: 50px;
+}
+
+.a6-side {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.a6-media {
+  flex: none;
+  margin: 0;
+  overflow: hidden;
+  border: 3px solid var(--theme-structural);
+  border-radius: var(--r-card);
+  background: var(--surface-2);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  animation: a6-fade-in 560ms var(--ease-soft) 220ms backwards;
+}
+
+.a6-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.a6-media figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  background: var(--surface-3);
+}
+
+.a6-media-id {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.04em;
+  color: var(--text-2);
+}
+
+.a6-media-note {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.04em;
+  color: var(--theme-warning);
+}
+
+.a6-context {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 14px 20px;
+  border: 3px dashed var(--rule);
+  border-radius: var(--r-card);
+}
+
+.a6-context-kicker {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+}
+
+.a6-context-icon {
+  width: 104px;
+  height: 104px;
+  color: var(--theme-process);
+}
+
+.a6-context-icon svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.a6-context-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.a6-context-tags {
+  display: flex;
+  gap: 10px;
+}
+
+.a6-context-tags span {
+  padding: 5px 14px;
+  border: 2px solid var(--theme-structural);
+  border-radius: 3px;
+  font-family: var(--font-display-cn);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--theme-structural);
+}
+
+/* ── 2×2 总结卡 ───────────────────────────────────────── */
+
+.a6-grid {
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 20px;
+}
+
+.a6-card {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 22px;
+  border: 3px dashed var(--rule);
+  border-radius: var(--r-card);
+  background: transparent;
+}
+
+.a6-card.is-filled {
+  border-style: solid;
+  border-color: var(--theme-structural);
+  background: var(--surface-2);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  animation: a6-card-in 480ms var(--ease-overshoot) both;
+}
+
+.a6-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.a6-card-no {
+  font-size: 38px;
+  color: var(--text-faint);
+  transition: color 300ms var(--ease-soft);
+}
+
+.a6-card.is-filled .a6-card-no {
+  color: var(--theme-structural);
+}
+
+.a6-card-side {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.a6-card-kicker {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  color: var(--text-faint);
+}
+
+.a6-card.is-filled .a6-card-kicker {
+  color: var(--theme-process);
+}
+
+.a6-card-title {
+  margin: 0;
+  min-height: 66px;
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1.18;
+  color: var(--theme-structural);
+  animation: a6-copy-in 440ms var(--ease-soft) 60ms backwards;
+}
+
+.a6-card-demo {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+}
+
+.a6-card-text {
+  margin: 0;
+  padding-top: 10px;
+  border-top: 2px dashed var(--rule);
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--text-2);
+  animation: a6-copy-in 440ms var(--ease-soft) 220ms backwards;
+}
+
+.a6-card.wait,
+.a6-card-wait {
+  margin: auto;
+  text-align: center;
+  font-family: var(--font-display-cn);
+  font-size: 21px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--text-faint);
+}
+
+.a6-card-stamp {
+  padding: 4px 10px;
+  border: 3px solid var(--theme-warning);
+  font-family: var(--font-display-cn);
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--theme-warning);
+  transform: rotate(-4deg);
+  animation: a6-stamp-in 440ms var(--ease-overshoot) 260ms both;
+}
+
+/* ── 卡内演示 ─────────────────────────────────────────── */
+
+.a6-access {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.a6-access-node {
+  padding: 10px 16px;
+  border: 2.5px solid var(--theme-structural);
+  border-radius: 6px;
+  background: var(--surface-2);
+  font-family: var(--font-display-cn);
+  font-size: 21px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.a6-access-node.is-enterprise {
+  border-color: var(--theme-process);
+  background: var(--theme-process-surface);
+  color: var(--theme-process);
+}
+
+.a6-access-line {
+  flex: 1;
+  min-width: 28px;
+  height: 0;
+  border-top: 3px dashed var(--theme-process);
+  animation: a6-link-in 520ms var(--ease-soft) 300ms both;
+}
+
+.a6-access-tag {
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  color: var(--text-mute);
+}
+
+.a6-runtime {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.a6-runtime li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 12px;
+  border: 2px solid var(--rule);
+  animation: a6-row-in 400ms var(--ease-soft) both;
+  animation-delay: calc(120ms + var(--a6-i) * 120ms);
+}
+
+.a6-tick {
+  flex: none;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 2.5px solid var(--theme-process);
+}
+
+.a6-tick svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: a6-draw 460ms var(--ease-soft) both;
+  animation-delay: calc(220ms + var(--a6-i) * 120ms);
+}
+
+.a6-runtime li span:last-child {
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--theme-structural);
+}
+
+.a6-registry {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.a6-registry li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 12px;
+  border: 2px dashed var(--rule);
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--theme-structural);
+  animation: a6-row-in 400ms var(--ease-soft) both;
+  animation-delay: calc(120ms + var(--a6-i) * 120ms);
+}
+
+.a6-registry-mark {
+  color: var(--theme-warning);
+  font-family: var(--font-mono);
+  font-size: 20px;
+}
+
+.a6-interfaces {
+  width: 100%;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.a6-interface {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 2px solid var(--theme-structural);
+  font-family: var(--font-display-cn);
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--theme-structural);
+  animation: a6-row-in 400ms var(--ease-soft) both;
+  animation-delay: calc(120ms + var(--a6-i) * 100ms);
+}
+
+.a6-interface-tick {
+  color: var(--theme-process);
+  font-weight: 900;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a6-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a6-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a6-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a6-row-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a6-link-in {
+  from {
+    flex: 0 0 0;
+    opacity: 0;
+  }
+  to {
+    flex: 1;
+    opacity: 1;
+  }
+}
+
+@keyframes a6-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes a6-stamp-in {
+  from {
+    opacity: 0;
+    transform: rotate(-4deg) scale(1.7);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-4deg) scale(1);
+  }
+}

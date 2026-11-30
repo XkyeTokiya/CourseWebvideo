@@ -36,7 +36,7 @@
 | M003 | A004 | 教材 DNS 类比原图（图 1-5） | textbook_original | 待提供，页面用教材原图 placeholder 卡占位；原图不裁切、不描摹、不加覆盖 |
 | M004 | A012 | 收货现场延续镜头，与开场同景呼应 | photorealistic_ai | 待提供，页面用 16:9 placeholder 卡占位 |
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~18s）
 
 封面无口播，不计入正文 narration beat 统计。内容来自 `src/data/cover.json`（共享库 `episodes/_shared/covers/episode-06-cover.json` 原样复制）：主标题"标识解析体系与层级"（知识点 1.2.1），lede"编码是身份键，解析系统按这个键在分层节点中找到信息或访问入口，二者缺一不可。"，chips（标识解析/分层节点/编码与解析）由封面组件显式映射。封面固定 15 秒后推进。
 

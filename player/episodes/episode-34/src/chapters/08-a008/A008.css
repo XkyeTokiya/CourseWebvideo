@@ -1,0 +1,260 @@
+/* a008 · read-direction-shown · parallel-cards-self-contained
+   mechanism: equal-weight-accumulation — 读取与写入两张方向卡等权并置，共享链横梁收束
+   prefix: rw- */
+
+.rw-scene {
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+.rw-head {
+  animation: rw-head-in 600ms var(--ease-soft) 80ms backwards;
+}
+
+.rw-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 58px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+}
+
+.rw-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+/* ── 共享链横梁 ───────────────────────────────────────── */
+
+.rw-beam {
+  position: relative;
+  height: 92px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 620ms var(--ease-soft);
+}
+
+.rw-beam.is-on {
+  opacity: 1;
+}
+
+.rw-beam-label {
+  position: absolute;
+  top: 0;
+  padding: 6px 18px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.16em;
+  color: var(--surface);
+  background: var(--theme-structural);
+}
+
+.rw-beam-line {
+  position: relative;
+  width: 100%;
+  height: 4px;
+  background: var(--theme-structural);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 720ms var(--ease-expo) 120ms;
+}
+
+.rw-beam.is-on .rw-beam-line {
+  transform: scaleX(1);
+}
+
+.rw-beam-node {
+  position: absolute;
+  top: -7px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--theme-process);
+  border: 3px solid var(--surface);
+}
+
+.rw-beam-node.is-left {
+  left: 24%;
+}
+
+.rw-beam-node.is-right {
+  right: 24%;
+}
+
+.rw-beam-arrow {
+  position: absolute;
+  top: -17px;
+  font-family: var(--font-display-en);
+  font-size: 34px;
+  line-height: 1;
+  color: var(--theme-process);
+}
+
+.rw-beam-arrow.is-left {
+  left: 0;
+}
+
+.rw-beam-arrow.is-right {
+  right: 0;
+}
+
+/* ── 两张等权方向卡 ───────────────────────────────────── */
+
+.rw-cards {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.rw-card {
+  position: relative;
+  padding: 30px 34px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 3px solid var(--theme-structural);
+  box-shadow: 9px 10px 0 var(--theme-offset-shadow);
+  animation: rw-card-in 660ms var(--ease-soft) 180ms backwards;
+}
+
+.rw-card--write {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity 620ms var(--ease-soft), transform 620ms var(--ease-soft);
+  animation: none;
+}
+
+.rw-card--write.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.rw-card-tag {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.rw-card--write .rw-card-tag {
+  color: var(--theme-warning);
+}
+
+.rw-card-title {
+  position: relative;
+  z-index: 1;
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1.32;
+  color: var(--theme-structural);
+}
+
+.rw-card-foot {
+  position: relative;
+  z-index: 1;
+  margin-top: auto;
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+.rw-card-cond {
+  position: relative;
+  z-index: 1;
+  margin: auto 0 0;
+  align-self: flex-start;
+  padding: 8px 16px;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--theme-warning);
+  background: var(--theme-warning-surface);
+  border: 2px solid var(--theme-warning);
+}
+
+.rw-card-index {
+  position: absolute;
+  right: 20px;
+  bottom: -26px;
+  font-family: var(--font-mono);
+  font-size: 160px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--theme-structural);
+  opacity: 0.08;
+}
+
+/* ── 底部判断 ─────────────────────────────────────────── */
+
+.rw-judgment {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 18px 30px;
+  background: var(--surface-2);
+  border-left: 8px solid var(--theme-process);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 620ms var(--ease-soft), transform 620ms var(--ease-soft);
+}
+
+.rw-judgment.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.rw-judgment-tag {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.rw-judgment-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--theme-structural);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes rw-head-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rw-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

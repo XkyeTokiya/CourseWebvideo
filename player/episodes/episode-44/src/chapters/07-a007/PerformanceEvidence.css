@@ -1,0 +1,504 @@
+/* 07-a007 · evidence-cards-with-provenance-boundary
+   mechanism: ordered-evidence-cards — 来源带先立 2021 年导则的归属，
+   三张证据卡按解析能力、带宽冗余、可用性依次累积并保持等权；末步强化来源带边界。
+   prefix: a7- */
+
+.a7-scene {
+  gap: 18px;
+}
+
+/* ── 标题区 ───────────────────────────────────────────── */
+
+.a7-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.a7-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--theme-warning);
+  animation: a7-fade-in 520ms var(--ease-soft) backwards;
+}
+
+.a7-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: 0.01em;
+  color: var(--theme-structural);
+  animation: a7-fade-in 560ms var(--ease-soft) 80ms backwards;
+}
+
+.a7-sub {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 28px;
+  letter-spacing: 0.03em;
+  color: var(--text-2);
+  animation: a7-fade-in 560ms var(--ease-soft) 160ms backwards;
+}
+
+/* ── 主区：来源带 + 三张证据卡 ────────────────────────── */
+
+.a7-main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.a7-provenance {
+  flex: 0 0 158px;
+  display: flex;
+  align-items: center;
+  gap: 30px;
+  padding: 18px 28px;
+  border: 3px solid var(--theme-warning);
+  border-radius: var(--r-card);
+  background: var(--theme-warning-surface);
+  transition: box-shadow 420ms var(--ease-soft), background 420ms var(--ease-soft);
+}
+
+.a7-provenance.is-firmed {
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  animation: a7-band-in 480ms var(--ease-soft) backwards;
+}
+
+.a7-prov-left {
+  flex: none;
+  width: 360px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.a7-prov-kicker {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  color: var(--theme-warning);
+}
+
+.a7-prov-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.a7-prov-right {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 20px;
+}
+
+.a7-prov-tag {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  letter-spacing: 0.08em;
+  color: var(--theme-warning);
+}
+
+.a7-prov-exact {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 21px;
+  font-weight: 800;
+  line-height: 1.45;
+  text-align: right;
+  color: var(--theme-structural);
+  animation: a7-copy-in 480ms var(--ease-soft) 80ms backwards;
+}
+
+.a7-prov-stamp {
+  flex: none;
+  padding: 5px 13px;
+  border: 3px solid var(--theme-warning);
+  font-family: var(--font-display-cn);
+  font-size: 21px;
+  font-weight: 900;
+  color: var(--theme-warning);
+  transform: rotate(-3deg);
+  animation: a7-stamp-in 420ms var(--ease-overshoot) 260ms both;
+}
+
+/* ── 三张证据卡 ───────────────────────────────────────── */
+
+.a7-grid {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.a7-card {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px 22px;
+  border: 3px dashed var(--rule);
+  border-radius: var(--r-card);
+  background: transparent;
+}
+
+.a7-card.is-filled {
+  border-style: solid;
+  border-color: var(--theme-structural);
+  background: var(--surface-2);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  animation: a7-card-in 500ms var(--ease-overshoot) both;
+  animation-delay: calc(var(--a7-i) * 90ms);
+}
+
+.a7-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.a7-card-no {
+  font-size: 38px;
+  color: var(--theme-structural);
+}
+
+.a7-card-kicker {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: var(--text-mute);
+}
+
+.a7-card.is-filled .a7-card-kicker {
+  color: var(--theme-process);
+}
+
+.a7-card-wait {
+  margin: auto;
+  text-align: center;
+  font-family: var(--font-display-cn);
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--text-faint);
+}
+
+.a7-hero-row {
+  display: flex;
+  align-items: baseline;
+  gap: 12px;
+}
+
+.a7-hero {
+  font-size: 82px;
+  color: var(--theme-structural);
+  animation: a7-hero-in 520ms var(--ease-overshoot) 80ms both;
+}
+
+.a7-hero-note {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  color: var(--text-mute);
+  white-space: nowrap;
+}
+
+.a7-card-demo {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+}
+
+.a7-exact {
+  margin: 0;
+  padding-top: 10px;
+  border-top: 2px dashed var(--rule);
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.42;
+  color: var(--text-2);
+  animation: a7-copy-in 460ms var(--ease-soft) 220ms backwards;
+}
+
+/* ── 证据卡演示：容量 / 带宽 / 可用性 ─────────────────── */
+
+.a7-demo-peak,
+.a7-demo-bandwidth,
+.a7-demo-availability {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.a7-scale {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding-top: 18px;
+}
+
+.a7-scale-label {
+  position: absolute;
+  top: 0;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.03em;
+  color: var(--theme-warning);
+}
+
+.a7-scale-label.is-start {
+  left: 0;
+}
+
+.a7-scale-label.is-end {
+  right: 0;
+}
+
+.a7-scale-bar {
+  position: relative;
+  display: block;
+  height: 30px;
+  border: 2.5px solid var(--theme-structural);
+  background: var(--surface-3);
+}
+
+.a7-scale-fill {
+  position: absolute;
+  inset: 3px;
+  transform-origin: left;
+  background: var(--theme-process);
+  animation: a7-fill-peak 900ms var(--ease-soft) 300ms both;
+}
+
+.a7-scale-marker {
+  position: absolute;
+  top: -8px;
+  bottom: -8px;
+  left: 33.333%;
+  width: 3px;
+  background: var(--theme-warning);
+  animation: a7-marker-in 400ms var(--ease-soft) 300ms both;
+}
+
+.a7-demo-note {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.02em;
+  color: var(--text-mute);
+}
+
+.a7-band-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.a7-band-label {
+  flex: none;
+  width: 40px;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  color: var(--text-mute);
+}
+
+.a7-band-track {
+  flex: 1;
+  height: 16px;
+  background: var(--surface-3);
+  border: 2px solid var(--rule);
+}
+
+.a7-band-fill {
+  display: block;
+  height: 100%;
+  transform-origin: left;
+}
+
+.a7-band-fill.is-base {
+  width: 46%;
+  background: var(--theme-structural);
+  animation: a7-fill-base 700ms var(--ease-soft) 300ms both;
+}
+
+.a7-band-fill.is-redundancy {
+  width: 82%;
+  background: var(--theme-process);
+  animation: a7-fill-redundancy 820ms var(--ease-soft) 460ms both;
+}
+
+.a7-band-value {
+  flex: none;
+  width: 84px;
+  text-align: right;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  color: var(--text-2);
+}
+
+.a7-demo-availability {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.a7-layer {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border: 2px solid var(--theme-structural);
+  font-family: var(--font-display-cn);
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--theme-structural);
+  animation: a7-layer-in 400ms var(--ease-soft) both;
+  animation-delay: calc(180ms + var(--a7-i) * 110ms);
+}
+
+.a7-layer-tick {
+  color: var(--theme-process);
+  font-weight: 900;
+}
+
+.a7-demo-availability .a7-demo-note {
+  flex-basis: 100%;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a7-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a7-band-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a7-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a7-copy-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a7-hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a7-fill-peak {
+  from {
+    transform: scaleX(0.333);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes a7-marker-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes a7-fill-base {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes a7-fill-redundancy {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes a7-layer-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a7-stamp-in {
+  from {
+    opacity: 0;
+    transform: rotate(-3deg) scale(1.6);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-3deg) scale(1);
+  }
+}

@@ -72,7 +72,7 @@ export default function A009QualityEvidence({ step }: ChapterStepProps) {
         </div>
 
         <p className={`qe-boundary${boundaryOn ? " is-on" : ""}`} aria-hidden={!boundaryOn}>
-          上述数字为教材所述案例结果
+          上述数字来自本案例
         </p>
       </div>
     </div>

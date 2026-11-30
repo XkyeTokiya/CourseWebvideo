@@ -1,0 +1,430 @@
+/* 02-a002 · A002 parallel-cards-self-contained
+   mechanism: dock-converge-bound — 纵向对接骨架先立住，连接线在中间汇合接出三类服务，
+   平台能力与分量随后在右侧轨迹压住
+   prefix: a2- */
+
+.a2-scene {
+  gap: 26px;
+}
+
+.a2-head {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.a2-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--theme-structural);
+  animation: a2-rise 540ms var(--ease-soft) backwards;
+}
+
+.a2-head-rule {
+  animation: a2-fade 520ms var(--ease-soft) 140ms backwards;
+}
+
+.a2-stage {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 560px;
+  gap: 56px;
+}
+
+/* ── 纵向对接骨架 ─────────────────────────────────────── */
+
+.a2-flow {
+  display: grid;
+  grid-template-columns: 170px 720px 170px;
+  align-content: center;
+  min-width: 0;
+  min-height: 0;
+  transition: opacity var(--dur-slow) var(--ease-soft),
+    filter var(--dur-slow) var(--ease-soft);
+}
+
+.a2-flow.is-weak {
+  opacity: 0.4;
+  filter: grayscale(0.35);
+}
+
+.a2-node {
+  grid-column: 2;
+  justify-self: center;
+  width: 440px;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  gap: 18px;
+  padding: 24px 28px;
+  background: var(--surface-2);
+  border: 3px solid var(--theme-structural);
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+  animation: a2-node-in 560ms var(--ease-soft) backwards;
+}
+
+.a2-node[data-node="top"] {
+  grid-row: 1;
+  animation-delay: 80ms;
+}
+
+.a2-node[data-node="bottom"] {
+  grid-row: 5;
+  animation-delay: 420ms;
+}
+
+.a2-node-kicker {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.18em;
+  color: var(--text-mute);
+}
+
+.a2-node-name {
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--theme-structural);
+}
+
+/* 连接线 */
+
+.a2-wire {
+  grid-column: 2;
+  position: relative;
+  height: 82px;
+}
+
+.a2-wire[data-wire="down"] {
+  grid-row: 2;
+  animation: a2-fade 520ms var(--ease-soft) 200ms backwards;
+}
+
+.a2-wire[data-wire="up"] {
+  grid-row: 4;
+  animation: a2-fade 520ms var(--ease-soft) 340ms backwards;
+}
+
+.a2-wire-line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  bottom: 0;
+  border-left: 3px dashed var(--theme-dashed-line);
+  transform: translateX(-1.5px);
+}
+
+.a2-wire-arrow {
+  position: absolute;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  transform: translateX(-9px);
+}
+
+.a2-wire[data-wire="down"] .a2-wire-arrow {
+  bottom: 0;
+  border-top: 12px solid var(--theme-process);
+}
+
+.a2-wire[data-wire="up"] .a2-wire-arrow {
+  top: 0;
+  border-bottom: 12px solid var(--theme-process);
+}
+
+.a2-wire-label {
+  position: absolute;
+  left: calc(50% + 28px);
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 21px;
+  color: var(--text-mute);
+  white-space: nowrap;
+}
+
+/* 中间层枢纽 */
+
+.a2-hub {
+  grid-row: 3;
+  grid-column: 2;
+  justify-self: center;
+  width: 720px;
+  padding: 26px 32px 24px;
+  background: var(--theme-process-surface);
+  border: 3px solid var(--theme-structural);
+  box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+  transition: border-color var(--dur-base) var(--ease-soft),
+    background-color var(--dur-base) var(--ease-soft),
+    box-shadow var(--dur-base) var(--ease-soft);
+  animation: a2-node-in 560ms var(--ease-soft) 260ms backwards;
+}
+
+.a2-hub.is-platform {
+  border-color: var(--theme-process);
+}
+
+.a2-hub-head {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+
+.a2-hub-kicker {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.18em;
+  color: var(--text-mute);
+}
+
+.a2-hub-name {
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--theme-structural);
+  margin-right: 6px;
+}
+
+.a2-hub-badges {
+  display: flex;
+  gap: 10px;
+}
+
+.a2-badge {
+  padding: 4px 12px 5px;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.1em;
+  color: var(--theme-structural);
+  border: 2px solid var(--theme-structural);
+  background: var(--surface-2);
+}
+
+.a2-badge-platform {
+  color: var(--theme-process);
+  border-color: var(--theme-process);
+  background: var(--surface-2);
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-soft);
+}
+
+.a2-hub.is-platform .a2-badge-platform {
+  opacity: 1;
+}
+
+/* 三类基础服务：汇合后展开 */
+
+.a2-services {
+  display: flex;
+  margin-top: 0;
+  max-height: 0;
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(-6px);
+  transition: max-height var(--dur-base) var(--ease-soft),
+    opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft),
+    margin-top var(--dur-base) var(--ease-soft);
+}
+
+.a2-hub.is-open .a2-services {
+  max-height: 130px;
+  margin-top: 20px;
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
+}
+
+.a2-service {
+  flex: 1;
+  padding: 16px 10px;
+  text-align: center;
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  font-weight: 700;
+  color: var(--theme-structural);
+  border-top: 2px dashed var(--theme-dashed-line);
+  border-bottom: 2px dashed var(--theme-dashed-line);
+}
+
+.a2-service + .a2-service {
+  border-left: 2px dashed var(--theme-dashed-line);
+}
+
+/* 递归节点（侧向协同） */
+
+.a2-recursive {
+  grid-row: 3;
+  grid-column: 3;
+  position: relative;
+  align-self: center;
+  justify-self: start;
+  margin-left: 42px;
+  padding: 14px 18px;
+  display: flex;
+  align-items: center;
+  background: var(--theme-cool-surface);
+  border: 3px solid var(--theme-structural);
+  animation: a2-fade 520ms var(--ease-soft) 380ms backwards;
+}
+
+.a2-recursive::before {
+  content: "";
+  position: absolute;
+  left: -42px;
+  top: 50%;
+  width: 42px;
+  border-top: 3px dashed var(--theme-dashed-line);
+}
+
+.a2-recursive-name {
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--theme-structural);
+  white-space: nowrap;
+}
+
+/* ── 右侧轨迹 ─────────────────────────────────────────── */
+
+.a2-track {
+  position: relative;
+  min-width: 0;
+}
+
+.a2-layer {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 18px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(26px);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft),
+    visibility 0s linear 460ms;
+}
+
+.a2-layer.is-on {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: opacity 620ms var(--ease-soft) 60ms,
+    transform 620ms var(--ease-soft) 60ms, visibility 0s;
+}
+
+.a2-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.a2-lead {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.7;
+  text-wrap: balance;
+  color: var(--text);
+}
+
+.a2-exact {
+  margin: 0;
+  padding-left: 18px;
+  border-left: 3px solid var(--theme-process);
+  font-size: 24px;
+  line-height: 1.75;
+  color: var(--text-2);
+}
+
+.a2-abilities {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+}
+
+.a2-abilities li {
+  padding: 12px 2px;
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 700;
+  color: var(--theme-structural);
+  border-bottom: 2px dashed var(--theme-dashed-line);
+}
+
+.a2-abilities li:first-child {
+  border-top: 2px dashed var(--theme-dashed-line);
+}
+
+.a2-note {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.7;
+  color: var(--text-2);
+}
+
+.a2-verdict {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 1.6;
+  text-wrap: balance;
+  color: var(--text);
+}
+
+.a2-verdict-sub {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.5;
+  color: var(--theme-process);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a2-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a2-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes a2-node-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

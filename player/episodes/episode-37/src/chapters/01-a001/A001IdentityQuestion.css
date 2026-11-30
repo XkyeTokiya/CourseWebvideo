@@ -1,0 +1,683 @@
+/* a001 · identity-question-raised → three-problems-branched → carrier-conclusion-returned
+   mechanism: problem-branch-and-converge — 现场与身份问题固定，三类问题逐条补入，
+   最后收束到底部载体判断；prefix: iq- */
+
+.iq-scene {
+  gap: 22px;
+}
+
+/* ── 时间锚 + 现场状态（持续元素） ─────────────────────── */
+
+.iq-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+  padding-bottom: 16px;
+  border-bottom: 2px dashed var(--rule);
+}
+
+.iq-anchor {
+  display: flex;
+  align-items: baseline;
+  gap: 20px;
+  animation: iq-rise 620ms var(--ease-quart) 80ms backwards;
+}
+
+.iq-anchor-code {
+  font-size: 48px;
+  color: var(--theme-process);
+}
+
+.iq-anchor-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.iq-anchor-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.18em;
+  color: var(--text-mute);
+}
+
+.iq-anchor-title {
+  margin: 0;
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.iq-context {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  max-width: 780px;
+  padding-left: 22px;
+  border-left: 2px dashed var(--rule);
+  animation: iq-rise 620ms var(--ease-quart) 180ms backwards;
+}
+
+.iq-context-tag {
+  flex: 0 0 auto;
+  padding: 5px 12px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  color: var(--text-mute);
+  border: 1.5px solid var(--rule);
+}
+
+.iq-context-line {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+/* ── 主区：现场媒体 + 身份问题 ───────────────────────────── */
+
+.iq-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 660px 1fr;
+  gap: 56px;
+  align-items: stretch;
+}
+
+.iq-media {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--theme-paper);
+  transition: opacity 620ms var(--ease-soft);
+  animation: iq-media-in 760ms var(--ease-quart) 140ms backwards;
+}
+
+.iq-photo {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--theme-cool-surface);
+}
+
+.iq-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.iq-media-caption {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 15px 20px;
+  border-top: 2px dashed var(--rule);
+}
+
+.iq-media-tag {
+  flex: 0 0 auto;
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  color: var(--theme-warning);
+  background: var(--theme-warning-surface);
+  border: 1.5px solid var(--theme-warning);
+}
+
+.iq-media-desc {
+  font-size: 20px;
+  line-height: 1.4;
+  color: var(--text-2);
+}
+
+/* 接入链路：设备 → 网络 → 身份？ */
+
+.iq-signal {
+  margin-top: auto;
+  padding: 22px 20px 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  background: var(--theme-cool-surface);
+  border-top: 2px dashed var(--rule);
+}
+
+.iq-signal-label {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.iq-signal-track {
+  display: flex;
+  align-items: center;
+}
+
+.iq-sig-node {
+  flex: 0 0 auto;
+  padding: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  color: var(--theme-structural);
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+}
+
+.iq-sig-node.is-unknown {
+  color: var(--theme-warning);
+  background: var(--theme-warning-surface);
+  border-color: var(--theme-warning);
+}
+
+.iq-sig-line {
+  position: relative;
+  flex: 1;
+  height: 0;
+  margin: 0 14px;
+  border-top: 2px dashed var(--rule);
+}
+
+.iq-sig-run {
+  position: absolute;
+  top: -5px;
+  left: 2px;
+  width: 8px;
+  height: 8px;
+  opacity: 0;
+  background: var(--theme-process);
+  box-shadow: 0 0 10px var(--accent-glow);
+}
+
+.iq-scene.is-identity-question-raised .iq-sig-run {
+  animation: iq-run 1.7s var(--ease-soft) 900ms both;
+}
+
+.iq-scene.is-identity-question-raised .iq-sig-run-late {
+  animation-delay: 1450ms;
+}
+
+/* ── 身份问题 ───────────────────────────────────────────── */
+
+.iq-panel {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  gap: 32px;
+}
+
+.iq-question {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.iq-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.2em;
+  color: var(--theme-process);
+  animation: iq-rise 620ms var(--ease-quart) 240ms backwards;
+}
+
+.iq-hero {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 96px;
+  font-weight: 900;
+  line-height: 1.06;
+  color: var(--theme-structural);
+  animation: iq-rise 720ms var(--ease-quart) 320ms backwards;
+}
+
+.iq-hero em {
+  font-style: normal;
+  color: var(--theme-warning);
+}
+
+.iq-sub {
+  margin: 0;
+  max-width: 860px;
+  font-size: 27px;
+  line-height: 1.55;
+  color: var(--text-2);
+  animation: iq-rise 620ms var(--ease-quart) 430ms backwards;
+}
+
+/* ── 三类问题：从身份问题分出，收回载体 ─────────────────── */
+
+.iq-branch {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-left: 58px;
+  padding-bottom: 2px;
+}
+
+/* step 1：身份未定时的现场问题占位框；step 2 起由三类问题接管 */
+
+.iq-empty {
+  position: absolute;
+  left: 58px;
+  right: 0;
+  top: 0;
+  bottom: 10px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  overflow: hidden;
+  border: 2px dashed var(--rule);
+  background: var(--theme-cool-surface);
+  transition: opacity 240ms var(--ease-soft), transform 240ms var(--ease-soft);
+}
+
+.iq-empty-badge {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.2em;
+  color: var(--text-mute);
+}
+
+.iq-empty-mark {
+  font-family: var(--font-display-en);
+  font-size: 150px;
+  line-height: 0.82;
+  color: var(--theme-warning);
+  opacity: 0.86;
+}
+
+.iq-empty-note {
+  font-size: 22px;
+  color: var(--text-2);
+}
+
+.iq-empty::after {
+  content: "";
+  position: absolute;
+  left: 7%;
+  right: 7%;
+  top: 10%;
+  border-top: 2px dashed var(--theme-warning);
+  opacity: 0;
+}
+
+.iq-scene.is-identity-question-raised .iq-empty::after {
+  animation: iq-scan 2.4s var(--ease-soft) 500ms both;
+}
+
+.iq-scene.is-three-problems-branched .iq-empty,
+.iq-scene.is-carrier-conclusion-returned .iq-empty {
+  opacity: 0;
+  transform: scale(0.985);
+}
+
+.iq-spine {
+  position: absolute;
+  left: 14px;
+  top: -24px;
+  bottom: 20px;
+  width: 0;
+  border-left: 2px dashed var(--theme-dashed-line);
+  transform: scaleY(0);
+  transform-origin: top center;
+  transition: transform 220ms var(--ease-soft), border-color 520ms var(--ease-soft);
+}
+
+.iq-problems {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.iq-problem {
+  position: relative;
+  display: grid;
+  grid-template-columns: 58px 1fr 52px;
+  align-items: center;
+  gap: 22px;
+  padding: 15px 4px 15px 0;
+  border-bottom: 2px dashed var(--rule);
+  opacity: 0;
+  transform: translateX(-18px);
+  transition: opacity 200ms var(--ease-soft), transform 200ms var(--ease-soft);
+}
+
+.iq-problem:first-child {
+  border-top: 2px dashed var(--rule);
+}
+
+.iq-node-dot {
+  position: absolute;
+  left: -49px;
+  top: 50%;
+  width: 12px;
+  height: 12px;
+  margin-top: -6px;
+  border: 2px solid var(--theme-structural);
+  border-radius: 50%;
+  background: var(--theme-paper);
+  opacity: 0;
+  transform: scale(0.6);
+  transition: opacity 180ms var(--ease-soft), transform 180ms var(--ease-soft);
+}
+
+.iq-problem::before {
+  content: "";
+  position: absolute;
+  left: -37px;
+  top: 50%;
+  width: 37px;
+  height: 0;
+  border-top: 2px dashed var(--rule);
+  opacity: 0;
+  transition: opacity 180ms var(--ease-soft);
+}
+
+.iq-problem-no {
+  font-size: 30px;
+  color: var(--theme-process);
+}
+
+.iq-problem-name {
+  margin: 0;
+  font-size: 33px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--theme-structural);
+}
+
+.iq-problem-desc {
+  margin: 5px 0 0;
+  font-size: 21px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.iq-branch-caption {
+  margin: 10px 0 0;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+  opacity: 0;
+  transition: opacity 200ms var(--ease-soft);
+}
+
+.iq-glyph {
+  width: 44px;
+  height: 44px;
+  flex: 0 0 auto;
+}
+
+.iq-glyph-stroke {
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 2.6;
+}
+
+.iq-glyph-accent {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 3;
+}
+
+.iq-glyph-fill {
+  fill: var(--theme-process);
+}
+
+.iq-glyph-accent-fill {
+  fill: var(--theme-process);
+}
+
+/* ── 底部收束：主动标识载体 ─────────────────────────────── */
+
+.iq-conclusion {
+  flex: 0 0 122px;
+  height: 122px;
+}
+
+.iq-conclusion-plate {
+  position: relative;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 44px;
+  padding: 16px 44px;
+  overflow: hidden;
+  background: var(--theme-structural);
+  border: 3px solid var(--theme-structural);
+  box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 200ms var(--ease-soft), transform 200ms var(--ease-soft);
+}
+
+.iq-conclusion-mark {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 10px;
+  background: var(--theme-process);
+}
+
+.iq-conclusion-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.iq-conclusion-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.18em;
+  color: var(--theme-cool-surface);
+}
+
+.iq-conclusion-hero {
+  margin: 0;
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--theme-paper);
+}
+
+.iq-conclusion-sub {
+  margin: 0;
+  font-size: 21px;
+  color: var(--theme-cool-surface);
+}
+
+.iq-carrier-glyph {
+  width: 132px;
+  height: 84px;
+  flex: 0 0 auto;
+}
+
+.iq-carrier-card {
+  fill: var(--theme-paper);
+  stroke: var(--theme-process);
+  stroke-width: 3;
+}
+
+.iq-carrier-chip {
+  fill: var(--theme-warning-surface);
+  stroke: var(--theme-warning);
+  stroke-width: 2.2;
+}
+
+.iq-carrier-chip-lines {
+  fill: none;
+  stroke: var(--theme-warning);
+  stroke-width: 1.5;
+}
+
+.iq-carrier-wave {
+  fill: none;
+  stroke: var(--theme-process-surface);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+
+.iq-carrier-spark {
+  fill: var(--theme-warning);
+}
+
+/* ── 状态推进 ───────────────────────────────────────────── */
+
+.iq-scene.is-three-problems-branched .iq-media {
+  opacity: 0.94;
+}
+
+.iq-scene.is-three-problems-branched .iq-spine,
+.iq-scene.is-carrier-conclusion-returned .iq-spine {
+  transform: scaleY(1);
+  transition: transform 760ms var(--ease-quart) 100ms, border-color 520ms var(--ease-soft);
+}
+
+.iq-scene.is-three-problems-branched .iq-problem,
+.iq-scene.is-carrier-conclusion-returned .iq-problem {
+  opacity: 1;
+  transform: none;
+  transition: opacity 540ms var(--ease-quart), transform 540ms var(--ease-quart);
+  transition-delay: calc(140ms + var(--iq-i) * 150ms);
+}
+
+.iq-scene.is-three-problems-branched .iq-node-dot,
+.iq-scene.is-carrier-conclusion-returned .iq-node-dot {
+  opacity: 1;
+  transform: scale(1);
+  transition-delay: calc(140ms + var(--iq-i) * 150ms);
+}
+
+.iq-scene.is-three-problems-branched .iq-problem::before,
+.iq-scene.is-carrier-conclusion-returned .iq-problem::before {
+  opacity: 1;
+  transition-delay: calc(140ms + var(--iq-i) * 150ms);
+}
+
+.iq-scene.is-three-problems-branched .iq-branch-caption,
+.iq-scene.is-carrier-conclusion-returned .iq-branch-caption {
+  opacity: 1;
+  transition: opacity 520ms var(--ease-soft) 560ms;
+}
+
+.iq-scene.is-carrier-conclusion-returned .iq-media {
+  opacity: 0.72;
+}
+
+.iq-scene.is-carrier-conclusion-returned .iq-problem {
+  opacity: 0.4;
+  transition-delay: 0ms;
+}
+
+.iq-scene.is-carrier-conclusion-returned .iq-branch-caption {
+  opacity: 0;
+}
+
+.iq-scene.is-carrier-conclusion-returned .iq-node-dot {
+  border-color: var(--theme-process);
+  transition-delay: 0ms;
+}
+
+.iq-scene.is-carrier-conclusion-returned .iq-spine {
+  border-left-color: var(--theme-process);
+}
+
+.iq-scene.is-carrier-conclusion-returned .iq-conclusion-plate {
+  opacity: 1;
+  transform: none;
+  transition: opacity 660ms var(--ease-quart) 180ms, transform 660ms var(--ease-quart) 180ms;
+}
+
+.iq-scene.is-carrier-conclusion-returned .iq-carrier-wave {
+  stroke-dasharray: 110;
+  animation: iq-wave-draw 900ms var(--ease-soft) 620ms backwards;
+}
+
+/* ── keyframes ──────────────────────────────────────────── */
+
+@keyframes iq-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes iq-media-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px) scale(0.986);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes iq-run {
+  0% {
+    left: 2%;
+    opacity: 0;
+  }
+  14% {
+    opacity: 1;
+  }
+  86% {
+    opacity: 1;
+  }
+  100% {
+    left: calc(100% - 10px);
+    opacity: 0;
+  }
+}
+
+@keyframes iq-scan {
+  0% {
+    top: 10%;
+    opacity: 0;
+  }
+  12% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    top: 84%;
+    opacity: 0;
+  }
+}
+
+@keyframes iq-wave-draw {
+  from {
+    stroke-dashoffset: 110;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

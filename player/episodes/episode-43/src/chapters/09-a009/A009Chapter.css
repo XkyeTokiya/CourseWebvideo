@@ -1,0 +1,364 @@
+/* a009 · split-compare-with-thesis
+   mechanism: compare-and-reweight — 委托方与受托方左右并置，委托箭头先建立分工，
+   底部责任论点出现后重新定权：责任仍留在责任主体。
+   prefix: a9- */
+
+.a9-scene {
+  gap: 24px;
+}
+
+/* ── 页头 ─────────────────────────────────────────────── */
+
+.a9-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.a9-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.a9-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+/* ── 委托方 · 受托方 ─────────────────────────────────── */
+
+.a9-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 520px 150px 1fr;
+  align-items: stretch;
+}
+
+.a9-principal {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  padding: 32px 36px;
+  background: var(--theme-structural);
+  border-radius: var(--r-card);
+  box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+}
+
+.a9-tag {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.18em;
+  color: var(--surface-3);
+}
+
+.a9-principal-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 62px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--surface-2);
+}
+
+.a9-principal-sub {
+  margin: 0;
+  font-size: 27px;
+  line-height: 1.35;
+  color: var(--surface-3);
+}
+
+.a9-relay {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+}
+
+.a9-relay-label {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.a9-relay-arrow {
+  width: 150px;
+  height: 28px;
+  overflow: visible;
+}
+
+.a9-relay-line,
+.a9-relay-head {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 0;
+}
+
+.a9-runner {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 30px 38px;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  border-radius: var(--r-card);
+  box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+}
+
+.a9-tag-green {
+  color: var(--theme-process);
+}
+
+.a9-runner-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 48px;
+  font-weight: 900;
+  line-height: 1.12;
+  color: var(--text);
+}
+
+.a9-duties {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.a9-duty {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding: 22px 28px;
+  background: var(--theme-process-surface);
+  border: 2px solid var(--theme-process);
+}
+
+.a9-duty-label {
+  flex: none;
+  width: 170px;
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 900;
+  color: var(--theme-process);
+}
+
+.a9-duty-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.a9-runner-foot {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.04em;
+  color: var(--text-mute);
+}
+
+/* ── 责任论点：虚线待位 → 实底定权 ───────────────────── */
+
+.a9-thesis {
+  position: relative;
+  flex: none;
+  height: 128px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--theme-dashed-line);
+  transition: background-color 360ms var(--ease-soft), border-color 360ms var(--ease-soft),
+    box-shadow 360ms var(--ease-soft);
+}
+
+.a9-thesis-ghost {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  letter-spacing: 0.2em;
+  color: var(--text-mute);
+  opacity: 1;
+  transition: opacity 200ms var(--ease-soft);
+}
+
+.a9-thesis.is-on {
+  background: var(--theme-structural);
+  border-color: var(--theme-structural);
+  border-style: solid;
+  box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+  transition-delay: 160ms;
+}
+
+.a9-thesis.is-on .a9-thesis-ghost {
+  opacity: 0;
+}
+
+.a9-thesis-body {
+  position: absolute;
+  left: 34px;
+  right: 34px;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  opacity: 0;
+  transition: opacity 320ms var(--ease-soft);
+}
+
+.a9-thesis.is-on .a9-thesis-body {
+  opacity: 1;
+  transition-delay: 320ms;
+}
+
+.a9-thesis-back {
+  font-family: var(--font-display-en);
+  font-size: 34px;
+  line-height: 1;
+  color: var(--surface-3);
+}
+
+.a9-thesis-lead {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--surface-2);
+}
+
+.a9-thesis-lead em {
+  font-style: normal;
+  font-weight: 900;
+  color: var(--theme-process-surface);
+}
+
+.a9-thesis-verdict {
+  margin: 0 0 0 auto;
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--surface-2);
+  opacity: 0;
+  transform: translateX(14px);
+  transition: opacity 360ms var(--ease-soft), transform 360ms var(--ease-soft);
+}
+
+.a9-thesis.is-reaffirmed .a9-thesis-verdict {
+  opacity: 1;
+  transform: none;
+  transition-delay: 140ms;
+}
+
+/* ── 第一拍进入顺序 ───────────────────────────────────── */
+
+.a9-scene[data-state="entrustment-split"] .a9-kicker {
+  animation: a9-rise 480ms var(--ease-soft) 40ms backwards;
+}
+
+.a9-scene[data-state="entrustment-split"] .a9-title {
+  animation: a9-rise 560ms var(--ease-soft) backwards;
+}
+
+.a9-scene[data-state="entrustment-split"] .a9-principal {
+  animation: a9-from-left 560ms var(--ease-soft) 140ms backwards;
+}
+
+.a9-scene[data-state="entrustment-split"] .a9-relay-label {
+  animation: a9-rise 420ms var(--ease-soft) 480ms backwards;
+}
+
+.a9-scene[data-state="entrustment-split"] .a9-relay-line,
+.a9-scene[data-state="entrustment-split"] .a9-relay-head {
+  animation: a9-draw 420ms var(--ease-soft) both;
+}
+
+.a9-scene[data-state="entrustment-split"] .a9-relay-line {
+  animation-delay: 560ms;
+}
+
+.a9-scene[data-state="entrustment-split"] .a9-relay-head {
+  animation-delay: 700ms;
+}
+
+.a9-scene[data-state="entrustment-split"] .a9-runner {
+  animation: a9-from-right 560ms var(--ease-soft) 260ms backwards;
+}
+
+.a9-scene[data-state="entrustment-split"] .a9-duty {
+  animation: a9-rise 420ms var(--ease-soft) both;
+}
+
+.a9-scene[data-state="entrustment-split"] .a9-duty:nth-child(1) {
+  animation-delay: 620ms;
+}
+
+.a9-scene[data-state="entrustment-split"] .a9-duty:nth-child(2) {
+  animation-delay: 760ms;
+}
+
+.a9-scene[data-state="entrustment-split"] .a9-runner-foot {
+  animation: a9-rise 420ms var(--ease-soft) 900ms backwards;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a9-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a9-from-left {
+  from {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a9-from-right {
+  from {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a9-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

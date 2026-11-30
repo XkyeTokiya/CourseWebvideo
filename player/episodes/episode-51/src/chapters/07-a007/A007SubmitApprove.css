@@ -1,0 +1,257 @@
+/* A007 · 提交与审核通过 — image-with-summary-rail
+   mechanism: summary-rail-progression — 管理员核验语境图持续，右侧总结带
+   按责任链逐条落位；第 2、3 条之间以“≠”断开，末条收束完成判断。prefix: rl- */
+
+.rl-scene {
+  justify-content: flex-start;
+  gap: 18px;
+}
+
+/* ── 顶部标题 ───────────────────────────────────────────── */
+
+.rl-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 48px;
+}
+
+.rl-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+  animation: rl-rise 620ms var(--ease-soft) backwards;
+}
+
+.rl-title {
+  margin: 10px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 76px;
+  font-weight: 900;
+  line-height: 1.08;
+  letter-spacing: 0.01em;
+  color: var(--theme-structural);
+  animation: rl-rise 700ms var(--ease-expo) 70ms backwards;
+}
+
+.rl-title em {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+.rl-head-note {
+  margin: 0 0 10px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.08em;
+  color: var(--text-mute);
+  white-space: nowrap;
+  animation: rl-rise 620ms var(--ease-soft) 140ms backwards;
+}
+
+.rl-head-rule {
+  flex: none;
+}
+
+/* ── 图文主体 ───────────────────────────────────────────── */
+
+.rl-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 700px 1fr;
+  column-gap: 60px;
+  align-items: center;
+}
+
+.rl-media {
+  margin: 0;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  animation: rl-rise 700ms var(--ease-soft) 180ms backwards;
+}
+
+.rl-media-img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.rl-media-caption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.rl-media-badge {
+  flex: none;
+  padding: 4px 12px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.04em;
+  color: var(--theme-warning);
+  background: var(--theme-warning-surface);
+  border: 2px solid var(--theme-warning);
+}
+
+.rl-media-note {
+  font-size: 20px;
+  color: var(--text-mute);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* ── 右侧总结带 ─────────────────────────────────────────── */
+
+.rl-rails {
+  position: relative;
+  height: 528px;
+  display: flex;
+  align-items: center;
+}
+
+.rl-rails::before {
+  content: "";
+  position: absolute;
+  left: 28px;
+  top: 60px;
+  bottom: 60px;
+  border-left: 2px dashed var(--theme-dashed-line);
+}
+
+.rl-list {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.rl-row {
+  height: 120px;
+  display: grid;
+  grid-template-columns: 56px 1fr;
+  column-gap: 20px;
+  align-items: center;
+}
+
+.rl-node {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  justify-self: center;
+  font-size: 17px;
+  color: var(--text-mute);
+  background: var(--surface-2);
+  border: 2px solid var(--rule);
+  transition: background var(--dur-base) var(--ease-soft),
+    border-color var(--dur-base) var(--ease-soft),
+    color var(--dur-base) var(--ease-soft);
+}
+
+.rl-row.is-on .rl-node {
+  color: var(--surface-2);
+  background: var(--theme-process);
+  border-color: var(--theme-process);
+  animation: rl-pop 480ms var(--ease-overshoot);
+}
+
+.rl-body {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  opacity: 0;
+  transform: translateX(10px);
+  transition: opacity var(--dur-slow) var(--ease-soft),
+    transform var(--dur-slow) var(--ease-soft);
+}
+
+.rl-row.is-on .rl-body {
+  opacity: 1;
+  transform: none;
+}
+
+.rl-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.rl-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 800;
+  line-height: 1.35;
+  color: var(--theme-structural);
+}
+
+.rl-row--last.is-on .rl-text {
+  color: var(--theme-structural);
+}
+
+/* 第 2、3 条之间断开：两个节点必须分开 */
+.rl-break {
+  position: absolute;
+  left: 10px;
+  top: 246px;
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display-en);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--theme-warning);
+  background: var(--theme-warning-surface);
+  border: 2px solid var(--theme-warning);
+  opacity: 0;
+  transform: scale(0.7);
+  transition: opacity var(--dur-base) var(--ease-soft),
+    transform var(--dur-base) var(--ease-overshoot);
+}
+
+.rl-phase-2 .rl-break,
+.rl-phase-3 .rl-break {
+  opacity: 1;
+  transform: none;
+}
+
+/* ── keyframes ──────────────────────────────────────────── */
+
+@keyframes rl-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rl-pop {
+  0% {
+    transform: scale(0.84);
+  }
+  60% {
+    transform: scale(1.06);
+  }
+  100% {
+    transform: scale(1);
+  }
+}

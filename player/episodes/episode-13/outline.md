@@ -32,7 +32,7 @@
 | A014 | S-A014 — 线性步骤带 takeaway 页:主线带呈现系列线索,support 区补充统一身份的作用,takeaway 收束全片核心判断 | linear-steps-with-takeaway | 2 | ~38s |
 <!-- GLOBAL:schedule:END -->
 
-## 0. cover — 封面（1 silent step · fixed 15s）
+## 0. cover — 封面（1 step · ~19s）
 
 <!-- CHAPTER:A001:BEGIN tx=86ab4f884c94bf3b -->
 ## 1. 01-opening-question — 情境提问(3 steps · ~36s)

@@ -1,0 +1,243 @@
+/* a005 · parallel-cards-self-contained — equal-weight-accumulation
+   2×2 等权卡：每拍补齐一张，补齐后全部保持等权，不留当前选中项。
+   步进动画：卡片顶部墨线生长 + 线性图标描边自绘 + 内容随行落位。
+   构图区别于 a001/a002（媒体列+导轨）、a003（阶梯）、a004（横带+竖注）
+   prefix: a5- */
+
+.a5-scene {
+  gap: 24px;
+}
+
+.a5-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.a5-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 58px;
+  font-weight: 900;
+  color: var(--text);
+  animation: a5-rise 500ms var(--ease-soft) 40ms backwards;
+}
+
+.a5-title em {
+  font-style: normal;
+  color: var(--accent);
+}
+
+.a5-head-rule {
+  transform-origin: left center;
+  animation: a5-grow-x 640ms var(--ease-soft) 220ms backwards;
+}
+
+/* ── 2×2 等权网格 ───────────────────────────────────────── */
+
+.a5-grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 26px;
+}
+
+.a5-card {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  padding: 34px 40px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  background: var(--surface-2);
+  border: 2px solid var(--rule);
+  border-radius: var(--r-card);
+  box-shadow: var(--card-shadow, none);
+  overflow: hidden;
+  opacity: 0;
+  transform: translateY(14px);
+}
+
+.a5-card.is-on {
+  opacity: 1;
+  transform: none;
+  transition: opacity 460ms var(--ease-soft), transform 460ms var(--ease-soft);
+}
+
+/* 顶部墨线：每张卡落位时从左向右生长 */
+
+.a5-card::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 6px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.a5-card.is-on::before {
+  transform: none;
+  transition: transform 620ms var(--ease-soft) 160ms;
+}
+
+.a5-card-sum::before {
+  background: var(--theme-structural);
+}
+
+.a5-card-sum {
+  background: var(--theme-cool-surface);
+}
+
+.a5-card-top {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.a5-glyph {
+  flex: none;
+  width: 62px;
+  height: 46px;
+  overflow: visible;
+}
+
+.a5-g-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 120;
+  stroke-dashoffset: 120;
+}
+
+.a5-g-thin {
+  stroke-width: 2;
+}
+
+.a5-g-dash {
+  stroke-dasharray: 4 6;
+  stroke-dashoffset: 0;
+}
+
+.a5-g-fill {
+  fill: var(--accent);
+  opacity: 0;
+}
+
+.a5-card-sum .a5-g-line {
+  stroke: var(--theme-structural);
+}
+
+.a5-card.is-on .a5-g-line {
+  animation: a5-draw 620ms var(--ease-soft) 260ms forwards;
+}
+
+.a5-card.is-on .a5-g-fill {
+  animation: a5-fade 360ms var(--ease-soft) 620ms forwards;
+}
+
+.a5-kicker {
+  font-family: var(--font-mono);
+  font-size: 23px;
+  letter-spacing: 0.13em;
+  color: var(--text-mute);
+}
+
+.a5-role {
+  margin: 0;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  font-family: var(--font-display-cn);
+  font-size: 82px;
+  font-weight: 900;
+  line-height: 1.05;
+  color: var(--text);
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.a5-card.is-on .a5-role {
+  opacity: 1;
+  transform: none;
+  transition: opacity 420ms var(--ease-soft) 380ms, transform 420ms var(--ease-soft) 380ms;
+}
+
+.a5-body {
+  margin: 0;
+  padding-top: 16px;
+  border-top: 2px dashed var(--rule);
+  font-size: 31px;
+  line-height: 1.5;
+  color: var(--text-2);
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.a5-card.is-on .a5-body {
+  opacity: 1;
+  transform: none;
+  transition: opacity 420ms var(--ease-soft) 520ms, transform 420ms var(--ease-soft) 520ms;
+}
+
+/* 卡片底部编号条：等权标识，不做“当前项”高亮 */
+
+.a5-rail {
+  position: absolute;
+  left: 40px;
+  right: 40px;
+  bottom: 20px;
+  height: 0;
+  border-top: 2px dashed var(--rule);
+  opacity: 0;
+}
+
+.a5-card.is-on .a5-rail {
+  opacity: 0.6;
+  transition: opacity 360ms var(--ease-soft) 700ms;
+}
+
+/* ── keyframes ─────────────────────────────────────────── */
+
+@keyframes a5-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a5-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes a5-grow-x {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: none;
+  }
+}
+
+@keyframes a5-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}

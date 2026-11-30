@@ -1,0 +1,412 @@
+/* a002 · common-anchor-association-groups
+   mechanism: anchor-with-two-ends — 行业节点锚点先在体系中间落位，
+   上接国家顶级节点、下服行业企业节点；最后以服务节点结论与过渡说明收束。
+   prefix: a2- */
+
+.a2-scene {
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+/* ── 体系定位页头 ─────────────────────────────────────── */
+
+.a2-anchor {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  animation: a2-rise 520ms var(--ease-soft) backwards;
+}
+
+.a2-anchor-mark {
+  width: 10px;
+  height: 10px;
+  flex: none;
+}
+
+.a2-anchor-title {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  color: var(--text);
+}
+
+.a2-anchor-rule {
+  flex: 1;
+  height: 0;
+  border-top: 2px dashed var(--theme-dashed-line);
+}
+
+.a2-anchor-meta {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+}
+
+.a2-head {
+  flex: none;
+  height: 140px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.a2-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.a2-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+/* ── 三层体系图：锚点居中，上下两端挂接 ─────────────────── */
+
+.a2-map {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 56px;
+}
+
+.a2-bracket {
+  width: 120px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  height: 484px;
+}
+
+.a2-bracket-text {
+  writing-mode: vertical-rl;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  letter-spacing: 0.24em;
+  color: var(--text-mute);
+}
+
+.a2-bracket-frame {
+  width: 26px;
+  height: 100%;
+  border-left: 2px dashed var(--theme-dashed-line);
+  border-top: 2px dashed var(--theme-dashed-line);
+  border-bottom: 2px dashed var(--theme-dashed-line);
+}
+
+.a2-spacer {
+  width: 120px;
+  flex: none;
+}
+
+.a2-stack {
+  width: 800px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.a2-tier-top {
+  width: 460px;
+  height: 88px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.a2-tier-name {
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--text);
+}
+
+.a2-link {
+  position: relative;
+  width: 100%;
+  flex: none;
+}
+
+.a2-link-up {
+  height: 52px;
+}
+
+.a2-link-down {
+  height: 92px;
+}
+
+.a2-link-line {
+  position: absolute;
+  left: 50%;
+  width: 0;
+  border-left: 2px dashed var(--theme-structural);
+}
+
+.a2-link-up .a2-link-line {
+  top: 0;
+  bottom: 0;
+}
+
+.a2-link-down .a2-link-line {
+  top: 0;
+  height: 46px;
+}
+
+.a2-link-arrow {
+  position: absolute;
+  left: 50%;
+  top: -1px;
+  width: 0;
+  height: 0;
+  transform: translateX(-50%);
+  border-left: 9px solid transparent;
+  border-right: 9px solid transparent;
+  border-bottom: 12px solid var(--theme-structural);
+}
+
+.a2-link-label {
+  position: absolute;
+  left: calc(50% + 20px);
+  font-family: var(--font-mono);
+  font-size: 24px;
+  letter-spacing: 0.12em;
+  color: var(--theme-process);
+  white-space: nowrap;
+}
+
+.a2-link-up .a2-link-label {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.a2-link-down .a2-link-label {
+  top: 4px;
+}
+
+.a2-node-mid {
+  width: 800px;
+  height: 160px;
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  background: var(--theme-paper);
+  border: 3px solid var(--theme-structural);
+  border-radius: var(--r-card);
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+  transition: border-color 420ms var(--ease-soft), box-shadow 420ms var(--ease-soft);
+}
+
+.a2-node-name {
+  font-family: var(--font-display-cn);
+  font-size: 62px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+.a2-node-sub {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 700;
+  color: var(--text-2);
+}
+
+.a2-scene[data-state="service-node-affirmed"] .a2-node-mid {
+  border-color: var(--theme-process);
+  box-shadow: 0 0 0 3px var(--theme-process), 7px 8px 0 var(--theme-offset-shadow);
+}
+
+.a2-branch {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 780px;
+  height: 46px;
+  transform: translateX(-50%);
+  overflow: visible;
+}
+
+.a2-branch-line,
+.a2-branch-head {
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 900;
+  stroke-dashoffset: 0;
+}
+
+.a2-industry {
+  width: 800px;
+  height: 92px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  background: var(--surface-3);
+  border: 2px dashed var(--theme-dashed-line);
+}
+
+.a2-industry-name {
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.a2-industry-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.a2-industry-dots i {
+  width: 12px;
+  height: 12px;
+  background: var(--theme-structural);
+}
+
+/* ── 结论与过渡 ───────────────────────────────────────── */
+
+.a2-support {
+  flex: none;
+  height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px 26px;
+  background: var(--theme-process-surface);
+  border: 2px solid var(--theme-process);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 460ms var(--ease-soft) 160ms, transform 460ms var(--ease-soft) 160ms;
+}
+
+.a2-support.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.a2-support-main {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.a2-support-mark {
+  width: 14px;
+  height: 14px;
+  flex: none;
+  background: var(--theme-process);
+}
+
+.a2-support-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  font-weight: 900;
+  color: var(--text);
+}
+
+.a2-support-text em {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+.a2-support-next {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.04em;
+  color: var(--text-mute);
+  white-space: nowrap;
+}
+
+/* ── 进入顺序：锚点先落位，再从中间长出上下两端 ─────────── */
+
+.a2-scene[data-state="position-anchored"] .a2-node-mid {
+  animation: a2-node-in 560ms var(--ease-overshoot) 40ms backwards;
+}
+
+.a2-scene[data-state="position-anchored"] .a2-tier-top {
+  animation: a2-rise 460ms var(--ease-soft) 160ms backwards;
+}
+
+.a2-scene[data-state="position-anchored"] .a2-link-up {
+  animation: a2-rise 420ms var(--ease-soft) 300ms backwards;
+}
+
+.a2-scene[data-state="position-anchored"] .a2-link-down {
+  animation: a2-rise 420ms var(--ease-soft) 380ms backwards;
+}
+
+.a2-scene[data-state="position-anchored"] .a2-branch-line,
+.a2-scene[data-state="position-anchored"] .a2-branch-head {
+  animation: a2-draw 460ms var(--ease-soft) 460ms both;
+}
+
+.a2-scene[data-state="position-anchored"] .a2-industry {
+  animation: a2-rise 460ms var(--ease-soft) 540ms backwards;
+}
+
+.a2-scene[data-state="position-anchored"] .a2-bracket {
+  animation: a2-rise 460ms var(--ease-soft) 640ms backwards;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a2-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a2-node-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a2-draw {
+  from {
+    stroke-dashoffset: 900;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

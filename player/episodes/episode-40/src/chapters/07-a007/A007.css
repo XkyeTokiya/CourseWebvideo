@@ -1,0 +1,238 @@
+/* a007 · A007 linear-steps-to-result
+   mechanism: ordered-progression — 三个服务角色沿上行轨道依次接入，末端落到应用呈现
+   prefix: a7- */
+
+.a7-scene {
+  justify-content: flex-start;
+  gap: 12px;
+}
+
+.a7-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.a7-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--theme-warning);
+  animation: a7-fade-in 460ms var(--ease-soft) backwards;
+}
+
+.a7-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1.08;
+  color: var(--theme-structural);
+  animation: a7-title-in 540ms var(--ease-soft) 90ms backwards;
+}
+
+.a7-title em {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+.a7-main {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.a7-track {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.a7-link {
+  fill: none;
+  stroke: var(--theme-warning);
+  stroke-width: 3;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  vector-effect: non-scaling-stroke;
+}
+
+.a7-link.is-on {
+  animation: a7-draw 700ms var(--ease-soft) 120ms forwards;
+}
+
+.a7-station {
+  position: absolute;
+  width: 420px;
+  height: 230px;
+  padding: 18px 22px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 460ms var(--ease-soft),
+    transform 460ms var(--ease-soft);
+}
+
+.a7-station.is-on {
+  opacity: 1;
+  transform: none;
+  animation: a7-station-in 520ms var(--ease-overshoot) calc(var(--a7-i) * 80ms) backwards;
+}
+
+.a7-station:not(.is-on) {
+  opacity: 1;
+  transform: none;
+  background: transparent;
+  border: 3px dashed var(--rule);
+  box-shadow: none;
+  align-items: center;
+  justify-content: center;
+}
+
+.a7-station-ghost {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  color: var(--text-faint);
+}
+
+.a7-station-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.a7-station-idx {
+  font-size: 44px;
+  color: var(--theme-process);
+}
+
+.a7-station-role {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+}
+
+.a7-station-name {
+  font-family: var(--font-display-cn);
+  font-size: 38px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--theme-structural);
+}
+
+.a7-station-duty {
+  margin: 0;
+  font-size: 25px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.a7-result {
+  position: absolute;
+  left: 1200px;
+  top: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  opacity: 0;
+  transform: translateY(-10px);
+  transition:
+    opacity 420ms var(--ease-soft),
+    transform 420ms var(--ease-soft);
+}
+
+.a7-result.is-on {
+  opacity: 1;
+  transform: none;
+}
+
+.a7-result-tag {
+  padding: 4px 14px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.1em;
+  color: var(--theme-process);
+  border: 2px solid var(--theme-process);
+}
+
+.a7-result-text {
+  font-family: var(--font-mono);
+  font-size: 21px;
+  color: var(--text-2);
+}
+
+.a7-base {
+  position: absolute;
+  left: 80px;
+  top: 708px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  animation: a7-fade-in 540ms var(--ease-soft) 240ms backwards;
+}
+
+.a7-base-dot {
+  width: 14px;
+  height: 14px;
+  background: var(--theme-structural);
+}
+
+.a7-base-label {
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+}
+
+@keyframes a7-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a7-title-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a7-station-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.985);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a7-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

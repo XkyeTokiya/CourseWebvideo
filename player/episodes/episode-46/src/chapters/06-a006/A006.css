@@ -1,0 +1,390 @@
+/* a006 · 安全管理：由谁持续负责
+   mechanism: responsibility-ledger — 治理条件常驻，责任台账自上而下补齐
+   base-scene: common-condition | duty-rows | report-row
+   prefix: sm- */
+
+.sm-scene {
+  justify-content: flex-start;
+}
+
+/* ── 顶部层级标记 ─────────────────────────────────────── */
+
+.sm-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  animation: sm-head-in 560ms var(--ease-soft) 60ms backwards;
+}
+
+.sm-tab {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 16px 8px 12px;
+  background: var(--theme-structural);
+  color: var(--theme-paper);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+}
+
+.sm-tab-num {
+  font-size: 30px;
+  line-height: 1;
+  color: var(--theme-paper);
+}
+
+.sm-title {
+  margin: 0;
+  flex: none;
+  font-family: var(--font-display-cn);
+  font-size: 46px;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  color: var(--theme-structural);
+}
+
+.sm-head-rule {
+  flex: 1;
+  height: 0;
+  border-top: 2px dashed var(--rule);
+}
+
+.sm-head-note {
+  flex: none;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+}
+
+/* ── 责任台账纸面 ─────────────────────────────────────── */
+
+.sm-sheet {
+  flex: 1;
+  min-height: 0;
+  margin-top: 16px;
+  display: grid;
+  grid-template-columns: 420px minmax(0, 1fr);
+  background: var(--surface-2);
+  border: 3px solid var(--theme-structural);
+  box-shadow: 8px 9px 0 var(--theme-offset-shadow);
+  animation: sm-sheet-in 640ms var(--ease-soft) 140ms backwards;
+}
+
+.sm-margin {
+  padding: 32px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+  background: var(--theme-cool-surface);
+  border-right: 2px dashed var(--rule);
+}
+
+.sm-q-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--theme-warning);
+}
+
+.sm-q-hero {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 64px;
+  font-weight: 900;
+  line-height: 1.22;
+  color: var(--theme-structural);
+}
+
+.sm-q-hero em {
+  font-style: normal;
+  color: var(--theme-warning);
+}
+
+.sm-q-note {
+  margin: auto 0 0;
+  padding-top: 16px;
+  border-top: 2px dashed var(--rule);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--text-2);
+}
+
+/* ── 台账主体 ─────────────────────────────────────────── */
+
+.sm-ledger {
+  min-width: 0;
+  min-height: 0;
+  padding: 24px 28px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.sm-condition {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 12px 16px;
+  background: var(--theme-process-surface);
+  border: 2px solid var(--theme-process);
+}
+
+.sm-condition-label {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--theme-process);
+}
+
+.sm-condition-text {
+  margin: 0;
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--theme-structural);
+}
+
+.sm-ledger-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 2px;
+}
+
+.sm-ledger-title {
+  flex: none;
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.sm-ledger-rule {
+  flex: 1;
+  height: 0;
+  border-top: 3px solid var(--theme-structural);
+}
+
+/* ── 台账分区 ─────────────────────────────────────────── */
+
+.sm-section {
+  flex: none;
+  visibility: hidden;
+  opacity: 0;
+}
+
+.sm-scene.is-governance .sm-governance,
+.sm-scene.is-duty .sm-duty {
+  visibility: visible;
+  opacity: 1;
+}
+
+.sm-scene.is-governance .sm-governance {
+  animation: sm-sec-in 480ms var(--ease-soft) backwards;
+}
+
+.sm-scene.is-duty .sm-duty {
+  animation: sm-sec-in 480ms var(--ease-soft) 120ms backwards;
+}
+
+.sm-sec-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 4px;
+}
+
+.sm-sec-idx {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  display: grid;
+  place-items: center;
+  background: var(--theme-process);
+  color: var(--theme-paper);
+  font-family: var(--font-mono);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.sm-sec-title {
+  margin: 0;
+  flex: none;
+  font-family: var(--font-display-cn);
+  font-size: 23px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.sm-sec-rule {
+  flex: 1;
+  height: 0;
+  border-top: 2px dashed var(--rule);
+}
+
+.sm-rows {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sm-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 14px 0;
+  border-bottom: 2px dashed var(--rule);
+}
+
+.sm-row:last-child {
+  border-bottom: 0;
+}
+
+.sm-scene.is-governance .sm-governance .sm-row,
+.sm-scene.is-duty .sm-duty .sm-row {
+  animation: sm-row-in 460ms var(--ease-soft) backwards;
+  animation-delay: calc(120ms + var(--sm-i) * 110ms);
+}
+
+.sm-row-idx {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--theme-process);
+}
+
+.sm-row-name {
+  flex: 1;
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.sm-row-mark {
+  flex: none;
+  width: 12px;
+  height: 12px;
+  background: var(--theme-process);
+}
+
+/* ── 上报条（step 4） ─────────────────────────────────── */
+
+.sm-report {
+  flex: none;
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 14px 18px;
+  background: var(--theme-warning-surface);
+  border: 2px solid var(--theme-warning);
+  border-left: 6px solid var(--theme-warning);
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+  visibility: hidden;
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.sm-scene.is-report .sm-report {
+  visibility: visible;
+  opacity: 1;
+  transform: none;
+  animation: sm-report-in 520ms var(--ease-overshoot) 80ms backwards;
+}
+
+.sm-report-label {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--theme-warning);
+}
+
+.sm-report-text {
+  margin: 0;
+  flex: 1;
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--theme-structural);
+}
+
+.sm-report-arrow {
+  flex: none;
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--theme-warning);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes sm-head-in {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sm-sheet-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sm-sec-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sm-row-in {
+  from {
+    opacity: 0;
+    transform: translateX(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes sm-report-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

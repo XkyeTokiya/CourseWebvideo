@@ -6,7 +6,7 @@
 
 - `narration-pipeline/episodes/<module>/episode-XX-...-task-package.md` 是唯一原始事实源，只读；不得为通过验证而修改或替代任务包。
 - 口播与 A-page 入口为 `.agents/skills/rewrite-course-narration/SKILL.md`，视觉粗设入口为 `.agents/skills/design-course-visual-rough/SKILL.md`（两者相对仓库根目录）。
-- 用户明确批准连续口播后，才能生成 `approved-spoken-text.txt` 并进入 A-page 编译；visual rough 通过验证并经用户审阅后才能由 `draft` 转为 `approved`。
+- 用户明确批准连续口播（含封面口播）后，才能生成 `approved-spoken-text.txt`、`approved-cover-narration.txt` 并进入 A-page 编译；封面口播用 `verify_cover_narration.py` 验证，A-page 只编译正文批准稿。visual rough 通过验证并经用户审阅后才能由 `draft` 转为 `approved`。
 - 创作按 [A-page v6 作者契约](../.agents/skills/rewrite-course-narration/references/a-page-v6-author-contract.md)、[visual rough v4 作者契约](../.agents/skills/design-course-visual-rough/references/visual-rough-v4-author-contract.md) 及各自 Skill 指定的示例、模板和 recipe 执行。实现不作为作者规则来源；工具维护可检查实现与测试。
 
 ## 产物与发布
@@ -15,13 +15,15 @@
 
 | 类别 | 文件 | 发布要求 |
 | --- | --- | --- |
-| 正式内容 | `approved-spoken-text.txt` | 用户批准的连续口播 |
+| 正式内容 | `approved-spoken-text.txt` | 用户批准的正文连续口播 |
+| 正式内容 | `approved-cover-narration.txt` | 用户批准的封面口播（cover-narration/v1） |
 | 正式内容 | `episode-XX-a-page.json` | A-page v6，验证通过 |
 | 正式内容 | `episode-XX-visual-rough.md` | visual rough v4，验证通过且 approved |
 | 治理证据 | `episode-XX-a-page-validation.json` | 随对应 A-page 发布的最终通过报告 |
 | 治理证据 | `episode-XX-visual-rough-validation.json` | 随对应 rough 发布的最终通过报告 |
+| 治理证据 | `episode-XX-cover-narration-validation.json` | 随封面口播发布的最终通过报告 |
 
-最终报告必须与所发布版本对应并保存在 inputs；中间或失败报告写入 `.tmp/validation/<episode-id>/`。报告不属于章节创作事实源，也不是 Phase 1 runner 的运行依赖。三份正式内容齐备后才能交给下游 Phase 1。compile trace 不发布；不额外发布 `narration-units.json`、`narration-bindings.json`。下游可选 handoff 不是上游发布门禁。
+最终报告必须与所发布版本对应并保存在 inputs；中间或失败报告写入 `.tmp/validation/<episode-id>/`。报告不属于章节创作事实源，也不是 Phase 1 runner 的运行依赖。四份正式内容齐备后才能交给下游 Phase 1。compile trace 不发布；不额外发布 `narration-units.json`、`narration-bindings.json`。下游可选 handoff 不是上游发布门禁。封面口播规范见 [cover-narration/v1](../.agents/skills/rewrite-course-narration/references/cover-narration-v1-author-contract.md)。
 
 可用 `scripts/publish_handoff.py` 复制已经批准且验证通过的文件。以下示例从仓库根目录执行，先将 `episode-XX` 替换为目标期次：
 

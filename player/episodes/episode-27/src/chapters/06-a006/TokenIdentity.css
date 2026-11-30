@@ -1,0 +1,284 @@
+/* token-identity · A006 · parallel-cards-self-contained
+   mechanism: three-rule-cards — 取回、使用、时效三张自足卡依次补齐。
+   prefix: tk- */
+
+.tk-scene { gap: 24px; }
+
+.tk-head { display: flex; flex-direction: column; gap: 14px; }
+
+.tk-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 54px;
+  font-weight: 900;
+  line-height: 1.16;
+  color: var(--text);
+  animation: tk-rise 520ms var(--ease-soft) backwards;
+}
+
+.tk-title em { font-style: normal; color: var(--accent); }
+
+.tk-rule { transform-origin: left center; animation: tk-grow 560ms var(--ease-soft) 140ms backwards; }
+
+.tk-cards {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.tk-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding: 30px 32px 28px;
+  border-style: dashed;
+  transition: border-color 320ms var(--ease-soft);
+}
+
+.tk-card:nth-child(2),
+.tk-card:nth-child(3) {
+  border-style: dashed;
+}
+
+.tk-scene[data-state="credential-masked"] .tk-card:nth-child(2),
+.tk-scene[data-state="validity-bounded"] .tk-card:nth-child(2),
+.tk-scene[data-state="validity-bounded"] .tk-card:nth-child(3) {
+  border-style: solid;
+  border-color: var(--text);
+}
+
+.tk-index {
+  position: absolute;
+  top: 24px;
+  right: 26px;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.tk-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+}
+
+/* ── 卡 1：取回 ─────────────────────────────────────── */
+
+.tk-token {
+  position: relative;
+  margin-top: 6px;
+  padding: 26px 26px 30px;
+  background: var(--text);
+  border-radius: 10px;
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  overflow: hidden;
+}
+
+.tk-token-name {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.2em;
+  color: var(--industrial-green-line);
+}
+
+.tk-token-dots {
+  display: block;
+  margin-top: 18px;
+  font-family: var(--font-mono);
+  font-size: 38px;
+  letter-spacing: 0.16em;
+  color: var(--surface-2);
+}
+
+.tk-token-mask {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 50%;
+  height: 3px;
+  background: var(--theme-warning);
+  transform: rotate(-2deg);
+  opacity: 0.9;
+}
+
+.tk-route {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tk-chip {
+  padding: 7px 12px;
+  border: 2px dashed var(--rule);
+  border-radius: 6px;
+  font-family: var(--font-display-cn);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.tk-chip--env {
+  border-style: solid;
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+.tk-arrow {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  color: var(--accent);
+}
+
+.tk-foot {
+  margin: auto 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.55;
+  color: var(--text-2);
+}
+
+.tk-foot--accent { color: var(--accent); }
+
+/* ── 卡 2：使用与脱敏 ───────────────────────────────── */
+
+.tk-scenes {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-top: 8px;
+}
+
+.tk-scene-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  background: var(--surface-3);
+  border: 2px solid var(--rule);
+  border-radius: 8px;
+}
+
+.tk-scene-name {
+  flex: none;
+  width: 54px;
+  font-family: var(--font-display-cn);
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--text);
+}
+
+.tk-scene-bar {
+  flex: 1;
+  height: 12px;
+  background: var(--text);
+  opacity: 0.16;
+  border-radius: 3px;
+}
+
+.tk-scene-mask {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  color: var(--theme-danger);
+}
+
+/* ── 卡 3：有效期 ───────────────────────────────────── */
+
+.tk-valid {
+  margin-top: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.tk-gauge {
+  display: flex;
+  width: 100%;
+  height: 18px;
+  border: 2px solid var(--text);
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.tk-gauge-on {
+  width: 58%;
+  background: var(--accent);
+}
+
+.tk-gauge-open {
+  flex: 1;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--rule) 0 8px,
+    transparent 8px 16px
+  );
+}
+
+.tk-valid-label {
+  margin: 4px 0 0;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.14em;
+  color: var(--text-mute);
+}
+
+.tk-valid-box {
+  padding: 14px 18px;
+  border: 2px dashed var(--rule);
+  border-radius: 8px;
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--text);
+}
+
+/* ── 状态门控：二、三张卡内容逐拍补齐 ───────────────── */
+
+.tk-card:nth-child(2) .tk-kicker,
+.tk-card:nth-child(2) .tk-scenes,
+.tk-card:nth-child(2) .tk-foot,
+.tk-card:nth-child(3) .tk-kicker,
+.tk-card:nth-child(3) .tk-valid,
+.tk-card:nth-child(3) .tk-foot {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 320ms var(--ease-soft), transform 320ms var(--ease-soft);
+}
+
+.tk-scene[data-state="credential-masked"] .tk-card:nth-child(2) .tk-kicker,
+.tk-scene[data-state="credential-masked"] .tk-card:nth-child(2) .tk-scenes,
+.tk-scene[data-state="credential-masked"] .tk-card:nth-child(2) .tk-foot,
+.tk-scene[data-state="validity-bounded"] .tk-card:nth-child(2) .tk-kicker,
+.tk-scene[data-state="validity-bounded"] .tk-card:nth-child(2) .tk-scenes,
+.tk-scene[data-state="validity-bounded"] .tk-card:nth-child(2) .tk-foot {
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
+}
+
+.tk-scene[data-state="validity-bounded"] .tk-card:nth-child(3) .tk-kicker,
+.tk-scene[data-state="validity-bounded"] .tk-card:nth-child(3) .tk-valid,
+.tk-scene[data-state="validity-bounded"] .tk-card:nth-child(3) .tk-foot {
+  opacity: 1;
+  transform: none;
+  transition-delay: 220ms;
+}
+
+@keyframes tk-rise {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes tk-grow {
+  from { transform: scaleX(0); }
+  to { transform: none; }
+}

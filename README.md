@@ -6,6 +6,7 @@ CourseWebvideo 将课程内容编译、视觉设计、网页章节、音频和�
 
 - **上游内容与开发**：从仓库根目录开始，阅读 [根 CLAUDE.md](CLAUDE.md) 与 [上游约束](narration-pipeline/CLAUDE.md)。
 - **下游制作与开发**：进入 `player/`，阅读 [Player 执行契约](player/CLAUDE.md)。主 Agent 再完整读取根规则；明确受委派的下游 subagent 以 Player 文件为 CLAUDE 主动阅读入口。
+- **文件验收与制作资源**：查看 [Player 文件验收与资源入口](player/docs/production-file-acceptance.md)，按阶段查各文件标准、主题、素材、音频与录屏资料。
 - **了解流程**：在浏览器打开 [生产主线说明](production-pipeline.html)；具体生产规则以当前 CLAUDE、Skill 和作者契约为准。
 
 ## 环境与本地启动
@@ -54,13 +55,14 @@ narration-pipeline/episodes/（冻结任务包）
 
 ## 正式输入与阶段
 
-正式内容有三份：
+正式内容有四份：
 
-1. `approved-spoken-text.txt`：用户批准的连续口播。
-2. `episode-XX-a-page.json`：A-page v6；A 表示一页，Nx 是该页口播片段，screen guidance 描述页面语义与指导。
-3. `episode-XX-visual-rough.md`：visual rough v4；描述视觉结构、页面配方、媒体需求与关系呈现。
+1. `approved-spoken-text.txt`：用户批准的正文连续口播。
+2. `approved-cover-narration.txt`：用户批准的封面口播（12–20 秒，单一自然段），独立于 A-page v6 的正文口播，供播放器封面章节使用。
+3. `episode-XX-a-page.json`：A-page v6；A 表示一页，Nx 是该页口播片段，screen guidance 描述页面语义与指导。
+4. `episode-XX-visual-rough.md`：visual rough v4；描述视觉结构、页面配方、媒体需求与关系呈现。
 
-两份对应的最终通过验证报告随产物发布到 inputs，作为治理证据，不作为章节创作素材或 Phase 1 运行依赖。中间报告、Brief 和 compile trace 的位置及发布步骤见 [上游发布约定](narration-pipeline/CLAUDE.md)。
+三份对应的最终通过验证报告（A-page、visual rough、封面口播）随产物发布到 inputs，作为治理证据，不作为章节创作素材或 Phase 1 运行依赖。封面口播规范见 [封面口播 v1 作者契约](.agents/skills/rewrite-course-narration/references/cover-narration-v1-author-contract.md)。没有 `approved-cover-narration.txt` 的旧实例保持 15 秒静默封面兼容。中间报告、Brief 和 compile trace 的位置及发布步骤见 [上游发布约定](narration-pipeline/CLAUDE.md)。
 
 上游依次完成 Brief、连续口播、用户批准、A-page 编译与验证、visual rough 创作与批准。下游由 runner 成对管理 script 与 outline，完成 Checkpoint Plan 后制作章节；可按需生成 handoff 来传递当前章节上下文。章节实现后的 `narrations.ts` 用于音频分段与 TTS，不是 Phase 1 输入。
 
@@ -84,7 +86,9 @@ narration-pipeline/episodes/（冻结任务包）
 | `pnpm build` | 实例检查、类型检查、生产构建与产物检查；输出 dist |
 | `pnpm build:inspect` | 单独检查已有构建的归属、大小与 SHA-256 |
 | `pnpm courseplay:phase1 -- --help` | runner 参数帮助 |
+| `pnpm cover:narration -- --episode episode-XX [--check]` | 用已发布封面口播更新封面章节、outline 封面行与入口回退配置；`--check` 只校验一致性 |
 | `pnpm courseplay:handoff -- --help` | 可选交接包参数帮助 |
+| `pnpm themes:list` | 动态列出可选主题、适用场景和预览色；`pnpm --silent themes:list -- --json` 输出元数据 |
 | `pnpm audio:providers` | 列出音频提供方 |
 
 Phase 1 示例：将 `episode-XX` 替换为目标实例，按作者契约先在该期 work 目录准备候选内容；每个 A-page 都需要提交，之后才 finalize。

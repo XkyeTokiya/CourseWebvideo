@@ -1,5 +1,4 @@
-// 口播权威:inputs/episode-07-a-page.json 的 A005 nx。
-// 三条 narration 与 outline/bindings 的 A005-V01..V03 一一对应,逐字原样复制。
+// A005 逐 Beat 复制 script.md；长度 3 = 章节可达 step 数。
 export const narrations = [
   "计划提出，到2026年，服务企业突破50万家，在60个行业推广，累计注册量突破6000亿个，日均解析量3亿次以上，主动标识载体部署超过5000万枚。",
   "这五个数字都是政策目标，不是已经实现的成绩。",

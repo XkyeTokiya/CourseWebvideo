@@ -156,9 +156,6 @@ export default function ThreeDecisionCombo({ step }: ChapterStepProps) {
               className={`tc-card card${cardsAssembled ? "" : " is-ghost"}`}
               style={{ "--tc-i": String(i) } as CSSProperties}
             >
-              <span className="tc-card-ghosttag" aria-hidden>
-                候选 · 待落位
-              </span>
               <div className="tc-card-body">
                 <p className="tc-card-kicker">{d.kicker}</p>
                 <p className="tc-card-title">{d.title}</p>

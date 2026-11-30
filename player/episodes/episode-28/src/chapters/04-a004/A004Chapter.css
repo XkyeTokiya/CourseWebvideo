@@ -1,0 +1,194 @@
+/* A004 · image-with-reading-notes
+   mechanism: persistent-media-reading — 教材图位置持续，三类系统与能力线在右侧逐列补齐
+   prefix: a4- */
+
+.a4-scene {
+  justify-content: flex-start;
+  gap: 30px;
+}
+
+.a4-head {
+  display: flex;
+  align-items: center;
+  gap: 34px;
+}
+
+.a4-title {
+  margin: 0;
+  flex: 0 0 auto;
+  font-family: var(--font-display-cn);
+  font-size: 60px;
+  font-weight: 900;
+  line-height: 1.16;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+  animation: a4-rise 620ms var(--ease-overshoot) backwards;
+}
+
+.a4-head-rule {
+  flex: 1 1 auto;
+  width: auto;
+}
+
+/* ── 主区：教材图 + 三类系统 ─────────────────────────── */
+
+.a4-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 880px 1fr;
+  gap: 68px;
+  align-items: center;
+}
+
+.a4-media {
+  margin: 0;
+  display: flex;
+}
+
+.a4-frame {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  animation: a4-media-in 720ms var(--ease-soft) 120ms backwards;
+}
+
+.a4-frame img {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  display: block;
+}
+
+.a4-fig-tag {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  padding: 9px 18px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.1em;
+  color: var(--surface-2);
+  background: var(--theme-structural);
+}
+
+/* ── 右栏：三类系统与三条能力线 ───────────────────────── */
+
+.a4-notes {
+  display: flex;
+  flex-direction: column;
+}
+
+.a4-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  padding: 26px 0 24px;
+  animation: a4-rise 560ms var(--ease-soft) backwards;
+  animation-delay: calc(160ms + var(--a4-i) * 150ms);
+}
+
+.a4-row + .a4-row {
+  border-top: 2px dashed var(--rule);
+}
+
+.a4-idx {
+  flex: 0 0 auto;
+  font-size: 34px;
+  color: var(--theme-process);
+  line-height: 1.1;
+}
+
+.a4-row-text {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+.a4-system {
+  margin: 0;
+  font-size: 28px;
+  font-weight: 800;
+  line-height: 1.4;
+  color: var(--theme-structural);
+}
+
+.a4-line {
+  margin: 0;
+  font-size: 23px;
+  line-height: 1.45;
+  color: var(--text-2);
+  opacity: 0;
+  transform: translateX(-10px);
+  transition: opacity 460ms var(--ease-soft),
+    transform 480ms var(--ease-soft);
+}
+
+.a4-notes.is-mapped .a4-line {
+  opacity: 1;
+  transform: none;
+  transition: opacity 460ms var(--ease-soft)
+      calc(80ms + var(--a4-i) * 140ms),
+    transform 480ms var(--ease-soft) calc(80ms + var(--a4-i) * 140ms);
+}
+
+/* ── 底部三句白话 ─────────────────────────────────────── */
+
+.a4-claims {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border-top: 3px solid var(--theme-structural);
+  background: var(--surface-2);
+  box-shadow: 0 -8px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 420ms var(--ease-soft),
+    transform 520ms var(--ease-soft);
+}
+
+.a4-scene .a4-claims.is-on {
+  opacity: 1;
+  transform: none;
+  transition: opacity 460ms var(--ease-soft) 120ms,
+    transform 540ms var(--ease-soft) 120ms;
+}
+
+.a4-claim {
+  margin: 0;
+  padding: 24px 28px;
+  text-align: center;
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: var(--theme-process);
+}
+
+.a4-claim + .a4-claim {
+  border-left: 2px dashed var(--rule);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a4-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a4-media-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.99);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
