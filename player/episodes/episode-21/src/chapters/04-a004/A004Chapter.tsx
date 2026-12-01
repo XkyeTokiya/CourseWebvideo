@@ -45,11 +45,11 @@ export default function A004Chapter({ step }: ChapterStepProps) {
           <img
             className="fm-media-shot"
             src={m002}
-            alt="车间多种记录载体并存现场（M002 占位图，现场图待提供）"
+            alt="设备旁挂着夹板，打开的接线盒与平板、打印机并排"
           />
           <figcaption className="fm-media-cap">
             <span>车间里 · 多种记录载体并存</span>
-            <span className="fm-media-missing">M002 · 现场图待提供</span>
+            <span className="fm-media-missing">M002 · 现场图</span>
           </figcaption>
         </figure>
 

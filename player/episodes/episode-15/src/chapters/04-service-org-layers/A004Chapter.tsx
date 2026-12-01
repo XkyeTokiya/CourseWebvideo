@@ -59,8 +59,12 @@ export default function A004Chapter({ step }: ChapterStepProps) {
         </div>
 
         <figure className="slc-media">
-          <img className="slc-media-img" src={m002Scene} alt="" />
-          <figcaption className="slc-media-cap">场景图 · 占位</figcaption>
+          <img
+            className="slc-media-img"
+            src={m002Scene}
+            alt="收发货工位前，员工手持扫码枪对准纸箱上的空白标签"
+          />
+          <figcaption className="slc-media-cap">场景图 · 收发货核对</figcaption>
         </figure>
       </div>
 

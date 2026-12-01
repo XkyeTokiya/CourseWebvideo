@@ -78,7 +78,7 @@ export default function A007Chapter({ step }: ChapterStepProps) {
       <header className="a7-head">
         <figure className="a7-media">
           <div className="a7-media-frame card">
-            <img src={m003} alt="工程师协作工作语境（占位图）" />
+            <img src={m003} alt="车间旁，几名工程师围在工装台前讨论部件" />
             <span className="a7-media-tag mono">岗位语境</span>
           </div>
           <figcaption className="a7-media-cap">

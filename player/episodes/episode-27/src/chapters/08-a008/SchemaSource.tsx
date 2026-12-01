@@ -25,7 +25,7 @@ export default function SchemaSource({ step }: ChapterStepProps) {
 
       <div className="sc-main">
         <figure className="sc-photo">
-          <img src={m002} alt="占位图：对照接口文档整理请求数据的工作场景" />
+          <img src={m002} alt="笔尖停在打印接口文档的表格行上逐项核对" />
           <figcaption className="sc-photo-cap">
             <span>对照文档整理请求数据</span>
             <span>示意</span>

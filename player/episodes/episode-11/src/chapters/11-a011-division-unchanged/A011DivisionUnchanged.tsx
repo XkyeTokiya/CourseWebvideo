@@ -1,17 +1,19 @@
 import type { CSSProperties } from "react";
 import type { ChapterStepProps } from "../../../../../src/shared/presentation-runtime/registry/types";
 import "./A011DivisionUnchanged.css";
+import m003 from "./assets/M003.png";
 
 /**
  * A011 · 分工没有改变 —— packet A011 / recipe: image-with-insight-rail
  *
  * 机制 persistent-media-reading：主图区持续，阅读焦点沿图侧洞察短条下移，判断随短条推进。
- * 两拍：先立标题、M003 空白版位与三站照常作业演示，短条一亮出"各阶段仍由相应主体完成业务"；
+ * 两拍：先立标题、M003 场景图与三站照常作业演示，短条一亮出"各阶段仍由相应主体完成业务"；
  * 保持主图与短条一，阅读焦点下移点亮短条二"标识让阶段记录指向同一个对象"，
  * 记录标签升起并汇聚指向同一对象，最后转折短条收束"分工不变，指向改变"。
  * R018（分工不变 → 指向改变，pivot）由图侧短条的上下顺序与主图的左右分栏承载。
  * 护栏 C012：不把标识写成代替主体完成业务 —— 短条二与演示只表达"记录指向"，业务始终由主体完成。
- * M003（photorealistic_ai）未就位：仅保留素净空白版位，无占位图、无占位卡、无"图片"字样。
+ * M003（photorealistic_ai）为仓储出库复核现场：主图区持续在场，随基础场景首拍建立，
+ * 后续拍不卸载；下方演示带仍由主体完成业务，标识只承载记录指向。
  */
 const stateByStep = [
   "owners-unchanged", // step 1：标题 + 主图版位 + 三站照常作业 + 短条一
@@ -35,9 +37,11 @@ export default function A011DivisionUnchanged({ step }: ChapterStepProps) {
       </header>
 
       <div className="du-main">
-        {/* 主图列：M003 空白版位（持续保留）+ 作业演示带 */}
+        {/* 主图列：M003 仓储出库复核现场（持续保留）+ 作业演示带 */}
         <div className="du-stage-col">
-          <div className="du-media" aria-hidden="true" />
+          <div className="du-media" aria-hidden="true">
+            <img src={m003} alt="" />
+          </div>
 
           <div className="du-demo" aria-hidden="true">
             <svg

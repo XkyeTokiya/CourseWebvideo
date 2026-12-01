@@ -111,12 +111,11 @@ export default function A002({ step }: ChapterStepProps) {
           <figure className="a2-media">
             <div className="a2-media-card card">
               <div className="a2-media-frame">
-                <img src={m001} alt="匿名工业设备与嵌入式载体的占位图" />
-                <span className="a2-media-tag">M001 · 占位图</span>
+                <img src={m001} alt="工作台的防静电垫上，镊子夹着一块刚上电的嵌入式载体模块" />
+                <span className="a2-media-tag">M001 · 预置载体</span>
               </div>
               <figcaption className="a2-media-caption">
                 <strong>匿名工业设备与嵌入式载体</strong>
-                <span>正式 AI 配图待提供</span>
               </figcaption>
             </div>
           </figure>

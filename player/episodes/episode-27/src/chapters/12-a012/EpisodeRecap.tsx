@@ -76,7 +76,7 @@ export default function EpisodeRecap({ step }: ChapterStepProps) {
         </div>
 
         <figure className="sm-photo">
-          <img src={m004} alt="占位图：回到接口调试任务的收束场景" />
+          <img src={m004} alt="回到调试工位，人靠椅背，桌上摊着检查清单" />
           <figcaption className="sm-photo-cap">
             <span>回到调试任务</span>
             <span>示意</span>

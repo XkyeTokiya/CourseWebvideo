@@ -48,9 +48,8 @@ export default function A005({ step }: ChapterStepProps) {
         <figure className="a5-media">
           <div className="a5-media-card card">
             <div className="a5-media-frame">
-              <img src={m002} alt="工业现场数据上报与平台侧观察的占位图" />
-              <span className="a5-media-tag">M002 · 占位图</span>
-              <span className="a5-media-pending">正式 AI 配图待提供</span>
+              <img src={m002} alt="车间墙面的边缘网关，线缆沿槽上行进入顶部桥架" />
+              <span className="a5-media-tag">M002 · 数据上行</span>
             </div>
             <div className="a5-process" aria-label="注册完成之后数据上报仍在继续">
               <div className="a5-process-node is-done">

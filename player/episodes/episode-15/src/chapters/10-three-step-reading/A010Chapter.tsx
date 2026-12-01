@@ -25,7 +25,7 @@ export default function A010Chapter({ step }: ChapterStepProps) {
             <img
               className="tsr-media-img"
               src={M004}
-              alt="工业编码核对场景占位图"
+              alt="工作台俯视，一双手把金属零件挪到空白核对单旁比对"
             />
             <div className="tsr-guard">
               <p className="tsr-guard-text">
@@ -34,7 +34,7 @@ export default function A010Chapter({ step }: ChapterStepProps) {
               </p>
             </div>
           </div>
-          <figcaption className="tsr-media-cap">核对场景 · 占位</figcaption>
+          <figcaption className="tsr-media-cap">核对场景 · 工作台复核</figcaption>
         </figure>
 
         {/* 洞察轨：三步读法按口播报到点依次点亮；轨侧分段标注共有/自治 */}

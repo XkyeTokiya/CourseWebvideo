@@ -102,7 +102,7 @@ export default function A001Chapter({ step }: ChapterStepProps) {
 
         <figure className="a1-media">
           <div className="a1-media-frame card">
-            <img src={m001} alt="匿名工业服务现场（占位图）" />
+            <img src={m001} alt="厂房外的服务台前，一名服务人员背对镜头整理资料" />
             <span className="a1-media-tag mono">现场语境</span>
           </div>
           <figcaption className="a1-media-cap">

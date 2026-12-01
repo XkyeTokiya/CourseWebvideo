@@ -33,68 +33,20 @@
   position: relative;
   width: 52%;
   margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 28px 28px 58px;
+  overflow: hidden;
   animation: a5-rise 640ms ease 140ms both;
 }
 
-.a5-forms-scene {
-  position: absolute;
-  inset: 28px 28px 58px;
-  width: calc(100% - 56px);
-  height: calc(100% - 86px);
-}
-
-.a5-vignette {
-  transition: opacity 480ms ease;
-}
-
-.a5-surface {
-  fill: var(--surface-3);
-  stroke: var(--rule);
-  stroke-width: 2;
-}
-
-.a5-arc {
-  fill: none;
-  stroke: var(--rule);
-  stroke-width: 26;
-  stroke-linecap: round;
-}
-
-.a5-fold {
-  fill: var(--surface-3);
-  stroke: var(--rule);
-  stroke-width: 2;
-}
-
-/* 三种形态上的标识示意（图内不加文字） */
-.a5-labelchip {
-  fill: var(--surface);
-  stroke: var(--industrial-navy);
-  stroke-width: 2.5;
-}
-
-.a5-labelchip-arc {
-  transform: rotate(-24deg);
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-.a5-labelchip-edge {
-  fill: var(--surface);
-  stroke: var(--industrial-navy);
-  stroke-width: 2.5;
-  transform: rotate(38deg);
-  transform-box: fill-box;
-  transform-origin: center;
-}
-
-/* step 2：三种形态随首条补齐同步点亮 */
-.a5-vignette {
-  opacity: 0.55;
-}
-
-.a5-forms-scene.is-lit .a5-vignette {
-  opacity: 1;
+/* 真实照片替换自绘形态 SVG（M002）：宽 100%、按 16:9 自适应，保留三组左右顺序 */
+.a5-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
 }
 
 .a5-ph {

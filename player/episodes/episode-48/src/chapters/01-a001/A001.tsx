@@ -173,9 +173,9 @@ export default function A001({ step }: ChapterStepProps) {
 
         <figure className="aq-media">
           <div className="aq-media-frame card">
-            <img src={m001} alt="匿名企业数据运维现场占位图，正式素材待提供" />
+            <img src={m001} alt="运维工位前，工程师面对两台显示器伏案值班" />
           </div>
-          <figcaption className="aq-media-note">M001 · 现场占位图（原图待提供）</figcaption>
+          <figcaption className="aq-media-note">M001 · 运维工位</figcaption>
         </figure>
       </div>
     </div>

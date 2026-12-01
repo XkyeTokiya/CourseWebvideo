@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { ChapterStepProps } from "../../../../../src/shared/presentation-runtime/registry/types";
+import m002Url from "./assets/M002.png";
 import "./ObjectConstraint.css";
 
 const states = ["object-factors-listed", "engraving-exemplified", "feasibility-checked"] as const;
@@ -122,8 +123,12 @@ export default function ObjectConstraint({ step }: ChapterStepProps) {
 
       <div className="oc-main">
         <figure className="oc-media">
-          <div className="oc-photo-placeholder card" data-tone="image">
-            <span className="oc-ph-desc">曲面齿形金属零部件</span>
+          <div className="oc-photo card">
+            <img
+              className="oc-photo-img"
+              src={m002Url}
+              alt="弧齿金属齿轮斜放在工作台上，一只手用探针指向齿面，旁边放着游标卡尺与塞规"
+            />
           </div>
           <div className="oc-schematic card">
             <p className="oc-schematic-caption">齿面刻码与检查</p>

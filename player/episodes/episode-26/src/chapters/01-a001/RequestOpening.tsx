@@ -26,7 +26,7 @@ export default function RequestOpening({ step }: ChapterStepProps) {
 
       <div className="ro-main">
         <figure className="ro-photo">
-          <img src={m001} alt="占位图：应用调用前查阅接口文档的工作场景" />
+          <img src={m001} alt="工程师在双屏工位前查阅接口文档，屏幕内容不可读" />
           <figcaption className="ro-photo-cap">调用前 · 先查阅接口文档</figcaption>
         </figure>
 

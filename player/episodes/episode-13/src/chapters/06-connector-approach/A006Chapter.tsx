@@ -23,10 +23,10 @@ export default function A006Chapter({ step }: ChapterStepProps) {
           <img
             className="ck-media-img"
             src={m002Image}
-            alt="研发、生产、供应链协同情境占位图"
+            alt="三名工装人员围在长桌旁看桌面大屏，桌上放着图纸卷与零件样件"
           />
           <figcaption className="ck-media-caption">
-            协同情境 · M002 · 素材待提供
+            协同情境 · M002
           </figcaption>
         </figure>
 

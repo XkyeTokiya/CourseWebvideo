@@ -1,5 +1,5 @@
 /* three-layer-recap · image-with-reading-notes
-   mechanism: persistent-media-reading — M005 主图区持续在场（未就位，素净空白版位），
+   mechanism: persistent-media-reading — M005 主图区持续在场（药房库房广角静场），
    阅读顺序沿注释条推进：身份条先于入口条（R025）；要点区补入追溯码区分说明；
    注释区按序点亮五个观察阶段复述条；最终五条记录线向同一对象汇聚成收束判断（R026）。
    prefix: tl- */
@@ -35,7 +35,7 @@
   animation: tl-rise 520ms var(--ease-soft) 140ms both;
 }
 
-/* ── 主体行：M005 空白版位（左） + 注释条列（右） ─────── */
+/* ── 主体行：M005 主图（左） + 注释条列（右） ─────── */
 
 .tl-body {
   flex: 1;
@@ -44,15 +44,25 @@
   gap: 52px;
 }
 
-/* M005 未就位：只保留素净空白版位，不放任何占位图或占位文案 */
+/* M005 媒体区：药房库房收货区的广角静场（3:2，左右各轻裁，保留原 fade 入场） */
 
 .tl-media {
   flex: none;
+  align-self: center;
   width: 640px;
-  background: var(--surface-2);
+  aspect-ratio: 3 / 2;
   border: 2px solid var(--rule);
+  overflow: hidden;
   opacity: 0;
   animation: tl-fade 560ms var(--ease-soft) 240ms both;
+}
+
+.tl-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 .tl-notes {

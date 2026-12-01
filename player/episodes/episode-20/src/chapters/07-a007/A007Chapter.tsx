@@ -63,7 +63,7 @@ export default function A007Chapter({ step }: ChapterStepProps) {
             <img
               className="gr-media-img"
               src={M003}
-              alt="匿名产品场景：型号、批次与单件的粒度（占位图，无编码与企业标识）"
+              alt="台面上单件产品、整箱同型产品与远处货架纸箱形成三层粒度"
             />
             {MARKS.map((mark, index) => (
               <span
@@ -78,7 +78,7 @@ export default function A007Chapter({ step }: ChapterStepProps) {
           </div>
           <figcaption className="gr-media-note">
             <span className="gr-media-badge">匿名产品粒度场景</span>
-            <span className="gr-media-tag">占位图</span>
+            <span className="gr-media-tag">三层对象同框</span>
           </figcaption>
         </figure>
 

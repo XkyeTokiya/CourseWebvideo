@@ -32,10 +32,10 @@ export default function A014Chapter({ step }: ChapterStepProps) {
             <img
               className="a14-photo"
               src={m005}
-              alt="工业现场与平台协作的场景回扣示意（占位图，待替换）"
+              alt="同一台泵组设备的宽景，车间通道通向远处的机房灯光"
             />
             <span className="a14-frame-tag">场景回扣 · 通用工业现场</span>
-            <span className="a14-frame-cap">场景示意 · 占位图待替换</span>
+            <span className="a14-frame-cap">设备与车间通道 · 远景平台灯光</span>
           </div>
           <figcaption className="a14-startline">
             <span className="a14-startline-tag">回到起点</span>

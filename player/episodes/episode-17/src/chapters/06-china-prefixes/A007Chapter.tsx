@@ -94,12 +94,12 @@ export default function A007Chapter({ step }: ChapterStepProps) {
             <img
               className="cp-media-img"
               src={M004}
-              alt="工业电池示例现场图（占位图）"
+              alt="金属工作台前，戴手套的手把空白标签贴到电池铭牌位上"
             />
           </div>
           <figcaption className="cp-media-caption">
             <span className="cp-media-badge">工业电池示例</span>
-            <span className="cp-media-note">占位图 · M004</span>
+            <span className="cp-media-note">贴标近景 · M004</span>
           </figcaption>
         </figure>
       </div>

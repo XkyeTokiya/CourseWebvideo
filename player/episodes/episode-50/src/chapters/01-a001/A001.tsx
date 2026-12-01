@@ -52,7 +52,7 @@ export default function A001({ step }: ChapterStepProps) {
           <div className="fa-media-frame card">
             <img
               src={m001}
-              alt="企业评估企业节点建设模式的现场语境占位图，正式素材待提供"
+              alt="过道分界处，一名员工拎着文件夹站在设备间与办公区之间"
             />
             <span className="fa-media-tag">匿名企业场景</span>
           </div>

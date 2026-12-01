@@ -1,5 +1,7 @@
+import type { CSSProperties } from "react";
 import type { ChapterStepProps } from "../../../../../src/shared/presentation-runtime/registry/types";
 import "./A001PharmacyVerification.css";
+import m001 from "./assets/M001.png";
 
 const stateByStep = [
   "verification-scene-set",
@@ -26,7 +28,9 @@ export default function A001PharmacyVerification({ step }: ChapterStepProps) {
           <h1 className="pv-title">药房收货时的一次核验</h1>
           <p className="pv-context">收货第一件事 · 核验这盒药的身份</p>
         </div>
-        <div className="pv-media" aria-hidden="true" />
+        <div className="pv-media" aria-hidden="true">
+          <img src={m001} alt="" />
+        </div>
       </header>
 
       <div className="pv-demo" aria-hidden="true">

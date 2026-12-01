@@ -56,10 +56,9 @@ export default function A007SubmitApprove({ step }: ChapterStepProps) {
           <img
             className="rl-media-img"
             src={m002}
-            alt="管理员人工核验匿名资料的语境占位图，原始素材待提供"
+            alt="审核工位上，一手指向屏幕，另一手拿笔在材料上比对"
           />
           <figcaption className="rl-media-caption">
-            <span className="rl-media-badge">占位图 · 原图待提供</span>
             <span className="rl-media-note">管理员人工核验匿名资料的语境</span>
           </figcaption>
         </figure>

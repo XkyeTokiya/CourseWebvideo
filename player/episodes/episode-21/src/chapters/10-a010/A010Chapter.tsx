@@ -54,11 +54,11 @@ export default function A010Chapter({ step }: ChapterStepProps) {
           <img
             className="sm-media-shot"
             src={m004}
-            alt="开头车间里的那台设备（M004 占位图，现场图待提供）"
+            alt="回到开头那台运行中的数控设备与空操作台"
           />
           <figcaption className="sm-media-cap">
             <span>回到开头 · 车间里的那台设备</span>
-            <span className="sm-media-missing">M004 · 现场图待提供</span>
+            <span className="sm-media-missing">M004 · 现场图</span>
           </figcaption>
         </figure>
 

@@ -31,9 +31,12 @@ export default function OpeningCheck({ step }: ChapterStepProps) {
 
         <div className="oc-main">
           <figure className="oc-media card">
-            <img src={m001Url} alt="总装工位开场情境占位图（M001，待替换正式素材）" />
+            <img
+              src={m001Url}
+              alt="总装工位上，操作员举起两件同规格金属支架中的一件进行比对"
+            />
             <figcaption className="oc-media-caption mono">
-              M001 · 总装工位开场情境（占位，待替换）
+              M001 · 总装工位开场情境
             </figcaption>
             <div className="oc-rail" aria-hidden="true">
               <span className="oc-part oc-part-a">

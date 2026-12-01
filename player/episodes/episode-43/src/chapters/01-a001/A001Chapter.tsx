@@ -38,11 +38,10 @@ export default function A001Chapter({ step }: ChapterStepProps) {
       <div className="a1-main">
         <figure className="a1-media">
           <div className="a1-photo-frame">
-            <img className="a1-photo" src={m001} alt="行业会议场景占位图" />
-            <span className="a1-photo-flag">占位图</span>
+            <img className="a1-photo" src={m001} alt="会议室长桌旁，几名与会者围坐讨论，一人抬手比划" />
           </div>
           <figcaption className="a1-media-cap">
-            会议场景 · M001 占位图 · 原图待提供
+            会议场景 · M001
           </figcaption>
         </figure>
 

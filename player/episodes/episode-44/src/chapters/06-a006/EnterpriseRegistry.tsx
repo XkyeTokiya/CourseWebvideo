@@ -121,10 +121,9 @@ export default function EnterpriseRegistry({ step }: ChapterStepProps) {
       <div className="a6-main">
         <aside className="a6-side">
           <figure className="a6-media">
-            <img src={placeholderM003} alt="企业节点侧现场，占位图" />
+            <img src={placeholderM003} alt="蓝色工装的员工在作业台前，用扫码枪对准物料箱标签" />
             <figcaption>
               <span className="a6-media-id">M003 · 企业节点侧现场</span>
-              <span className="a6-media-note">占位图 · 原图待提供</span>
             </figcaption>
           </figure>
           <div className="a6-context">

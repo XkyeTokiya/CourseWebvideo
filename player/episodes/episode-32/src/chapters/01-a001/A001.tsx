@@ -49,10 +49,10 @@ export default function A001({ step }: ChapterStepProps) {
           <img
             className="a1-img"
             src={m001}
-            alt="检修人员面对设备部件的现场占位图，原图待提供"
+            alt="检修人员蹲在泵组旁，用手电查看部件侧面"
           />
           <div className="a1-scrim" aria-hidden />
-          <span className="a1-ph-badge">占位图 · 原图待提供</span>
+          <span className="a1-ph-badge">M001 · 现场图</span>
 
           <div className="a1-target" aria-hidden>
             <span className="a1-target-tag">部件 · 带标识</span>

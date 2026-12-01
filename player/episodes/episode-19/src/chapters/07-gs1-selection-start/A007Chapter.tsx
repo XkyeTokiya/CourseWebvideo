@@ -36,11 +36,11 @@ export default function A007Chapter({ step }: ChapterStepProps) {
           <img
             className="ss-scene-img"
             src={M003}
-            alt="商品、物流单元、企业资产三类匿名环境图（占位，待提供生成图）"
+            alt="零售货架、缠膜托盘与机台工装柜在同一画面里并排"
           />
           <figcaption className="ss-scene-caption">
             <span className="ss-scene-badge">三类对象的现场语境</span>
-            <span className="ss-scene-note">匿名教学场景 · 占位</span>
+            <span className="ss-scene-note">匿名教学场景 · 三类空间并置</span>
           </figcaption>
         </figure>
 

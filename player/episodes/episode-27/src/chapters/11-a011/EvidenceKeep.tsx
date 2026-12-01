@@ -24,7 +24,7 @@ export default function EvidenceKeep({ step }: ChapterStepProps) {
 
       <div className="ev-main">
         <figure className="ev-photo">
-          <img src={m003} alt="占位图：整理与归档接口调试证据的收尾场景" />
+          <img src={m003} alt="把盖着黑色遮挡块的调试记录页推进档案夹" />
           <figcaption className="ev-photo-cap">
             <span>整理与归档</span>
             <span>示意</span>

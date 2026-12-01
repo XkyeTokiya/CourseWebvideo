@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { ChapterStepProps } from "../../../../../src/shared/presentation-runtime/registry/types";
 import "./A016ThreeLayerRecap.css";
+import m005 from "./assets/M005.png";
 
 /**
  * A016 · 三层关系复述 — Courseplay-bound base scene S-A016。
@@ -46,8 +47,10 @@ export default function A016ThreeLayerRecap({ step }: ChapterStepProps) {
       </header>
 
       <div className="tl-body">
-        {/* M005 未就位：只保留素净空白版位，不放任何占位图或占位文案 */}
-        <div className="tl-media" aria-hidden="true" />
+        {/* M005 媒体区：药房库房收货区的广角静场（持续在场） */}
+        <div className="tl-media" aria-hidden="true">
+          <img src={m005} alt="" />
+        </div>
 
         <section className="tl-notes" aria-label="读图注释">
           {/* 01 · 身份条（reading-order 槽位，先于入口条 · R025） */}

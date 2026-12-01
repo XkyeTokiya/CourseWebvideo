@@ -35,7 +35,7 @@ export default function A003Chapter({ step }: ChapterStepProps) {
       <div className="a3-main">
         <figure className="a3-media">
           <div className="a3-media-frame card">
-            <img src={m002} alt="制度与监督工作语境（占位图）" />
+            <img src={m002} alt="值班室里，两人隔桌对坐翻阅摊开的文件夹" />
             <span className="a3-media-tag mono">制度语境</span>
           </div>
           <figcaption className="a3-media-cap">

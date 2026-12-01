@@ -28,10 +28,10 @@ export default function A012Chapter({ step }: ChapterStepProps) {
         <img
           className="ba-media-img"
           src={m004Image}
-          alt="产线数据采集情境图（M004 占位）"
+          alt="产线侧面的数据采集机柜前，一只手举着平板对着柜内模块排"
         />
         <figcaption className="ba-media-caption">
-          产线数据采集 · M004 · 素材待提供
+          产线数据采集 · M004
         </figcaption>
       </figure>
 

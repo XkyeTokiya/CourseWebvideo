@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { ChapterStepProps } from "../../../../../src/shared/presentation-runtime/registry/types";
 import "./A002ChainRoles.css";
+import m002 from "./assets/M002.png";
 
 /**
  * A002 · 链条上的角色 — Courseplay-bound base scene S-A002。
@@ -43,8 +44,10 @@ export default function A002ChainRoles({ step }: ChapterStepProps) {
           <h1 className="cr-title">供应链上的多个角色</h1>
           <p className="cr-lead">这盒药背后，站着多少角色？</p>
         </div>
-        {/* M002 未就位：只保留空白版位，不放任何占位图 */}
-        <div className="cr-media" aria-hidden="true" />
+        {/* M002 媒体区：药厂包装与仓储物流的现实语境 */}
+        <div className="cr-media" aria-hidden="true">
+          <img src={m002} alt="" />
+        </div>
       </header>
 
       <section className="cr-chain" aria-label="供应链角色轴">

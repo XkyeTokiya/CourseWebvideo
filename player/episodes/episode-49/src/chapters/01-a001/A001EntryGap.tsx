@@ -28,8 +28,8 @@ export default function A001EntryGap({ step }: ChapterStepProps) {
       <div className="eg-main">
         <section className="eg-side">
           <figure className="eg-media">
-            <img src={m001} alt="匿名制造企业现场占位图，真实图片待提供" />
-            <figcaption>匿名制造企业现场 · 图片占位，真实素材待提供</figcaption>
+            <img src={m001} alt="制造车间里，操作工站在数控设备前查看面板" />
+            <figcaption>匿名制造企业现场 · 设备与产线</figcaption>
           </figure>
 
           <div className="eg-premise card">

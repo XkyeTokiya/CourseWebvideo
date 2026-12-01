@@ -20,10 +20,10 @@ export default function A005Chapter({ step }: ChapterStepProps) {
           <img
             className="fp-media-img"
             src={m002}
-            alt="工厂内跨环节协同场景占位图（M002，原图待提供）"
+            alt="两名工人在车间交接台前对着同一批零件核对"
           />
           <figcaption className="fp-media-cap">
-            工厂内跨环节协同 · M002 占位图 · 待提供
+            工厂内跨环节协同 · M002 现场图
           </figcaption>
         </figure>
 

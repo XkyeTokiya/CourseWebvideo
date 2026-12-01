@@ -85,47 +85,20 @@
   position: relative;
   width: 52%;
   margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 26px 26px 56px;
+  overflow: hidden;
   animation: a11-rise 640ms ease 140ms both;
 }
 
-.a11-scene {
-  position: absolute;
-  inset: 26px 26px 56px;
-  width: calc(100% - 52px);
-  height: calc(100% - 82px);
-}
-
-.a11-machine {
-  fill: var(--surface-3);
-  stroke: var(--rule);
-  stroke-width: 2;
-}
-
-.a11-face {
-  fill: var(--surface);
-  stroke: var(--rule);
-  stroke-width: 2;
-}
-
-/* 标签拟贴位置（虚线）与可能遮挡（橙），操作面斜线示警 */
-.a11-labelpos {
-  fill: var(--accent-soft);
-  stroke: var(--accent);
-  stroke-width: 2.5;
-  stroke-dasharray: 9 7;
-}
-
-.a11-blocker {
-  fill: var(--industrial-orange);
-  fill-opacity: 0.3;
-  stroke: var(--industrial-orange);
-  stroke-width: 2.5;
-}
-
-.a11-opface line {
-  stroke: var(--industrial-warm-line);
-  stroke-width: 5;
-  stroke-linecap: round;
+/* 真实照片替换自绘场景 SVG（M005）：宽 100%、按 16:9 自适应，图内不叠文字 */
+.a11-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 10px;
 }
 
 .a11-ph {

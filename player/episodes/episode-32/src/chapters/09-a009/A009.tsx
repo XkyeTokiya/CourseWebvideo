@@ -26,10 +26,10 @@ export default function A009({ step }: ChapterStepProps) {
             <img
               className="a9-img"
               src={m003}
-              alt="检修现场收束图的占位图，原图待提供"
+              alt="戴劳保手套的手持扳手靠近泵体铭牌位，工具包敞开"
             />
             <div className="a9-wash" aria-hidden />
-            <span className="a9-badge">占位图 · 原图待提供</span>
+            <span className="a9-badge">M003 · 现场图</span>
             <figcaption className="a9-caption">
               <span className="a9-caption-kicker">检修现场</span>
               <span className="a9-caption-main">回到检修需求</span>

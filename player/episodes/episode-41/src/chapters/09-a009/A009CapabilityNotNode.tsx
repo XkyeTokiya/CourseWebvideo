@@ -66,10 +66,9 @@ export default function A009CapabilityNotNode({ step }: ChapterStepProps) {
           <img
             className="cap-media-img"
             src={m003}
-            alt="安全能力附着在业务现场旁的图占位，原始现场图待提供"
+            alt="设备的侧壳上紧贴着一只带锁扣的小型控制箱"
           />
           <figcaption className="cap-media-caption">
-            <span className="cap-media-badge">占位图 · 原图待提供</span>
             <span className="cap-media-note">安全能力附着在业务现场旁</span>
           </figcaption>
         </figure>

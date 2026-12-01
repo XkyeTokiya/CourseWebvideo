@@ -44,10 +44,9 @@ export default function A009AfterApproval({ step }: ChapterStepProps) {
           <img
             className="nt-media-img"
             src={m003}
-            alt="企业节点运营现场的收束语境占位图，原始素材待提供"
+            alt="车间托盘旁，蓝工装员工用扫码枪对准物料箱标签"
           />
           <figcaption className="nt-media-caption">
-            <span className="nt-media-badge">占位图 · 原图待提供</span>
             <span className="nt-media-note">企业节点运营现场的语境</span>
           </figcaption>
         </figure>

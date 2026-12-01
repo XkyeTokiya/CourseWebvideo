@@ -46,10 +46,10 @@ export default function A006Chapter({ step }: ChapterStepProps) {
           <img
             className="ch-media-img"
             src={m003}
-            alt="跨企业交接核验场景占位图（M003，原图待提供）"
+            alt="收货月台边，送货人员与厂内收货员核对托盘货物"
           />
           <figcaption className="ch-media-cap">
-            跨企业交接核验 · M003 占位图 · 待提供
+            跨企业交接核验 · M003 现场图
           </figcaption>
         </figure>
       </div>

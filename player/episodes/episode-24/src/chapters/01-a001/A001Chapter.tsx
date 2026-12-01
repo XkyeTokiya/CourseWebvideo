@@ -71,8 +71,8 @@ export default function A001Chapter({ step }: ChapterStepProps) {
           <div className="a1-photo-wrap">
             <p className={`a1-ghost a1-media-ghost${recordsOn ? " is-off" : ""}`} aria-hidden="true" />
             <div className="a1-photo card">
-              <img src={m001} alt="设备与多系统记录核对现场（占位图，原图待提供）" />
-              <span className="a1-photo-tag">现场图 · 原图待提供</span>
+              <img src={m001} alt="工程人员站在立式加工中心前，手持记录板查看设备" />
+              <span className="a1-photo-tag">M001 · 现场图</span>
             </div>
           </div>
           <figcaption className="a1-device">

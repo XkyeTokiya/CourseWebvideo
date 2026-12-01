@@ -69,11 +69,10 @@ export default function A004Chapter({ step }: ChapterStepProps) {
 
         <figure className="a4-media">
           <div className="a4-photo-frame">
-            <img className="a4-photo" src={m002} alt="匿名龙头与上下游协作场景占位图" />
-            <span className="a4-photo-flag">占位图</span>
+            <img className="a4-photo" src={m002} alt="车间参观通道上，厂方人员向两名访客指引运行中的产线" />
           </div>
           <figcaption className="a4-media-cap">
-            匿名龙头情境 · M002 占位图 · 原图待提供
+            匿名龙头情境 · M002
           </figcaption>
         </figure>
       </div>

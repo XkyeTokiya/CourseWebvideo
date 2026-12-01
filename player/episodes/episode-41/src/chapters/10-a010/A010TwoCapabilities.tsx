@@ -38,10 +38,9 @@ export default function A010TwoCapabilities({ step }: ChapterStepProps) {
           <img
             className="tc-media-img"
             src={m004}
-            alt="回扣开场工业现场的图占位，原始现场图待提供"
+            alt="同机位的宽景里，设备、木托盘与桥架同处一墙"
           />
           <figcaption className="tc-media-caption">
-            <span className="tc-media-badge">占位图 · 原图待提供</span>
             <span className="tc-media-note">回扣开场工业现场</span>
           </figcaption>
         </figure>

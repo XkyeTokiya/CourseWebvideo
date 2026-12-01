@@ -20,7 +20,7 @@ export default function A008Chapter({ step }: ChapterStepProps) {
           <figure className="ax-media">
             <img
               src={m003}
-              alt="M003 占位图：工业现场用移动终端触发一次标识查询，原图待提供"
+              alt="操作工用手持终端对准设备上的空白标签位"
             />
             <figcaption className="ax-title-plate">入口各不相同，主线不变</figcaption>
           </figure>

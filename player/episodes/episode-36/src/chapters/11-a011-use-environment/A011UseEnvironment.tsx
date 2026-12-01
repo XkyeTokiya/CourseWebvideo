@@ -1,4 +1,5 @@
 import type { ChapterStepProps } from "../../../../../src/shared/presentation-runtime/registry/types";
+import m005 from "./assets/M005.png";
 import "./A011UseEnvironment.css";
 
 const STATES = ["issues-raised", "visibility-questioned", "answer-located"] as const;
@@ -27,18 +28,11 @@ export default function A011UseEnvironment({ step }: ChapterStepProps) {
         </div>
 
         <figure className="a11-image card">
-          <svg className="a11-scene" viewBox="0 0 720 400" aria-hidden>
-            <rect className="a11-machine" x="60" y="60" width="420" height="280" rx="20" />
-            <rect className="a11-face" x="110" y="110" width="320" height="180" rx="12" />
-            <rect className="a11-labelpos" x="180" y="150" width="150" height="96" rx="10" />
-            <rect className="a11-blocker" x="262" y="138" width="128" height="120" rx="12" />
-            <g className="a11-opface">
-              <line x1="540" y1="120" x2="600" y2="60" />
-              <line x1="540" y1="170" x2="640" y2="70" />
-              <line x1="540" y1="220" x2="640" y2="120" />
-              <line x1="540" y1="270" x2="640" y2="170" />
-            </g>
-          </svg>
+          <img
+            className="a11-photo"
+            src={m005}
+            alt="车间设备机柜侧面的空白标签，标签上方被一束线缆和一块护板压住将近一半；右侧是带按钮与把手的操作面板"
+          />
           <figcaption className="a11-ph">使用环境中的实际附着位置</figcaption>
         </figure>
       </div>

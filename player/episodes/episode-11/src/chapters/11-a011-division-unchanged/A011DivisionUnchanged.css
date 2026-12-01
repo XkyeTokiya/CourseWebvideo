@@ -46,14 +46,22 @@
   gap: 26px;
 }
 
-/* M003 未就位：素净空白版位预留，不放任何占位图 / 占位卡 / 文案 */
+/* M003 媒体区：仓储出库复核现场（图片高度适配主图列，cover 上下各裁约 7%，主体居中） */
 
 .du-media {
   flex: 1;
   min-height: 0;
-  background: var(--surface-2);
   border: 2px solid var(--rule);
+  overflow: hidden;
   animation: du-fade 720ms var(--ease-soft) 240ms backwards;
+}
+
+.du-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
 }
 
 /* ── 演示带：三站照常作业 → 记录升起汇聚指向同一对象 ── */

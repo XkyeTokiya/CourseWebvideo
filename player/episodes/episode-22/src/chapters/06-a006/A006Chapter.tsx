@@ -54,13 +54,13 @@ export default function A006Chapter({ step }: ChapterStepProps) {
         <figure className="mt-media">
           <div className="mt-media-strip">
             <span className="mt-media-name">梳理字段含义</span>
-            <span className="mt-media-missing">M003 · 待提供</span>
+            <span className="mt-media-missing">M003 · 现场图</span>
           </div>
           <div className="mt-media-plate">
             <img
               className="mt-media-shot"
               src={m003}
-              alt="数据管理人员梳理字段含义的占位图（M003 待提供）"
+              alt="数据管理人员在办公位前查看双屏与桌面字段清单"
             />
           </div>
         </figure>

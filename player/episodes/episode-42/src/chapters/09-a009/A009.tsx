@@ -31,9 +31,9 @@ export default function A009({ step }: ChapterStepProps) {
           <div className="as-media-frame">
             <img
               src={m003}
-              alt="占位图：匿名大型装备与通信模组的现场语境；教材原图待提供"
+              alt="厂房里一台大型装备侧门敞开，工程师站在旁边查看终端"
             />
-            <span className="as-media-tag">占位图 · 原图待提供</span>
+            <span className="as-media-tag">厂房大型装备</span>
           </div>
           <figcaption className="as-media-cap">
             匿名大型装备与通信模组的现场语境

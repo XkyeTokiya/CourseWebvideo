@@ -1,4 +1,5 @@
 import type { ChapterStepProps } from "../../../../../src/shared/presentation-runtime/registry/types";
+import m003 from "./assets/M003.png";
 import "./A007InfoHierarchy.css";
 
 const STATES = ["hierarchy-reframed", "priority-ranked", "no-template"] as const;
@@ -16,20 +17,11 @@ export default function A007InfoHierarchy({ step }: ChapterStepProps) {
 
       <div className="a7-body">
         <figure className="a7-image card">
-          <svg
-            className={`a7-wire${ranked ? " is-ranked" : ""}`}
-            viewBox="0 0 720 430"
-            aria-hidden
-          >
-            <rect className="a7-frame" x="90" y="48" width="540" height="334" rx="16" />
-            <rect className="a7-block" x="130" y="88" width="300" height="110" rx="10" />
-            <rect className="a7-ring" x="116" y="74" width="328" height="138" rx="16" pathLength="1" />
-            <rect className="a7-block" x="462" y="88" width="138" height="48" rx="8" />
-            <rect className="a7-block" x="462" y="150" width="138" height="48" rx="8" />
-            <rect className="a7-block" x="130" y="232" width="470" height="26" rx="8" />
-            <rect className="a7-block" x="130" y="274" width="382" height="26" rx="8" />
-            <rect className="a7-block" x="130" y="316" width="298" height="26" rx="8" />
-          </svg>
+          <img
+            className="a7-photo"
+            src={m003}
+            alt="评审桌上摊开的几张灰阶版式稿，稿面只有深浅灰块与灰色横条；一只手用笔圈出其中一张的主信息区，另一只手按住纸角"
+          />
           <figcaption className="a7-ph">版式评审现场</figcaption>
         </figure>
 

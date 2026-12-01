@@ -89,14 +89,14 @@ export default function A001Chapter({ step }: ChapterStepProps) {
             <img
               className="a1-photo"
               src={m001}
-              alt="通用工业现场的采集场景示意（占位图，待替换为正式场景图）"
+              alt="车间里的一台泵组与电机设备，地面整洁，远处是厂房纵深"
             />
             <span className="a1-frame-tag">通用工业现场</span>
             <span className="a1-frame-state">
               <i />
               设备持续运行
             </span>
-            <span className="a1-frame-cap">场景示意 · 占位图待替换</span>
+            <span className="a1-frame-cap">车间里的泵组设备</span>
           </div>
         </figure>
 

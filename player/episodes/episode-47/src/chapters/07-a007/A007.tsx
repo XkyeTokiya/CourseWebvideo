@@ -23,7 +23,7 @@ export default function A007Chapter({ step }: ChapterStepProps) {
       <div className="a7-body">
         <figure className="a7-media">
           <div className="a7-screen">
-            <img src={m003} alt="运行观察占位图" />
+            <img src={m003} alt="机房一侧机柜灯闪，值班人员坐在操作台前看屏幕" />
             <span className="a7-scan" aria-hidden />
             <span className="a7-screen-tag">实时观察</span>
           </div>
@@ -47,8 +47,8 @@ export default function A007Chapter({ step }: ChapterStepProps) {
           </div>
 
           <figcaption className="a7-cap">
-            <span>M003 · 占位图</span>
-            <span>最终图待提供</span>
+            <span>M003 · 机房监控位</span>
+            <span>机柜列与运行屏</span>
           </figcaption>
         </figure>
 

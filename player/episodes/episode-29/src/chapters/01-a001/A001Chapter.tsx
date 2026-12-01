@@ -63,12 +63,12 @@ export default function A001Chapter({ step }: ChapterStepProps) {
           <figure className="a1-media">
             <img
               src={m001}
-              alt="工厂与系统协同的行业现场（占位图，原图待提供）"
+              alt="从车间高处俯瞰产线，操作员站在控制设备前"
               draggable={false}
             />
             <figcaption className="a1-media-tag">
               <span className="a1-tag-label">行业现场</span>
-              <span className="a1-tag-note">占位图 · 原图待提供</span>
+              <span className="a1-tag-note">M001 · 现场图</span>
             </figcaption>
           </figure>
         </div>

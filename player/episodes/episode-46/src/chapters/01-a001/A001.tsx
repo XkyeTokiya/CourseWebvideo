@@ -44,10 +44,9 @@ export default function A001({ step }: ChapterStepProps) {
             <img
               className="a1-photo"
               src={m001}
-              alt="匿名安全评审会议现场的占位图，正式配图待提供"
+              alt="评审会议桌旁，一名评审者背对镜头翻阅桌上的材料"
             />
-            <span className="a1-frame-tag">M001 · 评审现场占位图</span>
-            <span className="a1-frame-flag">正式配图待提供</span>
+            <span className="a1-frame-tag">M001 · 评审现场</span>
             <div className="a1-premises">
               <span className="a1-premise" style={{ "--a1-p": "0" } as CSSProperties}>
                 <i aria-hidden />

@@ -1,6 +1,7 @@
 import type { CSSProperties } from "react";
 import type { ChapterStepProps } from "../../../../../src/shared/presentation-runtime/registry/types";
 import "./A015BackToTheBox.css";
+import m004 from "./assets/M004.png";
 
 /**
  * A015 · 回扣开场对象 — Courseplay-bound base scene S-A015。
@@ -41,8 +42,10 @@ export default function A015BackToTheBox({ step }: ChapterStepProps) {
       </header>
 
       <div className="bb-body">
-        {/* M004 未就位：只保留素净空白版位，不放任何占位图或占位文案 */}
-        <div className="bb-media" aria-hidden="true" />
+        {/* M004 媒体区：回扣开场的药房收货台（同一场景，持续在场） */}
+        <div className="bb-media" aria-hidden="true">
+          <img src={m004} alt="" />
+        </div>
 
         <section className="bb-band" aria-label="各主体分工总结带">
           <span className="bb-band-line" aria-hidden="true" />

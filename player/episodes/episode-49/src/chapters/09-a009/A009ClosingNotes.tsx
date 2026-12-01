@@ -45,8 +45,8 @@ export default function A009ClosingNotes({ step }: ChapterStepProps) {
       <div className="rn-main">
         <figure className="rn-media">
           <p className="rn-media-head">现场语境 · 企业节点</p>
-          <img src={m003} alt="企业节点现场收束语境占位图，真实图片待提供" />
-          <figcaption>图片占位，真实素材待提供</figcaption>
+          <img src={m003} alt="稍高视角的车间通道，一名工程师走向产线深处" />
+          <figcaption>车间通道纵深</figcaption>
         </figure>
 
         <div className="rn-notes">

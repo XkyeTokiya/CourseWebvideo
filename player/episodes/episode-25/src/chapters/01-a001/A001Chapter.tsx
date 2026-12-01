@@ -46,8 +46,8 @@ export default function A001Chapter({ step }: ChapterStepProps) {
       <div className={`a1-main${named ? " is-dim" : ""}`}>
         <figure className="a1-media">
           <div className="a1-shot card">
-            <img src={m001} alt="车间里的一台发动机现场（占位图，原图待提供）" />
-            <span className="a1-photo-tag">现场图 · 原图待提供</span>
+            <img src={m001} alt="装配车间里，一台四缸柴油发动机放在蓝色工装台上" />
+            <span className="a1-photo-tag">M001 · 现场图</span>
           </div>
           <figcaption className="a1-media-cap">
             <strong>车间里的一台发动机</strong>

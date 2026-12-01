@@ -42,11 +42,11 @@ export default function A011Chapter({ step }: ChapterStepProps) {
           <img
             className="na-scene-img"
             src={M005}
-            alt="匿名对象场景，建立完整路径的比较语境（占位图）"
+            alt="料架上并排立着三件同款电池模组，铭牌位都空着"
           />
           <figcaption className="na-scene-cap">
             <span className="na-scene-badge">匿名对象场景</span>
-            <span className="na-scene-note">完整路径比较语境 · 占位图</span>
+            <span className="na-scene-note">完整路径比较语境</span>
           </figcaption>
         </figure>
 

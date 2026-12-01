@@ -85,10 +85,14 @@ export default function A001Chapter({ step }: ChapterStepProps) {
 
       <div className="oq-main">
         <figure className="oq-scene">
-          <img className="oq-scene-img" src={M001} alt="跨环节流转现场语境（占位图）" />
+          <img
+            className="oq-scene-img"
+            src={M001}
+            alt="出货月台边，工人把缠膜的电池模组搬上电动地牛"
+          />
           <figcaption className="oq-scene-caption">
             <span className="oq-scene-badge">同一块电池</span>
-            <span className="oq-scene-note">现场语境 · 占位图</span>
+            <span className="oq-scene-note">现场语境 · 出货月台</span>
           </figcaption>
         </figure>
 

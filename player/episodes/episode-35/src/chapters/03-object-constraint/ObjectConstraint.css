@@ -61,29 +61,19 @@
   gap: 22px;
 }
 
-.oc-photo-placeholder {
+.oc-photo {
+  width: 100%;
   aspect-ratio: 16 / 9;
   min-height: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 16px;
-  border-style: dashed;
-  border-width: 3px;
+  overflow: hidden;
   animation: oc-fade-in 620ms var(--ease-soft) 160ms backwards;
 }
 
-.oc-ph-label {
-  font-family: var(--font-mono);
-  font-size: 27px;
-  letter-spacing: 0.1em;
-  color: var(--text-mute);
-}
-
-.oc-ph-desc {
-  font-size: 24px;
-  color: var(--text-faint);
+.oc-photo-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
 }
 
 .oc-schematic {

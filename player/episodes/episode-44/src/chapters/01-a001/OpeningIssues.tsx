@@ -132,10 +132,9 @@ export default function OpeningIssues({ step }: ChapterStepProps) {
 
         <aside className="a1-side">
           <figure className="a1-media">
-            <img src={placeholderM001} alt="上线前技术评审会议现场，占位图" />
+            <img src={placeholderM001} alt="会议室里的人们围着长桌翻阅摊开的评审材料" />
             <figcaption>
               <span className="a1-media-id">M001 · 技术评审现场</span>
-              <span className="a1-media-note">占位图 · 原图待提供</span>
             </figcaption>
           </figure>
 

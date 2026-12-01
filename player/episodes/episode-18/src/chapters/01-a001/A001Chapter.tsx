@@ -39,7 +39,7 @@ const STAGE_ORDER: Record<A001State, number> = {
 /** 流转环节（G002：生产线 → 仓库 → 装车 → 使用现场，真实先后） */
 const STAGES = ["生产线", "仓库", "装车", "使用现场"] as const;
 
-/** 回旋隔位子序号，占位记号，不指任何真实编码（C002） */
+/** 回旋隔位子序号，示例记号，不指任何真实编码（C002） */
 const RECORD_MARKS = ["记录 · 一套", "换个记法", "又一套编法", "再来一套"] as const;
 
 export default function A001Chapter({ step }: ChapterStepProps) {
@@ -69,10 +69,10 @@ export default function A001Chapter({ step }: ChapterStepProps) {
         <figure className={`aw-media${imageOn ? " is-on" : ""}`}>
           <img
             src={m001Src}
-            alt="一件工业物品在生产线、仓库、装车、使用现场之间流转的匿名教学场景"
+            alt="工人推着载有缠膜电机的托盘车，准备装上货车"
           />
           <figcaption className="aw-media-note">
-            素材占位 · 真实场景图待提供
+            工厂内跨环节流转
           </figcaption>
         </figure>
 

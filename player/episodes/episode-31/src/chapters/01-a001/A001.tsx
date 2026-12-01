@@ -70,7 +70,7 @@ export default function A001Chapter({ step }: ChapterStepProps) {
             <figure className="aq-media">
               <img
                 src={m001}
-                alt="M001 占位图：设备维护人员在应用系统里查一台企业设备，原图待提供"
+                alt="维护人员在壁挂工业终端前点按屏幕，夹着点检夹板"
               />
             </figure>
 

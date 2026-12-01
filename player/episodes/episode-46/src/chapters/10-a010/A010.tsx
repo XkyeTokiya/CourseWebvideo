@@ -50,10 +50,9 @@ export default function A010({ step }: ChapterStepProps) {
             <img
               className="ev-photo"
               src={m004}
-              alt="匿名安全评审复盘现场的占位图，正式配图待提供"
+              alt="同一间评审室里，翻开的材料堆满桌面"
             />
-            <span className="ev-frame-tag">M004 · 评审复盘现场占位图</span>
-            <span className="ev-frame-flag">正式配图待提供</span>
+            <span className="ev-frame-tag">M004 · 评审复盘现场</span>
             <span className="ev-frame-cap">回到开头那次安全评审</span>
           </div>
         </figure>

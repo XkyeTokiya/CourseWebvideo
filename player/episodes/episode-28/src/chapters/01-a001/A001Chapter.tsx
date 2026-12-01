@@ -35,7 +35,7 @@ export default function A001Chapter({ step }: ChapterStepProps) {
           <div className="a1-media-frame card">
             <img
               src={m001}
-              alt="工厂设备现场（占位图，原图待提供）"
+              alt="车间里一台浅灰蓝色的贴标检测设备与操作工程师"
               draggable={false}
             />
             <figcaption className="a1-media-tag">设备现场</figcaption>

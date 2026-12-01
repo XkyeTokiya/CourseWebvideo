@@ -50,8 +50,8 @@ export default function A009Chapter({ step }: ChapterStepProps) {
         <figure className="a9-media">
           <div className="a9-photo-wrap">
             <div className="a9-photo card">
-              <img src={m003} alt="回到开场设备场景（占位图，原图待提供）" />
-              <span className="a9-photo-tag">现场图 · 原图待提供</span>
+              <img src={m003} alt="回到开头那台立式加工中心，观察窗内可见工作台" />
+              <span className="a9-photo-tag">M003 · 现场图</span>
             </div>
           </div>
           <figcaption className="a9-media-cap">回到开头那台设备</figcaption>
