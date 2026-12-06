@@ -32,10 +32,10 @@ export default function A009Chapter({ step }: ChapterStepProps) {
           <img
             className="rd-media-img"
             src={m004}
-            alt="教材图 3-3 占位图（原图待提供）"
+            alt="教材图 3-3「一种可信的数据共享方案」重绘图"
           />
           <figcaption className="rd-media-cap">
-            教材图 3-3「一种可信的数据共享方案」· 原图待提供（现为占位图）
+            教材图 3-3「一种可信的数据共享方案」· 重绘图 · M004
           </figcaption>
         </figure>
 

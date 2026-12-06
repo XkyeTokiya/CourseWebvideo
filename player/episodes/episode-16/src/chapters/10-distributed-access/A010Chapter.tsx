@@ -78,11 +78,11 @@ export default function A010Chapter({ step }: ChapterStepProps) {
           <img
             className="da-figure-img"
             src={M005}
-            alt="教材 Handle 编码示例原图（占位图，正式版为教材扫描件）"
+            alt="教材中的 Handle 编码示例重绘图"
           />
           <figcaption className="da-figure-caption">
-            <span className="da-figure-badge">教材示例原图</span>
-            <span className="da-figure-note">占位图 · 正式版为教材扫描件</span>
+            <span className="da-figure-badge">教材示例图重绘</span>
+            <span className="da-figure-note">教材图重绘 · M005</span>
           </figcaption>
         </figure>
 

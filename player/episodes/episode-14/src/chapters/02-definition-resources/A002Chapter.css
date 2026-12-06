@@ -33,7 +33,7 @@
   color: var(--theme-structural);
 }
 
-/* ── 主区：教材图占位 ＋ 图外读图卡 ───────────────────────────── */
+/* ── 主区：教材图 ＋ 图外读图卡 ───────────────────────────────── */
 
 .dr-main {
   flex: 1 1 auto;
@@ -63,6 +63,7 @@
   background: var(--surface-2);
   border: 2px dashed var(--theme-dashed-line);
   box-shadow: var(--card-shadow);
+  overflow: hidden;
 }
 
 .dr-media-id {
@@ -84,20 +85,13 @@
   height: 30px;
 }
 
-.dr-media-placeholder {
-  margin: 0;
-  font-family: var(--font-mono);
-  font-size: 24px;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  color: var(--theme-structural);
-}
-
-.dr-media-desc {
-  margin: 0;
-  font-family: var(--font-display-cn);
-  font-size: 18px;
-  color: var(--text-mute);
+.dr-media-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  padding: 14px;
+  box-sizing: border-box;
 }
 
 .dr-media-caption {

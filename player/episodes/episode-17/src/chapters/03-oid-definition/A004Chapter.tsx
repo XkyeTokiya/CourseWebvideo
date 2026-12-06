@@ -10,7 +10,7 @@ import M002 from "./assets/M002.png";
  * - scope-enumerated：范围项逐词报到，对象托盘汇入铭牌（A004 · S-A004）
  * - single-explanation：组织/系统双语境汇入“同一份解释”（A004 · S-A004）
  * - system-framed：定义区弱化，体系四部分装配成条（A004 · S-A004）
- * - tree-shaped：教材根分支图（占位图）引入为树形状锚点（A004 · S-A004）
+ * - tree-shaped：教材图 2-4 重绘图引入为树形状锚点（A004 · S-A004）
  * - focus-set：收束行“看清这棵树的形状”落位（A004 · S-A004）
  */
 const stateByStep = [
@@ -156,10 +156,10 @@ export default function A004Chapter({ step }: ChapterStepProps) {
               <img
                 className="od-figure-img"
                 src={M002}
-                alt="教材根节点分支关系（占位图）"
+                alt="教材图 2-4：从根目录到中国的 OID 体系重绘图"
               />
               <figcaption className="od-figure-caption">
-                <span className="od-figure-badge">教材根分支图 · 占位图</span>
+                <span className="od-figure-badge">教材图 2-4 · 重绘图</span>
                 <span className="od-figure-note">
                   <span>先定从哪里分叉</span>
                   <span className="od-path-arrow">→</span>

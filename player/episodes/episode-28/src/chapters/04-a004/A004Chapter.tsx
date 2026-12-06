@@ -40,10 +40,10 @@ export default function A004Chapter({ step }: ChapterStepProps) {
           <div className="a4-frame card">
             <img
               src={m002}
-              alt="教材图 3-18（占位图，原图待提供）"
+              alt="教材图 3-18 顶级节点系统构成重绘图"
               draggable={false}
             />
-            <span className="a4-fig-tag">教材图 3-18 · 原图待提供</span>
+            <span className="a4-fig-tag">教材图 3-18 · 重绘图 · M002</span>
           </div>
         </figure>
 

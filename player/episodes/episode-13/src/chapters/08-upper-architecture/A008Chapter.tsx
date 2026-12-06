@@ -42,7 +42,7 @@ export default function A008Chapter({ step }: ChapterStepProps) {
             <img
               className="ua-figure-img"
               src={m003Image}
-              alt="教材图 1-14：基于工业软件连接器实现异构数据共享（原图占位）"
+              alt="教材图 1-14：基于工业软件连接器实现异构数据共享（重绘图）"
             />
             <span className="ua-fig-band" aria-hidden="true">
               <span className="ua-fig-band-tag">图中上层系统区</span>
@@ -52,7 +52,7 @@ export default function A008Chapter({ step }: ChapterStepProps) {
             </span>
           </div>
           <figcaption className="ua-figure-caption">
-            教材图 1-14 原图 · M003 · 待提供
+            教材图 1-14 · 重绘图 · M003
           </figcaption>
         </figure>
 

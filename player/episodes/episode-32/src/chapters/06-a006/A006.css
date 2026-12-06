@@ -1,5 +1,5 @@
 /* a006 · image-with-reading-notes
-   mechanism: persistent-media-reading — 教材图占位区持续不动，
+   mechanism: persistent-media-reading — 教材图区域持续不动，
    阅读焦点从三样要素的名称与职责迁移到“通常”的组织边界
    prefix: a6- */
 
@@ -46,7 +46,7 @@
   animation: a6-rise 640ms var(--ease-soft) 120ms backwards;
 }
 
-/* ── 教材图占位区 ────────────────────────────────────── */
+/* ── 教材图 ───────────────────────────────────────────── */
 
 .a6-figure {
   margin: 0;
@@ -71,59 +71,8 @@
   display: block;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  opacity: 0.22;
-  filter: saturate(0.4) contrast(1.02);
-}
-
-.a6-wash {
-  position: absolute;
-  inset: 0;
-  background: var(--theme-paper);
-  opacity: 0.55;
-}
-
-.a6-photo::after {
-  content: "";
-  position: absolute;
-  inset: 26px;
-  border: 2px dashed var(--theme-warning);
-  border-radius: 8px;
-  opacity: 0.55;
-}
-
-.a6-figure-label {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
-  text-align: center;
-}
-
-.a6-figure-kicker {
-  font-family: var(--font-body);
-  font-size: 34px;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: var(--theme-structural);
-}
-
-.a6-figure-main {
-  font-family: var(--font-display-cn);
-  font-size: 32px;
-  font-weight: 900;
-  color: var(--theme-warning);
-}
-
-.a6-figure-note {
-  font-family: var(--font-body);
-  font-size: 18px;
-  font-weight: 600;
-  color: var(--text-mute);
+  object-fit: contain;
+  background: var(--surface-2);
 }
 
 .a6-caption {

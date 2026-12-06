@@ -90,16 +90,16 @@ export default function A007Chapter({ step }: ChapterStepProps) {
 
         <figure className="cp-media">
           <div className="cp-media-slot">
-            <span className="cp-media-pending">示例现场图</span>
+            <span className="cp-media-pending">教材图 2-5</span>
             <img
               className="cp-media-img"
               src={M004}
-              alt="金属工作台前，戴手套的手把空白标签贴到电池铭牌位上"
+              alt="教材图 2-5：OID 电池编码示例重绘图"
             />
           </div>
           <figcaption className="cp-media-caption">
             <span className="cp-media-badge">工业电池示例</span>
-            <span className="cp-media-note">贴标近景 · M004</span>
+            <span className="cp-media-note">教材图 2-5 · 重绘图 · M004</span>
           </figcaption>
         </figure>
       </div>

@@ -4,7 +4,7 @@ import M004 from "./assets/M004.png";
 
 /**
  * A009 · 完整示例 —— image-with-reading-notes
- * 教材示例原图持续在场作为证据，读图序按分段拼接的横向顺序读取
+ * 教材示例重绘图持续在场作为证据，读图序按分段拼接的横向顺序读取
  * 前缀 / 斜杠 / 后缀（R009 载体），要点区按层级拆读前缀，
  * takeaway 收束「谁管 / 管哪一个」。
  * 受保护示例串逐字原样出现；斜杠只作分隔段，不作网址或接口路径解释。
@@ -73,11 +73,11 @@ export default function A009Chapter({ step }: ChapterStepProps) {
             <img
               className="fh-plate-img"
               src={M004}
-              alt="教材中的 Handle 编码示例原图（占位图）"
+              alt="教材中的 Handle 编码示例重绘图"
             />
             <figcaption className="fh-plate-caption">
-              <span className="fh-plate-badge">教材示例原图</span>
-              <span className="fh-plate-note">占位图 · 正式版为教材扫描件</span>
+              <span className="fh-plate-badge">教材示例图重绘</span>
+              <span className="fh-plate-note">教材图重绘 · M004</span>
             </figcaption>
           </figure>
           <div className="fh-order">
