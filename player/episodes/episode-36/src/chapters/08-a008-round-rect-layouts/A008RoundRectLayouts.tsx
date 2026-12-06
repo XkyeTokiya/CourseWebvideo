@@ -1,4 +1,5 @@
 import type { ChapterStepProps } from "../../../../../src/shared/presentation-runtime/registry/types";
+import m004 from "./assets/M004.png";
 import "./A008RoundRectLayouts.css";
 
 const STATES = [
@@ -22,23 +23,12 @@ export default function A008RoundRectLayouts({ step }: ChapterStepProps) {
 
       <div className="a8-body">
         <figure className="a8-image card">
-          <svg className="a8-zones" viewBox="0 0 720 400" aria-hidden>
-            <rect className="a8-frame" x="40" y="34" width="640" height="332" rx="16" />
-            <line className="a8-divider" x1="360" y1="60" x2="360" y2="340" />
-            <g className="a8-zone a8-zone-circle">
-              <circle className="a8-circle" cx="200" cy="176" r="92" />
-              <circle className="a8-circle-inner" cx="200" cy="176" r="54" />
-              <rect className="a8-circle-core" x="172" y="152" width="56" height="20" rx="6" />
-              <rect className="a8-circle-core" x="166" y="182" width="68" height="12" rx="6" />
-            </g>
-            <g className="a8-zone a8-zone-rect">
-              <rect className="a8-rectbody" x="420" y="102" width="200" height="148" rx="14" />
-              <rect className="a8-rect-hero" x="444" y="126" width="152" height="42" rx="8" />
-              <rect className="a8-rect-sub" x="444" y="182" width="104" height="16" rx="8" />
-              <rect className="a8-rect-sub" x="444" y="208" width="76" height="16" rx="8" />
-            </g>
-          </svg>
-          <figcaption className="a8-ph">圆形与长方形版式</figcaption>
+          <img
+            className="a8-original"
+            src={m004}
+            alt="教材原图：图 4-7 汽车行业标识载体设计示例"
+          />
+          <figcaption className="a8-original-caption">教材原图 · 图4-7</figcaption>
         </figure>
 
         <div className="a8-rail">

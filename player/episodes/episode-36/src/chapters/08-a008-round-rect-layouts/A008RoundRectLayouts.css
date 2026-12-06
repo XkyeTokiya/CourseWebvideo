@@ -44,7 +44,7 @@
   }
 }
 
-/* ── 主图（M004 教材原图占位，C008 不复刻图中文字） ─────────── */
+/* ── 主图（M004 教材原图） ─────────────────────────────── */
 .a8-body {
   flex: 1;
   min-height: 0;
@@ -57,64 +57,27 @@
   position: relative;
   width: 52%;
   margin: 0;
+  padding: 22px;
+  box-sizing: border-box;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
   animation: a8-rise 640ms ease 140ms both;
 }
 
-.a8-zones {
-  position: absolute;
-  inset: 26px 26px 56px;
-  width: calc(100% - 52px);
-  height: calc(100% - 82px);
+.a8-original {
+  display: block;
+  width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  background: var(--surface);
 }
 
-.a8-frame {
-  fill: var(--surface);
-  stroke: var(--rule);
-  stroke-width: 2;
-}
-
-.a8-divider {
-  stroke: var(--rule);
-  stroke-width: 2;
-  stroke-dasharray: 8 8;
-}
-
-.a8-circle {
-  fill: var(--surface-3);
-  stroke: var(--industrial-navy);
-  stroke-width: 2.5;
-}
-
-.a8-circle-inner {
-  fill: none;
-  stroke: var(--rule);
-  stroke-width: 2;
-}
-
-.a8-circle-core {
-  fill: var(--industrial-navy);
-  opacity: 0.85;
-}
-
-.a8-rectbody {
-  fill: var(--surface-3);
-  stroke: var(--industrial-navy);
-  stroke-width: 2.5;
-}
-
-.a8-rect-hero {
-  fill: var(--industrial-navy);
-  opacity: 0.85;
-}
-
-.a8-rect-sub {
-  fill: var(--rule);
-}
-
-.a8-ph {
-  position: absolute;
-  left: 26px;
-  bottom: 20px;
+.a8-original-caption {
+  flex: 0 0 auto;
   font-family: var(--font-mono);
   font-size: 21px;
   letter-spacing: 0.06em;

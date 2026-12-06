@@ -115,7 +115,7 @@
   animation: pr-strip-sweep 2000ms var(--ease-soft) 4300ms both;
 }
 
-/* ── 主区：教材原图占位 + 要点卡 ──────────────────────── */
+/* ── 主区：教材原图 + 要点卡 ──────────────────────────── */
 
 .pr-main {
   flex: 1;
@@ -137,26 +137,22 @@
 .pr-photo {
   width: 100%;
   aspect-ratio: 4 / 3;
+  overflow: hidden;
   display: flex;
-  flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 16px;
-  border-style: dashed;
+  border-style: solid;
   border-width: 3px;
+  background: var(--surface);
   animation: pr-fade-in 620ms var(--ease-soft) 320ms backwards;
 }
 
-.pr-ph-label {
-  font-family: var(--font-mono);
-  font-size: 27px;
-  letter-spacing: 0.1em;
-  color: var(--text-mute);
-}
-
-.pr-ph-desc {
-  font-size: 25px;
-  color: var(--text-faint);
+.pr-photo-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  background: var(--surface);
 }
 
 .pr-notes {

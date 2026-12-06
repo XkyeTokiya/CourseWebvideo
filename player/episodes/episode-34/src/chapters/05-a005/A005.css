@@ -49,7 +49,10 @@
   width: 100%;
   flex: 1;
   min-height: 0;
-  object-fit: cover;
+  object-fit: contain;
+  padding: 24px;
+  background: var(--surface);
+  box-sizing: border-box;
 }
 
 .cp-media-flag {
@@ -64,6 +67,12 @@
   background: var(--theme-warning-surface);
   border: 2px solid var(--theme-warning);
   box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+}
+
+.cp-media-flag-original {
+  color: var(--theme-structural);
+  background: var(--theme-cool-surface);
+  border-color: var(--theme-structural);
 }
 
 .cp-media-caption {
@@ -87,6 +96,10 @@
   font-size: 20px;
   letter-spacing: 0.08em;
   color: var(--theme-warning);
+}
+
+.cp-media-sub-original {
+  color: var(--theme-process);
 }
 
 /* ── 右栏：垂直读图轨道 ───────────────────────────────── */
