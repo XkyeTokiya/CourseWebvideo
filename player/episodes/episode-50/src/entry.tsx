@@ -19,6 +19,10 @@ import A008 from "./chapters/08-a008/A008";
 import { narrations as a008Narrations } from "./chapters/08-a008/narrations";
 import A009 from "./chapters/09-a009/A009";
 import { narrations as a009Narrations } from "./chapters/09-a009/narrations";
+import A010 from "./chapters/10-a010/A010";
+import { narrations as a010Narrations } from "./chapters/10-a010/narrations";
+import A011 from "./chapters/11-a011/A011";
+import { narrations as a011Narrations } from "./chapters/11-a011/narrations";
 
 export const id = "episode-50";
 export const title = "企业节点建设模式";
@@ -83,5 +87,17 @@ export const CHAPTERS: ChapterDef[] = [
     title: "四个维度并排看",
     narrations: a009Narrations,
     Component: A009,
+  },
+  {
+    id: "a010",
+    title: "四个核对问题",
+    narrations: a010Narrations,
+    Component: A010,
+  },
+  {
+    id: "a011",
+    title: "回到资源与责任",
+    narrations: a011Narrations,
+    Component: A011,
   },
 ];

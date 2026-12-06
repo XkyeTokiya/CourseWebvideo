@@ -1,0 +1,460 @@
+/* A011 · 回到资源与责任
+   prefix: rcr- (return to resources & responsibilities)
+   mechanism: summary-rails-converge — 开场情境图持续，两条模式回扣带依次
+   补齐，第三条共同规律带收束；末句最终依据由 accent 全屏页唯一承载。 */
+
+.rcr-scene {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  overflow: hidden;
+}
+
+/* ── 标题 ─────────────────────────────────────────────── */
+
+.rcr-kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+  animation: rcr-rise 600ms var(--ease-soft) 80ms backwards;
+}
+
+.rcr-kicker-mark {
+  width: 14px;
+  height: 14px;
+  background: var(--theme-process);
+  box-shadow: 4px 4px 0 var(--theme-offset-shadow);
+}
+
+.rcr-title {
+  margin: 14px 0 0;
+  font-family: var(--font-display-cn);
+  font-size: 62px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+  animation: rcr-rise 680ms var(--ease-soft) 140ms backwards;
+}
+
+/* ── 主区 ─────────────────────────────────────────────── */
+
+.rcr-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 660px minmax(0, 1fr);
+  column-gap: 56px;
+  align-items: start;
+}
+
+/* ── 情境图 ───────────────────────────────────────────── */
+
+.rcr-media {
+  margin: 0;
+  transform: rotate(-0.6deg);
+  transform-origin: 50% 0;
+  animation: rcr-pin 780ms var(--ease-overshoot) 220ms backwards;
+}
+
+.rcr-media-frame {
+  position: relative;
+  height: 600px;
+  overflow: hidden;
+  background: var(--theme-paper);
+}
+
+.rcr-media-frame img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.rcr-media-tag {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  padding: 8px 16px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--theme-warning);
+  background: var(--theme-warning-surface);
+  border: 2px solid var(--theme-warning);
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+}
+
+.rcr-media-caption {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  color: var(--text-mute);
+}
+
+.rcr-media-line {
+  width: 46px;
+  border-top: 2px solid var(--theme-process);
+}
+
+/* ── 三条总结带 ───────────────────────────────────────── */
+
+.rcr-rail {
+  position: relative;
+  min-width: 0;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding-left: 34px;
+}
+
+.rcr-spine {
+  position: absolute;
+  left: 0;
+  top: 8px;
+  bottom: 8px;
+  border-left: 2px dashed var(--rule);
+  transform-origin: 50% 0;
+  animation: rcr-spine 700ms var(--ease-soft) 360ms backwards;
+}
+
+.rcr-band {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 16px 24px;
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  transition:
+    background-color 500ms var(--ease-soft),
+    border-color 500ms var(--ease-soft);
+}
+
+.rcr-band::before {
+  content: "";
+  position: absolute;
+  top: 20px;
+  left: -38px;
+  width: 14px;
+  height: 14px;
+  background: var(--surface);
+  border: 2px solid var(--theme-structural);
+  transition: background-color 480ms var(--ease-soft);
+}
+
+.rcr-band {
+  animation: rcr-rise 600ms var(--ease-soft) backwards;
+}
+
+.rcr-band[data-band="self"] {
+  animation-delay: 300ms;
+}
+
+.rcr-band[data-band="host"] {
+  animation-delay: 380ms;
+}
+
+.rcr-band.is-rule {
+  animation-delay: 460ms;
+}
+
+.rcr-band[data-band="self"]::before {
+  background: var(--theme-structural);
+}
+
+.rcr-scene.is-host .rcr-band[data-band="host"]::before,
+.rcr-scene.is-rule .rcr-band.is-rule::before {
+  background: var(--theme-process);
+}
+
+.rcr-band-head {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+
+.rcr-band-no {
+  font-size: 30px;
+  line-height: 1;
+  color: var(--theme-process);
+}
+
+.rcr-band-label {
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  color: var(--theme-structural);
+}
+
+.rcr-band-io {
+  margin-left: auto;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.rcr-band-lead {
+  margin: 0;
+  font-size: 27px;
+  font-weight: 800;
+  line-height: 1.3;
+  color: var(--theme-structural);
+}
+
+.rcr-band-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.rcr-band-list li {
+  position: relative;
+  padding-left: 20px;
+  font-size: 23px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--text-2);
+}
+
+.rcr-band-list li::before {
+  content: "";
+  position: absolute;
+  top: 12px;
+  left: 0;
+  width: 10px;
+  border-top: 2px solid var(--theme-process);
+}
+
+.rcr-band-tail {
+  margin: 0;
+  padding-top: 8px;
+  border-top: 2px dashed var(--rule);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  line-height: 1.35;
+  letter-spacing: 0.02em;
+  color: var(--theme-process);
+}
+
+/* 占位：未到该步时带内只留编号骨架 */
+
+.rcr-band-ghost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  font-family: var(--font-mono);
+  color: var(--text-faint);
+  background: var(--theme-cool-surface);
+  opacity: 1;
+  transition: opacity 420ms var(--ease-soft);
+}
+
+.rcr-band-ghost b {
+  font-size: 46px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  opacity: 0.6;
+}
+
+.rcr-band-ghost em {
+  font-style: normal;
+  font-size: 21px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-indent: 0.22em;
+  opacity: 0.85;
+}
+
+.rcr-scene.is-self .rcr-band[data-band="self"] .rcr-band-ghost {
+  opacity: 0;
+  pointer-events: none;
+  transition-delay: 120ms;
+}
+
+.rcr-scene.is-host .rcr-band[data-band="host"] .rcr-band-ghost,
+.rcr-scene.is-rule .rcr-band.is-rule .rcr-band-ghost {
+  opacity: 0;
+  pointer-events: none;
+  transition-delay: 220ms;
+}
+
+/* 带内内容：与占位交叉淡入 */
+
+.rcr-band-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 460ms var(--ease-soft);
+}
+
+.rcr-scene.is-self .rcr-band[data-band="self"] .rcr-band-body {
+  opacity: 1;
+  transition-delay: 200ms;
+}
+
+.rcr-scene.is-host .rcr-band[data-band="host"] .rcr-band-body {
+  opacity: 1;
+  transition-delay: 300ms;
+}
+
+.rcr-scene.is-rule .rcr-band.is-rule .rcr-band-body {
+  opacity: 1;
+  transition-delay: 300ms;
+}
+
+/* ── 共同规律带 ───────────────────────────────────────── */
+
+.rcr-band.is-rule {
+  background: var(--theme-structural);
+  border-color: var(--theme-structural);
+}
+
+.rcr-band.is-rule .rcr-band-label {
+  color: var(--theme-paper);
+}
+
+.rcr-band.is-rule .rcr-band-no {
+  color: var(--industrial-green-line);
+}
+
+.rcr-rule-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 29px;
+  font-weight: 800;
+  line-height: 1.45;
+  color: var(--theme-paper);
+}
+
+/* ── accent（K-A011-01） ──────────────────────────────── */
+
+.rcr-accent {
+  justify-content: center;
+  align-items: center;
+  gap: 54px;
+  text-align: center;
+}
+
+.rcr-accent-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.32em;
+  text-indent: 0.32em;
+  color: var(--theme-process);
+  animation: rcr-rise 480ms var(--ease-quart) backwards;
+}
+
+.rcr-accent-statement {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 84px;
+  font-weight: 900;
+  line-height: 1.5;
+  color: var(--theme-structural);
+  animation: rcr-statement-in 820ms var(--ease-quart) 160ms backwards;
+}
+
+.rcr-accent-statement em {
+  position: relative;
+  z-index: 0;
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+.rcr-accent-statement em::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 6px;
+  height: 12px;
+  background: var(--industrial-warm-line);
+  opacity: 0.75;
+  z-index: -1;
+  transform-origin: 0 50%;
+  animation: rcr-underline 620ms var(--ease-quart) 700ms backwards;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes rcr-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rcr-pin {
+  from {
+    opacity: 0;
+    transform: rotate(-0.6deg) translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: rotate(-0.6deg);
+  }
+}
+
+@keyframes rcr-spine {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes rcr-statement-in {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes rcr-underline {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
