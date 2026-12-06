@@ -19,6 +19,18 @@ import A008 from "./chapters/08-a008/A008";
 import { narrations as a008Narrations } from "./chapters/08-a008/narrations";
 import A009 from "./chapters/09-a009/A009";
 import { narrations as a009Narrations } from "./chapters/09-a009/narrations";
+import A010 from "./chapters/10-a010/A010";
+import { narrations as a010Narrations } from "./chapters/10-a010/narrations";
+import A011 from "./chapters/11-a011/A011";
+import { narrations as a011Narrations } from "./chapters/11-a011/narrations";
+import A012 from "./chapters/12-a012/A012";
+import { narrations as a012Narrations } from "./chapters/12-a012/narrations";
+import A013 from "./chapters/13-a013/A013";
+import { narrations as a013Narrations } from "./chapters/13-a013/narrations";
+import A014 from "./chapters/14-a014/A014";
+import { narrations as a014Narrations } from "./chapters/14-a014/narrations";
+import A015 from "./chapters/15-a015/A015";
+import { narrations as a015Narrations } from "./chapters/15-a015/narrations";
 
 export const id = "episode-42";
 export const title = "主动标识行业应用";
@@ -83,5 +95,41 @@ export const CHAPTERS: ChapterDef[] = [
     title: "装备制造：从抄表到状态查询",
     narrations: a009Narrations,
     Component: A009,
+  },
+  {
+    id: "a010",
+    title: "智能模具：作业实时监测",
+    narrations: a010Narrations,
+    Component: A010,
+  },
+  {
+    id: "a011",
+    title: "数控机床：三类管理目标",
+    narrations: a011Narrations,
+    Component: A011,
+  },
+  {
+    id: "a012",
+    title: "五类场景矩阵",
+    narrations: a012Narrations,
+    Component: A012,
+  },
+  {
+    id: "a013",
+    title: "搭配与动作词不能混用",
+    narrations: a013Narrations,
+    Component: A013,
+  },
+  {
+    id: "a014",
+    title: "三步选择路径",
+    narrations: a014Narrations,
+    Component: A014,
+  },
+  {
+    id: "a015",
+    title: "模块收束：依据是需求",
+    narrations: a015Narrations,
+    Component: A015,
   },
 ];

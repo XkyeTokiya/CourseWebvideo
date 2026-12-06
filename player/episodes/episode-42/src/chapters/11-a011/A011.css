@@ -1,0 +1,443 @@
+/* a011 · 数控机床：三类管理目标
+   mechanism: persistent-media-reading — 图像持续，摘要轨按对象—载体、三目标、判断逐段推进
+   prefix: cnc- */
+
+.cnc-scene {
+  gap: 26px;
+}
+
+/* ── 标题区 ───────────────────────────────────────────── */
+
+.cnc-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.cnc-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  animation: cnc-fade 600ms var(--ease-soft) backwards;
+}
+
+.cnc-head-rule {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.cnc-head-rule span {
+  width: 96px;
+  height: 4px;
+  background: var(--accent);
+}
+
+.cnc-head-rule::after {
+  content: "";
+  flex: 1;
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+}
+
+/* ── 主区：现场图 + 摘要轨 ────────────────────────────── */
+
+.cnc-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 660px;
+  gap: 56px;
+}
+
+.cnc-media {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  min-width: 0;
+  animation: cnc-fade 640ms var(--ease-soft) 120ms backwards;
+}
+
+.cnc-media-frame {
+  position: relative;
+  border: 2px solid var(--text);
+  background: var(--surface-2);
+  overflow: hidden;
+}
+
+.cnc-media-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.cnc-media-tag {
+  position: absolute;
+  left: 18px;
+  bottom: 18px;
+  padding: 6px 14px;
+  background: var(--surface-2);
+  border: 2px solid var(--text);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.08em;
+  color: var(--text-2);
+}
+
+.cnc-media-cap {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.06em;
+  color: var(--text-mute);
+}
+
+/* ── 摘要轨 ───────────────────────────────────────────── */
+
+.cnc-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  min-width: 0;
+}
+
+.cnc-kicker {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.14em;
+  color: var(--text-mute);
+}
+
+/* 对象 · 载体 */
+.cnc-object {
+  flex: none;
+  padding: 16px 22px 18px;
+  background: var(--surface-2);
+  border: 2px solid var(--text);
+  animation: cnc-rise 620ms var(--ease-soft) 180ms backwards;
+}
+
+.cnc-object-line {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  margin-top: 6px;
+}
+
+.cnc-object-name {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.cnc-machine-svg {
+  flex: none;
+  width: 158px;
+  height: 104px;
+  overflow: visible;
+}
+
+.cnc-carrier-line {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 8px;
+  padding-top: 10px;
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+}
+
+.cnc-carrier-note {
+  padding: 2px 10px;
+  border: 2px dashed var(--rule);
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+}
+
+.cnc-carrier-name {
+  padding-bottom: 2px;
+  border-bottom: 3px solid var(--accent);
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.cnc-chip-svg {
+  width: 78px;
+  height: 62px;
+  margin-left: auto;
+  overflow: visible;
+}
+
+/* 三类目标 */
+.cnc-goals {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  padding: 16px 22px 14px;
+  background: var(--surface-3);
+  border: 2px dashed var(--rule);
+  transition: border-color 520ms var(--ease-soft);
+}
+
+.cnc-goals.is-on {
+  border-style: solid;
+  border-color: var(--text);
+}
+
+.cnc-goal-ghost {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 12px;
+}
+
+.cnc-goal-slot {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 8px;
+  height: 132px;
+  padding: 14px 16px;
+  background: var(--theme-cool-surface);
+  transition: opacity 380ms var(--ease-soft);
+}
+
+.cnc-goal-slot b {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--text-faint);
+}
+
+.cnc-goal-slot em {
+  font-family: var(--font-display-cn);
+  font-size: 22px;
+  font-style: normal;
+  color: var(--text-faint);
+}
+
+.cnc-goals.is-on .cnc-goal-ghost {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.cnc-goal-list {
+  position: absolute;
+  inset: 48px 22px 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.cnc-goal-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 14px 16px;
+  background: var(--surface-2);
+  border: 2px solid var(--accent);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 460ms var(--ease-soft), transform 460ms var(--ease-soft);
+}
+
+.cnc-goals.is-on .cnc-goal-list li {
+  opacity: 1;
+  transform: none;
+}
+
+.cnc-goal-no {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--accent);
+}
+
+.cnc-goal-svg {
+  width: 84px;
+  height: 64px;
+  margin-top: 2px;
+  overflow: visible;
+}
+
+.cnc-goal-name {
+  display: flex;
+  align-items: flex-end;
+  min-height: 2.5em;
+  margin-top: auto;
+  font-family: var(--font-display-cn);
+  font-size: 27px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.cnc-goal-note {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+}
+
+/* 底部判断 */
+.cnc-judge {
+  flex: none;
+  height: 0;
+  padding: 0 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  overflow: hidden;
+  background: var(--surface-2);
+  border-top: 0 solid transparent;
+  border-bottom: var(--rule-w) var(--rule-style) var(--rule);
+  opacity: 0;
+  transition: height 520ms var(--ease-soft), padding 520ms var(--ease-soft),
+    opacity 420ms var(--ease-soft), border-top-width 520ms var(--ease-soft);
+}
+
+.cnc-judge.is-on {
+  height: 132px;
+  padding: 14px 22px;
+  border-top: 3px solid var(--accent);
+  opacity: 1;
+}
+
+.cnc-judge-label {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.cnc-judge-line {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.cnc-judge-line em {
+  margin-left: 8px;
+  font-style: normal;
+  color: var(--accent);
+}
+
+.cnc-judge-not {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  font-weight: 900;
+  color: var(--text-mute);
+}
+
+.cnc-strike {
+  position: relative;
+  padding: 0 4px;
+  color: var(--text-faint);
+}
+
+.cnc-strike::after {
+  content: "";
+  position: absolute;
+  left: -4px;
+  right: -4px;
+  top: 54%;
+  height: 3px;
+  background: var(--text-faint);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 420ms var(--ease-soft) 380ms;
+}
+
+.cnc-judge.is-on .cnc-strike::after {
+  transform: scaleX(1);
+}
+
+/* ── 图面线条 ─────────────────────────────────────────── */
+
+.cnc-struct {
+  fill: var(--surface-3);
+  stroke: var(--text);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cnc-soft {
+  fill: none;
+  stroke: var(--rule);
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.cnc-soft-fill {
+  fill: var(--theme-cool-surface);
+  stroke: var(--rule);
+  stroke-width: 2;
+}
+
+.cnc-accent-stroke {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.cnc-accent-fill {
+  fill: var(--accent);
+  opacity: 0.8;
+}
+
+.cnc-draw {
+  stroke-dasharray: 1;
+  animation: cnc-dash 820ms var(--ease-soft) 320ms backwards;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes cnc-fade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes cnc-rise {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@keyframes cnc-dash {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
