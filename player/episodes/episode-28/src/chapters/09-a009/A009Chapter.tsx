@@ -43,7 +43,7 @@ export default function A009Chapter({ step }: ChapterStepProps) {
           <div className="a9-frame card">
             <img
               src={m003}
-              alt="回到那台设备（占位图，原图待提供）"
+              alt="回到那台设备，工人手持终端站在机器旁"
               draggable={false}
             />
             <span className="a9-fig-tag">回到那台设备</span>

@@ -92,9 +92,8 @@ export default function A008({ step }: ChapterStepProps) {
           <figure className="a8-media">
             <div className="a8-media-card card">
               <div className="a8-media-frame">
-                <img src={m003} alt="工业现场与数据查询收束的占位图" />
-                <span className="a8-media-tag">M003 · 占位图</span>
-                <span className="a8-media-pending">正式 AI 配图待提供</span>
+                <img src={m003} alt="合壳运行的设备前，工程师拿着平板查看现场数据" />
+                <span className="a8-media-tag">M003 · 合壳运行</span>
               </div>
               <div className="a8-media-caption">
                 <span>从首次上电的载体，到客户手中的数据</span>

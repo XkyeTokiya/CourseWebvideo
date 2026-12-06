@@ -65,10 +65,10 @@ export default function A003Chapter({ step }: ChapterStepProps) {
         <figure className={`ve-image${phase === "scoped" ? " is-focus" : ""}`}>
           <img
             src={m002Src}
-            alt="物联网环境中连在一起的匿名物品教学场景"
+            alt="滚筒输送线与 AGV 在立体库通道里串联起多个载料环节"
           />
           <figcaption className="ve-image-note">
-            素材占位 · 真实语境图待提供
+            立体库输送连廊
           </figcaption>
         </figure>
       </div>

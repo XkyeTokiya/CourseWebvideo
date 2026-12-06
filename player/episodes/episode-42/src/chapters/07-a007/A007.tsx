@@ -88,8 +88,8 @@ export default function A007({ step }: ChapterStepProps) {
 
         <figure className="gx-media">
           <div className="gx-media-frame">
-            <img src={m002} alt="占位图：匿名入户燃气表现场语境；教材原图待提供" />
-            <span className="gx-media-tag">占位图 · 原图待提供</span>
+            <img src={m002} alt="贴着米白瓷砖的燃气表前，一只手举着手电照亮表壳" />
+            <span className="gx-media-tag">入户燃气表</span>
           </div>
           <figcaption className="gx-media-cap">匿名入户燃气表现场语境</figcaption>
         </figure>

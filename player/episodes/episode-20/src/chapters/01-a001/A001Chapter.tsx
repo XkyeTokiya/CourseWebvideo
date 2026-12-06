@@ -56,11 +56,11 @@ export default function A001Chapter({ step }: ChapterStepProps) {
           <img
             className="oa-media-img"
             src={M001}
-            alt="匿名车间与跨环节记录语境（占位图，无编码与企业标识）"
+            alt="车间里，工人站在包装台前封装一件金属外壳产品"
           />
           <figcaption className="oa-media-note">
             <span className="oa-media-badge">跨环节记录场景</span>
-            <span className="oa-media-tag">占位图</span>
+            <span className="oa-media-tag">车间包装台</span>
           </figcaption>
         </figure>
       </div>

@@ -29,8 +29,8 @@ export default function WrapCheck({ step }: ChapterStepProps) {
       <div className="wc-main">
         <figure className="wc-media card">
           <div className="wc-photo">
-            <img src={m003} alt="回扣开篇工业现场占位图（M003，现场照片待提供）" />
-            <span className="wc-ph-tag">现场图占位 · 待提供</span>
+            <img src={m003} alt="回扣开篇工业现场图（M003）" />
+            <span className="wc-ph-tag">现场图 · AI 配图</span>
           </div>
           <figcaption className="wc-cap">
             <p className="wc-cap-main">回扣开篇的工业现场</p>

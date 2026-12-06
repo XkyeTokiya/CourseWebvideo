@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { ChapterStepProps } from "../../../../../src/shared/presentation-runtime/registry/types";
+import m002 from "./assets/M002.png";
 import "./A005MaterialPosition.css";
 
 const STATES = [
@@ -26,20 +27,11 @@ export default function A005MaterialPosition({ step }: ChapterStepProps) {
 
       <div className="a5-body">
         <figure className="a5-image card">
-          <svg className={`a5-forms-scene${formsIn ? " is-lit" : ""}`} viewBox="0 0 760 400" aria-hidden>
-            <g className="a5-vignette">
-              <rect className="a5-surface" x="24" y="150" width="212" height="104" rx="10" />
-              <rect className="a5-labelchip" x="86" y="128" width="88" height="44" rx="8" />
-            </g>
-            <g className="a5-vignette">
-              <path className="a5-arc" d="M 268 220 Q 372 128 476 220" />
-              <rect className="a5-labelchip a5-labelchip-arc" x="330" y="140" width="84" height="40" rx="8" />
-            </g>
-            <g className="a5-vignette">
-              <path className="a5-fold" d="M 524 96 L 640 96 L 736 208 L 620 208 Z" />
-              <path className="a5-labelchip-edge" d="M 576 128 L 636 128 L 668 168 L 608 168 Z" />
-            </g>
-          </svg>
+          <img
+            className="a5-photo"
+            src={m002}
+            alt="工作台上从左到右并排三组附着形态：平整钢板与纸板上的空白标签、圆柱金属罐弧面上顺着曲率贴的标签、瓦楞纸箱折边上跨棱的标签"
+          />
           <figcaption className="a5-ph">平面、弧面与包装边缘现场</figcaption>
         </figure>
 

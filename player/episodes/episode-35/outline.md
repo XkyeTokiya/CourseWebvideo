@@ -32,7 +32,7 @@
 |---|---|---|---|---|
 | M001 | A001 | 汽车零部件表面处理工位现场语境 | photorealistic_ai | 待提供，页面用 16:9 placeholder 卡占位 |
 | M002 | A003 | 曲面齿形金属零部件与可接近表面 | photorealistic_ai | 待提供，页面用 16:9 placeholder 卡占位 |
-| M003 | A004 | 教材工艺前后码面状态对比原图（图 4-4） | textbook_original | 待提供，页面用教材原图 placeholder 卡占位 |
+| M003 | A004 | 教材工艺前后码面状态对比原图（图 4-4） | textbook_original | 已落位，使用教材图 4-4 原图 |
 | M004 | A006 | 现场污损与划伤识别载体特写 | photorealistic_ai | 待提供，页面用 16:9 placeholder 卡占位 |
 
 ## 0. cover — 封面（1 step · ~18s）
@@ -163,7 +163,7 @@
 
 | Step | Narration focus | Scene · Semantic state | 本步场景指令 |
 |---|---|---|---|
-| 1 | 六类工艺带 | `S-A004 · process-band-set` (~11s) | 建立教材原图（placeholder）与六工艺带：切削、热处理、清洗、喷砂、电镀、喷涂逐字落位 |
+| 1 | 六类工艺带 | `S-A004 · process-band-set` (~11s) | 建立教材原图与六工艺带：切削、热处理、清洗、喷砂、电镀、喷涂逐字落位 |
 | 2 | 变化维度 | `S-A004 · change-dimensions-noted` (~7s) | 保持原图与工艺带，要点卡一就位：颜色、粗糙度、纹理、反光程度、涂层 |
 | 3 | 两个选型问题 | `S-A004 · questions-raised` (~16s) | 保持前序槽位，要点卡二就位：工艺前还是工艺后做；对比度、形状、附着状态是否改变 |
 | 4 | 示例与检查点 | `S-A004 · checkpoints-set` (~11s) | 保持前序槽位，要点卡三就位：热处理变暗、清洗污渍示例与"工艺前后都是检查点"判断收束 |

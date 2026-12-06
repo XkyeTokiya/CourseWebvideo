@@ -35,8 +35,8 @@ export default function A006({ step }: ChapterStepProps) {
       <div className="th-main">
         <figure className="th-media">
           <div className="th-media-frame">
-            <img src={m001} alt="占位图：匿名表计与执行部件的现场语境；教材原图待提供" />
-            <span className="th-media-tag">占位图 · 原图待提供</span>
+            <img src={m001} alt="热力计量间墙面上，热计量表与温控面板接在保温管线上" />
+            <span className="th-media-tag">热力计量间</span>
           </div>
           <figcaption className="th-media-cap">匿名表计与执行部件的现场语境</figcaption>
         </figure>

@@ -39,11 +39,11 @@ export default function OneItemOneCode({ step }: ChapterStepProps) {
               <img
                 className="oo-media-img"
                 src={m002Url}
-                alt="教材图 1-13「基于标识解析的精益化管理」关系原图（当前为占位图，待替换教材原图）"
+                alt="教材图 1-13「基于标识解析的精益化管理」重绘图"
               />
               <figcaption className="oo-media-caption">
                 <span className="oo-media-title">教材图 1-13 · 基于标识解析的精益化管理</span>
-                <span className="oo-media-note mono">M002 · 占位，待替换教材原图</span>
+                <span className="oo-media-note mono">M002 · 教材重绘图</span>
               </figcaption>
             </figure>
             {/* 第 3 拍起：读图读出的判断大字，沉淀在原图下方 */}

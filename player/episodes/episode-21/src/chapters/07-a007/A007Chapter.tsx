@@ -61,11 +61,11 @@ export default function A007Chapter({ step }: ChapterStepProps) {
           <img
             className="pc-media-shot"
             src={m003}
-            alt="车间数据采集与存储现场（M003 占位图，现场图待提供）"
+            alt="技术人员在车间侧墙的采集机柜前插接网线"
           />
           <figcaption className="pc-media-cap">
             <span>车间里 · 数据采集与存储现场</span>
-            <span className="pc-media-missing">M003 · 现场图待提供</span>
+            <span className="pc-media-missing">M003 · 现场图</span>
           </figcaption>
         </figure>
 

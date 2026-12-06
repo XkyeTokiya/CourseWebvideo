@@ -26,7 +26,7 @@ export default function Recap({ step }: ChapterStepProps) {
 
       <div className="sm-main">
         <figure className="sm-photo">
-          <img src={m003} alt="占位图：回到应用调用二级节点的场景" />
+          <img src={m003} alt="回到同一工位，工程师在双屏前查看内容" />
           <figcaption className="sm-photo-cap">一次请求，是开口说话的全部准备</figcaption>
         </figure>
 

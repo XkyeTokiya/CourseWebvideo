@@ -99,11 +99,11 @@ export default function A001Chapter({ step }: ChapterStepProps) {
             <img
               className="op-media-shot"
               src={m001}
-              alt="匿名车间设备持续记录现场（M001 占位图，现场图待提供）"
+              alt="车间里运行中的蓝色数控加工中心，观察窗与控制面板清晰"
             />
             <figcaption className="op-media-cap">
               <span>匿名车间 · 设备持续记录现场</span>
-              <span className="op-media-missing">M001 · 现场图待提供</span>
+              <span className="op-media-missing">M001 · 现场图</span>
             </figcaption>
           </figure>
 

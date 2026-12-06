@@ -52,12 +52,12 @@ function A003Scene({ state }: { state: A003State }) {
             <img
               className="ir-media-img"
               src={M002}
-              alt="匿名产线场景：跨环节信息连成一条线（占位图，无编码与企业标识）"
+              alt="装配线上，工人把同规格产品依次装进工位夹具"
             />
           </div>
           <figcaption className="ir-media-note">
             <span className="ir-media-badge">跨环节记录场景</span>
-            <span className="ir-media-tag">占位图</span>
+            <span className="ir-media-tag">装配线工位</span>
           </figcaption>
         </figure>
 

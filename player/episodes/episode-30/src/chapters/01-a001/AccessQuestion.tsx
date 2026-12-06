@@ -33,8 +33,8 @@ export default function AccessQuestion({ step }: ChapterStepProps) {
       <section className="aq-brief card">
         <div className="aq-top">
           <figure className="aq-media">
-            <img src={m001} alt="企业接入准备场景占位图，正式素材待提供" />
-            <figcaption>场景图 · 占位待提供</figcaption>
+            <img src={m001} alt="会议桌上一双手翻转传感器样件，旁边摊着资料" />
+            <figcaption>场景图 · 企业接入准备</figcaption>
           </figure>
 
           <div className="aq-premise">

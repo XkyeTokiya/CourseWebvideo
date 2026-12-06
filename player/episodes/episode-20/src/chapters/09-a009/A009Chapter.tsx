@@ -1,16 +1,16 @@
 import "./A009Chapter.css";
 import type { ChapterStepProps } from "../../../../../src/shared/presentation-runtime/registry/types";
+import M004 from "./assets/M004.png";
 
 /**
  * 09-a009 · 规范与示例读图页（outline §9 · S-A009 · image-with-reading-notes）
- * 左大右窄读图：左侧为教材原图阅读区 —— M004（教材图 2-9，textbook_original）
- * 原图待接入，先以「原图待接入」占位卡按真实比例留位（诚实占位，不描摹、
- * 不重绘）；占位卡底部内嵌一条抽象读序轴，第二拍从左到右点亮 ①② 读序标记，
+ * 左大右窄读图：左侧为教材图重绘阅读区 —— M004（教材图 2-9）
+ * M004 为教材图 2-9 重绘图；图片持续在场，底部保留抽象读序轴，第二拍从左到右点亮 ①② 读序标记，
  * 只标「前缀段 / 后缀各段」的结构，不出现示例字符串（C016）。
  * 右侧注释轨：核验提示卡（step 1）→ 阅读顺序卡（step 2，含示例边界 chip）；
  * 底部横贯边界提示条（step 2 末点亮）。媒体与注释卡不反复卸载。
  * step → semantic state 显式映射（0 基，允许重复，末态兜底）：
- * - standards-entered：占位阅读区 + 核验提示卡 + 版本核验注脚
+ * - standards-entered：教材图阅读区 + 核验提示卡 + 版本核验注脚
  *   （A009 · step 1，R024 由核验提示卡承载）
  * - reading-demonstrated：读序点亮 + 阅读顺序卡 + 两道边界提示
  *   （A009 · step 2，R025 由阅读顺序卡承载，R026 由边界提示卡/条承载）
@@ -38,9 +38,12 @@ export default function A009Chapter({ step }: ChapterStepProps) {
       <div className="rn-main">
         <figure className="rn-media">
           <div className="rn-view">
-            <div className="rn-placeholder">
-              <span className="rn-placeholder-mark">教材图 2-9</span>
-              <span className="rn-placeholder-note">原图待接入 · 比例保留</span>
+            <div className="rn-image-frame">
+              <img
+                className="rn-image"
+                src={M004}
+                alt="教材图 2-9：工业互联网标识编码构成重绘图"
+              />
             </div>
             <div className="rn-axis">
               <span className="rn-axis-seg rn-axis-prefix">
@@ -58,8 +61,8 @@ export default function A009Chapter({ step }: ChapterStepProps) {
             </div>
           </div>
           <figcaption className="rn-media-note">
-            <span className="rn-media-badge">教材原图阅读区</span>
-            <span className="rn-media-tag">占位</span>
+            <span className="rn-media-badge">教材图重绘阅读区</span>
+            <span className="rn-media-tag">重绘图 · M004</span>
           </figcaption>
         </figure>
 

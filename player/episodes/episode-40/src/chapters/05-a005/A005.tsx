@@ -66,10 +66,10 @@ export default function A005Chapter({ step }: ChapterStepProps) {
             <img
               className="a5-photo"
               src={m002}
-              alt="主动标识载体与终端设备近景示意（占位图，待替换为正式场景图）"
+              alt="手指轻触导轨式终端外壳上的载体模块近景"
             />
             <span className="a5-frame-tag">主动标识载体</span>
-            <span className="a5-frame-cap">近景示意 · 占位图待替换</span>
+            <span className="a5-frame-cap">导轨式终端 · 载体模块</span>
           </div>
 
           <div className="a5-assoc" aria-label="载体与终端设备的关联">

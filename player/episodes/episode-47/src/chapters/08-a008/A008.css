@@ -1,0 +1,716 @@
+/* 08-a008 · A008 common-anchor-association-groups
+   mechanism: chain-assembly — 共享对象锚点先立，五段职责沿同一条轨道依次咬合，
+   链条完整后底部范围线把“衔接”与“孤立菜单”划开
+   prefix: a8- */
+
+.a8-scene {
+  justify-content: flex-start;
+}
+
+.a8-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.a8-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+  animation: a8-rise 460ms var(--ease-soft) backwards;
+}
+
+.a8-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 66px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+  animation: a8-rise 560ms var(--ease-expo) 80ms backwards;
+}
+
+.a8-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  margin-top: 26px;
+}
+
+/* ── 共享对象锚点 ─────────────────────────────────────── */
+
+.a8-anchor {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  align-self: center;
+  padding: 16px 34px 16px 26px;
+  background: var(--theme-structural);
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+  animation: a8-anchor-in 640ms var(--ease-expo) 160ms backwards;
+}
+
+.a8-anchor-glyph {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+}
+
+.a8-anchor-glyph svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--theme-process-surface);
+  stroke-width: 2.4;
+  stroke-linecap: round;
+}
+
+.a8-anchor-copy {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.a8-anchor-label {
+  font-family: var(--font-display-cn);
+  font-size: 27px;
+  font-weight: 900;
+  letter-spacing: 0.03em;
+  color: var(--theme-paper);
+}
+
+.a8-anchor-chips {
+  display: flex;
+  gap: 8px;
+}
+
+.a8-anchor-chips span {
+  padding: 4px 12px;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  color: var(--theme-paper);
+  border: 1.5px solid var(--theme-paper);
+  opacity: 0.66;
+}
+
+.a8-anchor-note {
+  position: relative;
+  margin: 0;
+  padding-left: 26px;
+  font-family: var(--font-body);
+  font-size: 20px;
+  color: var(--theme-paper);
+  opacity: 0.72;
+}
+
+.a8-anchor-note::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2px;
+  bottom: 2px;
+  width: 0;
+  border-left: 1.5px dashed var(--theme-paper);
+  opacity: 0.5;
+}
+
+/* ── 五项职责链 ───────────────────────────────────────── */
+
+.a8-chain {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 18px;
+  padding-top: 42px;
+}
+
+.a8-seg {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 26px 24px 24px;
+  background: var(--theme-paper);
+  border: var(--bw-2) solid var(--theme-structural);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(28px);
+  animation: a8-seg-in 560ms var(--ease-overshoot) forwards;
+  animation-delay: calc(560ms + var(--a8-i) * 320ms);
+}
+
+.a8-seg-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.a8-seg-no {
+  font-size: 26px;
+  color: var(--theme-process);
+}
+
+.a8-seg-mark {
+  padding: 2px 10px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  color: var(--theme-structural);
+  border: 1.5px solid var(--rule);
+}
+
+.a8-seg-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.a8-seg-name {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 40px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--theme-structural);
+}
+
+.a8-seg-duty {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 20px;
+  line-height: 1.45;
+  color: var(--text-2);
+}
+
+.a8-chevron {
+  position: absolute;
+  right: -21px;
+  top: 132px;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  width: 19px;
+  height: 19px;
+  margin-top: -9px;
+  color: var(--theme-process);
+  opacity: 0;
+  animation: a8-chevron-in 420ms var(--ease-soft) forwards;
+  animation-delay: calc(960ms + var(--a8-i) * 320ms);
+}
+
+.a8-chevron i {
+  display: block;
+  width: 10px;
+  height: 10px;
+  border-top: 2.5px solid var(--theme-process);
+  border-right: 2.5px solid var(--theme-process);
+  transform: rotate(45deg);
+}
+
+/* ── 每段的小图形：让链条在演而不是只贴字 ───────────────── */
+
+.a8-glyph {
+  position: relative;
+  flex: 1;
+  display: block;
+  width: 100%;
+  min-height: 0;
+  margin: 6px 0 10px;
+  overflow: hidden;
+}
+
+.a8-glyph i {
+  position: absolute;
+  display: block;
+}
+
+.a8-glyph-plot {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 150px;
+  margin-top: -75px;
+}
+
+.a8-glyph::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -6px;
+  height: 1px;
+  background: var(--rule);
+  opacity: 0.5;
+}
+
+/* 01 注册：对象牌 —— 关联 —— 编码条 */
+.a8-glyph-plot.is-identity .a8-g-plate {
+  left: 4%;
+  top: 20px;
+  width: 44%;
+  height: 46px;
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+}
+
+.a8-glyph-plot.is-identity .a8-g-plate::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 12px;
+  height: 2px;
+  background: var(--rule);
+  box-shadow: 0 -9px 0 var(--rule);
+}
+
+.a8-glyph-plot.is-identity .a8-g-joint {
+  left: 50%;
+  top: 58px;
+  width: 2px;
+  height: 34px;
+  background: var(--theme-process);
+  transform-origin: top center;
+  transform: rotate(-30deg);
+}
+
+.a8-glyph-plot.is-identity .a8-g-code {
+  right: 2%;
+  top: 78px;
+  width: 46%;
+  height: 46px;
+  background: var(--theme-process-surface);
+  border: 2px solid var(--theme-process);
+}
+
+.a8-glyph-plot.is-identity .a8-g-code::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 18px;
+  height: 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--theme-process) 0 6px,
+    transparent 6px 12px
+  );
+}
+
+/* 02 解析：编码 —— 定位虚线 —— 数据位置 */
+.a8-glyph-plot.is-resolve .a8-g-code {
+  left: 2%;
+  top: 24px;
+  width: 36%;
+  height: 44px;
+  background: var(--theme-process-surface);
+  border: 2px solid var(--theme-process);
+}
+
+.a8-glyph-plot.is-resolve .a8-g-code::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 16px;
+  height: 10px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--theme-process) 0 6px,
+    transparent 6px 12px
+  );
+}
+
+.a8-glyph-plot.is-resolve .a8-g-dash {
+  left: 40%;
+  top: 45px;
+  width: 20%;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--theme-process) 0 6px,
+    transparent 6px 12px
+  );
+}
+
+.a8-glyph-plot.is-resolve .a8-g-store {
+  right: 2%;
+  top: 82px;
+  width: 40%;
+  height: 54px;
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+  border-top-width: 7px;
+}
+
+.a8-glyph-plot.is-resolve .a8-g-store::after {
+  content: "";
+  position: absolute;
+  left: 9px;
+  right: 9px;
+  top: 14px;
+  height: 2px;
+  background: var(--rule);
+  box-shadow: 0 13px 0 var(--rule);
+}
+
+/* 03 业务：标识 —— 场景框 —— 进流程 */
+.a8-glyph-plot.is-business .a8-g-tag {
+  left: 2%;
+  top: 88px;
+  width: 34%;
+  height: 40px;
+  background: var(--theme-process-surface);
+  border: 2px solid var(--theme-process);
+}
+
+.a8-glyph-plot.is-business .a8-g-tag::after {
+  content: "";
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  top: 15px;
+  height: 8px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--theme-process) 0 5px,
+    transparent 5px 10px
+  );
+}
+
+.a8-glyph-plot.is-business .a8-g-arrow {
+  left: 38%;
+  top: 106px;
+  width: 14%;
+  height: 2px;
+  background: var(--theme-process);
+}
+
+.a8-glyph-plot.is-business .a8-g-arrow::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid var(--theme-process);
+  border-right: 2px solid var(--theme-process);
+  transform: rotate(45deg);
+}
+
+.a8-glyph-plot.is-business .a8-g-scene {
+  right: 2%;
+  top: 18px;
+  width: 44%;
+  height: 128px;
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+}
+
+.a8-glyph-plot.is-business .a8-g-scene::after {
+  content: "";
+  position: absolute;
+  inset: 12px;
+  border: 1.5px dashed var(--rule);
+}
+
+/* 04 数据：三摞记录 —— 治理线 */
+.a8-glyph-plot.is-records .a8-g-slip {
+  left: 2%;
+  top: 22px;
+  width: 62%;
+  height: 22px;
+  background: var(--theme-paper);
+  border: 1.5px solid var(--theme-structural);
+  border-left: 5px solid var(--theme-process);
+}
+
+.a8-glyph-plot.is-records .a8-g-slip.is-2 {
+  top: 58px;
+  width: 54%;
+}
+
+.a8-glyph-plot.is-records .a8-g-slip.is-3 {
+  top: 94px;
+  width: 46%;
+}
+
+.a8-glyph-plot.is-records .a8-g-plugin {
+  display: none;
+}
+
+.a8-glyph-plot.is-records .a8-g-rule {
+  right: 8%;
+  top: 20px;
+  width: 4px;
+  height: 100px;
+  background: var(--theme-structural);
+}
+
+.a8-glyph-plot.is-records .a8-g-rule::after {
+  content: "";
+  position: absolute;
+  left: -5px;
+  top: 26px;
+  width: 14px;
+  height: 3px;
+  background: var(--theme-process);
+  box-shadow: 0 26px 0 var(--theme-process), 0 52px 0 var(--theme-process);
+}
+
+/* 05 运行监测：屏框 —— 波形 —— 观察点 */
+.a8-glyph-plot.is-monitor .a8-g-frame {
+  left: 2%;
+  top: 24px;
+  width: 82%;
+  height: 96px;
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+  border-bottom-width: 6px;
+}
+
+.a8-glyph-plot.is-monitor .a8-g-wave {
+  left: 10%;
+  top: 58px;
+  width: 66%;
+  height: 26px;
+  background: var(--theme-process);
+  clip-path: polygon(
+    0 46%, 14% 46%, 22% 0, 30% 100%, 38% 26%, 46% 46%,
+    60% 46%, 68% 8%, 76% 92%, 84% 46%, 100% 46%,
+    100% 60%, 0 60%
+  );
+}
+
+.a8-glyph-plot.is-monitor .a8-g-dot {
+  right: 4%;
+  top: 34px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--theme-process);
+}
+
+
+/* ── 链条轨道：五段沿同一条线 ──────────────────────────── */
+
+.a8-track {
+  position: relative;
+  height: 46px;
+  margin-top: -6px;
+}
+
+.a8-track-line {
+  position: absolute;
+  left: 9.6%;
+  right: 9.6%;
+  top: 14px;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--theme-dashed-line) 0 12px,
+    transparent 12px 24px
+  );
+  transform-origin: left center;
+  transform: scaleX(0);
+  animation: a8-rail-draw 1100ms var(--ease-soft) 460ms forwards;
+}
+
+.a8-track-tick {
+  position: absolute;
+  top: 7px;
+  width: 2px;
+  height: 16px;
+  background: var(--theme-process);
+  left: calc(9.6% + var(--a8-i) * 20.2%);
+  opacity: 0;
+  animation: a8-chevron-in 320ms var(--ease-soft) forwards;
+  animation-delay: calc(820ms + var(--a8-i) * 320ms);
+}
+
+.a8-track-pulse {
+  position: absolute;
+  top: 9px;
+  left: 9.6%;
+  width: 12px;
+  height: 12px;
+  background: var(--theme-process);
+  opacity: 0;
+  animation: a8-pulse-run 2600ms var(--ease-soft) 1700ms 1 both;
+}
+
+.a8-track-label {
+  position: absolute;
+  right: 2%;
+  top: 24px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+}
+
+/* ── 底部范围线 ───────────────────────────────────────── */
+
+.a8-bound {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 20px 32px;
+  background: var(--theme-process-surface);
+  border-left: 5px solid var(--theme-process);
+  opacity: 0;
+  transform: translateX(-14px);
+  transition: opacity 460ms var(--ease-soft), transform 460ms var(--ease-soft);
+}
+
+.a8-scene.is-not-menu .a8-bound {
+  opacity: 1;
+  transform: none;
+}
+
+.a8-bound-tag {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.a8-bound-off {
+  position: relative;
+  display: inline-flex;
+  padding: 0 4px;
+}
+
+.a8-bound-off-text {
+  font-family: var(--font-display-cn);
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--text-faint);
+}
+
+.a8-bound-slash {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.a8-bound-slash line {
+  stroke: var(--theme-warning);
+  stroke-width: 3;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 520ms var(--ease-soft) 320ms;
+}
+
+.a8-scene.is-not-menu .a8-bound-slash line {
+  stroke-dashoffset: 0;
+}
+
+.a8-bound-arrow {
+  font-family: var(--font-mono);
+  font-size: 26px;
+  color: var(--theme-process);
+}
+
+.a8-bound-on {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 900;
+  letter-spacing: 0.02em;
+  color: var(--theme-structural);
+}
+
+.a8-bound-slot {
+  flex: 1;
+  height: 4px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--theme-dashed-line) 0 10px,
+    transparent 10px 20px
+  );
+  opacity: 0.5;
+}
+
+/* ── 动效 ─────────────────────────────────────────────── */
+
+@keyframes a8-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a8-anchor-in {
+  0% {
+    opacity: 0;
+    transform: translateY(-16px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a8-rail-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes a8-pulse-run {
+  0% {
+    left: 9.6%;
+    opacity: 0;
+  }
+  8% {
+    opacity: 1;
+  }
+  92% {
+    opacity: 1;
+  }
+  100% {
+    left: 90.4%;
+    opacity: 0;
+  }
+}
+
+@keyframes a8-seg-in {
+  0% {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a8-chevron-in {
+  to {
+    opacity: 1;
+  }
+}

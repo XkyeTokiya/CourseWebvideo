@@ -34,7 +34,7 @@ export default function A008Chapter({ step }: ChapterStepProps) {
       <div className="a8-main">
         <figure className="a8-media">
           <div className="a8-media-frame card">
-            <img src={m004} alt="报备准备场景（占位图）" />
+            <img src={m004} alt="俯拍办公桌：一只手掀起摊开的报表纸页，旁有计算器" />
             <span className="a8-media-tag mono">报备语境</span>
           </div>
           <figcaption className="a8-media-cap">

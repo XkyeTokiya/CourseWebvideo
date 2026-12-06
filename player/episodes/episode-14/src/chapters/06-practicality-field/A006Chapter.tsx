@@ -28,9 +28,13 @@ export default function A006Chapter({ step }: ChapterStepProps) {
 
       <div className="pf-main">
         <figure className="pf-media">
-          <img className="pf-media-img" src={m002Image} alt="行业现场情境占位图" />
+          <img
+            className="pf-media-img"
+            src={m002Image}
+            alt="车间里，操作员手持采集终端对准设备机身侧面的空白标签"
+          />
           <figcaption className="pf-media-caption">
-            情境图 · M002 · 占位图，正式素材待替换
+            情境图 · M002
           </figcaption>
         </figure>
 

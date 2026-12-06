@@ -17,9 +17,9 @@ export default function A009({ step }: ChapterStepProps) {
       <div className="mn-body">
         <figure className="mn-media">
           <div className="mn-media-frame card">
-            <img src={m003} alt="匿名数据监测与运行值班现场占位图，正式素材待提供" />
+            <img src={m003} alt="夜间值班室里，值班人员面对墙上的大屏坐在台前" />
           </div>
-          <figcaption className="mn-media-note">M003 · 现场占位图（原图待提供）</figcaption>
+          <figcaption className="mn-media-note">M003 · 夜间值班室</figcaption>
         </figure>
 
         <div className="mn-rail">

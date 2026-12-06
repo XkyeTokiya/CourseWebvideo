@@ -43,11 +43,11 @@ export default function A004Chapter({ step }: ChapterStepProps) {
         <figure className="af-figure">
           <img
             src={m002}
-            alt="M002 占位图：教材图 3-25「标识递归解析流程」，教材原图待提供"
+            alt="教材图 3-25「标识递归解析流程」重绘图"
           />
           <figcaption className="af-cap">
             <span className="af-cap-name">教材图 3-25　标识递归解析流程</span>
-            <span className="af-cap-status">原图待提供</span>
+            <span className="af-cap-status">重绘图 · M002</span>
           </figcaption>
         </figure>
 

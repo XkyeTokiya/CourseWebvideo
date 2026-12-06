@@ -29,8 +29,8 @@ export default function A007Chapter({ step }: ChapterStepProps) {
         <figure className="a7-media">
           <div className="a7-photo-wrap">
             <div className="a7-photo card">
-              <img src={m002} alt="质量与生产协同核查现场（占位图，原图待提供）" />
-              <span className="a7-photo-tag">现场图 · 原图待提供</span>
+              <img src={m002} alt="质检人员用卡尺在检验平板上测量刚加工的金属零件" />
+              <span className="a7-photo-tag">M002 · 现场图</span>
             </div>
           </div>
           <figcaption className="a7-media-cap">现场语境 · 质量与生产协同核对</figcaption>

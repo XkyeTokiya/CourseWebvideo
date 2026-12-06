@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { ChapterStepProps } from "../../../../../src/shared/presentation-runtime/registry/types";
+import m001Url from "./assets/M001.png";
 import "./ProcessQuestion.css";
 
 const states = ["process-chain-established", "question-dominant"] as const;
@@ -58,10 +59,13 @@ export default function ProcessQuestion({ step }: ChapterStepProps) {
       </header>
 
       <div className={`pq-main${questionDominant ? " is-weak" : ""}`}>
-        <figure className="pq-media">
-          <div className="pq-photo-placeholder card" data-tone="image">
-            <span className="pq-ph-desc">表面处理工位</span>
-          </div>
+        <figure className="pq-media card">
+          <img
+            className="pq-media-img"
+            src={m001Url}
+            alt="操作者戴浅灰手套，把装满齿轮的金属料筐放上清洗工位台面"
+          />
+          <figcaption className="pq-media-caption">M001 · 表面处理工位</figcaption>
         </figure>
 
         <div className="pq-chain">

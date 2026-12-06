@@ -32,12 +32,12 @@ export default function A005Chapter({ step }: ChapterStepProps) {
         <figure className="a5-figure">
           <img
             src={m002}
-            alt="教材图 3-19 二级节点总体架构（占位图，教材原图待提供）"
+            alt="教材图 3-19 二级节点建设总体架构重绘图"
             draggable={false}
           />
           <figcaption className="a5-figure-tag">
             <span className="a5-tag-label">教材图 3-19</span>
-            <span className="a5-tag-note">教材原图待提供 · 当前为占位图</span>
+            <span className="a5-tag-note">教材图重绘 · M002</span>
           </figcaption>
         </figure>
 

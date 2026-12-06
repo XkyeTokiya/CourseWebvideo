@@ -60,9 +60,9 @@ export default function A009Chapter({ step }: ChapterStepProps) {
 
       <div className="ku-main">
         <figure className="ku-image">
-          <img src={m003Src} alt="教材中一条 Ecode 示例的三段标注" />
+          <img src={m003Src} alt="教材图重绘：一条 Ecode 示例的三段标注" />
           <figcaption className="ku-image-note">
-            素材占位 · 教材示例原图待提供（阅读练习用，不作注册标识）
+            教材图重绘 · M003（阅读练习用，不作注册标识）
           </figcaption>
         </figure>
 

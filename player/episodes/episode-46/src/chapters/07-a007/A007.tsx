@@ -50,10 +50,9 @@ export default function A007({ step }: ChapterStepProps) {
           <img
             className="pe-photo"
             src={m003}
-            alt="匿名机房巡查现场的占位图，正式配图待提供"
+            alt="机房通道里，巡检人员拿着记录板沿机柜列向前走"
           />
-          <span className="pe-frame-tag">M003 · 机房巡查现场占位图</span>
-          <span className="pe-frame-flag">正式配图待提供</span>
+          <span className="pe-frame-tag">M003 · 机房巡查现场</span>
           <span className="pe-frame-cap">机房等承载设施的现场条件</span>
         </div>
       </figure>

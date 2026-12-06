@@ -405,7 +405,7 @@
   color: var(--theme-structural);
 }
 
-/* ── 媒体区:M004 工业电池示例现场图(占位图,第 3 拍引入,槽位首拍预留) ── */
+/* ── 媒体区:M004 教材图 2-5 重绘图(第 3 拍引入,槽位首拍预留) ── */
 
 .cp-media {
   flex: 0 0 560px;
@@ -452,7 +452,7 @@
   animation: cp-fade-in 0.5s ease 1s both;
 }
 
-/* 第 3 拍:占位标注让位,示例图沉入(媒体此后不卸载) */
+/* 第 3 拍:槽位标注让位,示例图沉入(媒体此后不卸载) */
 [data-state="example-assembled"] .cp-media-pending {
   opacity: 0;
   transition-delay: 0s;
@@ -463,7 +463,7 @@
   inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   opacity: 0;
 }
 
@@ -493,13 +493,9 @@
 }
 
 .cp-media-note {
-  padding: 4px 14px;
-  border: 2px solid var(--theme-warning);
-  background: var(--theme-warning-surface);
   font-family: var(--font-mono);
   font-size: 17px;
-  font-weight: 700;
-  color: var(--theme-warning);
+  color: var(--text-faint);
 }
 
 /* ── 最终判断区(第 3 拍):三段同列纵排 → 归并箭头 → 完整示例路径槽位 ── */

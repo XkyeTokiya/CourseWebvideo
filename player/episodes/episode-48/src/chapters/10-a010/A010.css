@@ -1,0 +1,682 @@
+/* a010 · 三条边界
+   A010 / S-A010 · 上方两张等权边界卡 + 下方责任链区分条
+   mechanism: three-boundary-convergence — 审核边界与路径边界等权并列建立，
+   底部责任链把“治理责任”与“接口实现”分开
+   prefix: bl- */
+
+.bl-scene {
+  justify-content: flex-start;
+  gap: 20px;
+  color: var(--text);
+  font-family: var(--font-body);
+}
+
+/* ── 标题区 ──────────────────────────────────────────── */
+
+.bl-head {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  animation: bl-fade-in 520ms var(--ease-soft) 40ms backwards;
+}
+
+.bl-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.18em;
+  color: var(--theme-process);
+}
+
+.bl-head h1 {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: -0.03em;
+  color: var(--theme-structural);
+}
+
+/* ── 两张等权边界卡 ─────────────────────────────────── */
+
+.bl-cards {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 30px;
+  align-items: stretch;
+}
+
+.bl-card {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 24px 30px 22px;
+  min-height: 0;
+  justify-content: space-between;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  border-radius: var(--r-card);
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+  animation: bl-card-in 620ms var(--ease-expo) backwards;
+}
+
+.bl-card--audit {
+  animation-delay: 140ms;
+}
+
+.bl-card--path {
+  animation-delay: 300ms;
+}
+
+.bl-card-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.bl-num {
+  flex: 0 0 auto;
+  font-size: 30px;
+  color: var(--theme-process);
+}
+
+.bl-card-name {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bl-card-label {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.14em;
+  color: var(--text-mute);
+}
+
+.bl-card-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 34px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--theme-structural);
+}
+
+.bl-card-tag {
+  flex: 0 0 auto;
+  padding: 3px 12px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.1em;
+  color: var(--theme-warning);
+  border: 1.5px solid var(--theme-warning);
+}
+
+.bl-card-tag.is-equal {
+  color: var(--theme-process);
+  border-color: var(--theme-process);
+}
+
+/* ── 卡一：审核边界 ─────────────────────────────────── */
+
+.bl-gate {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 22px 20px;
+  background: var(--theme-cool-surface);
+  border-left: 4px solid var(--theme-process);
+}
+
+.bl-gate-caption {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.12em;
+  color: var(--theme-process);
+}
+
+.bl-gate-flow {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-left: 26px;
+}
+
+.bl-gate-spine {
+  position: absolute;
+  left: 6px;
+  top: 14px;
+  bottom: 14px;
+  width: 2px;
+  background: repeating-linear-gradient(
+    180deg,
+    var(--theme-process) 0 7px,
+    transparent 7px 14px
+  );
+  transform-origin: top center;
+  transform: scaleY(0);
+  animation: bl-spine 760ms var(--ease-soft) 620ms forwards;
+}
+
+.bl-gate-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bl-gate-row::before {
+  content: "";
+  position: absolute;
+  left: -19px;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin-top: -4px;
+  background: var(--theme-process);
+  border-radius: 50%;
+}
+
+.bl-gate-row.is-gate::before {
+  width: 11px;
+  height: 11px;
+  margin-top: -5px;
+  background: var(--theme-warning);
+}
+
+.bl-gate-node {
+  padding: 11px 18px;
+  font-family: var(--font-display-cn);
+  font-size: 23px;
+  font-weight: 800;
+  white-space: nowrap;
+  color: var(--theme-structural);
+  background: var(--surface-2);
+  border: 2px dashed var(--theme-structural);
+}
+
+.bl-gate-node.is-audit {
+  padding-left: 48px;
+  color: var(--surface-2);
+  background: var(--theme-structural);
+  border-style: solid;
+}
+
+.bl-gate-bar {
+  position: absolute;
+  left: 10px;
+  top: 50%;
+  width: 26px;
+  height: 2px;
+  margin-top: -1px;
+  background: var(--theme-warning);
+}
+
+.bl-gate-bar i {
+  position: absolute;
+  right: -1px;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  border-top: 2px solid var(--theme-warning);
+  border-right: 2px solid var(--theme-warning);
+  transform: rotate(45deg);
+}
+
+.bl-gate-action {
+  font-family: var(--font-display-cn);
+  font-size: 25px;
+  font-weight: 900;
+  color: var(--theme-warning);
+  opacity: 0;
+  animation: bl-off-in 460ms var(--ease-soft) 1200ms forwards;
+}
+
+.bl-gate-side {
+  font-family: var(--font-body);
+  font-size: 21px;
+  color: var(--text-mute);
+}
+
+/* ── 卡一：其余路径不适用的说明 ─────────────────────── */
+
+.bl-others {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 22px 20px;
+  background: var(--theme-warning-surface);
+  border-left: 4px solid var(--theme-warning);
+  opacity: 0;
+  transform: translateY(8px);
+  animation: bl-off-in 520ms var(--ease-soft) 1000ms forwards;
+}
+
+.bl-others-caption {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.12em;
+  color: var(--theme-warning);
+}
+
+.bl-others-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.bl-others-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  font-family: var(--font-display-cn);
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--text-2);
+  background: var(--surface-2);
+  border: 1.5px dashed var(--theme-warning);
+}
+
+.bl-others-node i {
+  width: 8px;
+  height: 8px;
+  background: var(--theme-warning);
+  opacity: 0.5;
+}
+
+.bl-others-verdict {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bl-off-track {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 46px;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--theme-warning) 0 6px,
+    transparent 6px 12px
+  );
+}
+
+.bl-off-track i {
+  position: absolute;
+  left: 50%;
+  top: -6px;
+  width: 2.5px;
+  height: 14px;
+  margin-left: -1px;
+  background: var(--theme-warning);
+}
+
+.bl-off-track i:first-child {
+  transform: rotate(-52deg);
+}
+
+.bl-off-track i:last-child {
+  transform: rotate(52deg);
+}
+
+.bl-others-note {
+  font-family: var(--font-body);
+  font-size: 20px;
+  color: var(--text-2);
+}
+
+.bl-card-foot {
+  margin: 0;
+  padding-top: 16px;
+  font-family: var(--font-body);
+  font-size: 21px;
+  line-height: 1.5;
+  color: var(--text-2);
+  border-top: 1.5px dashed var(--rule);
+}
+
+.bl-card-foot b {
+  color: var(--theme-structural);
+}
+
+/* ── 卡二：路径边界 ─────────────────────────────────── */
+
+.bl-lanes {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.bl-lane {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 22px 22px;
+  background: var(--surface-3);
+  border: 1.5px solid var(--rule);
+  opacity: 0;
+  transform: translateX(-12px);
+  animation: bl-lane-in 480ms var(--ease-soft) forwards;
+  animation-delay: calc(760ms + var(--bl-i) * 160ms);
+}
+
+.bl-lane-key {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--theme-paper);
+  background: var(--theme-process);
+}
+
+.bl-lane-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.bl-lane-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 31px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.bl-lane-note {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 21px;
+  color: var(--text-mute);
+}
+
+.bl-lane-to {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.bl-lane-wire {
+  position: relative;
+  width: 26px;
+  height: 2px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--theme-process) 0 6px,
+    transparent 6px 12px
+  );
+}
+
+.bl-lane-wire::after {
+  content: "";
+  position: absolute;
+  right: -1px;
+  top: -4px;
+  width: 7px;
+  height: 7px;
+  border-top: 2px solid var(--theme-process);
+  border-right: 2px solid var(--theme-process);
+  transform: rotate(45deg);
+}
+
+.bl-lane-target {
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: var(--theme-process);
+}
+
+.bl-lane-foot {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 15px 20px;
+  font-family: var(--font-body);
+  font-size: 20px;
+  color: var(--text-2);
+  background: var(--theme-process-surface);
+  border-left: 4px solid var(--theme-process);
+}
+
+.bl-lane-tag {
+  flex: 0 0 auto;
+  padding: 2px 9px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.1em;
+  color: var(--theme-paper);
+  background: var(--theme-process);
+}
+
+.bl-equal {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  opacity: 0;
+  animation: bl-off-in 460ms var(--ease-soft) 1160ms forwards;
+}
+
+.bl-equal-pill {
+  padding: 6px 16px;
+  font-family: var(--font-display-cn);
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--theme-process);
+  background: var(--theme-process-surface);
+  border: 1.5px solid var(--theme-process);
+}
+
+.bl-equal-note {
+  font-family: var(--font-body);
+  font-size: 21px;
+  color: var(--text-mute);
+}
+
+/* ── 底部责任链区分条 ───────────────────────────────── */
+
+.bl-take {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 20px 30px;
+  background: var(--theme-structural);
+  border-radius: var(--r-card);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  animation: bl-take-in 620ms var(--ease-expo) 1300ms backwards;
+}
+
+.bl-take-label {
+  position: relative;
+  flex: 0 0 auto;
+  padding-right: 22px;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.14em;
+  color: var(--theme-paper);
+  opacity: 0.66;
+}
+
+.bl-take-label::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 2px;
+  bottom: 2px;
+  width: 0;
+  border-right: 1.5px dashed var(--theme-paper);
+  opacity: 0.45;
+}
+
+.bl-chain {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.bl-chain-part {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--theme-paper);
+}
+
+.bl-chain-dot {
+  width: 6px;
+  height: 6px;
+  background: var(--theme-process);
+  border-radius: 50%;
+  opacity: 0.8;
+}
+
+.bl-chain-tail {
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--theme-process-surface);
+}
+
+.bl-neq {
+  font-family: var(--font-mono);
+  font-size: 30px;
+  color: var(--theme-warning);
+}
+
+.bl-plug {
+  position: relative;
+  display: inline-flex;
+  padding: 0 4px;
+}
+
+.bl-plug-text {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 800;
+  color: var(--theme-paper);
+  opacity: 0.52;
+}
+
+.bl-plug-slash {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.bl-plug-slash line {
+  stroke: var(--theme-warning);
+  stroke-width: 3;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: bl-strike 600ms var(--ease-soft) 1800ms forwards;
+}
+
+/* ── 动效 ─────────────────────────────────────────────── */
+
+@keyframes bl-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bl-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bl-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes bl-off-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bl-lane-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bl-take-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes bl-strike {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes bl-spine {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes bl-glow {
+  0% {
+    opacity: 0;
+  }
+  40% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+  }
+}

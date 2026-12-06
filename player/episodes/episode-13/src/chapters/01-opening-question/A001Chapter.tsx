@@ -58,9 +58,13 @@ export default function A001Chapter({ step }: ChapterStepProps) {
         </div>
 
         <figure className="aq-media">
-          <img className="aq-media-img" src={m001Image} alt="工厂情境占位图" />
+          <img
+            className="aq-media-img"
+            src={m001Image}
+            alt="装配车间里，两名穿浅灰工装的工人分别在工位终端前操作"
+          />
           <figcaption className="aq-media-caption">
-            工厂情境 · M001 · 素材待提供
+            工厂情境 · M001
           </figcaption>
         </figure>
       </div>

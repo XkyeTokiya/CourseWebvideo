@@ -38,10 +38,10 @@ export default function A012Chapter({ step }: ChapterStepProps) {
             <img
               className="a12-photo"
               src={m004}
-              alt="平台服务侧的通用工作场景示意（占位图，待替换）"
+              alt="平台工作区里，两名工作人员的背影面向一块大屏"
             />
             <span className="a12-frame-tag">平台服务侧</span>
-            <span className="a12-frame-cap">场景示意 · 占位图待替换</span>
+            <span className="a12-frame-cap">工位与大屏 · 服务侧工作区</span>
           </div>
           <figcaption className="a12-question">
             <span className="a12-question-tag">问题</span>

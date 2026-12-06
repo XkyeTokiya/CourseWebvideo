@@ -7,7 +7,7 @@
   gap: 30px;
 }
 
-/* ── 头部：标题 + 语境条 + M001 空白留位 ─────────────── */
+/* ── 头部：标题 + 语境条 + M001 媒体区 ─────────────── */
 
 .pv-head {
   display: flex;
@@ -41,14 +41,21 @@
   animation: pv-rise 640ms var(--ease-soft) 160ms backwards;
 }
 
-/* M001 未就位：只保留空白版位，不放任何占位图 */
+/* M001 媒体区：药房收货台核验现场，与基础场景一起首拍建立后持续在场 */
 
 .pv-media {
   flex: none;
   width: 645px;
   aspect-ratio: 16 / 9;
-  background: var(--surface-2);
   border: 2px solid var(--rule);
+  overflow: hidden;
+}
+
+.pv-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
 /* ── 演示带：柜台 + 药盒 + 扫描核验 + 指向追问的虚线 ── */

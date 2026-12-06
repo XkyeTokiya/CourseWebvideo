@@ -21,7 +21,7 @@ export default function CheckOrder({ step }: ChapterStepProps) {
 
       <div className="ck-main">
         <figure className="ck-photo">
-          <img src={m002} alt="占位图：按接口文档逐层核对请求的核对场景" />
+          <img src={m002} alt="一只手在打印文档上逐行指读，旁边放着笔" />
           <figcaption className="ck-photo-cap">按文档逐层核对</figcaption>
         </figure>
 

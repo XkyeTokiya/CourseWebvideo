@@ -27,11 +27,10 @@ export default function A008Chapter({ step }: ChapterStepProps) {
       <div className="a8-main">
         <figure className="a8-media">
           <div className="a8-photo-frame">
-            <img className="a8-photo" src={m004} alt="无品牌基础设施场景占位图" />
-            <span className="a8-photo-flag">占位图</span>
+            <img className="a8-photo" src={m004} alt="小型机房里，两排机柜间的短通道，一格柜门敞开着" />
           </div>
           <figcaption className="a8-media-cap">
-            无品牌基础设施情境 · M004 占位图 · 原图待提供
+            无品牌基础设施情境 · M004
           </figcaption>
         </figure>
 

@@ -26,12 +26,12 @@ export default function A009Chapter({ step }: ChapterStepProps) {
         <figure className="a9-figure">
           <img
             src={m003}
-            alt="行业公共服务现场（占位图，原图待提供）"
+            alt="厂区通道上，两名人员在厂房立面旁交谈交接"
             draggable={false}
           />
           <figcaption className="a9-figure-tag">
             <span className="a9-tag-label">公共服务语境</span>
-            <span className="a9-tag-note">占位图 · 原图待提供</span>
+            <span className="a9-tag-note">M003 · 现场图</span>
           </figcaption>
         </figure>
 

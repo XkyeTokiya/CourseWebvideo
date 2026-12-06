@@ -152,7 +152,7 @@ export default function TemplateDebug({ step }: ChapterStepProps) {
         </section>
 
         <figure className="db-photo">
-          <img src={m001} alt="占位图：接口调试准备的工作场景" />
+          <img src={m001} alt="调试工位上并排的显示器、笔记本与小交换机" />
           <figcaption className="db-photo-cap">
             <span>接口调试准备</span>
             <span className="db-photo-note">示意</span>

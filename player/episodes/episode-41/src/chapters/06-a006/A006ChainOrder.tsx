@@ -26,10 +26,9 @@ export default function A006ChainOrder({ step }: ChapterStepProps) {
           <img
             className="cn-media-img"
             src={m002}
-            alt="上报链在现场的图占位，原始现场图待提供"
+            alt="设备与机柜沿车间通道排向尽头的机房门口"
           />
           <figcaption className="cn-media-caption">
-            <span className="cn-media-badge">占位图 · 原图待提供</span>
             <span className="cn-media-note">上报链在现场的语境</span>
           </figcaption>
         </figure>

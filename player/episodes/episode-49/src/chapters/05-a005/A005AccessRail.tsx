@@ -89,8 +89,8 @@ export default function A005AccessRail({ step }: ChapterStepProps) {
 
         <figure className="pr-media">
           <p className="pr-media-head">办公语境 · 企业信息管理岗位</p>
-          <img src={m002} alt="企业信息管理岗位办公语境占位图，真实图片待提供" />
-          <figcaption>图片占位，真实素材待提供</figcaption>
+          <img src={m002} alt="信息管理岗的工位前，一名员工面对显示器办公" />
+          <figcaption>工位与屏幕</figcaption>
         </figure>
       </div>
     </div>

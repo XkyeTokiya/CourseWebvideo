@@ -34,11 +34,11 @@ export default function A001Chapter({ step }: ChapterStepProps) {
           <img
             className="op-anchor-img"
             src={m001}
-            alt="产线质量追查场景占位图（M001，原图待提供）"
+            alt="质检员用卡尺测量蓝色周转盘中一批同款金属零件"
           />
           <figcaption className="op-anchor-cap">
             <span className="op-anchor-cap-main">一批产品 · 质量追查场景</span>
-            <span className="op-anchor-cap-state">M001 占位图 · 待提供</span>
+            <span className="op-anchor-cap-state">M001 · 现场图</span>
           </figcaption>
         </figure>
 

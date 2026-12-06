@@ -20,10 +20,10 @@ export default function A011({ step }: ChapterStepProps) {
           <img
             className="ml-media-img"
             src={m005}
-            alt="多个周转箱同时处在识读区域内的场景占位图（M005，原始素材待提供）"
+            alt="多个周转箱同时处在识读区域内的场景图（M005）"
           />
           <figcaption className="ml-media-caption">
-            <span className="ml-media-badge">占位图 · 原图待提供</span>
+            <span className="ml-media-badge">AI 配图 · M005</span>
             <span className="ml-media-note">多个周转箱同处一个识读区域</span>
           </figcaption>
         </figure>

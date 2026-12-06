@@ -70,7 +70,7 @@ export default function SiteQuestion({ step }: ChapterStepProps) {
           <div className="sq-photo">
             <img
               src={m001}
-              alt="工业产线扫码情境占位图：汽车零部件生产线上，工程师用终端扫描零件"
+              alt="工业产线扫码情境图：汽车零部件生产线上，工程师用终端扫描零件"
             />
             <svg className="sq-scan" viewBox="0 0 848 477" aria-hidden>
               <path className="sq-bracket" d="M60 108 L60 60 L108 60" pathLength={100} />
@@ -79,7 +79,7 @@ export default function SiteQuestion({ step }: ChapterStepProps) {
               <path className="sq-bracket" d="M740 417 L788 417 L788 369" pathLength={100} />
             </svg>
             <span className="sq-beam" aria-hidden />
-            <span className="sq-ph-tag">现场图占位 · 待提供</span>
+            <span className="sq-ph-tag">现场图 · AI 配图</span>
           </div>
           <figcaption className="sq-cap">
             <p className="sq-cap-main">

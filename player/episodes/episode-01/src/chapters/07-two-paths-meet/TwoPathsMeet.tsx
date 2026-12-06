@@ -24,9 +24,8 @@ export default function TwoPathsMeetChapter({ step }: ChapterStepProps) {
   return (
     <div className="tp-scene scene-pad">
       <div className="tp-body">
-        {/* M003 需为教材图 1-1 原图（textbook_original）；当前为参考示意图，
-            data-pending 标记该项仍待替换；替换为教材原图后，移除该属性与图注。 */}
-        <figure className="tp-media" data-pending="true">
+        {/* M003 · 教材图 1-1 重绘图，持续作为读图锚点。 */}
+        <figure className="tp-media">
           <div className="tp-photo">
             <img src={m003} alt="互联网发展演进" />
             {converged && (
@@ -34,7 +33,7 @@ export default function TwoPathsMeetChapter({ step }: ChapterStepProps) {
             )}
           </div>
           <figcaption className="tp-media-cap">
-            <span></span>
+            <span>教材图 1-1 · 重绘图 · M003</span>
           </figcaption>
         </figure>
 

@@ -46,10 +46,9 @@ export default function A002({ step }: ChapterStepProps) {
             <img
               className="ir-photo"
               src={m002}
-              alt="匿名数据中心与门禁核验现场的占位图，正式配图待提供"
+              alt="数据中心入口，员工把挂在胸前的工牌靠近墙上的读卡器"
             />
-            <span className="ir-frame-tag">M002 · 基础设施现场占位图</span>
-            <span className="ir-frame-flag">正式配图待提供</span>
+            <span className="ir-frame-tag">M002 · 基础设施现场</span>
             <span className="ir-frame-cap">承载节点服务的现场</span>
           </div>
         </figure>

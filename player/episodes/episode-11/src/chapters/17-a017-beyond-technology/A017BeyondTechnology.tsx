@@ -1,5 +1,6 @@
 import type { ChapterStepProps } from "../../../../../src/shared/presentation-runtime/registry/types";
 import "./A017BeyondTechnology.css";
+import m006 from "./assets/M006.png";
 
 /**
  * A017 · 技术之外的那一半 — Courseplay-bound base scene S-A017。
@@ -31,8 +32,10 @@ export default function A017BeyondTechnology({ step }: ChapterStepProps) {
           <h1 className="bt-title">共同规律</h1>
           <p className="bt-lead">技术之外的那一半</p>
         </div>
-        {/* M006 未就位：只保留素净空白版位，不放任何占位图或占位文案 */}
-        <div className="bt-media" aria-hidden="true" />
+        {/* M006 媒体区：药房发药窗口的现场语境（持续在场，收尾对照） */}
+        <div className="bt-media" aria-hidden="true">
+          <img src={m006} alt="" />
+        </div>
       </header>
 
       <section className="bt-pair" aria-label="技术与协同的对置">

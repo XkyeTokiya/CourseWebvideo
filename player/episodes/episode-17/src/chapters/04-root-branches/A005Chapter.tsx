@@ -61,11 +61,11 @@ export default function A005Chapter({ step }: ChapterStepProps) {
           <img
             className="rb-media-img"
             src={M003}
-            alt="匿名对象的树形层级示意图(占位图)"
+            alt="匿名对象的树形层级示意图"
           />
           <figcaption className="rb-media-caption">
             <span className="rb-media-badge">树形层级示意图</span>
-            <span className="rb-media-note">占位图 · M003</span>
+            <span className="rb-media-note">AI 配图 · M003</span>
           </figcaption>
         </figure>
       </div>

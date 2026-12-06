@@ -1,0 +1,625 @@
+/* 10-a010 · image-with-reading-notes
+   mechanism: reading-order-recap — 建设现场图持续在场，四个编号读图项按
+   数据 → 接口 → 性能 → 部署 的顺序复盘，底部判断条承接四层汇成的结论。
+   prefix: a10- */
+
+.a10-scene {
+  gap: 16px;
+}
+
+/* ── 标题区 ───────────────────────────────────────────── */
+
+.a10-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.a10-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+  animation: a10-fade-in 520ms var(--ease-soft) backwards;
+}
+
+.a10-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1.04;
+  letter-spacing: 0.01em;
+  color: var(--theme-structural);
+  animation: a10-fade-in 560ms var(--ease-soft) 80ms backwards;
+}
+
+/* ── 主区：建设现场图 + 四级读图轨道 ──────────────────── */
+
+.a10-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 604px minmax(0, 1fr);
+  gap: 44px;
+}
+
+.a10-side {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.a10-media {
+  flex: none;
+  margin: 0;
+  overflow: hidden;
+  border: 3px solid var(--theme-structural);
+  border-radius: var(--r-card);
+  background: var(--surface-2);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  animation: a10-media-in 600ms var(--ease-soft) 200ms backwards;
+}
+
+.a10-media img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.a10-media figcaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 14px;
+  background: var(--surface-3);
+}
+
+.a10-media-id {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.04em;
+  color: var(--text-2);
+}
+
+.a10-media-tag {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  color: var(--theme-process);
+}
+
+/* 底线口径：先划掉旧口径，再立新口径 */
+
+.a10-basis {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 16px 24px;
+  border: 3px dashed var(--rule);
+  border-radius: var(--r-card);
+}
+
+.a10-basis-kicker {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+}
+
+.a10-basis-off {
+  position: relative;
+  width: fit-content;
+  animation: a10-fade-in 480ms var(--ease-soft) 260ms backwards;
+}
+
+.a10-basis-off-text {
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  font-weight: 800;
+  color: var(--text-faint);
+}
+
+.a10-basis-slash {
+  position: absolute;
+  inset: -6px 0;
+  width: 100%;
+  height: calc(100% + 12px);
+  overflow: visible;
+}
+
+.a10-basis-slash line {
+  stroke: var(--theme-danger);
+  stroke-width: 3;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: a10-slash 420ms var(--ease-soft) 620ms forwards;
+}
+
+.a10-basis-on {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding-top: 12px;
+  border-top: 2px dashed var(--rule);
+  animation: a10-rise-in 520ms var(--ease-soft) 900ms backwards;
+}
+
+.a10-basis-arrow {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 26px;
+  color: var(--theme-process);
+}
+
+.a10-basis-on-text {
+  font-family: var(--font-display-cn);
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1.36;
+  color: var(--theme-structural);
+}
+
+/* ── 右侧：四级读图轨道 ───────────────────────────────── */
+
+.a10-reading {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.a10-reading-head {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  animation: a10-fade-in 480ms var(--ease-soft) 120ms backwards;
+}
+
+.a10-reading-kicker {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+}
+
+.a10-reading-wait {
+  font-family: var(--font-display-cn);
+  font-size: 21px;
+  font-weight: 700;
+  color: var(--text-faint);
+}
+
+.a10-rail {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 0 34px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.a10-rail::before {
+  content: "";
+  position: absolute;
+  left: 15px;
+  top: 20px;
+  bottom: 20px;
+  border-left: 2.5px dashed var(--rule);
+}
+
+.a10-rail:has(.a10-item.is-level-1)::before,
+.a10-rail:has(.a10-item.is-level-2)::before {
+  border-color: var(--theme-process);
+  animation: a10-line-in 700ms var(--ease-soft) 160ms backwards;
+}
+
+.a10-item {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 20px;
+  border: 3px dashed var(--rule);
+  border-radius: var(--r-card);
+  background: transparent;
+  transition: border-color 420ms var(--ease-soft), background 420ms var(--ease-soft),
+    box-shadow 420ms var(--ease-soft);
+}
+
+.a10-item.is-level-1,
+.a10-item.is-level-2 {
+  border-style: solid;
+  border-color: var(--theme-structural);
+  background: var(--surface-2);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+  animation: a10-item-in 480ms var(--ease-soft) backwards;
+  animation-delay: calc(100ms + var(--a10-i) * 130ms);
+}
+
+.a10-item.is-level-2 {
+  background: var(--surface-3);
+}
+
+.a10-item-node {
+  position: absolute;
+  left: -34px;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border: 2.5px solid var(--rule);
+  border-radius: 50%;
+  background: var(--surface);
+  transition: border-color 300ms var(--ease-soft), background 300ms var(--ease-soft);
+}
+
+.a10-item.is-level-1 .a10-item-node,
+.a10-item.is-level-2 .a10-item-node {
+  border-color: var(--theme-structural);
+  background: var(--surface-2);
+}
+
+.a10-item-no {
+  font-size: 22px;
+  color: var(--text-faint);
+  transition: color 300ms var(--ease-soft);
+}
+
+.a10-item.is-level-1 .a10-item-no,
+.a10-item.is-level-2 .a10-item-no {
+  color: var(--theme-structural);
+}
+
+.a10-item-copy {
+  min-width: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.a10-item.is-level-1 .a10-item-copy {
+  animation: a10-copy-in 440ms var(--ease-soft) 180ms backwards;
+}
+
+.a10-item-topic {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.12em;
+  color: var(--theme-process);
+}
+
+.a10-item-question {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.24;
+  color: var(--theme-structural);
+}
+
+.a10-item-mark {
+  flex: none;
+  width: 58px;
+  height: 58px;
+  color: var(--theme-process);
+  opacity: 0.82;
+}
+
+.a10-item-mark svg {
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.a10-item-box {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 74px;
+  height: 46px;
+  border: 2.5px solid var(--theme-process);
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  color: var(--theme-process);
+  animation: a10-box-in 420ms var(--ease-overshoot) 360ms both;
+}
+
+.a10-item-box-label {
+  transform: rotate(-3deg);
+}
+
+.a10-item-slot {
+  display: block;
+  width: 58%;
+  height: 20px;
+  border-bottom: 3px dashed var(--rule);
+  opacity: 0.65;
+}
+
+.a10-item-slot.is-short {
+  width: 38%;
+  margin-top: 10px;
+}
+
+/* 已落到证据：四层各自的核对标记（等权，不产生当前选中项） */
+
+.a10-item-evidence {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  border: 2.5px solid var(--theme-process);
+  background: var(--theme-process-surface);
+  font-family: var(--font-display-cn);
+  font-size: 19px;
+  font-weight: 800;
+  color: var(--theme-process);
+  animation: a10-evidence-in 420ms var(--ease-overshoot) both;
+  animation-delay: calc(240ms + var(--a10-i) * 90ms);
+}
+
+.a10-item-evidence svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: a10-draw 460ms var(--ease-soft) both;
+  animation-delay: calc(320ms + var(--a10-i) * 90ms);
+}
+
+/* ── 底部判断条：四层汇成结论 ─────────────────────────── */
+
+.a10-verdict {
+  flex: none;
+  min-height: 132px;
+  display: flex;
+  align-items: center;
+  padding: 16px 28px;
+  border: 3px dashed var(--rule);
+  border-radius: var(--r-card);
+}
+
+.a10-verdict.is-on {
+  border-style: solid;
+  border-color: var(--theme-structural);
+  background: var(--theme-process-surface);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  animation: a10-verdict-in 520ms var(--ease-soft) backwards;
+}
+
+.a10-verdict-copy {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.a10-verdict-kicker {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.12em;
+  color: var(--theme-process);
+}
+
+.a10-verdict-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1.34;
+  color: var(--theme-structural);
+  animation: a10-copy-in 480ms var(--ease-soft) 220ms backwards;
+}
+
+.a10-verdict-slot {
+  display: block;
+  width: 62%;
+  height: 28px;
+  border-bottom: 3px dashed var(--rule);
+  opacity: 0.7;
+}
+
+/* 四线汇聚小图 */
+
+.a10-converge {
+  position: relative;
+  flex: none;
+  width: 194px;
+  height: 104px;
+  margin-left: 24px;
+}
+
+.a10-converge svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.a10-converge-line {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 2.5;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: a10-draw 620ms var(--ease-soft) both;
+  animation-delay: calc(240ms + var(--a10-i) * 110ms);
+}
+
+.a10-converge-dot {
+  fill: var(--theme-process);
+  animation: a10-dot-in 420ms var(--ease-overshoot) 860ms both;
+}
+
+.a10-converge-label {
+  position: absolute;
+  right: 0;
+  bottom: -2px;
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.08em;
+  color: var(--theme-structural);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a10-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a10-media-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px) rotate(-0.6deg);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a10-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a10-item-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a10-copy-in {
+  from {
+    opacity: 0;
+    transform: translateX(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a10-box-in {
+  from {
+    opacity: 0;
+    transform: scale(1.4) rotate(-6deg);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0);
+  }
+}
+
+@keyframes a10-evidence-in {
+  from {
+    opacity: 0;
+    transform: translateX(10px) scale(0.92);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a10-verdict-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a10-line-in {
+  from {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+  to {
+    transform: scaleY(1);
+    transform-origin: top;
+  }
+}
+
+@keyframes a10-slash {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes a10-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes a10-dot-in {
+  from {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

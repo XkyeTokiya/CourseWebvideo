@@ -196,10 +196,10 @@ export default function A001ReceivingStation({ step }: ChapterStepProps) {
           <img
             className="rs-media-img"
             src={m001}
-            alt="收货工位现场图占位，原始现场图待提供"
+            alt="收货台上放着一件贴有空白标签的纸箱与扫码枪"
           />
           <figcaption className="rs-media-caption">
-            <span className="rs-media-badge">占位图 · 现场图待提供</span>
+            <span className="rs-media-badge">M001 · 现场图</span>
             <span className="rs-media-note">收货工位 · 同一件货</span>
           </figcaption>
         </figure>

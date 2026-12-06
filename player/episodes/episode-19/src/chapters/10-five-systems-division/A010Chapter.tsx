@@ -9,7 +9,7 @@ import M001 from "./assets/M001.png";
  *   （贸易、仓储、生产、内部系统、工业网络）
  * - five-roles-mapped：锚点卡保持不卸载，分工区两行依次落位，五分工并列（R031 parallel）
  *
- * 视觉主体：一张"回指锚点单"——回到第 2 章同一件零部件（M001 占位延续），
+ * 视觉主体：一张"回指锚点单"——回到第 2 章同一件零部件（M001 延续），
  * 锚点下点亮它被记录的五个环境，右侧分工区是"谁管哪一段"的两行分工。
  */
 const stateByStep = ["anchor-recalled", "five-roles-mapped"] as const;
@@ -51,11 +51,11 @@ export default function A010Chapter({ step }: ChapterStepProps) {
             <img
               className="dv-anchor-img"
               src={M001}
-              alt="回到开头那件零部件（占位图，与第 2 章同一素材）"
+              alt="开头那件放在旧木托盘上的金属法兰零件"
             />
             <figcaption className="dv-anchor-caption">
               <span className="dv-anchor-badge">一件普通的工业零部件</span>
-              <span className="dv-anchor-note">多环节都可能被记录 · 占位</span>
+              <span className="dv-anchor-note">多环节都可能被记录</span>
             </figcaption>
           </figure>
           <div className="dv-env-tags" aria-label="可能被记录的环境">

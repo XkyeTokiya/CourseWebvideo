@@ -62,8 +62,8 @@ export default function A012Chapter({ step }: ChapterStepProps) {
 
         <figure className="a12-media">
           <div className="a12-shot card">
-            <img src={m004} alt="回到发动机情境的收束落点（占位图，原图待提供）" />
-            <span className="a12-photo-tag">现场图 · 原图待提供</span>
+            <img src={m004} alt="回到工装台上的这台发动机，机身侧面泛着高光" />
+            <span className="a12-photo-tag">M004 · 现场图</span>
           </div>
           <figcaption className="a12-media-cap">回到这台发动机：把描述补完整</figcaption>
         </figure>

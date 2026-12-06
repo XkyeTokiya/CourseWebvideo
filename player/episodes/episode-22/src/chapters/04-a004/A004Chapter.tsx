@@ -42,13 +42,13 @@ export default function A004Chapter({ step }: ChapterStepProps) {
         <figure className="md-media">
           <div className="md-media-strip">
             <span className="md-media-name">同一台设备 · 不同岗位查看</span>
-            <span className="md-media-missing">M002 · 待提供</span>
+            <span className="md-media-missing">M002 · 现场图</span>
           </div>
           <div className="md-media-plate">
             <img
               className="md-media-shot"
               src={m002}
-              alt="设备工作语境占位图（M002 待提供）"
+              alt="两名不同岗位人员在设备前查看与记录，一人持平板"
             />
           </div>
         </figure>

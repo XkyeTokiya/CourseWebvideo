@@ -92,10 +92,10 @@ export default function A001({ step }: ChapterStepProps) {
           <img
             className="gq-media-img"
             src={m001}
-            alt="通用仓储通道与拖车周转箱场景占位图（M001，原始素材待提供）"
+            alt="通用仓储通道与拖车周转箱场景图（M001）"
           />
           <figcaption className="gq-media-caption">
-            <span className="gq-media-badge">占位图 · 原图待提供</span>
+            <span className="gq-media-badge">AI 配图 · M001</span>
             <span className="gq-media-note">通用仓储通道 · 拖车上的周转箱</span>
           </figcaption>
         </figure>

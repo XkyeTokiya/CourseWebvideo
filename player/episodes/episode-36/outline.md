@@ -354,7 +354,7 @@
 > 它不是要说圆形比长方形好，也不是一个能直接搬到所有产品上的尺寸答案。
 
 **素材需求**：
-- ⚠️ `M004`：教材图 4-7 原图（textbook_original，待提供；须为教材原图，不复刻、放大或猜读图中品牌、号码与防伪文字）
+- `M004`：教材图 4-7 原图（textbook_original）；已落位至章节资源 `src/chapters/08-a008-round-rect-layouts/assets/M004.png`，不复刻、放大或猜读图中品牌、号码与防伪文字
 <!-- CHAPTER:A008:END -->
 
 <!-- CHAPTER:A009:BEGIN tx=a1e4d5b150f16fb9 -->

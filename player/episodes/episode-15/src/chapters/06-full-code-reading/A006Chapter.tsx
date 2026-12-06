@@ -103,9 +103,9 @@ export default function A006Chapter({ step }: ChapterStepProps) {
             <img
               className="fcr-media-img"
               src={M003}
-              alt="现场语境占位图：对象身份核对场景，不含可读编码"
+              alt="设备旁，维护人员手持平板对着机身上的空白铭牌位"
             />
-            <figcaption className="fcr-media-cap">现场语境 · 占位</figcaption>
+            <figcaption className="fcr-media-cap">现场语境 · 设备核对</figcaption>
           </figure>
 
           <div className="fcr-rail">

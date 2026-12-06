@@ -35,14 +35,14 @@ export default function RepairTraceback({ step }: ChapterStepProps) {
         </header>
 
         <div className="rt-main">
-          {/* M004 · 维修核验现场语境（编号占位卡，待替换正式素材），首拍起持续在场 */}
+          {/* M004 · 维修核验现场（首拍起持续在场，全程不卸载） */}
           <figure className="rt-media card">
             <img
               src={m004Url}
-              alt="维修核验现场语境占位图（M004，待替换正式素材）"
+              alt="举升工位下，技师用终端核对刚拆下的旧件与待换的新件"
             />
             <figcaption className="rt-media-caption mono">
-              M004 · 维修核验现场（占位，待替换）
+              M004 · 维修核验现场
             </figcaption>
             {/* 核对演示：扫描线一次性扫过现场 + 标识签落位保持 */}
             <span className="rt-scan" aria-hidden="true" />

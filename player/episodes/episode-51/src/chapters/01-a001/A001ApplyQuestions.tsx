@@ -59,10 +59,9 @@ export default function A001ApplyQuestions({ step }: ChapterStepProps) {
             <img
               className="pf-media-img"
               src={m001}
-              alt="企业整理匿名资料的准备语境占位图，原始素材待提供"
+              alt="办公桌前，一双手把一叠申请材料对齐，指间捏着长尾夹"
             />
             <figcaption className="pf-media-caption">
-              <span className="pf-media-badge">占位图 · 原图待提供</span>
               <span className="pf-media-note">企业整理匿名资料的准备语境</span>
             </figcaption>
           </figure>

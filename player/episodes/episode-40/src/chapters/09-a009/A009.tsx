@@ -28,10 +28,10 @@ export default function A009Chapter({ step }: ChapterStepProps) {
             <img
               className="a9-photo"
               src={m003}
-              alt="终端、载体与服务侧的空间语境示意（占位图，待替换）"
+              alt="前景是车间泵组设备，玻璃隔断后是成排的机房机柜"
             />
             <span className="a9-frame-tag">现场—服务空间语境</span>
-            <span className="a9-frame-cap">场景示意 · 占位图待替换</span>
+            <span className="a9-frame-cap">车间与机房 · 玻璃隔断</span>
           </div>
         </figure>
 

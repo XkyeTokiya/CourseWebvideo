@@ -48,8 +48,8 @@ export default function ScaleLayers({ step }: ChapterStepProps) {
       <div className="sl-main">
         <figure className="sl-media card">
           <div className="sl-photo">
-            <img src={m002} alt="生产与物流环节协同现场占位图（M002，现场照片待提供）" />
-            <span className="sl-ph-tag">现场图占位 · 待提供</span>
+            <img src={m002} alt="生产与物流环节协同现场图（M002）" />
+            <span className="sl-ph-tag">现场图 · AI 配图</span>
           </div>
           <figcaption className="sl-cap">
             <p className="sl-cap-main">生产与物流环节协同现场</p>

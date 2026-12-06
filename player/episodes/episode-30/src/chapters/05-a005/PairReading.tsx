@@ -21,8 +21,8 @@ export default function PairReading({ step }: ChapterStepProps) {
 
       <div className="ip-main">
         <figure className="ip-media">
-          <img src={m002} alt="教材图 3-23 占位图，原图待提供" />
-          <figcaption>教材图 3-23 · 占位图，原图待提供</figcaption>
+          <img src={m002} alt="教材图 3-23 三级业务管理系统交互重绘图" />
+          <figcaption>教材图 3-23 · 重绘图 · M002</figcaption>
         </figure>
 
         <aside className="ip-rail">

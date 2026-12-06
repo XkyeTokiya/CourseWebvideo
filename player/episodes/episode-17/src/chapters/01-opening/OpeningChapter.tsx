@@ -7,7 +7,7 @@ import M001 from "./assets/M001.png";
  * A001 标题拍并入本章，封面保持独立静默）。
  * step → semantic state 显式映射，允许重复，末态兜底：
  * - title-established：标题落位，前提标签与问句弱化预置（A001 · S-A001）
- * - object-in-context：电池现场图像为焦点，引用登记栏出现组织/系统占位（A002 · S-A002）
+ * - object-in-context：电池现场图像为焦点，引用登记栏先显示「组织 / 系统」ghost 文本（A002 · S-A002）
  * - records-mapped：四类记录逐项落位，收束标签归并（A002 · S-A002）
  */
 const stateByStep = [
@@ -52,11 +52,11 @@ export default function OpeningChapter({ step }: ChapterStepProps) {
           <img
             className="op-object-img"
             src={M001}
-            alt="匿名工业电池现场语境（占位图）"
+            alt="车间里，戴手套的手扶在木托盘上的电池模组旁"
           />
           <figcaption className="op-object-caption">
             <span className="op-object-badge">一件工业电池</span>
-            <span className="op-object-note">现场语境 · 占位图</span>
+            <span className="op-object-note">现场语境 · 出货区</span>
           </figcaption>
         </figure>
 

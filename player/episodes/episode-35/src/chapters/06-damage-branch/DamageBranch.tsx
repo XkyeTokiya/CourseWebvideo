@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { ChapterStepProps } from "../../../../../src/shared/presentation-runtime/registry/types";
+import m004Url from "./assets/M004.png";
 import "./DamageBranch.css";
 
 const states = ["accumulation-shown", "branch-inspected", "fallback-returned"] as const;
@@ -199,8 +200,12 @@ export default function DamageBranch({ step }: ChapterStepProps) {
 
         <div className="db-side">
           <figure className="db-media">
-            <div className="db-photo-placeholder card">
-              <span className="db-ph-desc">污损与划伤识别载体特写</span>
+            <div className="db-photo card">
+              <img
+                className="db-photo-img"
+                src={m004Url}
+                alt="金属件上的方形码面覆着油污与划痕，标签右下角轻微起翘"
+              />
             </div>
           </figure>
 

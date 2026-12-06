@@ -43,13 +43,13 @@ export default function A012Chapter({ step }: ChapterStepProps) {
         <figure className="sum-media">
           <div className="sum-media-strip">
             <span className="sum-media-name">回到开头那张维修记录</span>
-            <span className="sum-media-missing">M004 · 待提供</span>
+            <span className="sum-media-missing">M004 · 现场图</span>
           </div>
           <div className="sum-media-plate">
             <img
               className="sum-media-shot"
               src={m004}
-              alt="回到设备维护情境的收束占位图（M004 待提供）"
+              alt="维修人员在打开的机台旁收整工具与记录单"
             />
           </div>
         </figure>

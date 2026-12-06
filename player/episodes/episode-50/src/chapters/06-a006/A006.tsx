@@ -32,7 +32,7 @@ export default function A006({ step }: ChapterStepProps) {
           <div className="hcr-media-frame card">
             <img
               src={m002}
-              alt="企业运维与托管关系的现场语境占位图（M002），正式素材待提供"
+              alt="机房机柜前，两名作业者隔着打开的柜门递交一份文件夹"
             />
             <span className="hcr-media-tag">托管场景</span>
           </div>

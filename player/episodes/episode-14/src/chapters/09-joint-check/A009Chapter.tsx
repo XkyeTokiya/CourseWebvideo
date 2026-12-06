@@ -108,9 +108,13 @@ export default function A009Chapter({ step }: ChapterStepProps) {
         </div>
 
         <figure className="jc-media">
-          <img className="jc-media-img" src={m003Image} alt="评审现场情境占位图" />
+          <img
+            className="jc-media-img"
+            src={m003Image}
+            alt="评审会议桌旁，三人围看摊开的图纸，一人伸手指向图纸细节"
+          />
           <figcaption className="jc-media-caption">
-            评审现场 · M003 · 占位图，正式素材待替换
+            评审现场 · M003
           </figcaption>
         </figure>
       </div>

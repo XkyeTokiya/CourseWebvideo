@@ -57,10 +57,9 @@ export default function A001DeviceOnRoad({ step }: ChapterStepProps) {
           <img
             className="dr-media-img"
             src={m001}
-            alt="工业设备上报数据的现场图占位，原始现场图待提供"
+            alt="车间墙边立着一台控制柜与执行机构，线缆顺着桥架接入"
           />
           <figcaption className="dr-media-caption">
-            <span className="dr-media-badge">占位图 · 原图待提供</span>
             <span className="dr-media-note">工业设备上报数据的现场语境</span>
           </figcaption>
         </figure>

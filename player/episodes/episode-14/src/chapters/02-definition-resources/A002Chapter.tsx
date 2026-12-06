@@ -1,5 +1,6 @@
 import "./A002Chapter.css";
 import type { ChapterStepProps } from "../../../../../src/shared/presentation-runtime/registry/types";
+import M001 from "./assets/M001.png";
 
 const stateByStep = [
   "definition-anchored",
@@ -101,10 +102,13 @@ export default function A002Chapter({ step }: ChapterStepProps) {
             <span className="dr-media-id" aria-hidden="true">
               <IdGlyph />
             </span>
-            <p className="dr-media-placeholder">教材原图 · M001</p>
-            <p className="dr-media-desc">两类资源与同一个身份符号的关系</p>
+            <img
+              className="dr-media-img"
+              src={M001}
+              alt="教材图重绘：物理资源、虚拟资源与共同身份符号"
+            />
           </div>
-          <figcaption className="dr-media-caption">教材原图 · M001 · 素材待提供</figcaption>
+          <figcaption className="dr-media-caption">教材图重绘 · M001</figcaption>
         </figure>
 
         <div className="dr-rail">

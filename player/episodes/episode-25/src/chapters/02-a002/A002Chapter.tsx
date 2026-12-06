@@ -58,8 +58,8 @@ export default function A002Chapter({ step }: ChapterStepProps) {
         <div className="a2-media-col">
           <figure className="a2-media">
             <div className="a2-shot card">
-              <img src={m002} alt="现场对象与系统记录终端并置语境（占位图，原图待提供）" />
-              <span className="a2-photo-tag">现场图 · 原图待提供</span>
+              <img src={m002} alt="同一台发动机旁立着一台熄屏的工业终端" />
+              <span className="a2-photo-tag">M002 · 现场图</span>
             </div>
             <figcaption className="a2-media-cap">现场对象与系统里的记录，并置在一处看</figcaption>
           </figure>

@@ -20,8 +20,8 @@ export default function CoreThesis({ step }: ChapterStepProps) {
 
       <div className="th-main">
         <figure className="th-media">
-          <img src={m003} alt="企业接入收束场景占位图，正式素材待提供" />
-          <figcaption>场景图 · 占位待提供</figcaption>
+          <img src={m003} alt="双手把装好样件的周转箱推近桌边收拾" />
+          <figcaption>场景图 · 接入收束</figcaption>
         </figure>
 
         <ol className="th-rail">

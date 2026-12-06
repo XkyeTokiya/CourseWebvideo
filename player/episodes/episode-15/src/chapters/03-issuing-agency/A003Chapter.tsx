@@ -47,8 +47,8 @@ export default function A003Chapter({ step }: ChapterStepProps) {
       <div className="fda-main">
         <div className="fda-media-col">
           <figure className="fda-media">
-            <img className="fda-media-img" src={M001} alt="教材示例图：三段结构与分隔关系" />
-            <span className="fda-media-tag">教材原图 · 占位</span>
+            <img className="fda-media-img" src={M001} alt="教材图重绘：VAA 编码示例的三段结构与分隔关系" />
+            <span className="fda-media-tag">教材图重绘 · M001</span>
           </figure>
           <p className="fda-media-caption">三段结构与分隔关系的读法依据</p>
 

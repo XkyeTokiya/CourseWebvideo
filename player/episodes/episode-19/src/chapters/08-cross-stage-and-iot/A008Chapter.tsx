@@ -85,11 +85,11 @@ export default function A008Chapter({ step }: ChapterStepProps) {
           <img
             className="ci-scene-img"
             src={M004}
-            alt="物流、仓储、生产制造匿名环境图（占位，待提供生成图）"
+            alt="仓储通道里，缠膜托盘旁一台 AGV 正沿通道行驶"
           />
           <figcaption className="ci-scene-caption">
             <span className="ci-scene-badge">物流 · 仓储 · 生产制造</span>
-            <span className="ci-scene-note">匿名教学场景 · 占位</span>
+            <span className="ci-scene-note">匿名教学场景 · 仓储通道</span>
           </figcaption>
         </figure>
       </div>

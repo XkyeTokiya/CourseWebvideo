@@ -1,4 +1,5 @@
 import type { ChapterStepProps } from "../../../../../src/shared/presentation-runtime/registry/types";
+import m001 from "./assets/M001.png";
 import "./A001OpeningLimitedSpace.css";
 
 const STATES = [
@@ -28,18 +29,34 @@ export default function A001OpeningLimitedSpace({ step }: ChapterStepProps) {
 
       <div className="a1-body">
         <figure className={`a1-scene card${sceneIn ? " is-in" : ""}`}>
-          <svg className="a1-bench" viewBox="0 0 900 560" aria-hidden>
-            <rect className="a1-part" x="60" y="80" width="700" height="420" rx="26" />
-            <text className="a1-svglabel a1-svglabel-part" x="96" y="142">
-              零件
-            </text>
-            <rect className="a1-slice" x="480" y="150" width="180" height="120" rx="14" />
-            <path className="a1-lead" d="M 570 150 C 590 130, 600 118, 614 108" pathLength="1" />
-            <text className="a1-svglabel a1-svglabel-slice" x="624" y="102">
-              可用 · 只有一小块
-            </text>
-          </svg>
-          <figcaption className="a1-ph">工业设计台现场</figcaption>
+          <div className="a1-photo-wrap">
+            <img
+              className="a1-photo"
+              src={m001}
+              alt="工业设计台俯视：台面上放着待设计的金属壳体零件，表面有一小块平整区域；一只戴薄手套的手用镊子指向这块区域，旁边是游标卡尺、空白标签样张和一支笔"
+            />
+            <div className="a1-callouts" aria-hidden>
+              <svg
+                className="a1-callout-lines"
+                viewBox="0 0 100 100"
+                preserveAspectRatio="none"
+              >
+                <path
+                  className="a1-callout-lead a1-callout-lead-part"
+                  d="M 11 15 L 19 26"
+                />
+                <path
+                  className="a1-callout-lead a1-callout-lead-slice"
+                  d="M 70 15 L 70 27 L 46.2 47.5"
+                />
+              </svg>
+              <span className="a1-callout a1-callout-part">零件</span>
+              <span className="a1-callout a1-callout-slice">
+                可用 · 只有一小块
+              </span>
+            </div>
+          </div>
+          <figcaption className="a1-ph">工业设计台 · 零件表面的一小块可用区域</figcaption>
         </figure>
 
         <div className="a1-context">

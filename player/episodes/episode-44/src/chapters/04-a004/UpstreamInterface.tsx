@@ -45,10 +45,9 @@ export default function UpstreamInterface({ step }: ChapterStepProps) {
       <div className="a4-main">
         <aside className="a4-side">
           <figure className="a4-media">
-            <img src={placeholderM002} alt="国家顶级节点侧运行环境，占位图" />
+            <img src={placeholderM002} alt="机房通道两侧排满机柜，一名运维人员沿柜列巡检" />
             <figcaption>
               <span className="a4-media-id">M002 · 国家顶级节点运行现场</span>
-              <span className="a4-media-note">占位图 · 原图待提供</span>
             </figcaption>
           </figure>
 

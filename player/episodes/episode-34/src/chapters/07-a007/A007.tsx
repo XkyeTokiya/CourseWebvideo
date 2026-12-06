@@ -19,10 +19,10 @@ export default function A007({ step }: ChapterStepProps) {
           <img
             className="tr-media-img"
             src={m004}
-            alt="读写器与周转箱的非接触读取场景占位图（M004，原始素材待提供）"
+            alt="读写器与周转箱的非接触读取场景图（M004）"
           />
           <figcaption className="tr-media-caption">
-            <span className="tr-media-badge">占位图 · 原图待提供</span>
+            <span className="tr-media-badge">AI 配图 · M004</span>
             <span className="tr-media-note">读写器与周转箱</span>
           </figcaption>
         </figure>

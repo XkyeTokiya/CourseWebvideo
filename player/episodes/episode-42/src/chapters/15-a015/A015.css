@@ -1,0 +1,564 @@
+/* a015 · 收束：依据是需求，不是行业名称
+   mechanism: layered-bands — 上方模式带收敛五类行业，侧注钉住判断依据，底部模块主线带回指模式带
+   prefix: ml- */
+
+.ml-scene {
+  gap: 24px;
+}
+
+/* ── 标题区 ───────────────────────────────────────────── */
+
+.ml-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.ml-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 52px;
+  font-weight: 900;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  animation: ml-fade 600ms var(--ease-soft) backwards;
+}
+
+.ml-head-rule {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.ml-head-rule span {
+  width: 96px;
+  height: 4px;
+  background: var(--accent);
+}
+
+.ml-head-rule::after {
+  content: "";
+  flex: 1;
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+}
+
+/* ── 主体 ─────────────────────────────────────────────── */
+
+.ml-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.ml-top {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 380px;
+  gap: 28px;
+}
+
+/* ── 模式带 ───────────────────────────────────────────── */
+
+.ml-band {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 28px 24px;
+  background: var(--surface-2);
+  border: 2px solid var(--text);
+  animation: ml-rise 640ms var(--ease-soft) backwards;
+}
+
+.ml-band-head {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.ml-kicker {
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  color: var(--accent);
+}
+
+.ml-band-note {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.06em;
+  color: var(--text-mute);
+}
+
+.ml-industries {
+  flex: 1;
+  min-height: 0;
+  margin: 20px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ml-industries li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 18px 14px 16px;
+  background: var(--surface-3);
+  border-top: 4px solid var(--accent);
+  animation: ml-card 560ms var(--ease-soft) backwards;
+}
+
+.ml-industry-name {
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.ml-industry-rows {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  margin-top: 6px;
+}
+
+.ml-industry-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding-top: 8px;
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+  font-family: var(--font-display-cn);
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.35;
+  color: var(--text-2);
+}
+
+.ml-industry-row b {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0.14em;
+  color: var(--text-faint);
+}
+
+.ml-industry-row-carrier {
+  color: var(--accent);
+  border-top-color: var(--accent);
+}
+
+.ml-band-spine {
+  position: absolute;
+  left: 28px;
+  right: 28px;
+  bottom: 10px;
+  height: 2px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: ml-spine 780ms var(--ease-soft) 620ms forwards;
+}
+
+/* ── 判断依据侧注 ─────────────────────────────────────── */
+
+.ml-note {
+  position: relative;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 22px 26px 22px;
+  background: var(--theme-warning-surface);
+  border: 2px dashed var(--rule);
+  animation: ml-rise 640ms var(--ease-soft) 160ms backwards;
+  transition: border-color 520ms var(--ease-soft);
+}
+
+.ml-note.is-on {
+  border-style: solid;
+  border-color: var(--theme-warning);
+}
+
+.ml-note-kicker {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.16em;
+  color: var(--theme-warning);
+}
+
+.ml-note-ghost {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: opacity 380ms var(--ease-soft);
+}
+
+.ml-note-ghost b {
+  font-family: var(--font-mono);
+  font-size: 96px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--rule);
+}
+
+.ml-note-ghost em {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-style: normal;
+  letter-spacing: 0.14em;
+  color: var(--text-faint);
+}
+
+.ml-note.is-on .ml-note-ghost {
+  display: none;
+}
+
+.ml-criteria {
+  flex: 1;
+  min-height: 0;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+  display: none;
+  flex-direction: column;
+  justify-content: space-evenly;
+}
+
+.ml-note.is-on .ml-criteria {
+  display: flex;
+}
+
+.ml-criteria li {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+  padding: 14px 0;
+  border-top: var(--rule-w) var(--rule-style) var(--rule);
+  font-family: var(--font-display-cn);
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.35;
+  color: var(--text);
+  animation: ml-slide 460ms var(--ease-soft) backwards;
+}
+
+.ml-criteria li:first-child {
+  border-top: 0;
+}
+
+.ml-criteria li:nth-child(1) {
+  animation-delay: 120ms;
+}
+
+.ml-criteria li:nth-child(2) {
+  animation-delay: 240ms;
+}
+
+.ml-criteria li:nth-child(3) {
+  animation-delay: 360ms;
+}
+
+.ml-criteria-no {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  color: var(--theme-warning);
+}
+
+.ml-note-foot {
+  flex: none;
+  margin: 6px 0 0;
+  padding-top: 12px;
+  border-top: 3px solid var(--theme-warning);
+  font-family: var(--font-display-cn);
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--text-2);
+  animation: ml-slide 460ms var(--ease-soft) 480ms backwards;
+}
+
+.ml-strike {
+  position: relative;
+  margin-left: 4px;
+  color: var(--text-faint);
+}
+
+.ml-strike::after {
+  content: "";
+  position: absolute;
+  left: -2px;
+  right: -2px;
+  top: 54%;
+  height: 3px;
+  background: var(--text-faint);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation: ml-strike 460ms var(--ease-soft) 900ms forwards;
+}
+
+/* ── 模块主线带 ───────────────────────────────────────── */
+
+.ml-module {
+  position: relative;
+  flex: none;
+  height: 216px;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 220px;
+  grid-template-rows: auto 1fr;
+  gap: 12px 24px;
+  padding: 18px 26px 20px;
+  background: var(--surface-3);
+  border: 2px dashed var(--rule);
+  transition: border-color 520ms var(--ease-soft), background 520ms var(--ease-soft);
+}
+
+.ml-module.is-on {
+  border: 2px solid var(--text);
+  background: var(--surface-2);
+}
+
+.ml-module-ghost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.14em;
+  color: var(--text-faint);
+  transition: opacity 380ms var(--ease-soft);
+}
+
+.ml-module.is-on .ml-module-ghost {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.ml-module-head,
+.ml-module-list,
+.ml-module-return {
+  opacity: 0;
+  transition: opacity 420ms var(--ease-soft);
+}
+
+.ml-module.is-on .ml-module-head,
+.ml-module.is-on .ml-module-list,
+.ml-module.is-on .ml-module-return {
+  opacity: 1;
+}
+
+.ml-module-head {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.ml-module-label {
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.16em;
+  color: var(--accent);
+}
+
+.ml-module-note {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: var(--text-mute);
+}
+
+.ml-module-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ml-module-list li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 12px 14px;
+  background: var(--theme-cool-surface);
+  border-left: 4px solid var(--accent);
+  opacity: 0;
+  transform: translateX(-12px);
+  transition: opacity 440ms var(--ease-soft), transform 440ms var(--ease-soft);
+}
+
+.ml-module.is-on .ml-module-list li {
+  opacity: 1;
+  transform: none;
+}
+
+.ml-module.is-on .ml-module-list li:nth-child(1) {
+  transition-delay: 160ms;
+}
+
+.ml-module.is-on .ml-module-list li:nth-child(2) {
+  transition-delay: 280ms;
+}
+
+.ml-module.is-on .ml-module-list li:nth-child(3) {
+  transition-delay: 400ms;
+}
+
+.ml-module.is-on .ml-module-list li:nth-child(4) {
+  transition-delay: 520ms;
+}
+
+.ml-module-no {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 900;
+  color: var(--accent);
+}
+
+.ml-module-name {
+  font-family: var(--font-display-cn);
+  font-size: 25px;
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--text);
+}
+
+.ml-module-return {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.ml-module-return svg {
+  display: block;
+  width: 100%;
+  height: 64px;
+  overflow: visible;
+}
+
+.ml-module-return span {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.06em;
+  color: var(--text-mute);
+  opacity: 0;
+  transition: opacity 420ms var(--ease-soft) 900ms;
+}
+
+.ml-module.is-on .ml-module-return span {
+  opacity: 1;
+}
+
+.ml-return-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.ml-module.is-on .ml-return-line {
+  animation: ml-return 900ms var(--ease-soft) 420ms forwards;
+}
+
+.ml-return-head {
+  fill: var(--accent);
+  opacity: 0;
+}
+
+.ml-module.is-on .ml-return-head {
+  animation: ml-fade-in 320ms var(--ease-soft) 1260ms forwards;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes ml-fade {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@keyframes ml-rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+
+@keyframes ml-card {
+  from {
+    opacity: 0;
+    transform: translateY(22px);
+  }
+}
+
+@keyframes ml-spine {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes ml-slide {
+  from {
+    opacity: 0;
+    transform: translateX(14px);
+  }
+}
+
+@keyframes ml-strike {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes ml-return {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes ml-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

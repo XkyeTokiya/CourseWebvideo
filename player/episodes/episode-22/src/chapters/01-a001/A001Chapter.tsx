@@ -36,11 +36,11 @@ export default function A001Chapter({ step }: ChapterStepProps) {
             <img
               className="rq-photo-shot"
               src={m001}
-              alt="匿名设备维修现场（M001 占位图，现场图待提供）"
+              alt="机台侧盖打开，维修人员的手在纸质维修单上记录"
             />
             <figcaption className="rq-photo-cap">
               <span className="rq-photo-name">设备故障现场</span>
-              <span className="rq-photo-missing">M001 · 待提供</span>
+              <span className="rq-photo-missing">M001 · 现场图</span>
             </figcaption>
           </figure>
 

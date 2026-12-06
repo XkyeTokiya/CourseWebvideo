@@ -40,10 +40,10 @@ export default function A013Chapter({ step }: ChapterStepProps) {
           <img
             className="dc-media-img"
             src={m005Image}
-            alt="与开场一致的工厂情境图（M005 占位）"
+            alt="一名工人背影在工位终端前操作，另一人推物料车经过通道"
           />
           <figcaption className="dc-media-caption">
-            工厂情境回扣 · M005 · 素材待提供
+            工厂情境回扣 · M005
           </figcaption>
         </figure>
 

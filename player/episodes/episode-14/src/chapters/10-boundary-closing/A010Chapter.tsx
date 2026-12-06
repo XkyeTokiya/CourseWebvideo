@@ -77,9 +77,13 @@ export default function A010Chapter({ step }: ChapterStepProps) {
         </div>
 
         <figure className="bc-media">
-          <img className="bc-media-img" src={m004Image} alt="对象身份收束场景占位图" />
+          <img
+            className="bc-media-img"
+            src={m004Image}
+            alt="停机后的设备防护门半开，夹位上放着一件刚加工完的零件"
+          />
           <figcaption className="bc-media-caption">
-            收束场景 · M004 · 占位图，正式素材待替换
+            收束场景 · M004
           </figcaption>
           <div className="bc-journey" aria-hidden="true">
             {JOURNEY.map((stop) => (

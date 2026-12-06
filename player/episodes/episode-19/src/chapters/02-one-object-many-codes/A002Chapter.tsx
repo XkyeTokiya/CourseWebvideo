@@ -37,11 +37,11 @@ export default function A002Chapter({ step }: ChapterStepProps) {
           <img
             className="om-object-img"
             src={M001}
-            alt="零部件多环节工业现场语境（占位图）"
+            alt="仓库通道中，一件加工好的金属法兰放在旧木托盘上"
           />
           <figcaption className="om-object-caption">
             <span className="om-object-badge">一件普通的工业零部件</span>
-            <span className="om-object-note">匿名教学场景 · 占位</span>
+            <span className="om-object-note">匿名教学场景 · 仓库通道</span>
           </figcaption>
         </figure>
 

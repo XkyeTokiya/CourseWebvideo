@@ -1,0 +1,385 @@
+/* 10-a010 · A010 split-compare-with-thesis
+   mechanism: compare-and-thesis — 左栏立框架，右栏逐项否定，底部论点条收束到职责问题
+   prefix: a10- */
+
+.a10-scene {
+  justify-content: flex-start;
+}
+
+.a10-head {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.a10-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+  animation: a10-rise 460ms var(--ease-soft) backwards;
+}
+
+.a10-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 66px;
+  font-weight: 900;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+  animation: a10-rise 560ms var(--ease-expo) 80ms backwards;
+}
+
+.a10-body {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 212px minmax(0, 1fr);
+  align-items: stretch;
+  margin-top: 30px;
+  gap: 0;
+}
+
+/* ── 左栏：功能框架 ───────────────────────────────────── */
+
+.a10-left {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 26px 30px;
+  background: var(--theme-paper);
+  border: var(--bw-2) solid var(--theme-structural);
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+  animation: a10-panel-in 620ms var(--ease-expo) 160ms backwards;
+}
+
+.a10-left-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.a10-left-tag {
+  padding: 3px 12px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  color: var(--theme-paper);
+  background: var(--theme-structural);
+}
+
+.a10-left-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 31px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--theme-structural);
+}
+
+.a10-frame {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 14px;
+  padding: 14px 16px 14px 30px;
+}
+
+.a10-frame-edge {
+  position: absolute;
+  left: 12px;
+  top: 8px;
+  bottom: 8px;
+  width: 4px;
+  background: var(--theme-process);
+  transform-origin: top center;
+  transform: scaleY(0);
+  animation: a10-edge-draw 900ms var(--ease-soft) 520ms forwards;
+}
+
+.a10-part {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 16px 20px;
+  background: var(--theme-cool-surface);
+  opacity: 0;
+  transform: translateX(-12px);
+  animation: a10-part-in 420ms var(--ease-soft) forwards;
+  animation-delay: calc(560ms + var(--a10-i) * 130ms);
+}
+
+.a10-part-no {
+  flex: 0 0 auto;
+  width: 40px;
+  font-size: 20px;
+  color: var(--theme-process);
+}
+
+.a10-part-name {
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 900;
+  color: var(--theme-structural);
+}
+
+.a10-left-foot {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+}
+
+/* ── 中缝 ─────────────────────────────────────────────── */
+
+.a10-seam {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  padding: 0 8px;
+}
+
+.a10-seam-line {
+  flex: 1;
+  width: 0;
+  border-left: 2px dashed var(--theme-dashed-line);
+  opacity: 0.7;
+}
+
+.a10-seam-badge {
+  flex: 0 0 auto;
+  padding: 8px 10px;
+  font-family: var(--font-mono);
+  font-size: 14px;
+  line-height: 1.35;
+  letter-spacing: 0.1em;
+  text-align: center;
+  color: var(--theme-warning);
+  border: 1.5px solid var(--theme-warning);
+  animation: a10-badge-in 460ms var(--ease-overshoot) 1000ms backwards;
+}
+
+/* ── 右栏：产品形态否定 ───────────────────────────────── */
+
+.a10-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  padding: 26px 30px;
+  background: var(--surface-3);
+  border: var(--bw-2) solid var(--theme-structural);
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+  animation: a10-panel-in 620ms var(--ease-expo) 260ms backwards;
+}
+
+.a10-right-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.a10-right-tag {
+  padding: 3px 12px;
+  font-family: var(--font-mono);
+  font-size: 15px;
+  letter-spacing: 0.14em;
+  color: var(--theme-warning);
+  border: 1.5px solid var(--theme-warning);
+}
+
+.a10-right-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 31px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--theme-structural);
+}
+
+.a10-negations {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 16px;
+}
+
+.a10-neg {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 26px 20px;
+  background: var(--theme-warning-surface);
+  border-left: 4px solid var(--theme-warning);
+  opacity: 0;
+  transform: translateX(16px);
+  animation: a10-neg-in 460ms var(--ease-overshoot) forwards;
+  animation-delay: calc(700ms + var(--a10-i) * 240ms);
+}
+
+.a10-neg-mark {
+  position: relative;
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+}
+
+.a10-neg-mark i {
+  position: absolute;
+  width: 100%;
+  height: 2.5px;
+  background: var(--theme-warning);
+}
+
+.a10-neg-mark i:first-child {
+  transform: rotate(45deg);
+}
+
+.a10-neg-mark i:last-child {
+  transform: rotate(-45deg);
+}
+
+.a10-neg-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.3;
+  color: var(--text-2);
+  text-decoration: line-through;
+  text-decoration-color: var(--theme-warning);
+  text-decoration-thickness: 2px;
+}
+
+.a10-right-foot {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+}
+
+/* ── 底部论点条 ───────────────────────────────────────── */
+
+.a10-thesis {
+  position: relative;
+  margin-top: 26px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 24px 34px;
+  background: var(--theme-structural);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+}
+
+.a10-thesis-kicker {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  letter-spacing: 0.14em;
+  color: var(--theme-paper);
+  opacity: 0.62;
+}
+
+.a10-thesis-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 44px;
+  font-weight: 900;
+  letter-spacing: 0.01em;
+  color: var(--theme-paper);
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 520ms var(--ease-soft) 640ms, transform 520ms var(--ease-soft) 640ms;
+}
+
+.a10-thesis-em {
+  color: var(--theme-process-surface);
+}
+
+.a10-scene.is-answered .a10-thesis-text {
+  opacity: 1;
+  transform: none;
+}
+
+.a10-thesis-slot {
+  flex: 1;
+  height: 6px;
+  max-width: 340px;
+  background: repeating-linear-gradient(
+    90deg,
+    var(--theme-paper) 0 10px,
+    transparent 10px 20px
+  );
+  opacity: 0.18;
+  transition: opacity 640ms var(--ease-soft) 900ms;
+}
+
+.a10-scene.is-answered .a10-thesis-slot {
+  opacity: 0.5;
+}
+
+/* ── 动效 ─────────────────────────────────────────────── */
+
+@keyframes a10-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a10-panel-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a10-edge-draw {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes a10-part-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a10-badge-in {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a10-neg-in {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}

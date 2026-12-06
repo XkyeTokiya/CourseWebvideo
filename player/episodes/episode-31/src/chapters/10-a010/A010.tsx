@@ -75,7 +75,7 @@ export default function A010Chapter({ step }: ChapterStepProps) {
         <figure className="ap-media">
           <img
             src={m004}
-            alt="M004 占位图：回到开场这一次设备查询的现场，原图待提供"
+            alt="回到壁挂终端前，维护人员背对镜头站定"
           />
         </figure>
       </div>

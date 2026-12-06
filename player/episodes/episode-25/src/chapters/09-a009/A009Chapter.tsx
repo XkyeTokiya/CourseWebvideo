@@ -38,8 +38,8 @@ export default function A009Chapter({ step }: ChapterStepProps) {
       <div className="a9-main">
         <figure className="a9-media">
           <div className="a9-shot card">
-            <img src={m003} alt="发动机对象资料核对语境（占位图，原图待提供）" />
-            <span className="a9-photo-tag">现场图 · 原图待提供</span>
+            <img src={m003} alt="双手用卡尺测量发动机缸体，托着无字资料夹" />
+            <span className="a9-photo-tag">M003 · 现场图</span>
           </div>
           <figcaption className="a9-media-cap">先从对象本身出发，再谈怎么记</figcaption>
         </figure>

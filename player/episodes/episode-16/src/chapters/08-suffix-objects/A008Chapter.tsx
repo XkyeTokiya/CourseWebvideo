@@ -44,7 +44,7 @@ export default function A008Chapter({ step }: ChapterStepProps) {
             <img
               className="so-scene-img"
               src={M003}
-              alt="企业内部多个独立对象的现场语境（占位图）"
+              alt="四件同款电池模组分放在货架、检验台、周转箱和托盘上"
             />
             {OBJECTS.map((obj) => (
               <span
@@ -58,7 +58,7 @@ export default function A008Chapter({ step }: ChapterStepProps) {
             ))}
             <figcaption className="so-scene-caption">
               <span className="so-scene-badge">企业内部现场</span>
-              <span className="so-scene-note">现场语境 · 占位图</span>
+              <span className="so-scene-note">现场语境 · 成品暂存区</span>
             </figcaption>
           </figure>
 

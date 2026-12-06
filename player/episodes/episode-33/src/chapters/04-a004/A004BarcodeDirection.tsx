@@ -90,9 +90,9 @@ export default function A004BarcodeDirection({ step }: ChapterStepProps) {
         </section>
 
         <figure className="a4-media card">
-          <img className="a4-media-img" src={m002} alt="成熟逐件识读现场图占位，原始现场图待提供" />
+          <img className="a4-media-img" src={m002} alt="操作员在传送带旁用手持终端识读纸箱标签位" />
           <figcaption className="a4-media-caption">
-            <span className="a4-media-badge">占位图 · 现场图待提供</span>
+            <span className="a4-media-badge">M002 · 现场图</span>
             <span className="a4-media-note">逐件识读 · 现场语境</span>
           </figcaption>
         </figure>

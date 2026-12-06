@@ -129,9 +129,9 @@ export default function A003({ step }: ChapterStepProps) {
 
         <figure className="rz-media">
           <div className="rz-media-frame card">
-            <img src={m002} alt="匿名运维人员维护数据记录的现场占位图，正式素材待提供" />
+            <img src={m002} alt="近景里，运维人员在键盘上操作，桌面摊着纸质变更单" />
           </div>
-          <figcaption className="rz-media-note">M002 · 现场占位图（原图待提供）</figcaption>
+          <figcaption className="rz-media-note">M002 · 记录维护近景</figcaption>
         </figure>
       </div>
     </div>

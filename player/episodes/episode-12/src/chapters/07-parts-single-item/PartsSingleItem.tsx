@@ -101,14 +101,14 @@ export default function PartsSingleItem({ step }: ChapterStepProps) {
             </div>
           </div>
 
-          {/* M003 · 配件仓储单件流转语境（编号占位卡，待替换正式素材） */}
+          {/* M003 · 配件仓储单件流转语境（首拍建立后持续在场） */}
           <figure className="ps-media card">
             <img
               src={m003Url}
-              alt="配件仓储单件流转语境占位图（M003，待替换正式素材）"
+              alt="配件仓库拣货台前，库管员用终端核对单件包装的零部件"
             />
             <figcaption className="ps-media-caption mono">
-              M003 · 配件仓储单件流转语境（占位，待替换）
+              M003 · 配件仓储单件流转
             </figcaption>
           </figure>
         </div>

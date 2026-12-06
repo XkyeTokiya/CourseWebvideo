@@ -39,19 +39,11 @@ export default function A006({ step }: ChapterStepProps) {
             <img
               className="a6-img"
               src={m002}
-              alt="教材图 3-27 的占位图，教材原图待提供"
+              alt="教材图 3-27 标识解析业务流程重绘图"
             />
-            <div className="a6-wash" aria-hidden />
-            <div className="a6-figure-label">
-              <span className="a6-figure-kicker">教材图 3-27</span>
-              <span className="a6-figure-main">原图待提供</span>
-              <span className="a6-figure-note">
-                占位图仅占位，不代表教材原图
-              </span>
-            </div>
           </div>
           <figcaption className="a6-caption">
-            教材证据 E007 · 原图位置，待提供
+            教材图 3-27 · 重绘图 · M002
           </figcaption>
         </figure>
 

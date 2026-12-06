@@ -99,7 +99,7 @@ export default function A004Chapter({ step }: ChapterStepProps) {
           <img
             className="gd-scene-img"
             src={M002}
-            alt="两级治理职责的现场语境（占位图）"
+            alt="受理台前，工作人员把文件归入文件架，玻璃隔断后是机柜区"
           />
           <span className="gd-focus gd-focus-dona">
             <span className="gd-focus-tag">① DONA · 全球注册与解析服务</span>
@@ -110,7 +110,7 @@ export default function A004Chapter({ step }: ChapterStepProps) {
           <span className="gd-reading-path" aria-hidden="true" />
           <figcaption className="gd-scene-caption">
             <span className="gd-scene-badge">治理现场</span>
-            <span className="gd-scene-note">现场语境 · 占位图</span>
+            <span className="gd-scene-note">现场语境 · 受理与运维</span>
           </figcaption>
         </figure>
       </div>

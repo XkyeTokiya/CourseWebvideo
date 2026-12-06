@@ -11,7 +11,7 @@ import M002 from "./assets/M002.png";
  * - check-digit-read：保持前两段注释，末段点亮 + 注释"校验码：校验编号对不对"
  * - three-segments-readable：三段全部稳定点亮，读法收束行落位
  *
- * 视觉主体：一次"读图"演示——教材原图在上持续不卸载（M002 占位，待提供真图），
+ * 视觉主体：一次"读图"演示——教材图重绘在上持续不卸载（M002），
  * 下方大号示例串固定在下，括线把一串数字切成三段，注释焦点逐段迁移
  * （persistent-media-reading），读法收束行收在底部。
  */
@@ -45,11 +45,11 @@ export default function A005Chapter({ step }: ChapterStepProps) {
         <img
           className="gt-textbook-img"
           src={M002}
-          alt="教材 GTIN 示例结构原图（图 2-7，占位，待提供原始图）"
+          alt="教材图 2-7：GTIN 示例结构重绘图"
         />
         <figcaption className="gt-textbook-caption">
-          <span className="gt-textbook-badge">教材示例结构原图</span>
-          <span className="gt-textbook-note">图 2-7 · 原始证据待提供 · 占位</span>
+          <span className="gt-textbook-badge">教材图 2-7 · 重绘图</span>
+          <span className="gt-textbook-note">M002 · 用于结构阅读</span>
         </figcaption>
       </figure>
 

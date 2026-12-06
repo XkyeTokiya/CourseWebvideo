@@ -109,9 +109,12 @@ export default function A010Chapter({ step }: ChapterStepProps) {
         </div>
 
         <figure className="xk-image">
-          <img src={m004Src} alt="物流、仓储、生产制造的匿名工业语境场景" />
+          <img
+            src={m004Src}
+            alt="包装工位、立体库货架与月台货车在同一纵深里依次排开"
+          />
           <figcaption className="xk-image-note">
-            素材占位 · 真实语境图待提供
+            仓储与生产制造纵深
           </figcaption>
         </figure>
       </div>

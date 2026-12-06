@@ -40,11 +40,10 @@ export default function A005Chapter({ step }: ChapterStepProps) {
       <div className="a5-main">
         <figure className="a5-media">
           <div className="a5-photo-frame">
-            <img className="a5-photo" src={m003} alt="多方协作场景占位图" />
-            <span className="a5-photo-flag">占位图</span>
+            <img className="a5-photo" src={m003} alt="俯视圆桌，几只手指向铺开在桌面中央的图纸" />
           </div>
           <figcaption className="a5-media-cap">
-            多方协作情境 · M003 占位图 · 原图待提供
+            多方协作情境 · M003
           </figcaption>
         </figure>
 

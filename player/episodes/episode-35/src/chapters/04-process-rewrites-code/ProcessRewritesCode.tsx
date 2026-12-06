@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import type { ChapterStepProps } from "../../../../../src/shared/presentation-runtime/registry/types";
+import m003 from "./assets/M003.png";
 import "./ProcessRewritesCode.css";
 
 const states = [
@@ -116,9 +117,11 @@ export default function ProcessRewritesCode({ step }: ChapterStepProps) {
       <div className="pr-main">
         <figure className="pr-media">
           <div className="pr-photo card" data-tone="image">
-            <span className="pr-ph-desc">
-              工艺前后码面状态对比
-            </span>
+            <img
+              className="pr-photo-img"
+              src={m003}
+              alt="教材原图：图 4-4 标识载体（二维码）在不同工艺前后的变化对比"
+            />
           </div>
         </figure>
 
