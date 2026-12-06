@@ -46,8 +46,8 @@ export default function A005ModuleFunctions({ step }: ChapterStepProps) {
       <div className="mf-main">
         <figure className="mf-media">
           <div className="mf-photo">
-            <img src={m003} alt="模组、终端主板与天线的观察工作台图占位，正式图待提供" />
-            <span className="mf-photo-tag">占位图 · 正式图待提供</span>
+            <img src={m003} alt="模组、终端主板与天线的观察工作台图" />
+            <span className="mf-photo-tag">现场图 · AI 配图</span>
             {UNITS.map((unit) => (
               <span key={unit.index} className={`mf-marker ${unit.marker}`} aria-hidden>
                 {unit.index}

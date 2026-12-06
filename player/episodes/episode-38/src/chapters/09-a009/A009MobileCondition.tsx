@@ -57,8 +57,8 @@ export default function A009MobileCondition({ step }: ChapterStepProps) {
       <div className="mc-main">
         <figure className="mc-media">
           <div className="mc-photo">
-            <img src={m004} alt="移动工程设备与固定监控设备的现场对照图占位，正式图待提供" />
-            <span className="mc-photo-tag">占位图 · 正式图待提供</span>
+            <img src={m004} alt="移动工程设备与固定监控设备的现场对照图" />
+            <span className="mc-photo-tag">现场图 · AI 配图</span>
             <span className="mc-photo-label mc-photo-label-mobile">移动工程设备</span>
             <span className="mc-photo-label mc-photo-label-fixed">固定监控设备</span>
           </div>

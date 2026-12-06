@@ -30,8 +30,8 @@ export default function A002LabelBoundary({ step }: ChapterStepProps) {
       <div className="lb-main">
         <figure className="lb-media">
           <div className="lb-photo">
-            <img src={m002} alt="设备与标识载体在工业环境中的观察图占位，正式图待提供" />
-            <span className="lb-photo-tag">占位图 · 正式图待提供</span>
+            <img src={m002} alt="设备与标识载体在工业环境中的观察图" />
+            <span className="lb-photo-tag">现场图 · AI 配图</span>
             <span className="lb-photo-label">工业环境 · 设备与标识载体</span>
           </div>
           <figcaption className="lb-cap">

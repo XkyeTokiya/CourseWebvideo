@@ -43,12 +43,12 @@ export default function A005({ step }: ChapterStepProps) {
           <img
             className="cp-media-img"
             src={m002}
-            alt="教材图 4-2「RFID 工作原理图」原图位的占位图，教材原图待提供"
+            alt="教材原图：图 4-2「RFID 工作原理图」"
           />
-          <span className="cp-media-flag">教材原图待提供</span>
+          <span className="cp-media-flag cp-media-flag-original">教材原图 · 图4-2</span>
           <figcaption className="cp-media-caption">
             <span className="cp-media-note">教材图 4-2「RFID 工作原理图」原图位</span>
-            <span className="cp-media-sub">占位图 · 不作为教材证据</span>
+            <span className="cp-media-sub cp-media-sub-original">原始教材证据</span>
           </figcaption>
         </figure>
 

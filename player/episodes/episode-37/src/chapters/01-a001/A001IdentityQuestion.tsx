@@ -108,10 +108,10 @@ export default function A001IdentityQuestion({ step }: ChapterStepProps) {
       <div className="iq-main">
         <figure className="iq-media card">
           <div className="iq-photo">
-            <img src={m001} alt="工业现场设备接入与安全检查语境（占位图，正式素材待提供）" />
+            <img src={m001} alt="工业现场设备接入与安全检查语境图" />
           </div>
           <figcaption className="iq-media-caption">
-            <span className="iq-media-tag">现场语境 · 占位图</span>
+            <span className="iq-media-tag">现场语境 · AI 配图</span>
             <span className="iq-media-desc">设备接上网络，身份却还没有被说明</span>
           </figcaption>
           <div className="iq-signal" aria-hidden="true">

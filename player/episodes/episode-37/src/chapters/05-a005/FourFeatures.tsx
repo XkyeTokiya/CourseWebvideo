@@ -116,9 +116,9 @@ export default function FourFeatures({ step }: ChapterStepProps) {
           <div className="ff-photo">
             <img
               src={m003}
-              alt="复杂工业环境中的设备语境（占位图，正式素材待提供）"
+              alt="复杂工业环境中的设备语境图"
             />
-            <span className="ff-photo-tag">现场语境 · 占位图</span>
+            <span className="ff-photo-tag">现场语境 · AI 配图</span>
           </div>
           <figcaption className="ff-caption">
             这些特征要面对的，是复杂的工业现场

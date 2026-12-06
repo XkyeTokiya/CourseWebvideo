@@ -22,8 +22,8 @@ export default function OpeningReturn({ step }: ChapterStepProps) {
       </header>
 
       <figure className="or-banner card">
-        <img src={m004} alt="回扣开场的工业现场语境（占位图，正式素材待提供）" />
-        <span className="or-banner-tag">回扣现场 · 占位图</span>
+        <img src={m004} alt="回扣开场的工业现场语境图" />
+        <span className="or-banner-tag">回扣现场 · AI 配图</span>
         <div className="or-banner-copy">
           <p className="or-banner-label">开场那句疑问</p>
           <p className="or-banner-question">现场的终端，到底是谁？</p>

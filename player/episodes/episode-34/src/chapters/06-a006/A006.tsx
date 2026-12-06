@@ -27,10 +27,10 @@ export default function A006({ step }: ChapterStepProps) {
           <img
             className="tg-media-img"
             src={m003}
-            alt="标签附着在周转箱上的近景场景占位图（M003，原始素材待提供）"
+            alt="标签附着在周转箱上的近景场景图（M003）"
           />
           <figcaption className="tg-media-caption">
-            <span className="tg-media-badge">占位图 · 原图待提供</span>
+            <span className="tg-media-badge">AI 配图 · M003</span>
             <span className="tg-media-note">标签附着在周转箱上</span>
           </figcaption>
         </figure>

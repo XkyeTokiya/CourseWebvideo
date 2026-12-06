@@ -45,10 +45,10 @@ export default function A014({ step }: ChapterStepProps) {
           <img
             className="mf-media-img"
             src={m006}
-            alt="制造业通用现场场景占位图（M006，原始素材待提供）"
+            alt="制造业通用现场场景图（M006）"
           />
           <figcaption className="mf-media-caption">
-            <span className="mf-media-badge">占位图 · 原图待提供</span>
+            <span className="mf-media-badge">AI 配图 · M006</span>
             <span className="mf-media-note">制造业通用现场</span>
           </figcaption>
         </figure>

@@ -66,8 +66,8 @@ export default function A001DataAnchor({ step }: ChapterStepProps) {
       <div className="da-main">
         <figure className="da-media">
           <div className="da-photo">
-            <img src={m001} alt="工业现场设备与采集场景的占位图，正式图待提供" />
-            <span className="da-photo-tag">占位图 · 正式图待提供</span>
+            <img src={m001} alt="工业现场设备与采集场景图" />
+            <span className="da-photo-tag">现场图 · AI 配图</span>
           </div>
           <figcaption className="da-media-cap">
             <span className="da-cap-main">工业现场 · 设备与采集</span>

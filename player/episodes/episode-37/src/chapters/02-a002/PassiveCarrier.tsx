@@ -69,9 +69,9 @@ export default function PassiveCarrier({ step }: ChapterStepProps) {
           <div className="pc-photo">
             <img
               src={m002}
-              alt="标识载体与读写设备在现场的语境（占位图，正式素材待提供）"
+              alt="标识载体与读写设备在现场的语境图"
             />
-            <span className="pc-photo-tag">现场语境 · 占位图</span>
+            <span className="pc-photo-tag">现场语境 · AI 配图</span>
             <span className="pc-reader-tag">读写设备</span>
             <span className="pc-scan" aria-hidden="true" />
             <div className="pc-chips" aria-hidden="true">
