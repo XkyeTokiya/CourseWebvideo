@@ -19,6 +19,8 @@ import MechanismBands from "./chapters/08-a008/MechanismBands";
 import { narrations as mechanismBandsNarrations } from "./chapters/08-a008/narrations";
 import DeploymentPaths from "./chapters/09-a009/DeploymentPaths";
 import { narrations as deploymentPathsNarrations } from "./chapters/09-a009/narrations";
+import AcceptanceChecklist from "./chapters/10-a010/AcceptanceChecklist";
+import { narrations as acceptanceChecklistNarrations } from "./chapters/10-a010/narrations";
 
 export const id = "episode-44";
 export const title = "二级节点建设：数据、接口与性能";
@@ -83,5 +85,11 @@ export const CHAPTERS: ChapterDef[] = [
     title: "自建与委托部署",
     narrations: deploymentPathsNarrations,
     Component: DeploymentPaths,
+  },
+  {
+    id: "a010",
+    title: "四层验收清单",
+    narrations: acceptanceChecklistNarrations,
+    Component: AcceptanceChecklist,
   },
 ];
