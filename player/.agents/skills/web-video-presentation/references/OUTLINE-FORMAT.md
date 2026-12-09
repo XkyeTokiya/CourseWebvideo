@@ -182,9 +182,8 @@ pending/ready/stale 状态；章节重提后 runner 清空其派生内容，`fin
 输入，不由 outline 作者创作或改写。无论静默或口播，封面都不进入正文 narration
 beat / A-page / 时长统计。封面屏幕内容来自实例的 `src/data/cover.json`。`episodes/_shared/covers/` 封面内容库是可选来源；也可以使用用户提供、
 当前实例已有或根据当前项目编写的内容，库文件缺失或内容不同不阻止制作。
-`episode:new` 默认 JSON 是可编辑的结构占位。组件显式映射
-`course`、`module`、`task`、`point`、`lede`、`chips` 并忽略 `style`。如果源
-JSON 没有 `subtitle`，使用 `lede`，不要机械截取正文第一句。
+`episode:new` 默认 JSON 是可编辑的结构占位。共享组件显示 `course`、`module`、
+`task`、`point` 和 `chips`。`lede` 可用于封面索引。
 
 正文顶部至少包含：
 

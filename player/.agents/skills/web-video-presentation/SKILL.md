@@ -6,7 +6,7 @@ description: 把文章或口播稿制作成player/ 子项目内的 Web Video Stu
 # Web Video Presentation
 
 把一篇文章或口播稿，一步步做成可录屏的"伪装成视频的网页"，可选合成
-口播音频。产出物 = player/ 子项目内的 Web Video Studio 中的一个 `episodes/<episode-id>/` 实例 + 按章节切分的可选音频。每期默认包含一个独立封面章节：封面默认静默 15 秒；存在已批准封面口播时改为 1 个口播 step。封面主标题与副标题独立于口播稿设计。
+口播音频。产出物 = player/ 子项目内的 Web Video Studio 中的一个 `episodes/<episode-id>/` 实例 + 按章节切分的可选音频。每期默认包含一个独立封面章节：封面默认静默 15 秒；存在已批准封面口播时改为 1 个口播 step。封面标题和关键词独立于口播稿设计。
 
 ## 适用场景
 
@@ -302,11 +302,9 @@ Beat/step 和稳定引用完整、全局派生内容可生成。它不计算 art
 存在匹配文件时可以复用，也可以使用用户提供、当前实例已有或根据当前项目编写的
 封面内容；内容库缺失或与实例文件不同都不阻止章节制作。不要从无关 episode 或
 历史 `.archive/` 猜测封面。`episode:new` 生成的默认 JSON 是可继续编辑的结构占位。
-组件必须显式映射 `course`、`module`、`task`、`point`、`lede`、`chips`，并忽略
-JSON 的 `style` 字段。JSON 只提供内容，不决定视觉；视觉由实例当前主题决定。
-`base` 保留为旧实例兼容语义，`active-identification-note` 对应 `note` 语义。
-
-`point.title` 是主标题；源 JSON 没有 `subtitle` 时，使用 `lede` 作为封面副标题说明，不从正文第一句机械截取。
+各期封面使用共享的 `CoverSlide` 组件。组件显示 `course`、`module`、`task`、
+`point` 和 `chips`，根据实例主题设置颜色。`point.title` 支持显式换行，`lede`
+可用于封面索引，`style` 可随旧数据保留。
 
 **outline 的边界**（关键）：
 
@@ -430,7 +428,7 @@ pnpm dev
 实例创建器默认生成 `00-cover`、作为结构占位的 `src/data/cover.json` 和
 `src/entry.tsx`。可按当前项目需要编辑占位 JSON，或从可选的 `episodes/_shared/covers/`
 内容库复用匹配封面；封面内容准备不作为章节推进门禁。
-封面组件显式映射内容字段并忽略 `style`；无已发布封面口播时封面保持
+封面章节把当前实例 JSON 交给共享组件。无已发布封面口播时封面保持
 `narrations = [""]` 与 `stepDurationsMs = [15000]`。若实例目录已带
 `inputs/approved-cover-narration.txt`，`episode:new` 会在创建后自动接入封面口播；
 否则在 inputs 发布后用 `pnpm cover:narration -- --episode <episode-id>` 接入

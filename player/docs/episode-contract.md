@@ -33,8 +33,9 @@ episodes/<id>/
 
 封面最终文件固定为 `episodes/<episode-id>/src/data/cover.json`。可以使用用户提供、
 当前实例已有或 `episodes/_shared/covers/` 内容库中的对应 JSON；不得从其他 episode 或历史
-`.archive/` 复制。组件读取 `course`、`module`、`task`、`point`、`lede`、`chips`
-并忽略 `style`。
+`.archive/` 复制。封面统一使用共享组件 `src/shared/presentation-runtime/components/CoverSlide.tsx`，
+显示 `course`、`module`、`task`、`point` 和 `chips`，并使用实例主题的颜色。`lede` 可用于封面索引，
+`style` 可随旧数据保留。标题可用换行指定多行，关键词随标题高度调整位置。
 
 `project.json` 是 Agent 维护的短状态文件：
 
