@@ -1,56 +1,65 @@
 import type { CSSProperties } from "react";
 import "./CoverSlide.css";
 
-export interface CoverData {
+interface CoverData {
   course: string;
   module: { no: string; name: string };
   task: { no: string; name: string };
   point: { no: string; title: string };
-  lede: string;
   chips?: string[];
 }
 
-interface Props {
-  data: CoverData;
-}
-
-/** Original cover component with its content source injected per episode. */
-export function CoverSlide({ data }: Props) {
-  const titleLines = data.point.title.split(/\\n|\n/).filter(Boolean);
-  const titleSize = Math.max(
-    48,
-    Math.min(92, 92 - Math.max(0, titleLines[0]!.length - 12) * 2),
-  );
-  const vars = { "--cover-title-size": `${titleSize}px` } as CSSProperties;
-  const footer = `${data.module.no} · ${data.task.no} · ${data.point.no}`;
+export function CoverSlide({ data }: { data: CoverData }) {
+  const { course, module, task, point, chips } = data;
+  const titleLines = point.title.split(/\\n|\r?\n/).filter(Boolean);
+  const longestLine = Math.max(1, ...titleLines.map((line) => line.length));
+  const titleSize = Math.max(48, Math.min(108, Math.floor(1655 / longestLine)));
+  const style = { "--course-cover-title-size": `${titleSize}px` } as CSSProperties;
 
   return (
-    <section className="cover-slide cover-theme" style={vars} aria-label="封面">
-      <div className="cover-topbar">
-        <span className="cover-book">课程《{data.course}》</span>
-        <span className="cover-module">
-          <b>{data.module.no}</b><span>{data.module.name}</span>
-        </span>
-      </div>
-      <div className="cover-main">
-        <div className="cover-task">
-          <b>{data.task.no}</b><span>{data.task.name}</span>
+    <section className="course-cover" style={style} aria-label="封面">
+      <header className="course-cover-top">
+        <div className="course-cover-course">
+          <span className="course-cover-course-text">课程《{course}》</span>
+          <span className="course-cover-course-underline" aria-hidden="true" />
         </div>
-        <span className="cover-point">{data.point.no}</span>
-        <h1>
-          {titleLines.map((line, i) => (
-            <span key={`${line}-${i}`}>{line}</span>
+
+        <div className="course-cover-meta">
+          <div className="course-cover-meta-row course-cover-meta-row--ruled">
+            <span className="course-cover-meta-text">
+              <span className="course-cover-meta-no">{module.no}</span>
+              <span className="course-cover-meta-name">{module.name}</span>
+            </span>
+          </div>
+          <div className="course-cover-meta-row">
+            <span className="course-cover-meta-text">
+              <span className="course-cover-meta-no">{task.no}</span>
+              <span className="course-cover-meta-name">{task.name}</span>
+            </span>
+          </div>
+        </div>
+      </header>
+
+      <div className="course-cover-main">
+        <span className="course-cover-rail" aria-hidden="true" />
+        <span className="course-cover-point">{point.no}</span>
+        <span className="course-cover-point-underline" aria-hidden="true" />
+        <h1 className="course-cover-title">
+          {titleLines.map((line, index) => (
+            <span key={index}>{line}</span>
           ))}
         </h1>
-        <p className="cover-subtitle">{data.lede}</p>
-        <div className="cover-rule" />
-        {!!data.chips?.length && (
-          <div className="cover-chips" aria-label="关键词">
-            {data.chips.map((chip) => <span key={chip}>{chip}</span>)}
-          </div>
+        {!!chips?.length && (
+          <ul className="course-cover-chips" aria-label="关键词">
+            {chips.map((chip, index) => (
+              <li className="course-cover-chip" key={chip}>
+                {index > 0 && <span className="course-cover-chip-sep" aria-hidden="true" />}
+                <span className="course-cover-chip-text">{chip}</span>
+              </li>
+            ))}
+          </ul>
         )}
       </div>
-      <div className="cover-footer">{footer}</div>
     </section>
   );
 }

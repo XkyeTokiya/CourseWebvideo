@@ -8,4 +8,4 @@ Create new instances from the repository root with:
 pnpm episode:new -- --id <episode-id> --title "<title>" --theme <theme-id>
 ```
 
-The active shared runtime lives in `src/shared/presentation-runtime/`; the active Studio contract is defined by the repository `CLAUDE.md` and this Skill's `SKILL.md`.
+The shared runtime lives in `src/shared/presentation-runtime/`, and this historical cover chapter also imports the shared cover component from there. The Studio contract is defined by the repository `CLAUDE.md` and this Skill's `SKILL.md`.
