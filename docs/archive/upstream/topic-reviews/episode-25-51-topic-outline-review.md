@@ -1,8 +1,8 @@
 # 第 25–51 期选题与讲述大纲评估
 
-> **处理建议已更正。** 用户已明确第 25 期已制作且不修改；第 26–32、35–36 期已有完整上游正式输入，修订方案默认保护这些成果。此前提出的修改第 25–32、36 期、取消第 49 期及转移第 43 期主体范围等建议均已撤回。以下保留初审时的证据和历史判断；实际处理以[修订后的处理方案](./episode-25-51-topic-resolution-plan.md)为准。
+> **处理建议已更正。** 用户已明确第 25 期已制作且不修改；第 26–32、35–36 期已有完整上游正式输入，修订方案默认保护这些成果。此前提出的修改第 25–32、36 期、取消第 49 期及转移第 43 期主体范围等建议均已撤回。以下保留初审时的证据和历史判断；实际处理以[修订后的处理方案](../../../episode-25-51-topic-resolution-plan.md)为准。
 
-> **初审快照与现稿的区别。** 2026-11-17 已局部调整第 33、38、41、42、44、48–51 期的工作草稿；本报告中的原行号与文末摘要记录的是调整前的初审版本，来源链接现在指向会继续变化的工作文件。前后文本及差异见[草稿修改记录](./episode-25-51-topic-change-record.md)，当前状态与未决事项见[实施台账](./episode-25-51-topic-resolution-plan.md)。
+> **初审快照与现稿的区别。** 2026-11-17 已局部调整第 33、38、41、42、44、48–51 期的工作草稿；本报告中的原行号与文末摘要记录的是调整前的初审版本，来源链接现在指向会继续变化的工作文件。前后文本及差异见[草稿修改记录](episode-25-51-topic-change-record.md)，当前状态与未决事项见[实施台账](../../../episode-25-51-topic-resolution-plan.md)。
 
 评估日期：2026-11-17。评估对象为当前工作区第 25–51 期的选题与讲述内容；第 1–24 期只作为重复与衔接的参照。
 
@@ -21,7 +21,7 @@
 
 ## 评估依据与判定方式
 
-- 原始分集责任与边界对照[课程架构](../narration-pipeline/docs/governance/course-video-architecture.md)、[教学点与分集映射](../narration-pipeline/docs/governance/episode-teaching-point-mapping.md)及各期冻结任务包。任务包是原始事实和原方案的依据，不因本报告修改。
+- 原始分集责任与边界对照[课程架构](../../../../narration-pipeline/docs/governance/course-video-architecture.md)、[教学点与分集映射](../../../../narration-pipeline/docs/governance/episode-teaching-point-mapping.md)及各期冻结任务包。任务包是原始事实和原方案的依据，不因本报告修改。
 - 当前讲述以实际版本为准：第 25–32、35–36 期使用正式输入中的口播；第 33–34、37–51 期使用本机工作目录中的连续口播草稿。正式输入文件的存在不等于本次重新取得人工批准；草稿也不是正式发布稿。逐期来源和版本摘要见文末。
 - 每项判断比较**讲述对象、主问题和具体叙事段落**。同一术语、同一对象在不同层级出现不自动算重复；简短背景、模块独立所需的必要说明也可保留。重合程度以现稿内容而非标题相似度判断。
 - 用户已确认第 25 期已制作且不修改；本工作区也有该期正式输入、`script.md` 和 `outline.md`。项目状态字段不能单独作为判断实际制作状态的依据。第 35、36 期已有页面；相关成果按修订方案保护。
@@ -140,61 +140,61 @@
 
 参照期现行口播：[第 06 期][S06]、[第 10 期][S10]、[第 22 期][S22]、[第 24 期][S24]。
 
-[S25]: ../player/episodes/episode-25/inputs/approved-spoken-text.txt
-[P25]: ../narration-pipeline/episodes/module-3-data-and-resolution/episode-25-identifier-data-model-task-package.md
-[S26]: ../player/episodes/episode-26/inputs/approved-spoken-text.txt
-[P26]: ../narration-pipeline/episodes/module-3-data-and-resolution/episode-26-secondary-node-openapi-request-structure-task-package.md
-[S27]: ../player/episodes/episode-27/inputs/approved-spoken-text.txt
-[P27]: ../narration-pipeline/episodes/module-3-data-and-resolution/episode-27-apifox-template-interface-debug-task-package.md
-[S28]: ../player/episodes/episode-28/inputs/approved-spoken-text.txt
-[P28]: ../narration-pipeline/episodes/module-3-data-and-resolution/episode-28-top-level-and-enterprise-node-roles-task-package.md
-[S29]: ../player/episodes/episode-29/inputs/approved-spoken-text.txt
-[P29]: ../narration-pipeline/episodes/module-3-data-and-resolution/episode-29-secondary-node-public-service-platform-task-package.md
-[S30]: ../player/episodes/episode-30/inputs/approved-spoken-text.txt
-[P30]: ../narration-pipeline/episodes/module-3-data-and-resolution/episode-30-business-management-prefix-registration-task-package.md
-[S31]: ../player/episodes/episode-31/inputs/approved-spoken-text.txt
-[P31]: ../narration-pipeline/episodes/module-3-data-and-resolution/episode-31-recursive-resolution-query-flow-task-package.md
-[S32]: ../player/episodes/episode-32/inputs/approved-spoken-text.txt
-[P32]: ../narration-pipeline/episodes/module-3-data-and-resolution/episode-32-identifier-application-end-to-end-business-loop-task-package.md
-[S33]: ../.tmp/work/narration-pipeline/episode-33/stage1-continuous-draft.md
-[P33]: ../narration-pipeline/episodes/module-4-identifier-carrier/episode-33-one-dimensional-vs-qr-code-selection-task-package.md
-[S34]: ../.tmp/work/narration-pipeline/episode-34/stage1-continuous-draft.md
-[P34]: ../narration-pipeline/episodes/module-4-identifier-carrier/episode-34-rfid-contactless-batch-reading-task-package.md
-[S35]: ../player/episodes/episode-35/inputs/approved-spoken-text.txt
-[P35]: ../narration-pipeline/episodes/module-4-identifier-carrier/episode-35-identifier-carrier-selection-material-process-environment-cost-task-package.md
-[S36]: ../player/episodes/episode-36/inputs/approved-spoken-text.txt
-[P36]: ../narration-pipeline/episodes/module-4-identifier-carrier/episode-36-identification-carrier-design-task-package.md
-[S37]: ../.tmp/work/narration-pipeline/episode-37/stage1-continuous-draft.md
-[P37]: ../narration-pipeline/episodes/module-4-identifier-carrier/episode-37-active-identifier-uicc-task-package.md
-[S38]: ../.tmp/work/narration-pipeline/episode-38/stage1-continuous-draft.md
-[P38]: ../narration-pipeline/episodes/module-4-identifier-carrier/episode-38-communication-modules-industrial-terminals-task-package.md
-[S39]: ../.tmp/work/narration-pipeline/episode-39/stage1-continuous-draft.md
-[P39]: ../narration-pipeline/episodes/module-4-identifier-carrier/episode-39-active-identifier-registration-reporting-task-package.md
-[S40]: ../.tmp/work/narration-pipeline/episode-40/stage1-continuous-draft.md
-[P40]: ../narration-pipeline/episodes/module-4-identifier-carrier/episode-40-active-identifier-service-architecture-task-package.md
-[S41]: ../.tmp/work/narration-pipeline/episode-41/stage1-continuous-draft.md
-[P41]: ../narration-pipeline/episodes/module-4-identifier-carrier/episode-41-sm1-sm2-active-identifier-security-roles-task-package.md
-[S42]: ../.tmp/work/narration-pipeline/episode-42/stage1-continuous-draft.md
-[P42]: ../narration-pipeline/episodes/module-4-identifier-carrier/episode-42-active-identifier-industry-scenarios-task-package.md
-[S43]: ../.tmp/work/narration-pipeline/episode-43/stage1-continuous-draft.md
-[P43]: ../narration-pipeline/episodes/module-5-node-construction-operation/episode-43-secondary-node-leadership-deployment-models-task-package.md
-[S44]: ../.tmp/work/narration-pipeline/episode-44/stage1-continuous-draft.md
-[P44]: ../narration-pipeline/episodes/module-5-node-construction-operation/episode-44-secondary-node-technical-baseline-task-package.md
-[S45]: ../.tmp/work/narration-pipeline/episode-45/stage1-continuous-draft.md
-[P45]: ../narration-pipeline/episodes/module-5-node-construction-operation/episode-45-secondary-node-operations-service-personnel-reporting-task-package.md
-[S46]: ../.tmp/work/narration-pipeline/episode-46/stage1-continuous-draft.md
-[P46]: ../narration-pipeline/episodes/module-5-node-construction-operation/episode-46-secondary-node-security-six-layers-task-package.md
-[S47]: ../.tmp/work/narration-pipeline/episode-47/stage1-continuous-draft.md
-[P47]: ../narration-pipeline/episodes/module-5-node-construction-operation/episode-47-enterprise-node-five-core-functions-task-package.md
-[S48]: ../.tmp/work/narration-pipeline/episode-48/stage1-continuous-draft.md
-[P48]: ../narration-pipeline/episodes/module-5-node-construction-operation/episode-48-enterprise-node-data-sync-governance-task-package.md
-[S49]: ../.tmp/work/narration-pipeline/episode-49/stage1-continuous-draft.md
-[P49]: ../narration-pipeline/episodes/module-5-node-construction-operation/episode-49-idhub-enterprise-node-product-architecture-task-package.md
-[S50]: ../.tmp/work/narration-pipeline/episode-50/stage1-continuous-draft.md
-[P50]: ../narration-pipeline/episodes/module-5-node-construction-operation/episode-50-enterprise-node-build-mode-selection-task-package.md
-[S51]: ../.tmp/work/narration-pipeline/episode-51/stage1-continuous-draft.md
-[P51]: ../narration-pipeline/episodes/module-5-node-construction-operation/episode-51-enterprise-prefix-application-preparation-validation-task-package.md
-[S06]: ../player/episodes/episode-06/inputs/approved-spoken-text.txt
-[S10]: ../player/episodes/episode-10/inputs/approved-spoken-text.txt
-[S22]: ../player/episodes/episode-22/inputs/approved-spoken-text.txt
-[S24]: ../player/episodes/episode-24/inputs/approved-spoken-text.txt
+[S25]: ../../../../player/episodes/episode-25/inputs/approved-spoken-text.txt
+[P25]: ../../../../narration-pipeline/episodes/module-3-data-and-resolution/episode-25-identifier-data-model-task-package.md
+[S26]: ../../../../player/episodes/episode-26/inputs/approved-spoken-text.txt
+[P26]: ../../../../narration-pipeline/episodes/module-3-data-and-resolution/episode-26-secondary-node-openapi-request-structure-task-package.md
+[S27]: ../../../../player/episodes/episode-27/inputs/approved-spoken-text.txt
+[P27]: ../../../../narration-pipeline/episodes/module-3-data-and-resolution/episode-27-apifox-template-interface-debug-task-package.md
+[S28]: ../../../../player/episodes/episode-28/inputs/approved-spoken-text.txt
+[P28]: ../../../../narration-pipeline/episodes/module-3-data-and-resolution/episode-28-top-level-and-enterprise-node-roles-task-package.md
+[S29]: ../../../../player/episodes/episode-29/inputs/approved-spoken-text.txt
+[P29]: ../../../../narration-pipeline/episodes/module-3-data-and-resolution/episode-29-secondary-node-public-service-platform-task-package.md
+[S30]: ../../../../player/episodes/episode-30/inputs/approved-spoken-text.txt
+[P30]: ../../../../narration-pipeline/episodes/module-3-data-and-resolution/episode-30-business-management-prefix-registration-task-package.md
+[S31]: ../../../../player/episodes/episode-31/inputs/approved-spoken-text.txt
+[P31]: ../../../../narration-pipeline/episodes/module-3-data-and-resolution/episode-31-recursive-resolution-query-flow-task-package.md
+[S32]: ../../../../player/episodes/episode-32/inputs/approved-spoken-text.txt
+[P32]: ../../../../narration-pipeline/episodes/module-3-data-and-resolution/episode-32-identifier-application-end-to-end-business-loop-task-package.md
+[S33]: ../../../../.tmp/work/narration-pipeline/episode-33/stage1-continuous-draft.md
+[P33]: ../../../../narration-pipeline/episodes/module-4-identifier-carrier/episode-33-one-dimensional-vs-qr-code-selection-task-package.md
+[S34]: ../../../../.tmp/work/narration-pipeline/episode-34/stage1-continuous-draft.md
+[P34]: ../../../../narration-pipeline/episodes/module-4-identifier-carrier/episode-34-rfid-contactless-batch-reading-task-package.md
+[S35]: ../../../../player/episodes/episode-35/inputs/approved-spoken-text.txt
+[P35]: ../../../../narration-pipeline/episodes/module-4-identifier-carrier/episode-35-identifier-carrier-selection-material-process-environment-cost-task-package.md
+[S36]: ../../../../player/episodes/episode-36/inputs/approved-spoken-text.txt
+[P36]: ../../../../narration-pipeline/episodes/module-4-identifier-carrier/episode-36-identification-carrier-design-task-package.md
+[S37]: ../../../../.tmp/work/narration-pipeline/episode-37/stage1-continuous-draft.md
+[P37]: ../../../../narration-pipeline/episodes/module-4-identifier-carrier/episode-37-active-identifier-uicc-task-package.md
+[S38]: ../../../../.tmp/work/narration-pipeline/episode-38/stage1-continuous-draft.md
+[P38]: ../../../../narration-pipeline/episodes/module-4-identifier-carrier/episode-38-communication-modules-industrial-terminals-task-package.md
+[S39]: ../../../../.tmp/work/narration-pipeline/episode-39/stage1-continuous-draft.md
+[P39]: ../../../../narration-pipeline/episodes/module-4-identifier-carrier/episode-39-active-identifier-registration-reporting-task-package.md
+[S40]: ../../../../.tmp/work/narration-pipeline/episode-40/stage1-continuous-draft.md
+[P40]: ../../../../narration-pipeline/episodes/module-4-identifier-carrier/episode-40-active-identifier-service-architecture-task-package.md
+[S41]: ../../../../.tmp/work/narration-pipeline/episode-41/stage1-continuous-draft.md
+[P41]: ../../../../narration-pipeline/episodes/module-4-identifier-carrier/episode-41-sm1-sm2-active-identifier-security-roles-task-package.md
+[S42]: ../../../../.tmp/work/narration-pipeline/episode-42/stage1-continuous-draft.md
+[P42]: ../../../../narration-pipeline/episodes/module-4-identifier-carrier/episode-42-active-identifier-industry-scenarios-task-package.md
+[S43]: ../../../../.tmp/work/narration-pipeline/episode-43/stage1-continuous-draft.md
+[P43]: ../../../../narration-pipeline/episodes/module-5-node-construction-operation/episode-43-secondary-node-leadership-deployment-models-task-package.md
+[S44]: ../../../../.tmp/work/narration-pipeline/episode-44/stage1-continuous-draft.md
+[P44]: ../../../../narration-pipeline/episodes/module-5-node-construction-operation/episode-44-secondary-node-technical-baseline-task-package.md
+[S45]: ../../../../.tmp/work/narration-pipeline/episode-45/stage1-continuous-draft.md
+[P45]: ../../../../narration-pipeline/episodes/module-5-node-construction-operation/episode-45-secondary-node-operations-service-personnel-reporting-task-package.md
+[S46]: ../../../../.tmp/work/narration-pipeline/episode-46/stage1-continuous-draft.md
+[P46]: ../../../../narration-pipeline/episodes/module-5-node-construction-operation/episode-46-secondary-node-security-six-layers-task-package.md
+[S47]: ../../../../.tmp/work/narration-pipeline/episode-47/stage1-continuous-draft.md
+[P47]: ../../../../narration-pipeline/episodes/module-5-node-construction-operation/episode-47-enterprise-node-five-core-functions-task-package.md
+[S48]: ../../../../.tmp/work/narration-pipeline/episode-48/stage1-continuous-draft.md
+[P48]: ../../../../narration-pipeline/episodes/module-5-node-construction-operation/episode-48-enterprise-node-data-sync-governance-task-package.md
+[S49]: ../../../../.tmp/work/narration-pipeline/episode-49/stage1-continuous-draft.md
+[P49]: ../../../../narration-pipeline/episodes/module-5-node-construction-operation/episode-49-idhub-enterprise-node-product-architecture-task-package.md
+[S50]: ../../../../.tmp/work/narration-pipeline/episode-50/stage1-continuous-draft.md
+[P50]: ../../../../narration-pipeline/episodes/module-5-node-construction-operation/episode-50-enterprise-node-build-mode-selection-task-package.md
+[S51]: ../../../../.tmp/work/narration-pipeline/episode-51/stage1-continuous-draft.md
+[P51]: ../../../../narration-pipeline/episodes/module-5-node-construction-operation/episode-51-enterprise-prefix-application-preparation-validation-task-package.md
+[S06]: ../../../../player/episodes/episode-06/inputs/approved-spoken-text.txt
+[S10]: ../../../../player/episodes/episode-10/inputs/approved-spoken-text.txt
+[S22]: ../../../../player/episodes/episode-22/inputs/approved-spoken-text.txt
+[S24]: ../../../../player/episodes/episode-24/inputs/approved-spoken-text.txt

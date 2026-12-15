@@ -25,7 +25,7 @@
 
 最终报告必须与所发布版本对应并保存在 inputs；中间或失败报告写入 `.tmp/validation/<episode-id>/`。报告不属于章节创作事实源，也不是 Phase 1 runner 的运行依赖。四份正式内容齐备后才能交给下游 Phase 1。compile trace 不发布；不额外发布 `narration-units.json`、`narration-bindings.json`。下游可选 handoff 不是上游发布门禁。封面口播规范见 [cover-narration/v1](../.agents/skills/rewrite-course-narration/references/cover-narration-v1-author-contract.md)。
 
-可用 `scripts/publish_handoff.py` 复制已经批准且验证通过的文件。以下示例从仓库根目录执行，先将 `episode-XX` 替换为目标期次：
+可用 `narration-pipeline/scripts/publish_handoff.py` 复制已经批准且验证通过的文件。从仓库根目录运行时默认写入 `player/`，从 `narration-pipeline/` 运行时默认写入 `../player/`。其他工作目录沿用 `../player/`，建议显式传入 `--player-root`。相对参数按命令执行目录解析。以下示例从仓库根目录执行，先将 `episode-XX` 替换为目标期次：
 
 ```sh
 python narration-pipeline/scripts/publish_handoff.py --episode episode-XX --source-dir .tmp/work/narration-pipeline/episode-XX --player-root player --dry-run
@@ -38,6 +38,7 @@ python narration-pipeline/scripts/publish_handoff.py --episode episode-XX --sour
 内容修改调用对应作者契约中的黑盒验证入口。Skill 或工具修改运行对应测试；以下命令从仓库根目录执行（系统只提供 `python3` 时替换命令名）：
 
 ```sh
+python3 -B -m unittest discover -s narration-pipeline/tests
 python -m unittest discover -s .agents/skills/rewrite-course-narration/tests -p "test_*.py" -v
 python -m unittest discover -s .agents/skills/design-course-visual-rough/tests -p "test_*.py" -v
 python -m unittest discover -s .agents/skills/polish-stage1-narration/tests -p "test_*.py" -v

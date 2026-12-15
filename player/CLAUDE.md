@@ -30,7 +30,7 @@ episodes/<episode-id>/
   media/audio/<chapter>/<step>.mp3
   .handoffs/<Axxx>.json           # 播放器生成的临时交接包
 
-episodes/_shared/covers/          # 51 集标准封面库
+episodes/_shared/covers/          # 共享封面库，按实际文件取用，清单不保证每集都有独立文件
 占位图/                           # 本地占位图素材库，仅用于复制取用
 src/                              # 共享播放器与 Studio
 tools/                            # 播放器工具
@@ -63,13 +63,13 @@ dist/manifests/assets.json        # 构建产物完整性与归属清单
 ```sh
 pnpm dev
 pnpm courseplay:phase1 -- --help
-pnpm courseplay:handoff -- --help
+pnpm courseplay:handoff -- --episode episode-XX --a-page A001 --check
 pnpm themes:list
 pnpm audio:providers
 pnpm cover:narration -- --episode episode-XX [--check]
 ```
 
-Phase 1 命令与候选内容示例见 [runner 使用说明](docs/courseplay-phase1-runner.md)。封面口播用 `pnpm cover:narration -- --episode episode-XX` 接入已发布的 `inputs/approved-cover-narration.txt`，`--check` 只校验三处状态；没有该文件时命令 no-op 并提示 legacy 静默封面。单期音频提取使用 `pnpm audio:extract -- --episode episode-XX`（替换期次），会覆盖该期 `audio-segments.json`；当前不省略 `--episode`，避免扫描共享目录或其他实例。取得音频合成批准后才使用 `pnpm audio:synthesize -- --episode episode-XX --provider edge`，该命令会调用提供方并生成音频。
+Phase 1 命令与候选内容示例见 [runner 使用说明](docs/courseplay-phase1-runner.md)。封面口播用 `pnpm cover:narration -- --episode episode-XX` 接入已发布的 `inputs/approved-cover-narration.txt`，`--check` 只校验三处状态；没有该文件时命令 no-op 并提示 legacy 静默封面。单期音频提取使用 `pnpm audio:extract -- --episode episode-XX`（替换期次），会覆盖该期 `audio-segments.json`；必须指定一个两位编号的课程实例，参数缺失或格式错误时会在写入前退出。取得音频合成批准后才使用 `pnpm audio:synthesize -- --episode episode-XX --provider edge`，该命令会调用提供方并生成音频。
 
 不得为单期创建独立 `package.json`、锁文件、`node_modules`、Vite 配置或开发服务器。
 

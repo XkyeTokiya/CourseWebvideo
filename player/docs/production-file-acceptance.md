@@ -8,6 +8,7 @@
 |---|---|
 | 看可选主题、简介、适用场景、气质和预览色 | `pnpm themes:list`；结构化数据用 `pnpm --silent themes:list -- --json`。命令实时读取现有主题，排除 `selectable: false`、缺文件或元数据无法读取的目录；它不完整验证元数据字段，详细 token 与主题制作见 [主题契约](../.agents/skills/web-video-presentation/references/THEMES.md) |
 | 看当前期主题、状态与进度 | `episodes/<id>/project.json`；主题的实际颜色和字体在 `.agents/skills/web-video-presentation/themes/<theme>/tokens.css` |
+| 排查 Studio 的实例状态或播放入口 | [实例契约](episode-contract.md)说明动态目录的读取路径和旧静态快照命令 |
 | 查 Courseplay 正式内容 | `episodes/<id>/inputs/` 内的正文批准口播、封面口播、A-page、visual rough 及验证报告；缺失或不一致时报告，不能从历史材料猜补 |
 | 写或恢复 Phase 1 | [runner 使用说明](courseplay-phase1-runner.md)、[outline 格式](../.agents/skills/web-video-presentation/references/OUTLINE-FORMAT.md)；下面有候选格式速查 |
 | 实现和检查当前章 | 当前 A 的正式输入与 outline 章节块，或按需生成的 handoff；[章节创作与自检](../.agents/skills/web-video-presentation/references/CHAPTER-CRAFT.md)、[Courseplay 绑定规则](../.agents/skills/web-video-presentation/references/COURSEPLAY-BOUND-MODE.md)、[状态与关系机制](../.agents/skills/web-video-presentation/references/COURSEPLAY-STATE-MECHANISMS.md) |
@@ -40,12 +41,12 @@
 | `src/chapters/<NN>-<id>/<Chapter>.tsx` 与样式 | 每章完整实现 outline 的构图、step/state、关系、受保护内容与素材；颜色和字体使用主题 token，章节样式隔离；无未经确认的场景例外。 | 按章节创作自检在浏览器检查实际渲染、关键状态和终态；`exact` 须在实际画面完整可见。检查截断、遮挡与关键关系；构建成功不等于视觉验收。 |
 | 每章 `narrations.ts` | Phase 2 必有静态字符串数组；Courseplay 正文章节逐项复制当前 `script.md` Beat，数组长度等于组件可到达 step 数。空字符串表示静默 step。`00-cover` 例外：默认 `[""]`，有已发布封面口播时由 `cover:narration` 逐字写入为长度 1 的数组。 | 直接逐项比对 script Beat、outline step、组件可达状态；封面用 `pnpm cover:narration -- --episode <id> --check` 核对；音频阶段再核对提取结果。handoff 不代替这个检查。 |
 | `src/chapters/<NN>-<id>/assets/*` | 需要媒体时提供相应素材或明确标记 placeholder；素材 ID、角色和来源符合 rough/outline，要求教材原图时不得用重绘或 AI 图冒充。 | 实际预览并核对清单和来源；告知用户未就位素材。占位图复制入章节 assets，不能跨目录链接本地素材库。 |
-| `audio-segments.json` | 仅在音频提取适用时由工具生成；每条非静默 narration 的章、1 起始 step、原文和音频相对路径必须正确。已接入封面口播的实例会多出 `chapter: "cover"`、`step: 1` 的封面分段；旧实例封面静默、不产生该分段。 | `pnpm audio:extract -- --episode <id>` 会**覆盖**该文件；提取后核对文本和数量，并特别核对 `chapter` 与 `CHAPTERS[].id` 一致（标准实例封面注册 id 为 `cover`）。任务阶段明确排除音频提取时，直接对照文本，不运行该命令。 |
+| `audio-segments.json` | 仅在音频提取适用时由工具生成；每条非静默 narration 的章、1 起始 step、原文和音频相对路径必须正确。正式口径以 `src/entry.tsx` 注册的 `CHAPTERS[].id` 及其绑定的 `narrations` 为准；已接入封面口播的实例会多出 `chapter: "cover"`、`step: 1` 的封面分段；旧实例封面静默、不产生该分段。 | `pnpm audio:extract -- --episode <id>` 会**覆盖**该文件；提取后核对文本和数量，并特别核对 `chapter` 与 `CHAPTERS[].id` 一致（标准实例封面注册 id 为 `cover`）。若未找到注册，仅可在 `in-progress` 草稿中按旧目录回退，命令会发出警告；该结果不得用于正式合成或交付，须先完成 `CHAPTERS` 注册并重新提取。任务阶段明确排除音频提取时，直接对照文本，不运行该命令。 |
 | `media/audio/<chapter>/<step>.mp3` | 仅在用户通过 Checkpoint Audio、确认分段及同意合成后需要；每个非静默 step 的音频路径和内容与 narration 一致。 | 对照 `audio-segments.json` 与 `CHAPTERS[].id`，实际播放/抽听并检查缺段；未合成应明确报告，不能以自动模式的无音频回退冒充已有音频。 |
 | `dist/` 和 `dist/manifests/assets.json` | 需要完整构建/交付时由 `pnpm build` 生成；媒体归属、大小及 SHA-256 通过构建审计。 | `pnpm build` 已包含 episode 检查、类型检查和 build:inspect；构建检查不能证明播放、音画同步或人工验收。`dist/` 不提交 Git。 |
 | 录屏与成片 | 仅在任务包含录制或后期时需要；写入任务指定交付目录，未指定时先放本期 work 目录并说明位置。 | 按[录屏流程](../.agents/skills/web-video-presentation/references/RECORDING.md)检查起始状态、画面、音频和时序，并实际回看成品。 |
 
-`audio:extract` 以章节目录名去除开头数字和连字符后的结果作为 `chapter`，并据此生成音频路径。例如目录 `01-a001/` 生成的分段为 `chapter: "a001"`，音频路径为 `a001/1.mp3`。提取过程不读取 `entry.tsx`，因此生成的 ID 可能与播放器注册 ID 不同。
+`audio:extract` 对已注册实例读取 `src/entry.tsx` 的 `CHAPTERS` 和绑定的 `narrations`，以注册的 `CHAPTERS[].id` 生成 `chapter` 与音频路径；不能再把带数字前缀的章节目录名推导出的 ID 当作正式 ID。未找到 `CHAPTERS` 时仅为 `in-progress` 草稿按旧目录回退并发出警告，该清单只能用于迁移前诊断，不能用于正式合成或交付。合成或迁移前从仓库根运行 `node player/tools/audit-audio.mjs`，并保留迁移前快照，按[媒体核对说明](../../docs/repository-maintenance.md)区分清单差异、注册路径缺文件与口播差异。不能用提取成功代替播放路径验收。
 
 ## Phase 1 候选格式速查
 

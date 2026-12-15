@@ -1,8 +1,8 @@
 # 第 25–51 期口播草稿局部修改记录
 
-> **历史快照：** 本文中的“当前”指主题范围调整完成时的版本。用户随后要求修改内容准确性；最新工作稿、来源、摘要及完整前后差异见[准确性核查和修改记录](./episode-33-51-content-accuracy-review.md)。本文保留原样供追溯，不代表本轮后的现状。
+> **历史快照：** 本文中的“当前”指主题范围调整完成时的版本。用户随后要求修改内容准确性；最新工作稿、来源、摘要及完整前后差异见[准确性核查和修改记录](../../../episode-33-51-content-accuracy-review.md)。本文保留原样供追溯，不代表本轮后的现状。
 
-2026-11-17。此记录对应第 33、38、41、42、44、48、49、50、51 期的工作草稿局部调整；不表示用户已批准连续口播，也不是正式发布。冻结任务包、已完成上游输入及网页没有因本次处理修改。逐期状态与待决问题见[处理方案与实施台账](./episode-25-51-topic-resolution-plan.md)。
+2026-11-17。此记录对应第 33、38、41、42、44、48、49、50、51 期的工作草稿局部调整；不表示用户已批准连续口播，也不是正式发布。冻结任务包、已完成上游输入及网页没有因本次处理修改。逐期状态与待决问题见[处理方案与实施台账](../../../episode-25-51-topic-resolution-plan.md)。
 
 每期的原稿、完整差异和摘要记录保存在相应的本地 work 目录；.tmp 不随 Git 提交。下文保留逐项前后文本，便于在其他工作区恢复和复核。
 
@@ -10,7 +10,7 @@
 
 保留码制比较与现场验证，删除曲面、油污等完整选型细项的重复列举。
 
-修改前 `fe3bb15d60d4` → 当前 `b7d62d4a2f50`；[当前草稿](../.tmp/work/narration-pipeline/episode-33/stage1-continuous-draft.md) · [完整差异](../.tmp/work/narration-pipeline/episode-33/topic-scope-2026-11-17.diff)。
+修改前 `fe3bb15d60d4` → 当前 `b7d62d4a2f50`；[当前草稿](../../../../.tmp/work/narration-pipeline/episode-33/stage1-continuous-draft.md) · [完整差异](../../../../.tmp/work/narration-pipeline/episode-33/topic-scope-2026-11-17.diff)。
 
 **1. 原文：** 至于曲面、反光、油污、划伤这些更细的环境因素，也一样会影响真实使用，最终要靠现场验证来回答。
 
@@ -22,7 +22,7 @@
 
 压缩主动载体特征的重复措辞，保留定义、四项特征及模组和终端的职责。
 
-修改前 `a60a5519c19a` → 当前 `96ba5605859d`；[当前草稿](../.tmp/work/narration-pipeline/episode-38/stage1-continuous-draft.md) · [完整差异](../.tmp/work/narration-pipeline/episode-38/topic-scope-2026-11-17.diff)。
+修改前 `a60a5519c19a` → 当前 `96ba5605859d`；[当前草稿](../../../../.tmp/work/narration-pipeline/episode-38/stage1-continuous-draft.md) · [完整差异](../../../../.tmp/work/narration-pipeline/episode-38/topic-scope-2026-11-17.diff)。
 
 **1. 原文：** 主动标识载体有四个特征，正好说明它适合干什么。从特征上看，它嵌在设备内部，想盗走或者误装都不容易。它能主动联网，还能远程管理里面保存的标识以及相关信息。它留了一块安全区域，证书、算法、密钥都存在那儿，加密传输和接入认证都有地方落实。它生来就要面对震动、潮湿、摩擦、篡改这些复杂的工业环境。有这么四条，工业ID交给它，才真正有底。
 
@@ -32,7 +32,7 @@
 
 将 SM1 加密归到机密性保护，不再把防止改动归因于加密本身；完整性表述仍需决策。
 
-修改前 `964cb2845cd3` → 当前 `e6f40837ecdd`；[当前草稿](../.tmp/work/narration-pipeline/episode-41/stage1-continuous-draft.md) · [完整差异](../.tmp/work/narration-pipeline/episode-41/topic-scope-2026-11-17.diff)。
+修改前 `964cb2845cd3` → 当前 `e6f40837ecdd`；[当前草稿](../../../../.tmp/work/narration-pipeline/episode-41/stage1-continuous-draft.md) · [完整差异](../../../../.tmp/work/narration-pipeline/episode-41/topic-scope-2026-11-17.diff)。
 
 **1. 原文：** 一条内容已经定下来要发送了，要让它在传输和存储的环节里不被无关的人读走或改掉，就得把内容放进受保护的通道。这就是 SM1 管的事。
 
@@ -44,7 +44,7 @@
 
 压缩重复的机制回顾，并把载体搭配限制在列出的例子内，保留五类场景。
 
-修改前 `bc92762b1ce3` → 当前 `4ef7342bf612`；[当前草稿](../.tmp/work/narration-pipeline/episode-42/stage1-continuous-draft.md) · [完整差异](../.tmp/work/narration-pipeline/episode-42/topic-scope-2026-11-17.diff)。
+修改前 `bc92762b1ce3` → 当前 `4ef7342bf612`；[当前草稿](../../../../.tmp/work/narration-pipeline/episode-42/stage1-continuous-draft.md) · [完整差异](../../../../.tmp/work/narration-pipeline/episode-42/topic-scope-2026-11-17.diff)。
 
 **1. 原文：** 前面几集，我们已经把主动标识的本事看得比较清楚了。它能嵌入设备，能自己联网，能带着标识和安全材料完成注册、上报和查询。那回到最早的问题：这样一个能主动说话的载体，到底该用在哪儿？
 
@@ -62,7 +62,7 @@
 
 简化与第 43 期重复的模式描述，保留责任主体、两种方式及资源扩展要求。
 
-修改前 `fa97acd12e30` → 当前 `db71a2d59b79`；[当前草稿](../.tmp/work/narration-pipeline/episode-44/stage1-continuous-draft.md) · [完整差异](../.tmp/work/narration-pipeline/episode-44/topic-scope-2026-11-17.diff)。
+修改前 `fa97acd12e30` → 当前 `db71a2d59b79`；[当前草稿](../../../../.tmp/work/narration-pipeline/episode-44/stage1-continuous-draft.md) · [完整差异](../../../../.tmp/work/narration-pipeline/episode-44/topic-scope-2026-11-17.diff)。
 
 **1. 原文：** 自建，是责任主体依托自有或租用的云资源来建设；委托部署，则由国家顶级节点运行机构来提供部署和运行支撑。
 
@@ -74,7 +74,7 @@
 
 压缩重复定义，将主数据限定在企业节点中的对象基础信息，并保留按核心元数据形成主数据的关系。
 
-修改前 `1e4ef1210fce` → 当前 `56c3d3e955a0`；[当前草稿](../.tmp/work/narration-pipeline/episode-48/stage1-continuous-draft.md) · [完整差异](../.tmp/work/narration-pipeline/episode-48/topic-scope-2026-11-17.diff)。
+修改前 `1e4ef1210fce` → 当前 `56c3d3e955a0`；[当前草稿](../../../../.tmp/work/narration-pipeline/episode-48/stage1-continuous-draft.md) · [完整差异](../../../../.tmp/work/narration-pipeline/episode-48/topic-scope-2026-11-17.diff)。
 
 **1. 原文：** 这两个词容易混，先把它们分清。元数据，可以理解成对象数据的描述框架，就是说一件对象登记时要记录哪些维度，由它来规定；主数据，是依据这个框架填出来的对象属性。举个例子，元数据规定"这件东西登记时要写名称、类型、批次"，那么照着这些维度填出来的具体内容，就是主数据。所以它俩不是一层东西：元数据是框子，主数据是框子里填的料。
 
@@ -88,7 +88,7 @@
 
 删除版本功能的重复对照，保留各版本的既有职责及产品分层。
 
-修改前 `86343d6315e8` → 当前 `51100412a6fe`；[当前草稿](../.tmp/work/narration-pipeline/episode-49/stage1-continuous-draft.md) · [完整差异](../.tmp/work/narration-pipeline/episode-49/topic-scope-2026-11-17.diff)。
+修改前 `86343d6315e8` → 当前 `51100412a6fe`；[当前草稿](../../../../.tmp/work/narration-pipeline/episode-49/stage1-continuous-draft.md) · [完整差异](../../../../.tmp/work/narration-pipeline/episode-49/topic-scope-2026-11-17.diff)。
 
 **1. 原文：** 两版的对照逻辑很直接：社区版先解决注册、解析、运营统计这些核心问题，标准版再补足企业数据和连接能力，并把数据能力推向应用。
 
@@ -100,7 +100,7 @@
 
 删除已经分别讲清的两条流程的重复列举，保留共同起点与责任分叉。
 
-修改前 `39b11456d71f` → 当前 `56eb8025f9b6`；[当前草稿](../.tmp/work/narration-pipeline/episode-50/stage1-continuous-draft.md) · [完整差异](../.tmp/work/narration-pipeline/episode-50/topic-scope-2026-11-17.diff)。
+修改前 `39b11456d71f` → 当前 `56eb8025f9b6`；[当前草稿](../../../../.tmp/work/narration-pipeline/episode-50/stage1-continuous-draft.md) · [完整差异](../../../../.tmp/work/narration-pipeline/episode-50/topic-scope-2026-11-17.diff)。
 
 **1. 原文：** 所以自建的三步，对应申请前缀、快速部署企业节点、系统配置；托管的三步，对应申请前缀、企业托管、使用标识服务。
 
@@ -112,7 +112,7 @@
 
 压缩申请渠道背景的重复解释，保留所属二级节点、相关渠道及责任归属。
 
-修改前 `4d4e0c028951` → 当前 `bce1e09ec9b1`；[当前草稿](../.tmp/work/narration-pipeline/episode-51/stage1-continuous-draft.md) · [完整差异](../.tmp/work/narration-pipeline/episode-51/topic-scope-2026-11-17.diff)。
+修改前 `4d4e0c028951` → 当前 `bce1e09ec9b1`；[当前草稿](../../../../.tmp/work/narration-pipeline/episode-51/stage1-continuous-draft.md) · [完整差异](../../../../.tmp/work/narration-pipeline/episode-51/topic-scope-2026-11-17.diff)。
 
 **1. 原文：** 这里要留意的不是某个具体入口长什么样，而是渠道背后的含义。渠道决定了申请的责任归谁，也决定了企业往哪个方向走。换句话说，光知道要申请还不够，还得知道找谁申请。
 

@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
 import { access, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
+import { realpathSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
@@ -524,13 +525,13 @@ export async function runPhase1(args) {
   fail("PHASE1_INPUT_MISSING", "command", "preflight|init|commit-chapter|finalize|status|resume", args.command);
 }
 
-const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+const isMain = import.meta.main ?? (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url));
 if (isMain) {
   if (process.argv.includes("--help") || process.argv.includes("-h")) {
     console.log(`Courseplay Phase 1 runner
 
 Usage:
-  pnpm courseplay:phase1 -- <command> --episode <episode-id> [options]
+  pnpm courseplay:phase1 -- <command> --episode <episode-id> [--root <player-dir>] [options]
 
 Normal path:
   init

@@ -1,5 +1,7 @@
 # ep06 / ep35 精品参考实例工作计划
 
+> 历史设计记录。这里保留当时的选章与实施建议。当前效果和使用方法见[设计参考实例](../episodes/episode-design-reference/README.md)，后续修改按 [Player 契约](../CLAUDE.md)验收。
+
 更新：2026-10-28
 
 ## 用户选定的五章

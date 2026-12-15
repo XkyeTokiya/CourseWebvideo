@@ -49,7 +49,9 @@ def main() -> int:
     parser = argparse.ArgumentParser(description="Publish approved Courseplay handoff files into player inputs.")
     parser.add_argument("--episode", required=True)
     parser.add_argument("--source-dir", type=Path, required=True)
-    parser.add_argument("--player-root", type=Path, default=Path("..") / "player")
+    # Keep the legacy ../player default outside the checkout root.
+    default_player = Path("player") if Path.cwd() == Path(__file__).resolve().parents[2] else Path("../player")
+    parser.add_argument("--player-root", type=Path, default=default_player)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
     paths = publish(args.source_dir, args.player_root, args.episode, args.dry_run)

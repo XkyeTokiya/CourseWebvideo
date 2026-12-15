@@ -1,9 +1,20 @@
 # CourseWebvideo 生产阶段提示词
 
-> 占位符：`{{episodeId}}`、`{{episodeBranch}}`、`{{protectedBranch}}`、`{{repoRoot}}`、`{{taskPackage}}`、`{{tmpDir}}`。
-> `{{episodeBranch}}` 是按下述规则现场确认的制作分支，不是必须新建的单集分支；`{{repoRoot}}` 是实际执行所在 worktree 的 Git 根目录。批量版见 [待制作 EP 提示词索引](production-prompts/README.md)。
+从[分集索引](production-prompts/README.md)选择本集，先核对恢复点和本集约束。每次只使用获授权的阶段。执行前查[根规则](../CLAUDE.md)、[上游批准与发布要求](../narration-pipeline/CLAUDE.md)或 [Player 执行契约](../player/CLAUDE.md)。已有批准只适用于对应版本和范围。
+
+## 参数绑定
+
+| 占位符 | 取值 |
+| --- | --- |
+| `{{episodeId}}` | 分集页标题中的编号，如 `episode-18` |
+| `{{repoRoot}}` | 当前工作树的 Git 根目录，切换后重新确认 |
+| `{{episodeBranch}}`、`{{protectedBranch}}` | 现场确认的制作分支和受保护分支，原模板以 `main` 为受保护分支 |
+| `{{taskPackage}}` | 分集页链接的冻结任务包绝对路径 |
+| `{{tmpDir}}` | `{{repoRoot}}/.tmp/work/narration-pipeline/{{episodeId}}` |
 
 ## 通用约定
+
+- 发布到本机 inputs、Git 提交、推送和创建 PR 各自按用户授权执行。
 
 - 建议由用户将阶段 12 与 17 分别放在独立会话中执行，以正式产物和批准依据衔接。长任务在章节完成边界可使用宿主的上下文压缩；章节切片或 handoff 本身不会清除已有历史，也不能保证缓存命中。代理不擅自创建新聊天或中断已授权制作。
 
@@ -19,13 +30,14 @@
 
 ---
 
+<a id="stage-01"></a>
+
 ## 01 · 确认状态并复用制作分支
 
 ```text
 [{{episodeId}}-01] 确认状态并复用制作分支
 
-【分支与工作树前置检查】
-先读取实际 Git 根目录作为 {{repoRoot}}，检查当前分支、git status 和 worktree。当前非受保护分支若对应 {{episodeId}}，或名称中的 EP 闭区间包含本集（如 ep18-30、episode-18-30、codex/ep18-30，允许补零和连字符、下划线分隔），直接确认为 {{episodeBranch}}，留在当前分支和 worktree 制作，不新建分支或 worktree。按数字比较并包含两端，不用字符串包含判断；多个冲突范围、倒置范围或无法明确解析时停止请求用户确认。当前分支不适用时，先安全复用现有分支或已有 worktree，多个候选无法唯一确定时停止请求用户选择。复用其他已有 worktree 后，重新读取 Git 根目录，所有后续路径以该目录为准。凡需创建本地分支（包括从远程跟踪分支创建）或 worktree，必须停止，报告原因、拟用名称、起点和路径并请求用户明确确认，确认前不创建、不继续制作。不得覆盖用户改动或在 {{protectedBranch}} 制作；detached HEAD 不算已确认分支。后续写入、提交、push 和 PR 均使用本次确认的制作分支。
+先按 docs/production-stage-prompts.md 的通用约定检查分支和工作树，并核对分集页的恢复要求。
 
 【目标】
 确认当前 episode 的真实工作状态，并为后续制作确认可复用的制作分支 {{episodeBranch}}。不额外审核任务包内容。
@@ -48,13 +60,14 @@
 只需简要报告：分支状态、工作树状态、产物恢复点、下一阶段。
 ```
 
+<a id="stage-02"></a>
+
 ## 02 · 生成连续稿
 
 ```text
 [{{episodeId}}-02] 生成连续稿
 
-【分支与工作树前置检查】
-先读取实际 Git 根目录作为 {{repoRoot}}，检查当前分支、git status 和 worktree。当前非受保护分支若对应 {{episodeId}}，或名称中的 EP 闭区间包含本集（如 ep18-30、episode-18-30、codex/ep18-30，允许补零和连字符、下划线分隔），直接确认为 {{episodeBranch}}，留在当前分支和 worktree 制作，不新建分支或 worktree。按数字比较并包含两端，不用字符串包含判断；多个冲突范围、倒置范围或无法明确解析时停止请求用户确认。当前分支不适用时，先安全复用现有分支或已有 worktree，多个候选无法唯一确定时停止请求用户选择。复用其他已有 worktree 后，重新读取 Git 根目录，所有后续路径以该目录为准。凡需创建本地分支（包括从远程跟踪分支创建）或 worktree，必须停止，报告原因、拟用名称、起点和路径并请求用户明确确认，确认前不创建、不继续制作。不得覆盖用户改动或在 {{protectedBranch}} 制作；detached HEAD 不算已确认分支。后续写入、提交、push 和 PR 均使用本次确认的制作分支。
+先按 docs/production-stage-prompts.md 的通用约定检查分支和工作树，并核对分集页的恢复要求。
 
 【目标】
 根据当前冻结任务包生成可进入朗读式润色的自然连续口播稿。
@@ -79,13 +92,14 @@
 报告两个产物路径及仍需决策的上游冲突，然后停止，不提前润色或编译 A-page。
 ```
 
+<a id="stage-04"></a>
+
 ## 04 · 连续稿朗读式润色
 
 ```text
 [{{episodeId}}-04] 连续稿朗读式润色
 
-【分支与工作树前置检查】
-先读取实际 Git 根目录作为 {{repoRoot}}，检查当前分支、git status 和 worktree。当前非受保护分支若对应 {{episodeId}}，或名称中的 EP 闭区间包含本集（如 ep18-30、episode-18-30、codex/ep18-30，允许补零和连字符、下划线分隔），直接确认为 {{episodeBranch}}，留在当前分支和 worktree 制作，不新建分支或 worktree。按数字比较并包含两端，不用字符串包含判断；多个冲突范围、倒置范围或无法明确解析时停止请求用户确认。当前分支不适用时，先安全复用现有分支或已有 worktree，多个候选无法唯一确定时停止请求用户选择。复用其他已有 worktree 后，重新读取 Git 根目录，所有后续路径以该目录为准。凡需创建本地分支（包括从远程跟踪分支创建）或 worktree，必须停止，报告原因、拟用名称、起点和路径并请求用户明确确认，确认前不创建、不继续制作。不得覆盖用户改动或在 {{protectedBranch}} 制作；detached HEAD 不算已确认分支。后续写入、提交、push 和 PR 均使用本次确认的制作分支。
+先按 docs/production-stage-prompts.md 的通用约定检查分支和工作树，并核对分集页的恢复要求。
 
 【目标】
 对既有连续稿进行最小局部的朗读式润色，使其更容易被教师自然、准确地念出来。
@@ -98,8 +112,8 @@
 - {{tmpDir}}/stage1-continuous-draft.md
 
 【需要完成】
-1. 完整通读后，给出“红线清理”和“常规朗读润色”两份清单，等待用户确认。
-2. 用户确认后，由当前任务的同一 Agent 按确认范围修改原稿。
+1. 完整通读后，给出“红线清理”和“常规朗读润色”两份清单。沿用当前版本仍适用的授权，未覆盖的修改项集中请用户确认。
+2. 由当前任务的同一 Agent 在已确认的范围内修改原稿，润色授权不代表成稿获批。
 3. 对修改后全文回读，检查句法、搭配、指代、专业关系、停顿、信息密度、衔接、重复和收束。
 
 【完成标准】
@@ -112,16 +126,17 @@
 简要列出已应用的修改和需转交重写阶段的问题。
 ```
 
+<a id="stage-05"></a>
+
 ## 05 · 连续稿红线审查与放行
 
 ```text
 [{{episodeId}}-05] 连续稿红线审查与放行
 
-【分支与工作树前置检查】
-先读取实际 Git 根目录作为 {{repoRoot}}，检查当前分支、git status 和 worktree。当前非受保护分支若对应 {{episodeId}}，或名称中的 EP 闭区间包含本集（如 ep18-30、episode-18-30、codex/ep18-30，允许补零和连字符、下划线分隔），直接确认为 {{episodeBranch}}，留在当前分支和 worktree 制作，不新建分支或 worktree。按数字比较并包含两端，不用字符串包含判断；多个冲突范围、倒置范围或无法明确解析时停止请求用户确认。当前分支不适用时，先安全复用现有分支或已有 worktree，多个候选无法唯一确定时停止请求用户选择。复用其他已有 worktree 后，重新读取 Git 根目录，所有后续路径以该目录为准。凡需创建本地分支（包括从远程跟踪分支创建）或 worktree，必须停止，报告原因、拟用名称、起点和路径并请求用户明确确认，确认前不创建、不继续制作。不得覆盖用户改动或在 {{protectedBranch}} 制作；detached HEAD 不算已确认分支。后续写入、提交、push 和 PR 均使用本次确认的制作分支。
+先按 docs/production-stage-prompts.md 的通用约定检查分支和工作树，并核对分集页的恢复要求。
 
 【目标】
-判断润色后的连续稿是否仍存在学习者口播红线；无红线问题时冻结放行稿。
+审查正文红线、内容义务和事实边界，按封面口播契约准备并验证封面稿。
 
 【执行依据】
 开始前完整阅读 {{repoRoot}}/.agents/skills/polish-stage1-narration/SKILL.md，使用其红线定义、二次扫描和独立口播测试。
@@ -133,23 +148,24 @@
 【需要完成】
 1. 完整审查连续稿，判断是否包含红线表达、红线的同义改写或无法独立成立的内部话语。
 2. 同时检查口播是否超出 Brief 的事实、术语和范围。
-3. 审查通过时，将连续稿原样写入 {{tmpDir}}/approved-spoken-text.txt。
+3. 按 narration-pipeline/CLAUDE.md 的批准要求核对正文和封面。待批准时展示两个版本及审查结论，停止并保留草稿。
 
 【完成标准】
 - 有红线或事实冲突：明确判定不通过，列出位置与原因，返回阶段 04；本阶段不直接改稿。
-- 无红线且无未解决冲突：approved-spoken-text.txt 已存在，并与通过审查的连续稿内容完全一致。
+- 审查通过、冲突已解决且用户明确批准当前正文和封面后，才在 {{tmpDir}} 保存 approved-spoken-text.txt 和 approved-cover-narration.txt，逐一核对获批原文。用 verify_cover_narration.py 验证封面并保留最终报告。
 
 【结束输出】
-只报告“通过并已冻结”或“不通过并返回阶段 04”，附必要原因。
+报告版本摘要、批准依据和结论（已冻结、待批准或待修改），说明未解决项。
 ```
+
+<a id="stage-06"></a>
 
 ## 06 · 编译 A-page 与视觉粗设
 
 ```text
 [{{episodeId}}-06] 编译 A-page 与视觉粗设
 
-【分支与工作树前置检查】
-先读取实际 Git 根目录作为 {{repoRoot}}，检查当前分支、git status 和 worktree。当前非受保护分支若对应 {{episodeId}}，或名称中的 EP 闭区间包含本集（如 ep18-30、episode-18-30、codex/ep18-30，允许补零和连字符、下划线分隔），直接确认为 {{episodeBranch}}，留在当前分支和 worktree 制作，不新建分支或 worktree。按数字比较并包含两端，不用字符串包含判断；多个冲突范围、倒置范围或无法明确解析时停止请求用户确认。当前分支不适用时，先安全复用现有分支或已有 worktree，多个候选无法唯一确定时停止请求用户选择。复用其他已有 worktree 后，重新读取 Git 根目录，所有后续路径以该目录为准。凡需创建本地分支（包括从远程跟踪分支创建）或 worktree，必须停止，报告原因、拟用名称、起点和路径并请求用户明确确认，确认前不创建、不继续制作。不得覆盖用户改动或在 {{protectedBranch}} 制作；detached HEAD 不算已确认分支。后续写入、提交、push 和 PR 均使用本次确认的制作分支。
+先按 docs/production-stage-prompts.md 的通用约定检查分支和工作树，并核对分集页的恢复要求。
 
 【目标】
 把已放行的连续口播编译为 A-page v6，完成验证后产出与之对应的 visual rough v4 草案。
@@ -164,7 +180,7 @@ A-page 通过后，再完整阅读：
 - 该 Skill 指定的 visual rough v4 作者契约、canonical example 和当前 recipe
 
 【需要完成】
-1. 以 {{tmpDir}}/approved-spoken-text.txt 作为口播母版，结合只读任务包编译 A-page v6。
+1. 确认正文和封面口播均已获批且封面验证通过。仅以 {{tmpDir}}/approved-spoken-text.txt 作为口播母版，结合只读任务包编译 A-page v6。
 2. 生成 compile trace，并执行 A-page 公开验证入口；未通过时根据 error index 定位并修正。
 3. 以已验证的 A-page 生成 visual rough v4 draft，并执行 visual rough 公开验证入口。
 
@@ -185,13 +201,14 @@ A-page 通过后，再完整阅读：
 报告 A-page 页数、两项验证结论和五个产物路径，然后停止。
 ```
 
+<a id="stage-10"></a>
+
 ## 10 · 用户授权并发布正式 inputs
 
 ```text
 [{{episodeId}}-10] 用户授权并发布正式 inputs
 
-【分支与工作树前置检查】
-先读取实际 Git 根目录作为 {{repoRoot}}，检查当前分支、git status 和 worktree。当前非受保护分支若对应 {{episodeId}}，或名称中的 EP 闭区间包含本集（如 ep18-30、episode-18-30、codex/ep18-30，允许补零和连字符、下划线分隔），直接确认为 {{episodeBranch}}，留在当前分支和 worktree 制作，不新建分支或 worktree。按数字比较并包含两端，不用字符串包含判断；多个冲突范围、倒置范围或无法明确解析时停止请求用户确认。当前分支不适用时，先安全复用现有分支或已有 worktree，多个候选无法唯一确定时停止请求用户选择。复用其他已有 worktree 后，重新读取 Git 根目录，所有后续路径以该目录为准。凡需创建本地分支（包括从远程跟踪分支创建）或 worktree，必须停止，报告原因、拟用名称、起点和路径并请求用户明确确认，确认前不创建、不继续制作。不得覆盖用户改动或在 {{protectedBranch}} 制作；detached HEAD 不算已确认分支。后续写入、提交、push 和 PR 均使用本次确认的制作分支。
+先按 docs/production-stage-prompts.md 的通用约定检查分支和工作树，并核对分集页的恢复要求。
 
 【目标】
 在用户明确授权后，将已通过验证的口播、A-page 和 visual rough 发布为 Player 正式输入。
@@ -203,41 +220,33 @@ A-page 通过后，再完整阅读：
 - 两个 Skill 指定的发布与停止规则
 
 【授权前】
-1. 核对阶段 06 的五个产物和验证结论。
+1. 对照 narration-pipeline/CLAUDE.md 的“产物与发布”核对阶段 05 和 06 的产物、批准版本及验证结果。
 2. 向用户展示待发布文件、A-page 页数、visual rough 状态和目标 inputs 路径。
-3. 等待用户明确授权。授权前不写入 inputs。
+3. 分别核实用户对当前 visual rough 的审阅批准和发布授权。缺少任一项时停止，不写入 inputs。
 
 【授权后】
 1. 由当前任务的同一 Agent 将 visual rough 设为 approved/production，并刷新必要验证。
-2. 通过 {{repoRoot}}/narration-pipeline/scripts/publish_handoff.py 发布正式文件。
-3. 在 {{episodeBranch}} 提交并 push 本次 inputs 改动。
-
-【必须产物】
-player/episodes/{{episodeId}}/inputs/ 中：
-- approved-spoken-text.txt
-- {{episodeId}}-a-page.json
-- {{episodeId}}-a-page-validation.json
-- {{episodeId}}-visual-rough.md
-- {{episodeId}}-visual-rough-validation.json
+2. 先用 {{repoRoot}}/narration-pipeline/scripts/publish_handoff.py 的 --dry-run 核对清单，再发布正式文件。已经发布的版本直接核对，避免重复覆盖。
+3. 对照 narration-pipeline/CLAUDE.md 的发布清单逐一检查 player/episodes/{{episodeId}}/inputs/。
 
 【完成标准】
-- 用户已明确授权。
-- 五个正式文件齐备、来源一致且验证通过。
+- 用户已明确授权，四份内容和三份最终报告齐备，版本一致且验证通过。
 - visual rough 为 approved/production。
 - compile trace 仍保留在 `.tmp/work/narration-pipeline/{{episodeId}}/`，未进入 inputs。
-- 改动已 push 到 {{episodeBranch}}。
+- 如已获 Git 操作授权，按授权范围提交或推送到 {{episodeBranch}}。
 
 【结束输出】
-报告用户授权、发布文件、验证结论和分支提交。
+报告用户授权、发布文件、验证结论和实际 Git 状态。
 ```
+
+<a id="stage-12"></a>
 
 ## 12 · Player 计划、首章制作与验收修改
 
 ```text
 [{{episodeId}}-12] Player 计划、首章制作与验收修改
 
-【分支与工作树前置检查】
-先读取实际 Git 根目录作为 {{repoRoot}}，检查当前分支、git status 和 worktree。当前非受保护分支若对应 {{episodeId}}，或名称中的 EP 闭区间包含本集（如 ep18-30、episode-18-30、codex/ep18-30，允许补零和连字符、下划线分隔），直接确认为 {{episodeBranch}}，留在当前分支和 worktree 制作，不新建分支或 worktree。按数字比较并包含两端，不用字符串包含判断；多个冲突范围、倒置范围或无法明确解析时停止请求用户确认。当前分支不适用时，先安全复用现有分支或已有 worktree，多个候选无法唯一确定时停止请求用户选择。复用其他已有 worktree 后，重新读取 Git 根目录，所有后续路径以该目录为准。凡需创建本地分支（包括从远程跟踪分支创建）或 worktree，必须停止，报告原因、拟用名称、起点和路径并请求用户明确确认，确认前不创建、不继续制作。不得覆盖用户改动或在 {{protectedBranch}} 制作；detached HEAD 不算已确认分支。后续写入、提交、push 和 PR 均使用本次确认的制作分支。
+先按 docs/production-stage-prompts.md 的通用约定检查分支和工作树，并核对分集页的恢复要求。
 
 【目标】
 由同一 Agent 在当前任务中完成 Player Phase 1、Checkpoint Plan、第 1 章完整实现，并持续根据用户反馈修改至首章验收通过。
@@ -285,19 +294,20 @@ player/episodes/{{episodeId}}/inputs/ 中：
 - 第 1 章是完整可验收版本，不是骨架版。
 - 用户反馈已由当前 Agent 修改并复验。
 - 用户已明确表示首章通过。
-- 验证命令通过，改动已 push 到 {{episodeBranch}}。
+- 验证命令通过。
 
 【本阶段不做】
 不执行 audio:extract、TTS、录屏或后期。不得以文本对账或验收为理由进入这些流程；需要核对口播时直接比较批准文本、script Beat 与 narrations.ts。本阶段音频排除项优先于引用材料中 narrations.ts 修改后运行 audio:extract 的通用要求。
 ```
+
+<a id="stage-17"></a>
 
 ## 17 · 第 2～N 章制作、审查与结清
 
 ```text
 [{{episodeId}}-17] 第 2～N 章制作、审查与结清
 
-【分支与工作树前置检查】
-先读取实际 Git 根目录作为 {{repoRoot}}，检查当前分支、git status 和 worktree。当前非受保护分支若对应 {{episodeId}}，或名称中的 EP 闭区间包含本集（如 ep18-30、episode-18-30、codex/ep18-30，允许补零和连字符、下划线分隔），直接确认为 {{episodeBranch}}，留在当前分支和 worktree 制作，不新建分支或 worktree。按数字比较并包含两端，不用字符串包含判断；多个冲突范围、倒置范围或无法明确解析时停止请求用户确认。当前分支不适用时，先安全复用现有分支或已有 worktree，多个候选无法唯一确定时停止请求用户选择。复用其他已有 worktree 后，重新读取 Git 根目录，所有后续路径以该目录为准。凡需创建本地分支（包括从远程跟踪分支创建）或 worktree，必须停止，报告原因、拟用名称、起点和路径并请求用户明确确认，确认前不创建、不继续制作。不得覆盖用户改动或在 {{protectedBranch}} 制作；detached HEAD 不算已确认分支。后续写入、提交、push 和 PR 均使用本次确认的制作分支。
+先按 docs/production-stage-prompts.md 的通用约定检查分支和工作树，并核对分集页的恢复要求。
 
 【目标】
 以已验收首章为当期代码模式参考，按 Checkpoint Plan 确认的开发模式完成剩余章节并结清验收。
@@ -333,8 +343,8 @@ player/episodes/{{episodeId}}/inputs/ 中：
 - 所有正文章节均已完整实现。
 - 选定模式要求的验收和反馈修改已结清。
 - episode:check、typecheck 和 lint 均通过。
-- 改动已 push 到 {{episodeBranch}}。
-- {{episodeBranch}} 到 {{protectedBranch}} 的 PR 已创建或更新。
+- 如已获 Git 操作授权，按授权范围提交或推送到 {{episodeBranch}}。
+- 仅在获授权时创建或更新从 {{episodeBranch}} 到 {{protectedBranch}} 的 PR。
 
 【本阶段不做】
 不执行 audio:extract、TTS、录屏或后期。不得以文本对账或验收为理由进入这些流程；需要核对口播时直接比较批准文本、script Beat 与 narrations.ts。本阶段音频排除项优先于引用材料中 narrations.ts 修改后运行 audio:extract 的通用要求。

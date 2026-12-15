@@ -1,21 +1,30 @@
 # CourseWebvideo
 
-CourseWebvideo 将课程内容编译、视觉设计、网页章节、音频和录屏放在一个 Git 仓库中。目前包含 51 集任务包与播放器实例；各期制作进度不同。
+这里维护一套 51 集课程，从冻结任务包、口播与视觉设计，一直到网页播放器、音频和录屏。上游在仓库根目录工作，下游命令从 `player/` 执行。两边通过每集的 `inputs/` 交接。
+
+[生产流程图](production-pipeline.html) · [Agent 工作规则](CLAUDE.md) · [文件验收与资源](player/docs/production-file-acceptance.md) · [历史索引](docs/archive/README.md)
 
 ## 从哪里开始
 
-- **上游内容与开发**：从仓库根目录开始，阅读 [根 CLAUDE.md](CLAUDE.md) 与 [上游约束](narration-pipeline/CLAUDE.md)。
-- **下游制作与开发**：进入 `player/`，阅读 [Player 执行契约](player/CLAUDE.md)。主 Agent 再完整读取根规则；明确受委派的下游 subagent 以 Player 文件为 CLAUDE 主动阅读入口。
-- **文件验收与制作资源**：查看 [Player 文件验收与资源入口](player/docs/production-file-acceptance.md)，按阶段查各文件标准、主题、素材、音频与录屏资料。
-- **了解流程**：在浏览器打开 [生产主线说明](production-pipeline.html)；具体生产规则以当前 CLAUDE、Skill 和作者契约为准。
+| 我要做什么 | 先打开 | 接着看 |
+| --- | --- | --- |
+| 预览已有课程 | [启动 Studio](#环境与本地启动) | [实例目录](player/episodes/) |
+| 接手某一集 | [单集检查顺序](#接手一集) | [文件验收与资源](player/docs/production-file-acceptance.md) |
+| 修改工具或补测试 | [工具入口与验证](#修改工具) | [Player 验证矩阵](player/CLAUDE.md#修改与验证) · [上游测试](narration-pipeline/CLAUDE.md#修改与验证) |
+| 查课程范围与教学点 | [课程架构](narration-pipeline/docs/governance/course-video-architecture.md) | [教学点映射](narration-pipeline/docs/governance/episode-teaching-point-mapping.md) |
+| 准备口播、A-page 或视觉粗设 | [上游约束与发布清单](narration-pipeline/CLAUDE.md) | [上游技能](.agents/skills/) |
+| 做计划、章节或音频 | [Player 执行契约](player/CLAUDE.md) | [下游制作 Skill](player/.agents/skills/web-video-presentation/SKILL.md) |
+| 构建、录制与交付 | [媒体布局](player/docs/media-build-layout.md) | [OBS 录制](player/docs/obs-browser-source.md) · [正式交付](player/deliverables/) |
+| 核对仓库整理结果 | [回归与交接记录](docs/repository-plan.md#回归与交接记录) | [路径分级与资产盘点](docs/repository-maintenance.md) |
+| 新增文件、整理目录 | [文件与输出位置](CLAUDE.md#文件与输出位置) | [仓库检查](#仓库检查) |
+
+Agent 从[根规则](CLAUDE.md)确定阅读范围。上游、下游和受委派的单项任务各有入口。浏览器可直接打开本地 `production-pipeline.html` 查看交接与批准节点。
 
 ## 环境与本地启动
 
-播放器使用 Node.js、pnpm、React、TypeScript 和 Vite。当前锁定依赖要求 Node.js `^20.19.0 || >=22.12.0`；工具测试还使用 `--test-isolation=none`，完整开发环境应选支持该参数的 Node.js 版本。仓库尚未用 `engines` / `packageManager` 固定完整工具链版本，安装时以锁文件及实际命令兼容性为准，不把 `@types/node` 版本当作运行时要求。
+播放器使用 React、TypeScript、Vite 和 pnpm。锁定依赖要求 Node.js `^20.19.0 || >=22.12.0`。完整工具测试还需要 Node 支持 `--test-isolation=none`。项目未在 `engines` 或 `packageManager` 中锁死版本。上游工具和仓库检查使用 Python 3，预览只需要播放器环境。
 
-上游验证与发布工具需要 Python 3；示例使用 `python`，若系统只提供 `python3`，替换命令名。只预览播放器无需运行上游 Python 工具。
-
-从仓库根目录执行（以下命令使用通用单行形式）：
+从仓库根目录执行以下命令。已有依赖且锁文件未变时可直接在 `player/` 运行 `pnpm dev`。
 
 ```sh
 cd player
@@ -23,90 +32,77 @@ pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-默认打开 [本地 Studio](http://127.0.0.1:5174)，实际地址以终端输出为准。在 Studio 选择已进入制作的实例；`planned` 表示待制作，不能播放。首次制作某期时，先核对其 `project.json` 与正式 inputs，再按下游 Skill 进入 Phase 1，不直接跳到章节实现。
+打开 [Studio](http://127.0.0.1:5174)，以终端输出地址为准。选中第 01 集，点击“打开预览”，确认进入 `/play/episode-01`，能看到画面并切换步骤。若实例列表或入口异常，在 `player/` 运行 `pnpm episode:check`。`planned` 只展示待制作状态，不能播放。
 
-## 目录与数据流
+## 接手一集
 
-```text
-narration-pipeline/episodes/（冻结任务包）
-  -> .tmp/work/narration-pipeline/<id>/（Brief、草稿、trace）
-  -> 人工批准与验证
-  -> player/episodes/<id>/inputs/（正式内容与最终验证报告）
-  -> Phase 1 runner（init -> 按 A 提交 -> finalize）
-  -> script.md + outline.md -> Checkpoint Plan
-  -> src/ 章节制作 -> 音频 -> 录屏与交付
-```
+以 [episode-01](player/episodes/episode-01/) 为例。下表路径相对 `player/episodes/<id>/`，命令中的 `episode-XX` 请替换为实际编号。
 
-| 路径 | 用途 |
-| --- | --- |
-| `.agents/skills/` | 上游口播、润色与视觉粗设 Skill；命令从仓库根目录执行 |
-| `narration-pipeline/episodes/` | 只读任务包事实源 |
-| `player/episodes/<id>/project.json` | 实例状态与配置 |
-| `player/episodes/<id>/inputs/` | 上游正式发布入口 |
-| `player/episodes/<id>/{script,outline}.md` | Phase 1 唯一持久计划状态 |
-| `player/episodes/<id>/src/` | 章节组件、样式与 `narrations.ts` |
-| `player/episodes/<id>/.handoffs/` | 可选单章交接缓存，不提交 Git |
-| `player/episodes/_shared/covers/` | 标准封面库；`_shared` 不是实例 |
-| `player/src/`、`player/tools/` | 共享播放器、Studio 与工具链 |
-| `player/dist/` | 生产构建产物，不提交 Git |
-| `.tmp/` | 根级过程文件、验证输出与日志，分区见根 CLAUDE |
+| 顺序 | 核对文件 | 能确定什么 |
+| --- | --- | --- |
+| 1 | [project.json](player/episodes/episode-01/project.json) | 实例标识、主题与制作状态。另查本次任务范围和已有批准 |
+| 2 | [inputs/](player/episodes/episode-01/inputs/) | 已发布的内容与报告。按[发布清单](narration-pipeline/CLAUDE.md#产物与发布)核对版本和批准依据 |
+| 3 | [script.md](player/episodes/episode-01/script.md) 和 [outline.md](player/episodes/episode-01/outline.md) | Phase 1 计划进度。缺一份或中途中断时先查 [runner 恢复说明](player/docs/courseplay-phase1-runner.md) |
+| 4 | [src/entry.tsx](player/episodes/episode-01/src/entry.tsx) 和 [章节目录](player/episodes/episode-01/src/chapters/) | 实际注册的章节、画面和分步口播。核对第 1 章完整版本的验收结果 |
+| 5 | [audio-segments.json](player/episodes/episode-01/audio-segments.json) 与 `media/audio/` | 核对分段文本、音频批准及本机媒体。仅凭 Git 检出内容无法判断音频是否齐全 |
 
-以上是生产目标结构，待制作实例可能只有 `project.json`。下游不从任务包或临时文件补齐正式输入的语义。
+待制作实例可以只有 `project.json`。遇到缺失输入、计划不一致或批准范围不明确，先解决对应问题。下游不能从任务包、草稿或历史文件补写正式输入。
+
+第 01 集可用于查看既有产物。它和另外 7 集使用[旧版输入](docs/repository-plan.md#回归与交接记录)，重新生成计划前需先核对版本。
+
+接手时在 `player/` 运行 `pnpm episode:check`，核对实例结构。需要检查本机音频时，回到仓库根目录运行 `node player/tools/audit-audio.mjs`，按期号查看异常。修改后按[验证矩阵](player/CLAUDE.md#修改与验证)复查。
 
 ## 正式输入与阶段
 
-正式内容有四份：
+1. **上游创作**　从[只读任务包](narration-pipeline/episodes/)提炼 Brief。用户批准正文和封面口播后，正文编译为 [A-page v6](.agents/skills/rewrite-course-narration/references/a-page-v6-author-contract.md)。[封面口播](.agents/skills/rewrite-course-narration/references/cover-narration-v1-author-contract.md)独立成段，时长 12–20 秒，不进入正文 Nx。
+2. **正式发布**　[视觉粗设 v4](.agents/skills/design-course-visual-rough/references/visual-rough-v4-author-contract.md)通过验证并获用户批准后，核对四份内容和三份最终报告。内容包括两份批准口播、A-page 和视觉粗设。报告用于追溯验证结果。旧实例缺少封面口播时可沿用 15 秒静默封面。
+3. **计划与章节**　Phase 1 runner 成对管理计划。用户通过 Checkpoint Plan 后制作完整第 1 章，验收后再继续。需要分派单章时可生成 [handoff v4](player/docs/courseplay-handoff-v4-author-contract.md)。
+4. **音频与交付**　根据章节的 `narrations.ts` 提取分段。Checkpoint Audio 确认是否合成及分段文本，再按选择制作音频、录制和验收。
 
-1. `approved-spoken-text.txt`：用户批准的正文连续口播。
-2. `approved-cover-narration.txt`：用户批准的封面口播（12–20 秒，单一自然段），独立于 A-page v6 的正文口播，供播放器封面章节使用。
-3. `episode-XX-a-page.json`：A-page v6；A 表示一页，Nx 是该页口播片段，screen guidance 描述页面语义与指导。
-4. `episode-XX-visual-rough.md`：visual rough v4；描述视觉结构、页面配方、媒体需求与关系呈现。
+## 目录与数据流
 
-三份对应的最终通过验证报告（A-page、visual rough、封面口播）随产物发布到 inputs，作为治理证据，不作为章节创作素材或 Phase 1 运行依赖。封面口播规范见 [封面口播 v1 作者契约](.agents/skills/rewrite-course-narration/references/cover-narration-v1-author-contract.md)。没有 `approved-cover-narration.txt` 的旧实例保持 15 秒静默封面兼容。中间报告、Brief 和 compile trace 的位置及发布步骤见 [上游发布约定](narration-pipeline/CLAUDE.md)。
+| 归属 | 长期保存的位置 | 使用边界 |
+| --- | --- | --- |
+| 课程与制作规范 | [上游治理](narration-pipeline/docs/governance/) · [阶段提示词](docs/production-stage-prompts.md) · [分集提示词](docs/production-prompts/README.md) | 分集页保留任务包和本集约束，共用流程见阶段模板 |
+| 实例与共享资源 | [课程实例](player/episodes/) · [标准封面](player/episodes/_shared/covers/) · [设计参考](player/episodes/episode-design-reference/README.md) | 课程统计按 01–51 编号。`_shared` 存共享资源，设计参考可播放，单独计数 |
+| 播放器开发 | [共享源码](player/src/) · [工具](player/tools/) · [模板](player/templates/) · [制作技能](player/.agents/skills/) | Studio、运行时、主题与脚手架由播放器统一维护 |
+| 素材与交付 | [教材重绘清单](generated/textbook-redraws/REDRAW-MANIFEST.md) · [封面校对](player/deliverables/cover-pages/index.html) · [封面口播](player/deliverables/cover-narration/README.md) | 已跟踪的重绘图、交付资产与批准记录需要保留。单独核对本机音视频 |
+| 过程与历史 | [临时分区](CLAUDE.md#文件与输出位置) · [归档索引](docs/archive/README.md) | 草稿、报告、构建与历史记录各有去处。当前生产只用正式输入 |
 
-上游依次完成 Brief、连续口播、用户批准、A-page 编译与验证、visual rough 创作与批准。下游由 runner 成对管理 script 与 outline，完成 Checkpoint Plan 后制作章节；可按需生成 handoff 来传递当前章节上下文。章节实现后的 `narrations.ts` 用于音频分段与 TTS，不是 Phase 1 输入。
+## 修改工具
 
-人工放行节点为：连续口播批准、visual rough 批准、Checkpoint Plan、第 1 章完整版本验收、Checkpoint Audio。阶段规则与字段释义从以下入口读取：
+| 改动范围 | 工作目录与入口 | 验证 |
+| --- | --- | --- |
+| 播放器工具 | 在 `player/` 从 [package.json](player/package.json) 找到 [tools/](player/tools/) 中的实现，在 [tools/tests/](player/tools/tests/) 补回归用例 | `pnpm test:tools`、`pnpm lint`，再用隔离实例验证受影响命令。构建相关改动加跑 `pnpm build` |
+| 上游制作与发布 | 在仓库根目录查[上游脚本](narration-pipeline/scripts/)和[阶段工具](.agents/skills/) | 按[上游验证说明](narration-pipeline/CLAUDE.md#修改与验证)选择对应测试。发布检查使用文档中的 `--dry-run` |
+| 仓库检查与盘点 | 在仓库根目录查 [scripts/](scripts/) 和 [scripts/tests/](scripts/tests/) | `python3 -B -m unittest discover -s scripts/tests`，再运行下方仓库检查 |
 
-- [A-page v6 作者契约](.agents/skills/rewrite-course-narration/references/a-page-v6-author-contract.md)
-- [Visual rough v4 作者契约](.agents/skills/design-course-visual-rough/references/visual-rough-v4-author-contract.md)
-- [下游生产 Skill](player/.agents/skills/web-video-presentation/SKILL.md)
-- [可选 handoff v4 作者契约](player/docs/courseplay-handoff-v4-author-contract.md)
+## 仓库检查
+
+整理目录、备份媒体或换机前，先查[路径分级与资产盘点](docs/repository-maintenance.md)。音频清单与播放器注册路径需要单独核对。
+
+在仓库根目录运行。检查只读，不需要安装播放器依赖。
+
+```sh
+python3 scripts/check_repository.py
+git status --short
+```
+
+[检查脚本](scripts/check_repository.py)按编号匹配任务包和实例，检查状态、播放入口和计划是否成对，按上游发布工具的文件名统计齐备情况。分阶段发布和旧集缺项只作提示。它还核对根文档的本地链接、pnpm 脚本名及流程页发布清单。通过检查仍需核实内容、用户批准和播放效果。
 
 ## 常用命令
 
-以下均从 `player/` 执行；具体改动需要哪些检查，见 Player 执行契约。
+以下从 `player/` 执行。按[改动类型](player/CLAUDE.md#修改与验证)选择检查。
 
-| 命令 | 行为 |
+| 命令 | 用途 |
 | --- | --- |
-| `pnpm episode:check` | 校验实例与章节数据 |
-| `pnpm typecheck` | TypeScript 类型检查 |
-| `pnpm lint` | 检查共享 src 与 tools，当前不包含 episodes |
-| `pnpm test:tools` | 工具链回归测试 |
-| `pnpm build` | 实例检查、类型检查、生产构建与产物检查；输出 dist |
-| `pnpm build:inspect` | 单独检查已有构建的归属、大小与 SHA-256 |
-| `pnpm courseplay:phase1 -- --help` | runner 参数帮助 |
-| `pnpm cover:narration -- --episode episode-XX [--check]` | 用已发布封面口播更新封面章节、outline 封面行与入口回退配置；`--check` 只校验一致性 |
-| `pnpm courseplay:handoff -- --help` | 可选交接包参数帮助 |
-| `pnpm themes:list` | 动态列出可选主题、适用场景和预览色；`pnpm --silent themes:list -- --json` 输出元数据 |
-| `pnpm audio:providers` | 列出音频提供方 |
+| `pnpm episode:check` | 校验实例和章节数据 |
+| `pnpm typecheck`、`pnpm lint` | 检查共享代码。当前两者均未覆盖全部章节源码 |
+| `pnpm test:tools` | 运行工具链回归测试 |
+| `pnpm build`、`pnpm build:inspect` | 前者包含实例检查、类型检查、构建和产物检查。后者单独检查已有 `dist/` |
+| `pnpm themes:list`、`pnpm --silent themes:list -- --json` | 查看可用主题或获取结构化元数据 |
+| `pnpm courseplay:phase1 -- --help` | 查询计划参数。可选交接包见 [handoff 契约](player/docs/courseplay-handoff-v4-author-contract.md) |
+| `pnpm cover:narration -- --episode episode-XX --check` | 核对封面接入。去掉 `--check` 将更新封面口播、outline 和入口回退配置 |
+| `pnpm audio:providers`、`pnpm audio:extract -- --episode episode-XX` | 列出提供方或提取单集分段。提取会覆盖该集 `audio-segments.json`，务必指定期次 |
 
-Phase 1 示例：将 `episode-XX` 替换为目标实例，按作者契约先在该期 work 目录准备候选内容；每个 A-page 都需要提交，之后才 finalize。
-
-```sh
-pnpm courseplay:phase1 -- init --episode episode-XX
-pnpm courseplay:phase1 -- commit-chapter --episode episode-XX --a-page A001 --script ../.tmp/work/player/episode-XX/A001-script.md --outline ../.tmp/work/player/episode-XX/A001-outline.md
-pnpm courseplay:phase1 -- finalize --episode episode-XX
-```
-
-候选文件不能包含 runner marker。恢复、中断和迁移处理见 [Phase 1 runner](player/docs/courseplay-phase1-runner.md)。
-
-单期音频提取：
-
-```sh
-pnpm audio:extract -- --episode episode-XX
-```
-
-该命令从 `narrations.ts` 提取并覆盖该期 `audio-segments.json`。当前不要省略 `--episode`，以免扫描共享目录及其他实例。核对分段并取得音频合成批准后，再按下游 Skill 调用提供方。
-
-标准构建使用 `player/dist/`；媒体按期次与类型隔离，详见 [媒体构建布局](player/docs/media-build-layout.md)。检查截图和试录使用 `.tmp/validation/<id>/`；正式录屏与成片写入任务指定交付目录，未指定时暂存本期 work 目录并说明位置。
+新建或恢复计划时，按 [Phase 1 runner 最小流程](player/docs/courseplay-phase1-runner.md#最小流程)选择命令。已有计划先查状态，避免覆盖进度。

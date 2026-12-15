@@ -4,9 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Courseplay 生产主线 · 单仓数据流与人工门禁</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{
   --ground:#08090A;
@@ -17,7 +14,7 @@
   --hair-strong:rgba(255,255,255,.11);
   --t1:#F7F8F8;
   --t2:#9CA3AF;
-  --t3:#6B7280;
+  --t3:#9299A7;
   --accent:#5E6AD2;
   --accent-bright:#8B95F0;
   --accent-soft:rgba(94,106,210,.13);
@@ -257,8 +254,8 @@ tr.hard td.stg{box-shadow:inset 3px 0 0 var(--accent)}
   border-radius:999px;padding:3px 10px;font-family:"JetBrains Mono",monospace;white-space:nowrap;
 }
 .pcard.gov{background:transparent;border-style:dashed;min-height:0;padding:18px 20px}
-.pcard.gov .pfile{color:var(--t2);font-size:13px}
-.pcard.gov .ptag{color:var(--t3);border-color:var(--hair-strong);background:transparent}
+.pcard.gov .pfile{color:var(--t2);font-size:12px;word-break:normal}
+.pcard.gov .ptag{position:static;align-self:flex-start;color:var(--t3);border-color:var(--hair-strong);background:transparent}
 
 .aside-note{
   margin-top:16px;display:flex;gap:12px;align-items:flex-start;
@@ -392,11 +389,26 @@ footer{border-top:1px solid var(--hair);margin-top:var(--sect-gap);padding:44px 
 .switch input:checked + .tr{background:var(--accent)}
 .switch input:checked + .tr::after{transform:translateX(15px);background:#fff}
 @media (max-width:720px){
-  .nav-links{display:none}
+  .nav-inner{display:block;height:auto;padding:8px 16px}
+  .tweaks-btn{top:6px;bottom:auto;right:16px;padding:5px 10px}
+  .tweaks{top:42px;bottom:auto;right:16px}
+  .nav-links{margin-top:4px}
+  .nav-links a{padding:5px 8px}
+  .page{padding:0 16px}
+  .badge{flex-wrap:wrap;border-radius:12px}
+  .gnote{min-width:0;flex-basis:100%}
+  .fcard{padding:12px;gap:8px;flex-wrap:wrap}
+  .fzone{display:none}
   .hero{padding:120px 0 64px}
   .gate{margin-left:40px}
 }
+html.static{scroll-behavior:auto}
+html.static .reveal{transition:none;opacity:1;transform:none}
+.page{overflow-wrap:anywhere}
+.foot-note a,.aside-note a,.fr-name a{color:var(--accent-bright);text-decoration:underline;text-underline-offset:3px}
+.vchips a:hover,.vchips a:focus-visible{border-color:var(--accent-bright)}
 </style>
+<noscript><style>.reveal{opacity:1;transform:none}.tweaks-btn{display:none}</style></noscript>
 </head>
 <body data-density="comfortable">
 <div class="mesh" aria-hidden="true"><i class="m1"></i><i class="m2"></i><i class="m3"></i></div>
@@ -405,13 +417,13 @@ footer{border-top:1px solid var(--hair);margin-top:var(--sect-gap);padding:44px 
   <div class="nav-inner">
     <a class="brand" href="#top"><span class="v">v6</span><span>Courseplay 生产主线</span></a>
     <div class="nav-links" id="navLinks">
-      <a href="#pipeline">整体链条</a>
+      <a href="#pipeline">制作流程</a>
       <a href="#stages">阶段与产物</a>
       <a href="#upstream">上游产物</a>
-      <a href="#repo">仓库路由</a>
-      <a href="#downstream">下游消费</a>
-      <a href="#gates">五大门禁</a>
-      <a href="#authority">权威链</a>
+      <a href="#repo">文件位置</a>
+      <a href="#downstream">章节制作</a>
+      <a href="#gates">用户批准</a>
+      <a href="#authority">规则来源</a>
     </div>
   </div>
 </nav>
@@ -421,23 +433,20 @@ footer{border-top:1px solid var(--hair);margin-top:var(--sect-gap);padding:44px 
   <header class="hero" id="top">
     <span class="badge"><b>A-page v6</b>+<b>visual rough v4</b>+<b>handoff v4</b></span>
     <h1>从冻结任务包，<br>到可验收的<em>成片</em>。</h1>
-    <p class="lede">今后新生产一律走这条主线：单一 Git 仓库内划分 <span class="mono">narration-pipeline/</span> 与 <span class="mono">player/</span> 两个子项目。上游以冻结任务包为唯一事实来源，经过连续口播、A-page 编译与 visual rough 编译；下游先用确定性的 Phase 1 runner 按 A-page 纵切提交 <span class="mono">script.md</span> / <span class="mono">outline.md</span>，再按需使用 compact handoff 辅助章节创作。</p>
-    <p class="note">
-      <svg width="15" height="15" viewBox="0 0 16 16" fill="none"><circle cx="8" cy="8" r="6.6" stroke="#6B7280" stroke-width="1.3"/><path d="M8 5.2v.2M8 7.4V11" stroke="#6B7280" stroke-width="1.4" stroke-linecap="round"/></svg>
-      <span>当前工具面接受 A-page v6、visual rough v4、Phase 1 runner 与 handoff v4；旧 narration unit/binding sidecar 不再是生产入口。</span>
-    </p>
+    <p class="lede">上游从冻结任务包准备正文、封面口播和页面设计。下游从每集的 inputs/ 接手，逐页提交计划，再制作章节、音频和录屏。</p>
+    <p class="note">接手一集时，先核对已发布文件和用户批准记录。下方五个紫色节点需要用户放行，已有批准对当前版本有效时可以沿用。</p>
     <div class="vchips">
-      <span class="chip">上游权威 <b>rewrite-course-narration</b></span>
-      <span class="chip">上游权威 <b>design-course-visual-rough</b></span>
-      <span class="chip">下游权威 <b>web-video-presentation</b></span>
+      <a class="chip" href="#upstream">交接前核对 <b>4 份内容 + 3 份报告</b></a>
+      <a class="chip" href="#gates">查看 <b>5 个批准节点</b></a>
+      <a class="chip" href="README.md">返回 <b>仓库指南 ↗</b></a>
     </div>
   </header>
 
   <section id="pipeline">
     <div class="sect-head reveal">
       <div class="kicker">01 · Pipeline</div>
-      <h2>整体链条</h2>
-      <p>一条从上游编译域到下游制作域的完整链路。紫色节点为人工门禁——它们只能由用户亲手放行，任何自动化都不得越过。</p>
+      <h2>制作流程</h2>
+      <p>沿时间线查看每次交接。遇到紫色节点，核对当前版本的用户批准记录。</p>
     </div>
 
     <div class="legend reveal">
@@ -477,8 +486,8 @@ footer{border-top:1px solid var(--hair);margin-top:var(--sect-gap);padding:44px 
         <div class="fcard">
           <span class="fnum">03</span>
           <div class="fbody">
-            <div class="ftitle">隔离生成连续口播</div>
-            <div class="fnote">Stage 1 只读取 Brief 和短 Prompt，隔离生成自然连续稿。</div>
+            <div class="ftitle">准备正文与封面口播</div>
+            <div class="fnote">Stage 1 只读 Brief 和短 Prompt 生成正文。另备一段独立封面稿，一起交给用户审阅。</div>
           </div>
           <span class="fzone">上游</span>
         </div>
@@ -487,7 +496,7 @@ footer{border-top:1px solid var(--hair);margin-top:var(--sect-gap);padding:44px 
       <div class="gate reveal">
         <span class="gtag">人工门禁 1</span>
         <span class="gname">批准口播</span>
-        <span class="gnote">用户未明确批准，不得生成 <span class="mono">approved-spoken-text.txt</span>，不得进入 A-page</span>
+        <span class="gnote">用户批准正文和封面后才能生成两份批准稿，随后验证封面口播，并仅将正文编入 A-page。</span>
       </div>
 
       <div class="fnode reveal">
@@ -497,7 +506,7 @@ footer{border-top:1px solid var(--hair);margin-top:var(--sect-gap);padding:44px 
           <div class="fbody">
             <div class="ftitle">A-page v6 编译</div>
             <div class="fchips">
-              <span class="k">批准口播 Nx</span>
+              <span class="k">正文口播 Nx</span>
               <span class="k">screen guidance</span>
               <span class="k">evidence / relations</span>
               <span class="k">silent constraints</span>
@@ -584,7 +593,7 @@ footer{border-top:1px solid var(--hair);margin-top:var(--sect-gap);padding:44px 
         <div class="fcard">
           <span class="fnum">10</span>
           <div class="fbody">
-            <div class="ftitle">guidance + beats + presentation 三源创作</div>
+            <div class="ftitle">guidance + beats + presentation 章节创作</div>
             <div class="fnote">章节 Agent 用三源重新设计完整上屏内容。</div>
           </div>
           <span class="fzone">下游</span>
@@ -646,7 +655,7 @@ footer{border-top:1px solid var(--hair);margin-top:var(--sect-gap);padding:44px 
     <div class="sect-head reveal">
       <div class="kicker">02 · Stages</div>
       <h2>各阶段、产物与门禁</h2>
-      <p>14 个阶段的完整对照表。带紫色标记的行对应五道真正不可自动越过的人工门禁。</p>
+      <p>按任务查找产物与放行条件。窄屏可横向滚动表格。</p>
     </div>
     <div class="table-wrap reveal">
       <table>
@@ -668,9 +677,9 @@ footer{border-top:1px solid var(--hair);margin-top:var(--sect-gap);padding:44px 
           </tr>
           <tr class="hard">
             <td class="stg"><span class="idx">03</span>批准口播</td>
-            <td>用户确认连续稿</td>
-            <td><span class="art">approved-spoken-text.txt</span></td>
-            <td><span class="gcell"><i></i>用户未明确批准，不得生成该文件，不得进入 A-page</span></td>
+            <td>用户确认正文与封面，随后验证封面口播</td>
+            <td><span class="art">approved-spoken-text.txt</span><span class="art">approved-cover-narration.txt</span><span class="art">…-cover-narration-validation.json</span></td>
+            <td><span class="gcell"><i></i>用户未明确批准，不得生成批准稿，不得进入 A-page</span></td>
           </tr>
           <tr>
             <td class="stg"><span class="idx">04</span>A-page v6</td>
@@ -746,39 +755,47 @@ footer{border-top:1px solid var(--hair);margin-top:var(--sect-gap);padding:44px 
   <section id="upstream">
     <div class="sect-head reveal">
       <div class="kicker">03 · Upstream Outputs</div>
-      <h2>三份上游正式内容产物</h2>
-      <p>真正同步给下游作为内容输入的只有这三份。其余报告只用于治理与验收，不是章节创作素材。</p>
+      <h2>四份正式内容，三份验证报告</h2>
+      <p>新集发布到 player/episodes/&lt;id&gt;/inputs/。逐项核对当前版本和批准依据。三份最终通过报告随对应内容发布，供验收追溯，章节创作和 Phase 1 不依赖报告。</p>
     </div>
-    <div class="grid3">
+    <div class="grid2">
       <div class="pcard reveal">
         <span class="pidx">01</span>
-        <span class="ptag">内容输入</span>
+        <span class="ptag">正文口播</span>
         <span class="pfile">approved-spoken-text.txt</span>
-        <p>用户明确批准的连续口播。决定整集「实际说什么」，是 A-page Nx 的唯一来源。</p>
+        <p>用户批准的正文连续稿。A-page 中每段 Nx 都来自这份文本。</p>
       </div>
       <div class="pcard reveal">
         <span class="pidx">02</span>
-        <span class="ptag">内容输入</span>
-        <span class="pfile">episode-XX-a-page.json</span>
-        <p>每页的批准口播 Nx、screen guidance、evidence / relations 与静默约束——下游屏幕表达的方向与事实边界。</p>
+        <span class="ptag">封面口播</span>
+        <span class="pfile">approved-cover-narration.txt</span>
+        <p>用户批准的独立封面稿，单段 12–20 秒。只用于封面章节，不进入正文 Nx。</p>
       </div>
       <div class="pcard reveal">
         <span class="pidx">03</span>
-        <span class="ptag">内容输入</span>
+        <span class="ptag">页面语义</span>
+        <span class="pfile">episode-XX-a-page.json</span>
+        <p>A-page v6 将正文分配到页面，标出屏幕表达重点、证据、关系和静默约束。</p>
+      </div>
+      <div class="pcard reveal">
+        <span class="pidx">04</span>
+        <span class="ptag">视觉粗设</span>
         <span class="pfile">episode-XX-visual-rough.md</span>
-        <p>用户批准的视觉粗设，决定页面配方、G→U 映射、S/U/M 骨架、媒体需求和 R 关系载体。</p>
+        <p>用户批准的 visual rough v4，记录页面配方、G→U 映射、S/U/M 骨架、媒体需求和关系载体。</p>
       </div>
     </div>
-    <div class="grid2" style="margin-top:16px">
+    <div class="grid3" style="margin-top:16px">
       <div class="pcard gov reveal">
-        <span class="ptag">治理 · 验收</span>
-        <span class="pfile">episode-XX-a-page-validation.json</span>
-        <p>A-page 机器验证报告：coverage、unresolved、failures。</p>
+        <span class="ptag">封面口播验证</span>
+        <span class="pfile">episode-XX-cover-narration-validation.json</span>
       </div>
       <div class="pcard gov reveal">
-        <span class="ptag">治理 · 验收</span>
+        <span class="ptag">A-page验证</span>
+        <span class="pfile">episode-XX-a-page-validation.json</span>
+      </div>
+      <div class="pcard gov reveal">
+        <span class="ptag">视觉粗设验证</span>
         <span class="pfile">episode-XX-visual-rough-validation.json</span>
-        <p>visual rough 验证报告，用于批准前的结构核对。</p>
       </div>
     </div>
     <div class="aside-note reveal">
@@ -789,7 +806,7 @@ footer{border-top:1px solid var(--hair);margin-top:var(--sect-gap);padding:44px 
   <section id="repo">
     <div class="sect-head reveal">
       <div class="kicker">04 · Repo Routing</div>
-      <h2>单仓双域与目录路由</h2>
+      <h2>各阶段的文件放在哪里</h2>
       <p>单一 Git 根，两个清晰的工作边界。播放器实例只消费 <span class="mono">inputs/</span>，不得反向修复或覆盖任务包。</p>
     </div>
     <div class="grid2">
@@ -797,7 +814,7 @@ footer{border-top:1px solid var(--hair);margin-top:var(--sect-gap);padding:44px 
         <span class="pidx">01</span>
         <span class="ptag">事实源 · 只读</span>
         <span class="pfile">narration-pipeline/episodes/</span>
-        <p>51 集任务包事实源、口播、A-page v6 与 visual rough v4 的权威技能域。任务包保持只读。</p>
+        <p>51 集编号课程各有一份只读任务包。上游从仓库根目录运行 .agents/skills/ 下的工具。</p>
       </div>
       <div class="pcard reveal">
         <span class="pidx">02</span>
@@ -815,18 +832,18 @@ footer{border-top:1px solid var(--hair);margin-top:var(--sect-gap);padding:44px 
         <span class="pidx">04</span>
         <span class="ptag">章节实现</span>
         <span class="pfile">player/episodes/&lt;id&gt;/src/</span>
-        <p>章节代码、narrations.ts 与封面；51 期标准封面内容库位于 <span class="mono">episodes/_shared/covers/</span>。</p>
+        <p>章节实现与 narrations.ts 位于各集 src/。设计参考 episode-design-reference 单独计数。共享封面库位于 <span class="mono">episodes/_shared/covers/</span>。</p>
       </div>
     </div>
     <div class="aside-note reveal">
-      <span>历史归档已迁移到 <span class="mono">.tmp/archives/</span>，不进 Git、不是生产输入；当前流程只以任务包、批准 inputs、Phase 1 正式状态和章节实现为依据。</span>
+      <span>计划候选放在 <span class="mono">.tmp/work/player/&lt;id&gt;/</span>，截图与试录放在 <span class="mono">.tmp/validation/&lt;id&gt;/</span>。交付位置按任务约定，未指定时暂存本期工作目录。<a href="docs/archive/README.md">历史索引</a>保留旧文档和源码去向。本地封存包 .tmp/archives/ 需用户明确授权才能读取或解压。</span>
     </div>
   </section>
 
   <section id="downstream">
     <div class="sect-head reveal">
       <div class="kicker">05 · Downstream</div>
-      <h2>下游真正如何消费</h2>
+      <h2>从正式输入到网页章节</h2>
       <p>下游分为两个阶段：Phase 1 runner 读取正式输入并按 A 维护唯一的 script / outline 状态，Phase 2 可按 A 发放三源 handoff，章节 Agent 重新创作完整上屏内容。</p>
     </div>
 
@@ -837,7 +854,7 @@ footer{border-top:1px solid var(--hair);margin-top:var(--sect-gap);padding:44px 
         <div class="io">
           <div>
             <div class="lab">输入</div>
-            <div class="box"><span class="mono">project.json</span> + <span class="mono">A-page v6</span> + <span class="mono">approved visual rough v4</span><span class="mono" style="margin-top:8px">A-page 声明的 approved text（如有）</span></div>
+            <div class="box"><span class="mono">project.json</span> + <span class="mono">A-page v6</span> + <span class="mono">approved visual rough v4</span><span class="mono" style="margin-top:8px">A-page 声明的正文批准稿，以及独立封面口播。旧集无封面稿时保留 15 秒静默封面。</span></div>
           </div>
           <div class="arr">→</div>
           <div>
@@ -896,15 +913,15 @@ footer{border-top:1px solid var(--hair);margin-top:var(--sect-gap);padding:44px 
   <section id="gates">
     <div class="sect-head reveal">
       <div class="kicker">06 · Human Gates</div>
-      <h2>最关键的人工门禁</h2>
-      <p>五道真正不可自动越过的节点。其余检查可以自动化或由流程兜底，这五道只能由用户亲手放行。</p>
+      <h2>五个需要用户批准的节点</h2>
+      <p>自动检查通过后仍需核对用户决定。批准范围不清时，先暂停依赖该决定的步骤。</p>
     </div>
     <div class="gates5">
       <div class="g5 reveal">
         <span class="gnum">GATE 01</span>
-        <h3>批准连续口播</h3>
-        <p>没有用户明确批准，就没有批准口播文件，也不能生成 A-page。</p>
-        <span class="gfile">approved-spoken-text.txt</span>
+        <h3>批准正文与封面口播</h3>
+        <p>批准后分别保存两份文本。封面单独验证，正文进入 A-page。</p>
+        <span class="gfile">approved-spoken-text.txt<br>approved-cover-narration.txt</span>
       </div>
       <div class="g5 reveal">
         <span class="gnum">GATE 02</span>
@@ -936,7 +953,7 @@ footer{border-top:1px solid var(--hair);margin-top:var(--sect-gap);padding:44px 
   <section id="authority">
     <div class="sect-head reveal">
       <div class="kicker">07 · Authority Chain</div>
-      <h2>权威关系</h2>
+      <h2>遇到分歧时查哪份文件</h2>
       <p>每一环只决定自己那一层的事，上一层的产出是下一层的边界。</p>
     </div>
     <div class="chain">
@@ -968,7 +985,7 @@ footer{border-top:1px solid var(--hair);margin-top:var(--sect-gap);padding:44px 
 
     <div class="verdict reveal">
       <div class="vk">Core Shift</div>
-      <p>JSON 现在不是「最终屏幕文案清单」，而是下游进行完整上屏内容创作时的<em>方向与边界</em>。</p>
+      <p>先按 A-page 核对事实与逐字要求，再结合视觉粗设和当前口播，创作<em>完整的上屏文案</em>。</p>
     </div>
   </section>
 
@@ -976,35 +993,35 @@ footer{border-top:1px solid var(--hair);margin-top:var(--sect-gap);padding:44px 
     <div class="foot-grid">
       <div class="fref">
         <div class="fr-role">上游 · 口播（narration-pipeline）</div>
-        <div class="fr-name">rewrite-course-narration</div>
-        <div class="fr-desc">Brief 提炼、隔离口播生成与批准口播阶段的上游权威。</div>
+        <div class="fr-name"><a href=".agents/skills/rewrite-course-narration/SKILL.md">rewrite-course-narration ↗</a></div>
+        <div class="fr-desc">负责 Brief、正文与封面口播，以及 A-page v6 编译。</div>
       </div>
       <div class="fref">
         <div class="fr-role">上游 · 视觉（narration-pipeline）</div>
-        <div class="fr-name">design-course-visual-rough</div>
-        <div class="fr-desc">A-page 编译、visual rough v4 与其审批规则的上游权威。</div>
+        <div class="fr-name"><a href=".agents/skills/design-course-visual-rough/SKILL.md">design-course-visual-rough ↗</a></div>
+        <div class="fr-desc">负责 visual rough v4 的创作、验证和批准流程。</div>
       </div>
       <div class="fref">
         <div class="fr-role">下游 · 制作（player）</div>
-        <div class="fr-name">web-video-presentation</div>
+        <div class="fr-name"><a href="player/.agents/skills/web-video-presentation/SKILL.md">web-video-presentation ↗</a></div>
         <div class="fr-desc">Phase 1 runner、可选 handoff、章节制作、音频与录屏的下游权威。</div>
       </div>
     </div>
-    <p class="foot-note">新生产使用本页描述的 v6/v4 主线；Phase 1 采用 init → commit-chapter → finalize，handoff v4 按需调用。数据流：任务包 → .tmp 过程文件 → 人工批准与验证 → inputs/ → script/outline → Checkpoint Plan → 可选 handoff → src/ → 预览、构建与录屏。</p>
+    <p class="foot-note"><a href="CLAUDE.md">仓库工作规则</a> · <a href="narration-pipeline/CLAUDE.md">上游发布清单</a> · <a href="player/CLAUDE.md">Player 执行契约</a> · <a href="player/docs/production-file-acceptance.md">文件验收与资源</a> · <a href="#top">回到顶部 ↑</a></p>
   </footer>
 
 </div>
 
-<button class="tweaks-btn" id="tweaksBtn" type="button">Tweaks</button>
+<button class="tweaks-btn" id="tweaksBtn" type="button">显示设置</button>
 <div class="tweaks" id="tweaksPanel">
-  <h4>Tweaks</h4>
+  <h4>显示设置</h4>
   <div class="tk">
     <span>紧凑密度</span>
-    <label class="switch"><input type="checkbox" id="tkDensity"><span class="tr"></span></label>
+    <label class="switch"><input type="checkbox" aria-label="紧凑密度" id="tkDensity"><span class="tr"></span></label>
   </div>
   <div class="tk">
     <span>关闭动效</span>
-    <label class="switch"><input type="checkbox" id="tkMotion"><span class="tr"></span></label>
+    <label class="switch"><input type="checkbox" aria-label="关闭动效" id="tkMotion"><span class="tr"></span></label>
   </div>
 </div>
 

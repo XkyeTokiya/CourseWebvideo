@@ -21,7 +21,7 @@ const sourceRoot = path.resolve(".");
 const episodeId = "episode-07";
 
 async function fixture({ script = "legacy", outline = "legacy", coverNarration } = {}) {
-  const fixtureRoot = path.join(sourceRoot, ".tmp", "tool-tests");
+  const fixtureRoot = path.resolve(sourceRoot, "..", ".tmp", "tests", "player-phase1");
   await mkdir(fixtureRoot, { recursive: true });
   const root = await mkdtemp(path.join(fixtureRoot, "courseplay-phase1-min-"));
   const episodeDir = path.join(root, "episodes", episodeId);

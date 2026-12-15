@@ -2,8 +2,12 @@
 
 按文件查看完成条件、验证覆盖范围及主题、素材等入口，见[文件验收与资源入口](production-file-acceptance.md)。
 
-Studio 只扫描 `episodes/`；旧 `output/` 与 `.archive/` 不导入。共享封面内容库位于
-`episodes/_shared/covers/`，不是 episode 实例。
+Studio 从 `episodes/episode-*/project.json` 读取实例元数据，预览时按需加载该期的
+`src/entry.tsx`。共享封面内容库位于 `episodes/_shared/covers/`。
+
+`pnpm episode:catalog` 是兼容快照生成命令。它会读取各期 `project.json` 并覆盖
+`src/catalog/generated.ts`。排查 Studio 的实例状态或播放入口时，核对该期
+`project.json` 和 `src/entry.tsx`，然后运行 `pnpm episode:check`。
 
 ```text
 episodes/<id>/

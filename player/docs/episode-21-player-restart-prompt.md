@@ -1,5 +1,7 @@
 # EP21 Player 重新制作提示词
 
+> **历史快照**　以下进度、音频数量和重启指令仅记录当时情况。接手时先查[当前实例](../episodes/episode-21/project.json)、[文件验收入口](production-file-acceptance.md)及[媒体核对结果](../../docs/repository-maintenance.md)，不要按旧提示重置实例。
+
 请在当前仓库重新制作 EP21《工业大数据：从哪里来、怎样产生价值》的 Player。目标是做出适合实际播放和验收的完整章节，而不是搭建示意骨架。
 
 **现有状态与输入**

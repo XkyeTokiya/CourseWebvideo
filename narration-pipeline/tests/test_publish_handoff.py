@@ -1,5 +1,8 @@
 import importlib.util
 import json
+import shutil
+import subprocess
+import sys
 import tempfile
 import unittest
 from pathlib import Path
@@ -12,6 +15,45 @@ SPEC.loader.exec_module(PUBLISH)
 
 
 class PublishHandoffTest(unittest.TestCase):
+    def test_cli_resolves_player_from_checkout_and_respects_override(self):
+        fixtures = SCRIPT.parents[2] / ".tmp/tests/publish-handoff"
+        fixtures.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=fixtures) as temp:
+            repo = Path(temp) / "checkout"
+            pipeline = repo / "narration-pipeline"
+            script = pipeline / "scripts" / SCRIPT.name
+            script.parent.mkdir(parents=True)
+            shutil.copyfile(SCRIPT, script)
+            source = repo / "source"
+            source.mkdir()
+            name = "approved-spoken-text.txt"
+            targets = [repo / "player", repo.parent / "player", repo / "custom"]
+            outputs = []
+            for target in targets:
+                episode = target / "episodes/episode-99"
+                episode.mkdir(parents=True)
+                (episode / "project.json").write_text("{}")
+                outputs.append(episode / "inputs" / name)
+
+            def run(cwd, text, *args):
+                (source / name).write_text(text)
+                subprocess.run(
+                    [sys.executable, str(script), "--episode", "episode-99",
+                     "--source-dir", "source" if cwd == repo else "../source", *args],
+                    cwd=cwd, check=True, capture_output=True, text=True,
+                )
+
+            run(repo, "preview", "--dry-run")
+            self.assertFalse(any(output.exists() for output in outputs))
+            run(repo, "root")
+            self.assertFalse(outputs[1].exists(), "wrote to the sibling player outside the checkout")
+            self.assertEqual(outputs[0].read_text(), "root")
+            run(pipeline, "pipeline")
+            self.assertEqual(outputs[0].read_text(), "pipeline")
+            run(repo, "override", "--player-root", "custom")
+            self.assertEqual(outputs[2].read_text(), "override")
+            self.assertEqual(outputs[0].read_text(), "pipeline")
+
     def test_publish_copies_editorial_labels_in_spoken_text_and_a_page(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

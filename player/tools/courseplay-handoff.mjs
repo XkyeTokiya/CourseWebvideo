@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import { access, mkdir, readFile, rename, rm, writeFile } from "node:fs/promises";
-import { readFileSync } from "node:fs";
+import { readFileSync, realpathSync } from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { fileURLToPath } from "node:url";
@@ -148,7 +148,7 @@ export async function generateCourseplayHandoff({ root = path.resolve(process.en
 }
 
 function args(argv) { const out = { episodeId: null, aPageId: null, check: false }; for (let i = 0; i < argv.length; i += 1) { if (argv[i] === "--check") out.check = true; else if (argv[i] === "--episode") out.episodeId = argv[++i]; else if (argv[i] === "--a-page") out.aPageId = argv[++i]; } if (!out.episodeId || !out.aPageId) fail("HV4_INPUT_MISSING", "arguments", "--episode and --a-page", argv); return out; }
-const isMain = process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url);
+const isMain = import.meta.main ?? (process.argv[1] && realpathSync(process.argv[1]) === fileURLToPath(import.meta.url));
 if (isMain) try { const result = await generateCourseplayHandoff(args(process.argv.slice(2))); console.log(`${result.checked ? "checked" : "generated"} ${relative(process.cwd(), result.output)} (${result.bytes} bytes)`); } catch (error) {
   const detail = error.detail ?? new HandoffContractError("HV4_TOOL_DEFECT", "tool", "registered diagnostic", error.message).detail;
   console.error(JSON.stringify(detail));
