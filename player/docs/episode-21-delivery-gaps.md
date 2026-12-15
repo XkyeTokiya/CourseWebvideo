@@ -27,5 +27,5 @@
 ## 仓库级相关缺口
 
 - `episodes/episode-design-reference/` 因 `episode-*` 命名被播放器与 `episode:check` 当作第 52 个正式实例（状态 `ready`），界面上没有“参考实例”标记。
-- [src/catalog/generated.ts](../src/catalog/generated.ts) 没有任何引用，且不包含参考实例，属遗留死代码。
+- 当时的 `src/catalog/generated.ts` 未被 Studio 引用，也未包含参考实例。现行加载方式见[实例契约](episode-contract.md)。
 - [reference-instance-css-reading-test.md](reference-instance-css-reading-test.md) 引用的最后状态截图位于 `../.tmp/validation/episode-design-reference/selection-20261028/overview.jpg`，未入库，`.tmp/` 清理后引用失效。

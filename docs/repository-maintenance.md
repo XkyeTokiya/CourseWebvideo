@@ -10,11 +10,21 @@
 | 固定 | `player/episodes/<id>/project.json`、`inputs/`、计划对、`src/`、`media/audio/` | [发布工具](../narration-pipeline/scripts/publish_handoff.py)依赖实例路径。[播放器](../player/src/runtime/audio.ts)按注册 ID 和 step 找音频。修改前核对注册、导入、发布和交付四处 |
 | 固定 | `player/episodes/_shared/`、`episode-design-reference` | 前者存共享内容，后者可播放。保留 Studio 的 52 实例口径，课程统计仅含 51 集 |
 | 受限 | `player/src/`、`player/tools/`、`player/templates/`、`player/.agents/`、上游工具和测试、根 `scripts/` | 同查模板、相对路径、动态加载、命令工作目录及测试夹具。按[验证矩阵](../player/CLAUDE.md#修改与验证)回归 |
-| 受限 | `generated/textbook-redraws/`、章节素材、`player/deliverables/`、批准记录 | 对照[重绘清单](../generated/textbook-redraws/REDRAW-MANIFEST.md)及章节引用。相同字节可能分别承担来源追溯、独立实例和交付用途，保留各自路径 |
+| 受限 | 章节素材、`player/deliverables/`、批准记录 | 对照[重绘清单](textbook-redraws.md)及章节引用。相同字节可能分别承担来源追溯、独立实例和交付用途，保留各自路径 |
 | 可整理 | `docs/`、`player/docs/`、`narration-pipeline/docs/` 的阶段记录 | 现行规范原位维护。已结束的记录先标明历史语境，确认没有活跃依赖后归入[历史索引](archive/README.md)，保留原路径、版本和回滚方法 |
 | 可整理 | `player/dist/`、`player/node_modules/`、各期 `.handoffs/` | 分别通过构建、锁文件安装和单章交接工具重建。先核对源媒体、版本、当前服务和交付副本。不得把唯一成片当缓存 |
 | 待确认 | `player/.phase1-work/`、`player/.dsh-validation/`、`player/.tmp/`、根 `.tmp/` 旧散件 | 保留现有恢复材料，停止新增。第 37 集脚本和旧稿的依赖见[旧工作目录](#旧工作目录)。截图忽略规则不覆盖脚本与验收 Markdown |
 | 待确认 | 本机素材、配置、语音标识、未跟踪媒体、任务工作区 | 核对备份和使用者，避免整目录暂存或清理。私有标识和密钥留在本机。封存包遵循根规则的授权边界 |
+
+## 目录与 Git 范围
+
+| 位置 | 处理依据 |
+| --- | --- |
+| 根级 `generated/` | 仅在本机保留重绘输出、语音样本与标识。17 张重绘图在 18 个已跟踪的章节位置都有逐字节相同的文件。按[图位清单](textbook-redraws.md)查找，干净检出无需创建这个目录 |
+| `player/episodes/episode-{02,03,04,09}/` | 各集根下的 `approved-spoken-text.txt`、同集 A-page 和视觉粗设与各自 `inputs/` 中的文件相同，共 12 份。正式入口为 `inputs/`。这 12 个旧路径单独忽略，原机副本保留。换机后无需复制，后续更新只维护 `inputs/` |
+| `player/src/catalog/generated.ts` | 由 `pnpm episode:catalog` 生成的兼容快照。Studio 使用 [projects.ts](../player/src/catalog/projects.ts) 动态加载实例。快照仅在本机生成，不纳入 Git，详见[实例契约](../player/docs/episode-contract.md) |
+| `player/deliverables/`、`player/episodes/*/inputs/` | 保留正式交付、[审稿与批准依据](../player/deliverables/cover-narration/README.md)和 153 份验证报告。章节或参考实例中的同图各有独立路径 |
+| `docs/archive/`、`.agents/`、`.commandcode/` | 历史索引、项目技能与共享规则随仓库维护。本机设置与运行缓存单独排除 |
 
 ## 旧工作目录
 

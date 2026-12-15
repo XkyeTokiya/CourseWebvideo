@@ -66,7 +66,7 @@ pnpm dev
 | 课程与制作规范 | [上游治理](narration-pipeline/docs/governance/) · [阶段提示词](docs/production-stage-prompts.md) · [分集提示词](docs/production-prompts/README.md) | 分集页保留任务包和本集约束，共用流程见阶段模板 |
 | 实例与共享资源 | [课程实例](player/episodes/) · [标准封面](player/episodes/_shared/covers/) · [设计参考](player/episodes/episode-design-reference/README.md) | 课程统计按 01–51 编号。`_shared` 存共享资源，设计参考可播放，单独计数 |
 | 播放器开发 | [共享源码](player/src/) · [工具](player/tools/) · [模板](player/templates/) · [制作技能](player/.agents/skills/) | Studio、运行时、主题与脚手架由播放器统一维护 |
-| 素材与交付 | [教材重绘清单](generated/textbook-redraws/REDRAW-MANIFEST.md) · [封面校对](player/deliverables/cover-pages/index.html) · [封面口播](player/deliverables/cover-narration/README.md) | 已跟踪的重绘图、交付资产与批准记录需要保留。单独核对本机音视频 |
+| 素材与交付 | [教材重绘清单](docs/textbook-redraws.md) · [封面校对](player/deliverables/cover-pages/index.html) · [封面口播](player/deliverables/cover-narration/README.md) | 重绘图随章节素材保存，保留交付资产与批准记录。单独核对本机音视频 |
 | 过程与历史 | [临时分区](CLAUDE.md#文件与输出位置) · [归档索引](docs/archive/README.md) | 草稿、报告、构建与历史记录各有去处。当前生产只用正式输入 |
 
 ## 修改工具

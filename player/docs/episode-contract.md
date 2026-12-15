@@ -6,7 +6,7 @@ Studio 从 `episodes/episode-*/project.json` 读取实例元数据，预览时�
 `src/entry.tsx`。共享封面内容库位于 `episodes/_shared/covers/`。
 
 `pnpm episode:catalog` 是兼容快照生成命令。它会读取各期 `project.json` 并覆盖
-`src/catalog/generated.ts`。排查 Studio 的实例状态或播放入口时，核对该期
+本机的 `src/catalog/generated.ts`。快照由 Git 忽略，预览和构建无需先生成它。排查 Studio 的实例状态或播放入口时，核对该期
 `project.json` 和 `src/entry.tsx`，然后运行 `pnpm episode:check`。
 
 ```text
