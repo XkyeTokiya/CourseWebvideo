@@ -1,0 +1,673 @@
+/* a013 · selection-path · linear-steps-with-takeaway
+   mechanism: ordered-progression — 四步有真实先后：轨道位置固定，当前步聚焦、
+   已走步退后、待走步未展开；末步结论条把前两步与后两步分组收束。
+   prefix: a13- */
+
+.a13-scene {
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+/* ── 标题 ─────────────────────────────────────────────── */
+
+.a13-head {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 28px;
+  animation: a13-head-in 560ms var(--ease-soft) backwards;
+}
+
+.a13-head > div {
+  flex: none;
+  min-width: 0;
+}
+
+.a13-kicker {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.a13-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 58px;
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+  white-space: nowrap;
+}
+
+.a13-title em {
+  position: relative;
+  font-style: normal;
+  color: var(--theme-structural);
+}
+
+.a13-title em::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 8px;
+  background: var(--theme-process);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: a13-underline 720ms var(--ease-expo) 400ms forwards;
+}
+
+.a13-head-rule {
+  flex: 1;
+  height: 0;
+  margin-bottom: 16px;
+  border-top: 3px dashed var(--theme-dashed-line);
+}
+
+/* ── 四步轨道 ─────────────────────────────────────────── */
+
+.a13-track {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.a13-rail {
+  position: relative;
+  flex: none;
+  height: 34px;
+  animation: a13-track-in 520ms var(--ease-soft) 120ms backwards;
+}
+
+.a13-rail-base {
+  position: absolute;
+  left: 12.5%;
+  right: 12.5%;
+  top: 50%;
+  height: 0;
+  border-top: 2px dashed var(--theme-dashed-line);
+}
+
+.a13-rail-fill {
+  position: absolute;
+  left: 12.5%;
+  top: 50%;
+  height: 0;
+  width: 0;
+  border-top: 3px solid var(--theme-process);
+  transition: width 520ms var(--ease-expo);
+}
+
+.a13-rail-fill--step-one-active {
+  width: 0;
+}
+
+.a13-rail-fill--step-two-active {
+  width: 25%;
+}
+
+.a13-rail-fill--step-three-active {
+  width: 50%;
+}
+
+.a13-rail-fill--step-four-active {
+  width: 75%;
+}
+
+.a13-rail-fill--path-consolidated {
+  width: 75%;
+}
+
+.a13-nodes {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  align-items: center;
+}
+
+.a13-node {
+  display: grid;
+  place-items: center;
+}
+
+.a13-node-dot {
+  width: 16px;
+  height: 16px;
+  border: 3px dashed var(--theme-dashed-line);
+  background: var(--surface);
+  transition:
+    width 300ms var(--ease-soft),
+    height 300ms var(--ease-soft),
+    background-color 300ms var(--ease-soft),
+    border-color 300ms var(--ease-soft),
+    box-shadow 300ms var(--ease-soft);
+}
+
+.a13-node--past .a13-node-dot {
+  border: 3px solid var(--theme-structural);
+  background: var(--surface-2);
+}
+
+.a13-node--active .a13-node-dot {
+  width: 22px;
+  height: 22px;
+  border: 4px solid var(--theme-process);
+  background: var(--theme-process-surface);
+  box-shadow: 0 0 0 5px var(--accent-soft);
+}
+
+.a13-node--held .a13-node-dot {
+  border: 3px solid var(--theme-process);
+  background: var(--theme-process);
+}
+
+/* ── 四张步骤卡（位置固定） ────────────────────────────── */
+
+.a13-steps {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 22px;
+  animation: a13-track-in 560ms var(--ease-soft) 160ms backwards;
+}
+
+.a13-step.card {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 14px 18px 16px;
+  transition:
+    background-color 360ms var(--ease-soft),
+    border-color 360ms var(--ease-soft),
+    box-shadow 360ms var(--ease-soft),
+    transform 360ms var(--ease-soft);
+}
+
+.a13-step--upcoming,
+.a13-step--past {
+  background: var(--surface-3);
+  border: 2px dashed var(--theme-dashed-line);
+  box-shadow: none;
+}
+
+.a13-step--active {
+  background: var(--surface-2);
+  border: 2px solid var(--theme-process);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  transform: translateY(-4px);
+}
+
+.a13-step--held {
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+}
+
+.a13-step-head {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 8px;
+  border-bottom: 2px dashed var(--theme-dashed-line);
+  transition: border-color 360ms var(--ease-soft);
+}
+
+.a13-step--active .a13-step-head,
+.a13-step--held .a13-step-head {
+  border-bottom-color: var(--theme-structural);
+}
+
+.a13-step-no {
+  font-size: 38px;
+  color: var(--theme-structural);
+  transition: color 340ms var(--ease-soft);
+}
+
+.a13-step--upcoming .a13-step-no {
+  color: var(--text-faint);
+}
+
+.a13-step--past .a13-step-no {
+  color: var(--text-mute);
+}
+
+.a13-step--active .a13-step-no {
+  color: var(--theme-process);
+}
+
+.a13-step--held .a13-step-no {
+  color: var(--theme-structural);
+}
+
+.a13-step-status {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  color: var(--text-mute);
+}
+
+.a13-step--active .a13-step-status {
+  font-weight: 700;
+  color: var(--theme-process);
+}
+
+.a13-step-content {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+}
+
+.a13-step-ghost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding-top: 4px;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 260ms var(--ease-soft),
+    visibility 260ms;
+}
+
+.a13-step--past .a13-step-ghost,
+.a13-step--active .a13-step-ghost,
+.a13-step--held .a13-step-ghost {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.a13-ghost-block {
+  flex: 1;
+  border: 2px dashed var(--theme-dashed-line);
+}
+
+.a13-ghost-line {
+  height: 0;
+  border-top: 2px dashed var(--theme-dashed-line);
+}
+
+.a13-ghost-line--short {
+  width: 62%;
+}
+
+.a13-step-body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(10px);
+  transition:
+    opacity 340ms var(--ease-soft),
+    transform 340ms var(--ease-soft),
+    visibility 340ms;
+}
+
+.a13-step--past .a13-step-body {
+  opacity: 0.62;
+  visibility: visible;
+  transform: none;
+}
+
+.a13-step--active .a13-step-body,
+.a13-step--held .a13-step-body {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.a13-step-name {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--theme-structural);
+}
+
+.a13-step--past .a13-step-name {
+  color: var(--text-2);
+}
+
+.a13-step-icon {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  background: var(--surface-3);
+  border: 2px dashed var(--theme-dashed-line);
+  transition:
+    background-color 340ms var(--ease-soft),
+    border-color 340ms var(--ease-soft);
+}
+
+.a13-step--active .a13-step-icon,
+.a13-step--held .a13-step-icon {
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+}
+
+.a13-step-lines {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 21px;
+  line-height: 1.36;
+  color: var(--text-2);
+}
+
+.a13-step--active .a13-step-lines {
+  color: var(--theme-structural);
+}
+
+/* ── 步骤图示 ─────────────────────────────────────────── */
+
+.a13-icon {
+  width: 88%;
+  height: auto;
+  max-height: 100%;
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 3;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.a13-ic-frame {
+  fill: var(--surface-2);
+}
+
+.a13-ic-line {
+  stroke: var(--text-mute);
+  stroke-width: 2.6;
+}
+
+.a13-ic-beam {
+  stroke: var(--theme-process);
+  stroke-width: 2.8;
+  stroke-dasharray: 5 5;
+}
+
+.a13-ic-bars {
+  stroke: var(--theme-structural);
+  stroke-width: 3;
+}
+
+.a13-ic-mod {
+  fill: var(--theme-process);
+  stroke: none;
+}
+
+.a13-ic-div {
+  stroke: var(--theme-dashed-line);
+  stroke-width: 2;
+  stroke-dasharray: 5 5;
+}
+
+.a13-ic-ring {
+  fill: var(--theme-process-surface);
+  stroke: var(--theme-process);
+}
+
+.a13-ic-wave {
+  stroke: var(--theme-warning);
+  stroke-width: 3;
+}
+
+.a13-ic-check {
+  stroke: var(--theme-process);
+  stroke-width: 3.2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.a13-step--active .a13-ic-check {
+  animation: a13-check-draw 460ms var(--ease-expo) 380ms backwards;
+}
+
+/* ── 底部结论条 ───────────────────────────────────────── */
+
+.a13-take {
+  position: relative;
+  flex: none;
+  height: 164px;
+  border: 2px dashed var(--theme-dashed-line);
+  background: var(--surface-3);
+  transition:
+    background-color 360ms var(--ease-soft),
+    border-color 360ms var(--ease-soft);
+}
+
+.a13-take.is-on {
+  background: var(--surface-2);
+  border-color: var(--theme-structural);
+}
+
+.a13-take-ghost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 0 28px;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 240ms var(--ease-soft),
+    visibility 240ms;
+}
+
+.a13-take.is-on .a13-take-ghost {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.a13-take-tag {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--text-mute);
+}
+
+.a13-take-tag--on {
+  align-self: flex-start;
+  padding: 2px 10px;
+  color: var(--theme-process);
+  border: 2px solid var(--theme-process);
+}
+
+.a13-take-ghost-line {
+  flex: 1;
+  height: 0;
+  border-top: 2px dashed var(--theme-dashed-line);
+}
+
+.a13-take-fill {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 620px 1fr;
+  align-items: center;
+  gap: 30px;
+  padding: 14px 28px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 360ms var(--ease-soft),
+    visibility 360ms;
+}
+
+.a13-take.is-on .a13-take-fill {
+  opacity: 1;
+  visibility: visible;
+}
+
+.a13-take-lead {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.a13-take-title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.22;
+  color: var(--theme-structural);
+}
+
+.a13-take-title em {
+  font-style: normal;
+  color: var(--theme-process);
+}
+
+.a13-groups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.a13-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: var(--surface-3);
+  border: 2px solid var(--theme-structural);
+}
+
+.a13-group--b {
+  background: var(--theme-process-surface);
+  border-color: var(--theme-process);
+}
+
+.a13-group-tag {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-mute);
+}
+
+.a13-group--b .a13-group-tag {
+  color: var(--theme-process);
+}
+
+.a13-group-text {
+  font-size: 26px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--theme-structural);
+  white-space: nowrap;
+}
+
+.a13-take.is-on .a13-take-lead > * {
+  animation: a13-rise-in 460ms var(--ease-soft) backwards;
+}
+
+.a13-take.is-on .a13-take-lead > *:nth-child(1) {
+  animation-delay: 60ms;
+}
+
+.a13-take.is-on .a13-take-lead > *:nth-child(2) {
+  animation-delay: 140ms;
+}
+
+.a13-take.is-on .a13-group {
+  animation: a13-group-in 460ms var(--ease-overshoot) backwards;
+}
+
+.a13-take.is-on .a13-group--a {
+  animation-delay: 220ms;
+}
+
+.a13-take.is-on .a13-group--b {
+  animation-delay: 320ms;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a13-head-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a13-underline {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes a13-track-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a13-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a13-group-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a13-check-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

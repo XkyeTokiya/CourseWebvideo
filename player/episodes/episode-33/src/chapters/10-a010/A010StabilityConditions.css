@@ -1,0 +1,667 @@
+/* a010 · stability-conditions · parallel-cards-with-takeaway
+   mechanism: condition-cards-to-checklist — 三张条件卡等权并列，第二步补齐第二、
+   第三卡；末步由底部结论条把现场条件收成一张核对清单。
+   prefix: a10- */
+
+.a10-scene {
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+/* ── 标题 ─────────────────────────────────────────────── */
+
+.a10-head {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 28px;
+  animation: a10-head-in 560ms var(--ease-soft) backwards;
+}
+
+.a10-kicker {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.a10-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 60px;
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+}
+
+.a10-title em {
+  position: relative;
+  font-style: normal;
+  color: var(--theme-structural);
+}
+
+.a10-title em::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 8px;
+  background: var(--theme-process);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: a10-underline 720ms var(--ease-expo) 420ms forwards;
+}
+
+.a10-head-tag {
+  flex: none;
+  margin-bottom: 8px;
+  padding: 8px 14px;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  color: var(--theme-warning);
+  background: var(--theme-warning-surface);
+  border: 2px dashed var(--theme-warning);
+  animation: a10-head-in 560ms var(--ease-soft) 160ms backwards;
+}
+
+/* ── 三张等权条件卡 ───────────────────────────────────── */
+
+.a10-cards {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+
+.a10-card.card {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 18px 24px 18px;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  animation: a10-card-in 560ms var(--ease-soft) backwards;
+}
+
+.a10-card--caveat {
+  animation-delay: 0ms;
+}
+
+.a10-card--risk {
+  animation-delay: 120ms;
+}
+
+.a10-card--same {
+  animation-delay: 220ms;
+}
+
+.a10-card-head {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 8px;
+  border-bottom: 2px dashed var(--theme-dashed-line);
+}
+
+.a10-card-no {
+  font-size: 38px;
+  color: var(--theme-process);
+}
+
+.a10-card-tag {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--text-mute);
+}
+
+/* 空卡 ghost 与内容 fill 叠放，避免换步回流 */
+.a10-card-ghost {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 260ms var(--ease-soft),
+    visibility 260ms;
+}
+
+.a10-card.is-on .a10-card-ghost {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.a10-ghost-block {
+  height: 132px;
+  background: var(--surface-3);
+  border: 2px dashed var(--theme-dashed-line);
+}
+
+.a10-ghost-line {
+  height: 0;
+  border-top: 2px dashed var(--theme-dashed-line);
+}
+
+.a10-ghost-line--short {
+  width: 62%;
+}
+
+.a10-card-body {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(12px);
+  transition:
+    opacity 340ms var(--ease-soft),
+    transform 340ms var(--ease-soft),
+    visibility 340ms;
+}
+
+.a10-card.is-on .a10-card-body {
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+}
+
+.a10-card-title {
+  margin: 0;
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1.16;
+  letter-spacing: -0.01em;
+  color: var(--theme-structural);
+}
+
+.a10-card-text {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.38;
+  color: var(--text-2);
+}
+
+.a10-card-foot {
+  margin: 0;
+  font-size: 23px;
+  font-weight: 900;
+  line-height: 1.2;
+}
+
+.a10-card-foot--warn {
+  align-self: flex-start;
+  padding: 7px 12px;
+  color: var(--theme-warning);
+  background: var(--theme-warning-surface);
+  border: 2px solid var(--theme-warning);
+}
+
+/* ── 卡一：稳定性示意 ─────────────────────────────────── */
+
+.a10-stability {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 10px;
+}
+
+.a10-sv {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 3;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.a10-sv-device {
+  fill: var(--surface-3);
+}
+
+.a10-sv-screen {
+  fill: var(--surface-2);
+  stroke-width: 2.4;
+}
+
+.a10-sv-home {
+  stroke: var(--text-mute);
+  stroke-width: 2.4;
+}
+
+.a10-sv-beam {
+  stroke: var(--theme-process);
+  stroke-width: 2.8;
+  stroke-dasharray: 6 6;
+}
+
+.a10-sv-tag {
+  fill: var(--surface-2);
+}
+
+.a10-sv-bars {
+  stroke: var(--theme-structural);
+  stroke-width: 3;
+}
+
+.a10-sv-base {
+  stroke: var(--theme-dashed-line);
+  stroke-width: 2;
+  stroke-dasharray: 6 6;
+}
+
+.a10-sv-wave {
+  stroke: var(--theme-warning);
+  stroke-width: 3.2;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.a10-card.is-on .a10-sv-wave {
+  animation: a10-wave-draw 880ms var(--ease-expo) 460ms forwards;
+}
+
+.a10-stability-labels {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+}
+
+.a10-pill {
+  padding: 5px 12px;
+  font-size: 20px;
+  font-weight: 900;
+  line-height: 1.15;
+}
+
+.a10-pill--process {
+  color: var(--theme-process);
+  background: var(--theme-process-surface);
+  border: 2px solid var(--theme-process);
+}
+
+.a10-pill--warn {
+  color: var(--theme-warning);
+  background: var(--theme-warning-surface);
+  border: 2px dashed var(--theme-warning);
+}
+
+/* ── 卡二：干扰因素 ───────────────────────────────────── */
+
+.a10-factors {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 14px;
+}
+
+.a10-factor {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--surface-3);
+  border: 2px solid var(--theme-structural);
+}
+
+.a10-factor-icon-wrap {
+  flex: none;
+  width: 54px;
+  height: 54px;
+  display: grid;
+  place-items: center;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-dashed-line);
+}
+
+.a10-factor-icon {
+  width: 36px;
+  height: 36px;
+  fill: none;
+  stroke: var(--theme-warning);
+  stroke-width: 2.6;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.a10-factor-label {
+  font-size: 24px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--theme-structural);
+}
+
+.a10-card.is-on .a10-factor {
+  animation: a10-factor-in 440ms var(--ease-overshoot) backwards;
+  animation-delay: calc(300ms + var(--a10-fi) * 80ms);
+}
+
+/* ── 卡三：一维受损示意 ───────────────────────────────── */
+
+.a10-damage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 8px;
+}
+
+.a10-damage-frame {
+  fill: var(--surface-3);
+}
+
+.a10-damage-bar {
+  fill: var(--theme-structural);
+  stroke: none;
+  transform-box: fill-box;
+  transform-origin: bottom;
+}
+
+.a10-card.is-on .a10-damage-bar {
+  animation: a10-bar-grow 500ms var(--ease-expo) backwards;
+  animation-delay: calc(180ms + var(--a10-bi) * 16ms);
+}
+
+.a10-damage-crack {
+  stroke: var(--theme-warning);
+  stroke-width: 3.4;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.a10-card.is-on .a10-damage-crack {
+  animation: a10-crack-draw 520ms var(--ease-expo) 640ms forwards;
+}
+
+/* 卡片内容进入动画（状态门控） */
+.a10-card.is-on .a10-card-body > * {
+  animation: a10-body-in 460ms var(--ease-soft) backwards;
+}
+
+.a10-card.is-on .a10-card-body > *:nth-child(1) {
+  animation-delay: 80ms;
+}
+
+.a10-card.is-on .a10-card-body > *:nth-child(2) {
+  animation-delay: 150ms;
+}
+
+.a10-card.is-on .a10-card-body > *:nth-child(3) {
+  animation-delay: 220ms;
+}
+
+.a10-card.is-on .a10-card-body > *:nth-child(4) {
+  animation-delay: 560ms;
+}
+
+/* ── 底部结论条：现场条件清单 ─────────────────────────── */
+
+.a10-take {
+  position: relative;
+  flex: none;
+  height: 176px;
+  border: 2px dashed var(--theme-dashed-line);
+  background: var(--surface-3);
+  transition:
+    background-color 360ms var(--ease-soft),
+    border-color 360ms var(--ease-soft);
+}
+
+.a10-take.is-on {
+  background: var(--surface-2);
+  border-color: var(--theme-structural);
+}
+
+.a10-take-ghost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 0 30px;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 240ms var(--ease-soft),
+    visibility 240ms;
+}
+
+.a10-take.is-on .a10-take-ghost {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.a10-take-tag {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+}
+
+.a10-take-tag--on {
+  padding: 2px 10px;
+  color: var(--theme-process);
+  border: 2px solid var(--theme-process);
+}
+
+.a10-take-ghost-line {
+  flex: 1;
+  height: 0;
+  border-top: 2px dashed var(--theme-dashed-line);
+}
+
+.a10-take-fill {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  align-items: center;
+  gap: 34px;
+  padding: 16px 30px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 360ms var(--ease-soft),
+    visibility 360ms;
+}
+
+.a10-take.is-on .a10-take-fill {
+  opacity: 1;
+  visibility: visible;
+}
+
+.a10-take-lead {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.a10-take-title {
+  margin: 2px 0 0;
+  font-size: 31px;
+  font-weight: 900;
+  line-height: 1.14;
+  color: var(--theme-structural);
+}
+
+.a10-take-title em {
+  font-style: normal;
+  color: var(--theme-warning);
+}
+
+.a10-take-sub {
+  margin: 0;
+  font-size: 21px;
+  color: var(--text-2);
+}
+
+.a10-checks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px 28px;
+}
+
+.a10-check {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  font-size: 25px;
+  font-weight: 800;
+  line-height: 1.15;
+  color: var(--theme-structural);
+}
+
+.a10-check-mark {
+  flex: none;
+  width: 32px;
+  height: 32px;
+  fill: var(--surface-2);
+  stroke: var(--theme-process);
+  stroke-width: 2.4;
+}
+
+.a10-check-mark path {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 3;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.a10-take.is-on .a10-check {
+  animation: a10-check-in 420ms var(--ease-soft) backwards;
+  animation-delay: calc(160ms + var(--a10-ci) * 110ms);
+}
+
+.a10-take.is-on .a10-check-mark path {
+  animation: a10-check-draw 460ms var(--ease-expo) forwards;
+  animation-delay: calc(240ms + var(--a10-ci) * 110ms);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a10-head-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a10-underline {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes a10-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a10-body-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a10-wave-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes a10-factor-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a10-bar-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes a10-crack-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes a10-check-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a10-check-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}

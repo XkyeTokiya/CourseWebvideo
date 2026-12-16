@@ -1,0 +1,692 @@
+/* a009 · reading-modes · image-with-reading-notes
+   mechanism: persistent-media-reading — 现场图持续在场，右侧读数注记在同一拍内
+   依次点亮「设备获取 → 逐件扫描 → 配置后多码」；第二步把底部关联提示条落定。
+   prefix: a9- */
+
+.a9-scene {
+  justify-content: flex-start;
+  gap: 20px;
+}
+
+/* ── 标题 ─────────────────────────────────────────────── */
+
+.a9-head {
+  flex: none;
+  display: flex;
+  align-items: flex-end;
+  gap: 28px;
+  animation: a9-head-in 560ms var(--ease-soft) backwards;
+}
+
+.a9-head-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.a9-kicker {
+  margin: 0 0 8px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.16em;
+  color: var(--theme-process);
+}
+
+.a9-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 62px;
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -0.02em;
+  color: var(--theme-structural);
+}
+
+.a9-title em {
+  position: relative;
+  font-style: normal;
+  color: var(--theme-structural);
+}
+
+.a9-title em::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -7px;
+  height: 8px;
+  background: var(--theme-process);
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: a9-underline 720ms var(--ease-expo) 420ms forwards;
+}
+
+.a9-head-rule {
+  flex: none;
+  width: 150px;
+  height: 0;
+  margin-bottom: 14px;
+  border-top: 3px dashed var(--theme-dashed-line);
+}
+
+/* ── 主区：左侧现场图 + 右侧读数注记 ───────────────────── */
+
+.a9-main {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 760px 1fr;
+  gap: 36px;
+}
+
+.a9-media {
+  position: relative;
+  margin: 0;
+  min-height: 0;
+  overflow: hidden;
+  border: 3px solid var(--theme-structural);
+  animation: a9-media-in 700ms var(--ease-soft) 120ms backwards;
+}
+
+.a9-media-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.a9-media-corner {
+  position: absolute;
+  width: 48px;
+  height: 48px;
+  pointer-events: none;
+  border-color: var(--theme-warning);
+  border-style: solid;
+}
+
+.a9-media-corner--tl {
+  top: 16px;
+  left: 16px;
+  border-width: 3px 0 0 3px;
+}
+
+.a9-media-corner--br {
+  right: 16px;
+  bottom: 82px;
+  border-width: 0 3px 3px 0;
+}
+
+.a9-media-caption {
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  bottom: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 14px;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  box-shadow: 5px 6px 0 var(--theme-offset-shadow);
+}
+
+.a9-media-badge {
+  padding: 4px 10px;
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.05em;
+  color: var(--text-mute);
+}
+
+.a9-media-note {
+  font-size: 21px;
+  font-weight: 800;
+  color: var(--theme-structural);
+}
+
+/* ── 读数注记列 ───────────────────────────────────────── */
+
+.a9-notes.card {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px 26px 10px;
+  border: 2px solid var(--theme-structural);
+  background: var(--surface-2);
+}
+
+.a9-notes-head {
+  flex: none;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 10px;
+  border-bottom: 2px dashed var(--theme-dashed-line);
+}
+
+.a9-notes-label {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  color: var(--theme-structural);
+}
+
+.a9-notes-en {
+  font-family: var(--font-mono);
+  font-size: 16px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+}
+
+.a9-order {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 4px 0 0 46px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 4px;
+}
+
+.a9-order::before {
+  content: "";
+  position: absolute;
+  left: 16px;
+  top: 24px;
+  bottom: 24px;
+  width: 0;
+  border-left: 2px dashed var(--theme-dashed-line);
+  transform-origin: top;
+  animation: a9-line-draw 720ms var(--ease-expo) 240ms backwards;
+}
+
+.a9-note {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 4px;
+  animation: a9-note-in 520ms var(--ease-soft)
+    calc(220ms + var(--a9-i) * 200ms) backwards;
+}
+
+.a9-note::before {
+  content: "";
+  position: absolute;
+  left: -37px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  border: 3px solid var(--theme-structural);
+  background: var(--surface-2);
+}
+
+.a9-note:first-child::before {
+  background: var(--theme-process);
+  border-color: var(--theme-process);
+}
+
+.a9-note-icon {
+  flex: none;
+  width: 92px;
+  height: 92px;
+  display: grid;
+  place-items: center;
+  background: var(--surface-3);
+  border: 2px solid var(--theme-structural);
+  box-shadow: 4px 5px 0 var(--theme-offset-shadow);
+}
+
+.a9-note-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.a9-note-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.a9-note-no {
+  font-family: var(--font-mono);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--theme-process);
+}
+
+.a9-note-step {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.12em;
+  color: var(--text-mute);
+}
+
+.a9-note-title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.14;
+  letter-spacing: -0.005em;
+  color: var(--theme-structural);
+}
+
+.a9-note-text {
+  margin: 2px 0 0;
+  font-size: 22px;
+  line-height: 1.34;
+  color: var(--text-2);
+}
+
+/* ── 注记图标 ─────────────────────────────────────────── */
+
+.a9-icon {
+  width: 70px;
+  height: 70px;
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 3;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+
+.a9-icon-body,
+.a9-icon-tag {
+  fill: var(--surface-2);
+}
+
+.a9-icon-detail {
+  stroke: var(--text-mute);
+  stroke-width: 2.6;
+}
+
+.a9-icon-beam {
+  stroke: var(--theme-process);
+  stroke-width: 2.8;
+  stroke-dasharray: 5 5;
+}
+
+.a9-icon-bars {
+  stroke-width: 3.2;
+}
+
+.a9-icon-arrow {
+  stroke: var(--theme-process);
+  stroke-width: 2.6;
+}
+
+.a9-icon-dot {
+  fill: var(--theme-process);
+  stroke: none;
+}
+
+/* ── 底部关联提示条 ───────────────────────────────────── */
+
+.a9-risk {
+  position: relative;
+  flex: none;
+  height: 176px;
+  border: 2px dashed var(--theme-dashed-line);
+  background: var(--surface-3);
+  transition:
+    background-color 360ms var(--ease-soft),
+    border-color 360ms var(--ease-soft);
+}
+
+.a9-risk.is-on {
+  border-color: var(--theme-warning);
+  background: var(--theme-warning-surface);
+}
+
+.a9-risk-ghost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 0 30px;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 240ms var(--ease-soft),
+    visibility 240ms;
+}
+
+.a9-risk.is-on .a9-risk-ghost {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.a9-risk-ghost-tag {
+  flex: none;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.14em;
+  color: var(--text-mute);
+}
+
+.a9-risk-ghost-line {
+  flex: 1;
+  height: 0;
+  border-top: 2px dashed var(--theme-dashed-line);
+}
+
+.a9-risk-fill {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: 1fr 480px;
+  align-items: center;
+  gap: 30px;
+  padding: 14px 30px;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 360ms var(--ease-soft),
+    visibility 360ms;
+}
+
+.a9-risk.is-on .a9-risk-fill {
+  opacity: 1;
+  visibility: visible;
+}
+
+.a9-risk-copy {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.a9-risk-tag {
+  align-self: flex-start;
+  padding: 2px 10px;
+  font-family: var(--font-mono);
+  font-size: 18px;
+  line-height: 1.2;
+  letter-spacing: 0.12em;
+  color: var(--theme-warning);
+  border: 2px solid var(--theme-warning);
+}
+
+.a9-risk-title {
+  margin: 0;
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.18;
+  color: var(--theme-structural);
+}
+
+.a9-risk-title em {
+  font-style: normal;
+  color: var(--theme-warning);
+}
+
+.a9-risk-text {
+  margin: 0;
+  font-size: 22px;
+  line-height: 1.34;
+  color: var(--text-2);
+}
+
+.a9-risk-text strong {
+  color: var(--theme-structural);
+}
+
+/* 关联歧义示意：两个码面指向同一件或不同物品 */
+.a9-risk-demo {
+  position: relative;
+  height: 136px;
+  display: grid;
+  grid-template-columns: 164px 62px 1fr;
+  align-items: center;
+  gap: 8px;
+}
+
+.a9-risk-codes {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+}
+
+.a9-code-tile {
+  width: 54px;
+  height: 76px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  box-shadow: 3px 4px 0 var(--theme-offset-shadow);
+}
+
+.a9-code-tile i {
+  display: block;
+  width: 6px;
+  height: 40px;
+  background: var(--theme-structural);
+}
+
+.a9-code-tile i:nth-child(2) {
+  height: 52px;
+}
+
+.a9-code-tile i:nth-child(3) {
+  height: 34px;
+}
+
+.a9-risk-branchwrap {
+  position: relative;
+  height: 124px;
+  display: grid;
+  place-items: center;
+}
+
+.a9-risk-branch {
+  width: 62px;
+  height: 120px;
+  fill: none;
+  stroke: var(--theme-warning);
+  stroke-width: 3;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.a9-risk.is-on .a9-risk-branch {
+  animation: a9-branch-draw 520ms var(--ease-expo) 420ms forwards;
+}
+
+.a9-risk-q {
+  position: absolute;
+  top: 46px;
+  left: 14px;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  font-family: var(--font-display-en);
+  font-size: 28px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--theme-warning);
+  background: var(--surface-2);
+  border: 2px solid var(--theme-warning);
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+.a9-risk.is-on .a9-risk-q {
+  animation: a9-pop 420ms var(--ease-overshoot) 620ms forwards;
+}
+
+.a9-risk-targets {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.a9-target-box {
+  padding: 8px 14px;
+  font-size: 22px;
+  font-weight: 800;
+  line-height: 1.1;
+  color: var(--theme-structural);
+  background: var(--surface-2);
+  border: 2px dashed var(--theme-dashed-line);
+  opacity: 0;
+  transform: translateX(12px);
+}
+
+.a9-risk.is-on .a9-target-box {
+  animation: a9-target-in 440ms var(--ease-soft) forwards;
+}
+
+.a9-risk.is-on .a9-target-box:nth-child(1) {
+  animation-delay: 540ms;
+}
+
+.a9-risk.is-on .a9-target-box:nth-child(2) {
+  animation-delay: 640ms;
+}
+
+.a9-risk.is-on .a9-risk-copy > * {
+  animation: a9-rise-in 480ms var(--ease-soft) backwards;
+}
+
+.a9-risk.is-on .a9-risk-copy > *:nth-child(1) {
+  animation-delay: 40ms;
+}
+
+.a9-risk.is-on .a9-risk-copy > *:nth-child(2) {
+  animation-delay: 110ms;
+}
+
+.a9-risk.is-on .a9-risk-copy > *:nth-child(3) {
+  animation-delay: 180ms;
+}
+
+.a9-risk.is-on .a9-code-tile {
+  animation: a9-code-in 460ms var(--ease-overshoot) backwards;
+}
+
+.a9-risk.is-on .a9-code-tile:nth-child(1) {
+  animation-delay: 220ms;
+}
+
+.a9-risk.is-on .a9-code-tile:nth-child(2) {
+  animation-delay: 300ms;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a9-head-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a9-underline {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes a9-media-in {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.988);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a9-line-draw {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes a9-note-in {
+  from {
+    opacity: 0;
+    transform: translateX(-16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a9-rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a9-code-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a9-branch-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes a9-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a9-target-in {
+  from {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
