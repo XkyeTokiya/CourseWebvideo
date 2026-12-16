@@ -23,6 +23,14 @@ import A010Chapter from "./chapters/10-a010/A010Chapter";
 import { narrations as a010Narrations } from "./chapters/10-a010/narrations";
 import A011Chapter from "./chapters/11-a011/A011Chapter";
 import { narrations as a011Narrations } from "./chapters/11-a011/narrations";
+import A012Chapter from "./chapters/12-a012/A012Chapter";
+import { narrations as a012Narrations } from "./chapters/12-a012/narrations";
+import A013Chapter from "./chapters/13-a013/A013Chapter";
+import { narrations as a013Narrations } from "./chapters/13-a013/narrations";
+import A014Chapter from "./chapters/14-a014/A014Chapter";
+import { narrations as a014Narrations } from "./chapters/14-a014/narrations";
+import A015Chapter from "./chapters/15-a015/A015Chapter";
+import { narrations as a015Narrations } from "./chapters/15-a015/narrations";
 
 export const id = "episode-43";
 export const title = "二级节点建设：组织与部署";
@@ -99,5 +107,29 @@ export const CHAPTERS: ChapterDef[] = [
     title: "四个判断问题",
     narrations: a011Narrations,
     Component: A011Chapter,
+  },
+  {
+    id: "a012",
+    title: "组合顺序",
+    narrations: a012Narrations,
+    Component: A012Chapter,
+  },
+  {
+    id: "a013",
+    title: "两条轴线：分工与不可合并",
+    narrations: a013Narrations,
+    Component: A013Chapter,
+  },
+  {
+    id: "a014",
+    title: "总结：两件事的回答",
+    narrations: a014Narrations,
+    Component: A014Chapter,
+  },
+  {
+    id: "a015",
+    title: "共同规律：牵头者与支撑能力",
+    narrations: a015Narrations,
+    Component: A015Chapter,
   },
 ];

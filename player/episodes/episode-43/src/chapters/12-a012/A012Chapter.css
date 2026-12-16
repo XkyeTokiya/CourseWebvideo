@@ -1,0 +1,527 @@
+/* a012 · split-compare-with-pivot
+   mechanism: branch-then-converge — 顶部“实际组合”分出两条组织条件路径：
+   龙头明确路径先落位，缺龙头路径随后补齐；两条路径在底部的汇聚线收束到
+   统一顺序判断“先把责任主体落下来，再谈资源部署”。
+   prefix: a12- */
+
+.a12-scene {
+  gap: 16px;
+}
+
+/* ── 页头 ─────────────────────────────────────────────── */
+
+.a12-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.a12-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+  animation: a12-rise 480ms var(--ease-soft) 30ms backwards;
+}
+
+.a12-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  animation: a12-rise 560ms var(--ease-soft) backwards;
+}
+
+/* ── 分支舞台：两条组织条件路径 ─────────────────────────── */
+
+.a12-arena {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 80px;
+  padding-top: 64px;
+}
+
+.a12-branch {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 64px;
+  pointer-events: none;
+}
+
+.a12-branch-label {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0 14px;
+  background: var(--surface);
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.16em;
+  color: var(--text-mute);
+  white-space: nowrap;
+}
+
+.a12-branch-svg {
+  width: 100%;
+  height: 64px;
+  overflow: visible;
+}
+
+.a12-branch-line {
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.a12-branch-line.is-on {
+  animation: a12-draw 480ms var(--ease-soft) 160ms both;
+}
+
+.a12-branch-hub {
+  fill: var(--theme-process);
+}
+
+/* ── 路径面板 ─────────────────────────────────────────── */
+
+.a12-path {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  background-color: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  border-radius: var(--r-card);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  transition: border-color 320ms var(--ease-soft), background-color 320ms var(--ease-soft),
+    box-shadow 320ms var(--ease-soft);
+}
+
+.a12-path-left {
+  animation: a12-card-in 520ms var(--ease-soft) 80ms backwards;
+}
+
+.a12-path-right:not(.is-on) {
+  background-color: var(--surface-3);
+  border-style: dashed;
+  border-color: var(--theme-dashed-line);
+  box-shadow: none;
+}
+
+.a12-path-right.is-on {
+  transition-delay: 40ms;
+}
+
+.a12-path-wrap {
+  height: 100%;
+}
+
+.a12-path-inner {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 22px 30px;
+}
+
+.a12-path-right .a12-path-inner {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 380ms var(--ease-soft), transform 380ms var(--ease-soft);
+}
+
+.a12-path-right.is-on .a12-path-inner {
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
+}
+
+.a12-path-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.a12-cond-tag {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.a12-cond-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.a12-path-left .a12-path-head {
+  animation: a12-rise 440ms var(--ease-soft) 120ms backwards;
+}
+
+.a12-steps {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 6px;
+}
+
+.a12-step {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 4px 0;
+}
+
+.a12-path-left .a12-step {
+  animation: a12-step-in 420ms var(--ease-soft) both;
+  animation-delay: calc(240ms + var(--a12-i) * 220ms);
+}
+
+.a12-path-right.is-on .a12-step {
+  animation: a12-step-in 420ms var(--ease-soft) both;
+  animation-delay: calc(260ms + var(--a12-i) * 200ms);
+}
+
+.a12-step-no {
+  flex: none;
+  width: 52px;
+  font-size: 36px;
+  color: var(--theme-process);
+}
+
+.a12-step-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.a12-step-tag {
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.08em;
+  color: var(--text-2);
+}
+
+.a12-opts {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.a12-opt {
+  padding: 4px 16px;
+  font-family: var(--font-display-cn);
+  font-size: 31px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--text);
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+  white-space: nowrap;
+}
+
+.a12-or {
+  font-family: var(--font-display-cn);
+  font-size: 23px;
+  color: var(--text-mute);
+}
+
+.a12-step-plain {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 32px;
+  font-weight: 900;
+  line-height: 1.2;
+  color: var(--text);
+}
+
+/* 路径内的向下连接 */
+
+.a12-step-arrow {
+  flex: none;
+  align-self: center;
+  width: 28px;
+  height: 36px;
+  margin-left: 26px;
+  overflow: visible;
+}
+
+.a12-step-line,
+.a12-step-head {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.a12-path-left .a12-step-line {
+  animation: a12-draw 320ms var(--ease-soft) 520ms both;
+}
+
+.a12-path-left .a12-step-head {
+  animation: a12-draw 280ms var(--ease-soft) 660ms both;
+}
+
+.a12-path-right.is-on .a12-step-line {
+  animation: a12-draw 320ms var(--ease-soft) 520ms both;
+}
+
+.a12-path-right.is-on .a12-step-head {
+  animation: a12-draw 280ms var(--ease-soft) 660ms both;
+}
+
+/* 右路径待位 ghost：只保留结构空槽，不提前写出第二条路径 */
+
+.a12-ghost {
+  position: absolute;
+  inset: 0;
+  padding: 22px 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  opacity: 1;
+  transition: opacity 220ms var(--ease-soft);
+}
+
+.a12-path-right.is-on .a12-ghost {
+  opacity: 0;
+}
+
+.a12-ghost-head {
+  display: block;
+  width: 46%;
+  height: 44px;
+  border: 2px dashed var(--theme-dashed-line);
+}
+
+.a12-ghost-rail {
+  position: relative;
+  display: block;
+  flex: 1;
+  margin-left: 8px;
+  border-left: 2px dashed var(--theme-dashed-line);
+}
+
+.a12-ghost-node {
+  position: absolute;
+  left: -9px;
+  width: 16px;
+  height: 16px;
+  border: 2px dashed var(--theme-dashed-line);
+  background: var(--surface-3);
+}
+
+.a12-ghost-node-a {
+  top: 24%;
+}
+
+.a12-ghost-node-b {
+  top: 66%;
+}
+
+/* ── 汇聚线：两条路径落到统一顺序判断 ─────────────────── */
+
+.a12-converge {
+  flex: none;
+  height: 48px;
+  margin-top: -16px;
+}
+
+.a12-converge svg {
+  width: 100%;
+  height: 48px;
+  overflow: visible;
+}
+
+.a12-conv-line,
+.a12-conv-head {
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.a12-converge.is-on .a12-conv-line {
+  animation: a12-draw 420ms var(--ease-soft) 260ms both;
+}
+
+.a12-converge.is-on .a12-conv-head {
+  animation: a12-draw 320ms var(--ease-soft) 620ms both;
+}
+
+/* ── 底部转折条：统一顺序 ──────────────────────────────── */
+
+.a12-pivot {
+  position: relative;
+  flex: none;
+  height: 118px;
+  margin-top: -16px;
+}
+
+.a12-pivot-ghost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--theme-dashed-line);
+  opacity: 1;
+  transition: opacity 240ms var(--ease-soft);
+}
+
+.a12-pivot.is-on .a12-pivot-ghost {
+  opacity: 0;
+}
+
+.a12-pivot-ghost-line {
+  width: 38%;
+  border-top: 2px dashed var(--theme-dashed-line);
+}
+
+.a12-pivot-body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 22px;
+  padding: 12px 32px;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  border-left: 8px solid var(--theme-process);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+}
+
+.a12-pivot.is-on .a12-pivot-body {
+  opacity: 1;
+  transform: none;
+  transition-delay: 420ms;
+}
+
+.a12-pivot-tag {
+  flex: none;
+  padding: 6px 14px;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.12em;
+  color: var(--theme-process);
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-process);
+}
+
+.a12-pivot-lead {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 35px;
+  font-weight: 700;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.a12-pivot-arrow {
+  flex: none;
+  width: 84px;
+  height: 24px;
+  overflow: visible;
+}
+
+.a12-pivot-line,
+.a12-pivot-head {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.a12-pivot.is-on .a12-pivot-line {
+  animation: a12-draw 340ms var(--ease-soft) 760ms both;
+}
+
+.a12-pivot.is-on .a12-pivot-head {
+  animation: a12-draw 260ms var(--ease-soft) 1000ms both;
+}
+
+.a12-pivot-verdict {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 38px;
+  font-weight: 900;
+  color: var(--theme-process);
+  white-space: nowrap;
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a12-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a12-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a12-step-in {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a12-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}

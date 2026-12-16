@@ -1,0 +1,572 @@
+/* a015 · parallel-cards-self-contained
+   mechanism: convergent-division — 顶部问题顺序卡先定“先问牵头者、再问支撑
+   能力”，两张分工卡等权出现（一个管协同、一个管落地，谁也不能替代谁），
+   最后由两侧汇聚线收束到“合起来才是一份完整的建设判断”。
+   prefix: a15- */
+
+.a15-scene {
+  gap: 14px;
+}
+
+/* ── 页头 ─────────────────────────────────────────────── */
+
+.a15-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.a15-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+  animation: a15-rise 480ms var(--ease-soft) 30ms backwards;
+}
+
+.a15-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  animation: a15-rise 560ms var(--ease-soft) backwards;
+}
+
+/* ── 问题顺序卡 ───────────────────────────────────────── */
+
+.a15-principle {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 14px 26px 16px;
+  background: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  border-radius: var(--r-card);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  animation: a15-rise 500ms var(--ease-soft) 60ms backwards;
+}
+
+.a15-principle-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.a15-principle-mark {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  background: var(--theme-process);
+}
+
+.a15-principle-tag {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.a15-flow {
+  display: grid;
+  grid-template-columns: 1fr 100px 1fr;
+  align-items: center;
+  gap: 18px;
+}
+
+.a15-question {
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  animation: a15-q-in 420ms var(--ease-soft) both;
+  animation-delay: calc(180ms + var(--a15-i) * 440ms);
+}
+
+.a15-q-no {
+  flex: none;
+  font-size: 44px;
+  color: var(--theme-process);
+}
+
+.a15-q-body {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.a15-q-tag {
+  font-family: var(--font-mono);
+  font-size: 19px;
+  letter-spacing: 0.14em;
+  color: var(--text-mute);
+}
+
+.a15-q-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--text);
+}
+
+.a15-flow-arrow {
+  width: 100px;
+  height: 28px;
+  overflow: visible;
+}
+
+.a15-flow-line,
+.a15-flow-head {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.a15-flow-line {
+  animation: a15-draw 340ms var(--ease-soft) 520ms both;
+}
+
+.a15-flow-head {
+  animation: a15-draw 280ms var(--ease-soft) 760ms both;
+}
+
+/* ── 两张等权分工卡 ───────────────────────────────────── */
+
+.a15-division {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 208px 1fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.a15-card {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  background-color: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  border-radius: var(--r-card);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  transition: border-color 320ms var(--ease-soft), background-color 320ms var(--ease-soft),
+    box-shadow 320ms var(--ease-soft);
+}
+
+.a15-card:not(.is-on) {
+  background-color: var(--surface-3);
+  border-style: dashed;
+  border-color: var(--theme-dashed-line);
+  box-shadow: none;
+}
+
+.a15-ghost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  opacity: 1;
+  transition: opacity 220ms var(--ease-soft);
+}
+
+.a15-card.is-on .a15-ghost {
+  opacity: 0;
+}
+
+.a15-ghost-box {
+  display: block;
+  width: 120px;
+  height: 84px;
+  border: 2px dashed var(--theme-dashed-line);
+}
+
+.a15-ghost-bar {
+  display: block;
+  width: 46%;
+  height: 26px;
+  border: 2px dashed var(--theme-dashed-line);
+}
+
+.a15-ghost-bar-short {
+  width: 30%;
+}
+
+.a15-card-body {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-evenly;
+  gap: 6px;
+  padding: 22px 28px;
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 400ms var(--ease-soft), transform 400ms var(--ease-soft);
+}
+
+.a15-card.is-on .a15-card-body {
+  opacity: 1;
+  transform: none;
+  transition-delay: 80ms;
+}
+
+.a15-card-tag {
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.14em;
+  color: var(--text-mute);
+}
+
+.a15-glyph {
+  flex: none;
+  width: 200px;
+  height: 96px;
+  overflow: visible;
+}
+
+.a15-card-word {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 84px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: var(--text);
+}
+
+/* 协同图标：中心连接三方 */
+
+.a15-glyph-link {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.a15-card-synergy.is-on .a15-glyph-link {
+  animation: a15-draw 380ms var(--ease-soft) 220ms both;
+}
+
+.a15-glyph-sat {
+  fill: var(--theme-paper);
+  stroke: var(--theme-structural);
+  stroke-width: 3;
+}
+
+.a15-glyph-hub {
+  fill: var(--theme-process);
+  stroke: var(--theme-structural);
+  stroke-width: 3;
+}
+
+.a15-card-synergy.is-on .a15-glyph-hub {
+  animation: a15-pop-in 380ms var(--ease-overshoot) 180ms both;
+}
+
+/* 落地图标：模块落到地面基线 */
+
+.a15-landing-arrow {
+  fill: none;
+  stroke: var(--theme-process);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.a15-landing-block-group {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.a15-landing-block {
+  fill: var(--theme-paper);
+  stroke: var(--theme-structural);
+  stroke-width: 3;
+}
+
+.a15-landing-core {
+  fill: var(--theme-process);
+}
+
+.a15-landing-ground {
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.a15-card-landing.is-on .a15-landing-arrow {
+  animation: a15-draw 300ms var(--ease-soft) 200ms both;
+}
+
+.a15-card-landing.is-on .a15-landing-block-group {
+  animation: a15-drop 480ms var(--ease-overshoot) 300ms both;
+}
+
+/* 两张卡之间：谁也不能替代谁 */
+
+.a15-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.a15-neq {
+  font-family: var(--font-display-en);
+  font-size: 84px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--theme-warning);
+  opacity: 0;
+  transform: scale(0.8);
+  transition: opacity 360ms var(--ease-soft), transform 360ms var(--ease-soft);
+}
+
+.a15-neq.is-on {
+  opacity: 1;
+  transform: none;
+  transition-delay: 180ms;
+}
+
+.a15-between {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 23px;
+  font-weight: 900;
+  line-height: 1.25;
+  color: var(--text-2);
+  text-align: center;
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateY(8px);
+  transition: opacity 360ms var(--ease-soft), transform 360ms var(--ease-soft);
+}
+
+.a15-between.is-on {
+  opacity: 1;
+  transform: none;
+  transition-delay: 280ms;
+}
+
+/* ── 汇聚线：两张分工卡共同落到完整判断 ───────────────── */
+
+.a15-converge {
+  flex: none;
+  height: 46px;
+  margin-top: -14px;
+}
+
+.a15-converge svg {
+  width: 100%;
+  height: 46px;
+  overflow: visible;
+}
+
+.a15-conv-line,
+.a15-conv-head {
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.a15-converge.is-on .a15-conv-line {
+  animation: a15-draw 420ms var(--ease-soft) 360ms both;
+}
+
+.a15-converge.is-on .a15-conv-head {
+  animation: a15-draw 300ms var(--ease-soft) 680ms both;
+}
+
+/* ── 结论条：完整建设判断 ─────────────────────────────── */
+
+.a15-conclusion {
+  position: relative;
+  flex: none;
+  height: 108px;
+  margin-top: -14px;
+}
+
+.a15-conclusion-ghost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--theme-dashed-line);
+  opacity: 1;
+  transition: opacity 240ms var(--ease-soft);
+}
+
+.a15-conclusion.is-on .a15-conclusion-ghost {
+  opacity: 0;
+}
+
+.a15-conclusion-ghost-line {
+  width: 40%;
+  border-top: 2px dashed var(--theme-dashed-line);
+}
+
+.a15-conclusion-body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 30px;
+  background: var(--theme-structural);
+  box-shadow: 7px 8px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+}
+
+.a15-conclusion.is-on .a15-conclusion-body {
+  opacity: 1;
+  transform: none;
+  transition-delay: 480ms;
+}
+
+.a15-merge {
+  flex: none;
+  width: 80px;
+  height: 46px;
+  overflow: visible;
+}
+
+.a15-merge-a,
+.a15-merge-b,
+.a15-merge-one {
+  fill: none;
+  stroke: var(--theme-process-surface);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.a15-merge-node {
+  fill: var(--theme-process-surface);
+  opacity: 0;
+}
+
+.a15-conclusion.is-on .a15-merge-a,
+.a15-conclusion.is-on .a15-merge-b {
+  animation: a15-draw 360ms var(--ease-soft) 620ms both;
+}
+
+.a15-conclusion.is-on .a15-merge-one {
+  animation: a15-draw 300ms var(--ease-soft) 860ms both;
+}
+
+.a15-conclusion.is-on .a15-merge-node {
+  animation: a15-fade 260ms var(--ease-soft) 1040ms both;
+}
+
+.a15-conclusion-tag {
+  flex: none;
+  padding: 6px 12px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.12em;
+  color: var(--theme-process-surface);
+  border: 2px solid var(--theme-process-surface);
+  white-space: nowrap;
+}
+
+.a15-conclusion-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 38px;
+  font-weight: 900;
+  color: var(--surface-2);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a15-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a15-q-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a15-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes a15-pop-in {
+  from {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a15-drop {
+  from {
+    opacity: 0;
+    transform: translateY(-14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a15-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}

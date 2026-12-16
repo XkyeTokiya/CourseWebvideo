@@ -1,0 +1,564 @@
+/* a013 · common-anchor-association-groups
+   mechanism: contrast-with-shared-anchor — 共享锚点“两条轴线”分出两组职责分栏：
+   建设模式解决协同关系，部署模式解决落地分工；第三拍在锚点补出“各自成立、
+   可分别选择再组合”，底部范围说明以“两线并成一条被划掉”的图形禁止合并。
+   prefix: a13- */
+
+.a13-scene {
+  gap: 16px;
+}
+
+/* ── 页头 ─────────────────────────────────────────────── */
+
+.a13-head {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.a13-kicker {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 22px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+  animation: a13-rise 480ms var(--ease-soft) 30ms backwards;
+}
+
+.a13-title {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 72px;
+  font-weight: 900;
+  line-height: 1.06;
+  letter-spacing: -0.01em;
+  color: var(--text);
+  animation: a13-rise 560ms var(--ease-soft) backwards;
+}
+
+/* ── 共享锚点 ─────────────────────────────────────────── */
+
+.a13-anchor {
+  flex: none;
+  align-self: center;
+  width: 1120px;
+  height: 84px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 28px;
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-structural);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  animation: a13-rise 500ms var(--ease-soft) 80ms backwards;
+}
+
+.a13-anchor-mark {
+  width: 12px;
+  height: 12px;
+  flex: none;
+  background: var(--theme-process);
+}
+
+.a13-anchor-name {
+  flex: none;
+  font-family: var(--font-display-cn);
+  font-size: 36px;
+  font-weight: 900;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.a13-anchor-slot {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-left: 20px;
+  border-left: 2px dashed var(--theme-dashed-line);
+}
+
+.a13-anchor-line {
+  position: absolute;
+  left: 20px;
+  right: 0;
+  top: 50%;
+  border-top: 2px dashed var(--theme-dashed-line);
+  opacity: 1;
+  transition: opacity 240ms var(--ease-soft);
+}
+
+.a13-anchor-line.is-on {
+  opacity: 0;
+}
+
+.a13-anchor-note {
+  position: relative;
+  margin: 0;
+  padding-left: 16px;
+  background: var(--theme-paper);
+  font-family: var(--font-display-cn);
+  font-size: 27px;
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--theme-process);
+  white-space: nowrap;
+  opacity: 0;
+  transform: translateX(10px);
+  transition: opacity 380ms var(--ease-soft), transform 380ms var(--ease-soft);
+}
+
+.a13-anchor-note.is-on {
+  opacity: 1;
+  transform: none;
+  transition-delay: 60ms;
+}
+
+/* ── 锚点分支 + 两组职责分栏 ───────────────────────────── */
+
+.a13-assoc {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  margin-top: -16px;
+}
+
+.a13-branch {
+  flex: none;
+  width: 100%;
+  height: 40px;
+  overflow: visible;
+}
+
+.a13-branch-line {
+  fill: none;
+  stroke: var(--theme-structural);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.a13-branch-line.is-on {
+  animation: a13-draw 460ms var(--ease-soft) 180ms both;
+}
+
+.a13-groups {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 44px;
+}
+
+.a13-group {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  background-color: var(--surface-2);
+  border: 2px solid var(--theme-structural);
+  border-radius: var(--r-card);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  transition: border-color 320ms var(--ease-soft), background-color 320ms var(--ease-soft),
+    box-shadow 320ms var(--ease-soft);
+}
+
+.a13-group-association {
+  animation: a13-card-in 520ms var(--ease-soft) 180ms backwards;
+}
+
+.a13-group-support:not(.is-on) {
+  background-color: var(--surface-3);
+  border-style: dashed;
+  border-color: var(--theme-dashed-line);
+  box-shadow: none;
+}
+
+.a13-group-body {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 22px 32px;
+}
+
+.a13-group-support .a13-group-body {
+  opacity: 0;
+  transform: translateY(10px);
+  transition: opacity 380ms var(--ease-soft), transform 380ms var(--ease-soft);
+}
+
+.a13-group-support.is-on .a13-group-body {
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
+}
+
+.a13-group-head {
+  flex: none;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.a13-group-association .a13-group-head {
+  animation: a13-rise 420ms var(--ease-soft) 320ms backwards;
+}
+
+.a13-group-support.is-on .a13-group-head {
+  animation: a13-rise 420ms var(--ease-soft) 200ms backwards;
+}
+
+.a13-group-index {
+  flex: none;
+  font-size: 52px;
+  color: var(--text-faint);
+}
+
+.a13-group-headtext {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.a13-group-tag {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.14em;
+  color: var(--theme-process);
+}
+
+.a13-group-role {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 42px;
+  font-weight: 900;
+  line-height: 1.1;
+  color: var(--text);
+}
+
+/* 职责轴线 */
+
+.a13-rail {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+}
+
+.a13-rail-line {
+  position: absolute;
+  left: 9px;
+  top: 4px;
+  bottom: 4px;
+  width: 2px;
+  background: var(--theme-structural);
+  transform-origin: top;
+}
+
+.a13-group-association .a13-rail-line {
+  animation: a13-rail-grow 460ms var(--ease-soft) 420ms both;
+}
+
+.a13-group-support.is-on .a13-rail-line {
+  animation: a13-rail-grow 460ms var(--ease-soft) 300ms both;
+}
+
+.a13-duties {
+  flex: 1;
+  min-height: 0;
+  margin: 0;
+  padding: 0 0 0 36px;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-evenly;
+  gap: 4px;
+}
+
+.a13-duty {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 0;
+}
+
+.a13-duty-node {
+  position: absolute;
+  left: -34px;
+  top: 50%;
+  width: 16px;
+  height: 16px;
+  margin-top: -8px;
+  background: var(--theme-paper);
+  border: 3px solid var(--theme-process);
+}
+
+.a13-duty-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1.15;
+  color: var(--text);
+}
+
+.a13-group-association .a13-duty {
+  animation: a13-duty-in 400ms var(--ease-soft) both;
+  animation-delay: calc(440ms + var(--a13-i) * 150ms);
+}
+
+.a13-group-support.is-on .a13-duty {
+  animation: a13-duty-in 400ms var(--ease-soft) both;
+  animation-delay: calc(300ms + var(--a13-i) * 150ms);
+}
+
+/* 右组待位 ghost */
+
+.a13-ghost {
+  position: absolute;
+  inset: 0;
+  padding: 22px 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  opacity: 1;
+  transition: opacity 220ms var(--ease-soft);
+}
+
+.a13-group-support.is-on .a13-ghost {
+  opacity: 0;
+}
+
+.a13-ghost-badge {
+  display: block;
+  width: 52px;
+  height: 52px;
+  border: 2px dashed var(--theme-dashed-line);
+}
+
+.a13-ghost-role {
+  display: block;
+  width: 44%;
+  height: 40px;
+  border: 2px dashed var(--theme-dashed-line);
+}
+
+.a13-ghost-rail {
+  position: relative;
+  display: block;
+  flex: 1;
+  margin-left: 10px;
+  border-left: 2px dashed var(--theme-dashed-line);
+}
+
+.a13-ghost-node {
+  position: absolute;
+  left: -9px;
+  width: 16px;
+  height: 16px;
+  background: var(--surface-3);
+  border: 2px dashed var(--theme-dashed-line);
+}
+
+.a13-ghost-node-a {
+  top: 28%;
+}
+
+.a13-ghost-node-b {
+  top: 66%;
+}
+
+/* ── 范围说明：两线不能并成一条 ───────────────────────── */
+
+.a13-scope {
+  position: relative;
+  flex: none;
+  height: 124px;
+}
+
+.a13-scope-ghost {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 2px dashed var(--theme-dashed-line);
+  opacity: 1;
+  transition: opacity 240ms var(--ease-soft);
+}
+
+.a13-scope.is-on .a13-scope-ghost {
+  opacity: 0;
+}
+
+.a13-scope-ghost-line {
+  width: 42%;
+  border-top: 2px dashed var(--theme-dashed-line);
+}
+
+.a13-scope-body {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 12px 28px;
+  background: var(--theme-warning-surface);
+  border: 2px solid var(--theme-structural);
+  border-left: 8px solid var(--theme-warning);
+  box-shadow: 6px 7px 0 var(--theme-offset-shadow);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 420ms var(--ease-soft), transform 420ms var(--ease-soft);
+}
+
+.a13-scope.is-on .a13-scope-body {
+  opacity: 1;
+  transform: none;
+  transition-delay: 120ms;
+}
+
+.a13-scope-tag {
+  flex: none;
+  padding: 6px 12px;
+  font-family: var(--font-mono);
+  font-size: 21px;
+  letter-spacing: 0.12em;
+  color: var(--theme-warning);
+  background: var(--theme-paper);
+  border: 2px solid var(--theme-warning);
+  white-space: nowrap;
+}
+
+.a13-merge {
+  flex: none;
+  width: 200px;
+  height: 84px;
+  overflow: visible;
+}
+
+.a13-merge-a,
+.a13-merge-b,
+.a13-merge-one,
+.a13-cross-a,
+.a13-cross-b {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  stroke-dasharray: 100;
+  stroke-dashoffset: 100;
+}
+
+.a13-merge-a {
+  stroke: var(--theme-structural);
+  stroke-width: 3;
+}
+
+.a13-merge-b {
+  stroke: var(--theme-process);
+  stroke-width: 3;
+}
+
+.a13-merge-one {
+  stroke: var(--theme-structural);
+  stroke-width: 3;
+}
+
+.a13-cross-a,
+.a13-cross-b {
+  stroke: var(--theme-warning);
+  stroke-width: 5;
+}
+
+.a13-scope.is-on .a13-merge-a,
+.a13-scope.is-on .a13-merge-b {
+  animation: a13-draw 380ms var(--ease-soft) 220ms both;
+}
+
+.a13-scope.is-on .a13-merge-one {
+  animation: a13-draw 300ms var(--ease-soft) 500ms both;
+}
+
+.a13-scope.is-on .a13-cross-a {
+  animation: a13-draw 320ms var(--ease-soft) 680ms both;
+}
+
+.a13-scope.is-on .a13-cross-b {
+  animation: a13-draw 320ms var(--ease-soft) 740ms both;
+}
+
+.a13-scope-text {
+  margin: 0;
+  font-family: var(--font-display-cn);
+  font-size: 31px;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text);
+}
+
+.a13-scope-text em {
+  font-style: normal;
+  font-weight: 900;
+  color: var(--theme-process);
+}
+
+/* ── keyframes ────────────────────────────────────────── */
+
+@keyframes a13-rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a13-card-in {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a13-duty-in {
+  from {
+    opacity: 0;
+    transform: translateX(-12px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes a13-rail-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes a13-draw {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
