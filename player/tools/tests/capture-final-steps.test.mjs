@@ -629,9 +629,9 @@ test("CLI --dry-run against a fixture player root reports planned counts", async
 });
 
 test("CLI dry-run output matches the batch baseline when run on the repository", async () => {
-  // Baseline verified against the tracked episode inventory at 46e0401.
+  // Baseline verified against the tracked episode inventory on 2026-12-16.
   // When production content changes, review the chapter and step counts before updating this assertion.
   const result = await execFileAsync(process.execPath, [tool, "--dry-run", "--json", "--date", "20261126"], { cwd: playerRoot });
   const payload = JSON.parse(result.stdout);
-  assert.deepEqual(payload.totals, { episodes: 51, chapters: 615, steps: 1862, screenshots: 615 });
+  assert.deepEqual(payload.totals, { episodes: 51, chapters: 626, steps: 1895, screenshots: 626 });
 });
