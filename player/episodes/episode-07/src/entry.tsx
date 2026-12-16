@@ -40,13 +40,13 @@ export const CHAPTERS: ChapterDef[] = [
   },
   {
     id: "capability-phase",
-    title: "能力增强：2021—2023：能力增强",
+    title: "2021—2023：能力增强",
     narrations: capabilityPhaseNarrations,
     Component: CapabilityPhase,
   },
   {
     id: "pierce-plan",
-    title: "贯通计划：2024—2026：以“贯通”为关键词",
+    title: "2024—2026：以\"贯通\"为关键词",
     narrations: piercePlanNarrations,
     Component: PiercePlan,
   },

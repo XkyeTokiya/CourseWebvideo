@@ -90,7 +90,7 @@ export const CHAPTERS: ChapterDef[] = [
   },
   {
     id: "10-five-systems-division",
-    title: "本期总结",
+    title: "五体系分工",
     narrations: a010Narrations,
     Component: A010Chapter,
   },
